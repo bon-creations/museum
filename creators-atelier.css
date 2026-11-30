@@ -1,0 +1,55 @@
+/* creators-atelier.css — 「つくった ひと」を ボンちゃんの 創作アトリエに。文章・画像・リンクには 触れぬ */
+:root{--at-wood:#B88A5A;--at-wood-d:#6B4A2A;--at-cream:#FFF4D8}
+/* 看板(ページ冒頭) */
+header#top{position:relative;margin:26px 0 12px;padding:16px 12px 12px;text-align:center;border:4px solid var(--at-wood-d);border-radius:10px;background:repeating-linear-gradient(180deg,#B88A5A 0 7px,#AB7D4E 7px 9px,#C09564 9px 16px,#B28454 16px 18px);box-shadow:inset 0 0 0 3px rgba(255,244,216,.35),4px 5px 0 rgba(60,40,20,.28)}
+header#top::before,header#top::after{content:"";position:absolute;top:-24px;width:4px;height:22px;background:#7A5A3A;border-radius:2px}
+header#top::before{left:22%}header#top::after{right:22%}
+header#top .back{display:block;text-align:left;font-size:14px;color:var(--at-cream)}
+header#top .kicker{color:#FFE9B8;letter-spacing:.1em;font-size:12px;margin:6px 0 0}
+header#top h1{color:var(--at-cream);text-shadow:2px 2px 0 rgba(60,35,15,.55);letter-spacing:.1em;margin:0 0 6px}
+header#top .band{opacity:.5}
+header#top img{border:3px solid var(--at-cream)!important;border-radius:6px!important;box-shadow:0 3px 0 rgba(60,35,15,.35);transform:rotate(-.4deg)}
+/* 3つの 役割 */
+.at-roles{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+.at-roles>p{margin:0 0 8px!important}
+.at-roles ul{list-style:none;padding:0!important;margin:0;display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:640px){.at-roles ul{grid-template-columns:repeat(3,1fr)}}
+.at-roles li{padding:10px 12px;background:#FFFDF2;border:2px solid var(--rc);border-top-width:7px;border-radius:6px 6px 12px 12px;box-shadow:2px 3px 0 rgba(0,0,0,.1);line-height:1.7}
+.at-roles li b{color:var(--rc);font-size:17px}
+.at-roles li:nth-child(1){--rc:#5F6B2A;transform:rotate(-.5deg)}.at-roles li:nth-child(2){--rc:#8A4B3A;transform:rotate(.4deg)}.at-roles li:nth-child(3){--rc:#A06B2A;transform:rotate(-.3deg)}
+/* にじボンの 吹き出し */
+.njg{background:transparent!important;border:0!important;padding:0 !important;align-items:flex-start!important}
+.njg p{position:relative;background:#FFFDF2;border:2px solid var(--at-wood-d);border-radius:16px;padding:8px 12px}
+.njg p::before{content:"";position:absolute;left:-8px;top:16px;width:12px;height:12px;background:#FFFDF2;border-left:2px solid var(--at-wood-d);border-bottom:2px solid var(--at-wood-d);transform:rotate(45deg)}
+/* 6つの 大分類の 看板 */
+.cgrp{border:2px dashed rgba(255,244,216,.6)!important;border-radius:6px!important;box-shadow:3px 4px 0 rgba(0,0,0,.2);background:var(--gc,#7A2434)!important;transform:rotate(-.3deg);scroll-margin-top:64px}
+#g1,[data-g="1"]{--gc:#5F6B2A}#g2,[data-g="2"]{--gc:#8A4B3A}#g3,[data-g="3"]{--gc:#2F5238}#g4,[data-g="4"]{--gc:#A06B2A}#g5,[data-g="5"]{--gc:#55606B}#g6,[data-g="6"]{--gc:#2F6A66}
+[data-g] h2{color:var(--gc)}
+.sheet[data-g]{border-color:var(--gc)}
+h2[id],.sheet[id],h3[id]{scroll-margin-top:64px}
+/* もくじ(6色のカード) */
+#tocd>summary,.cfd#tocd>summary{background:none}
+#toc{border:3px double var(--at-wood-d)!important;border-radius:8px!important;background:#FFFBEF!important}
+#toc>ol{display:grid!important;gap:10px;grid-template-columns:1fr}
+@media(min-width:640px){#toc>ol{grid-template-columns:1fr 1fr}}
+#toc>ol>li{margin:0!important;padding:6px 10px;border:2px solid var(--gc,#6B4A2A);border-left-width:8px;border-radius:6px;background:var(--card,#FFF8EA);transition:box-shadow .2s}
+#toc>ol>li>a{color:var(--gc,#6B4A2A)!important;border-bottom:1px dotted var(--gc,#6B4A2A)}
+#toc>ol>li.cur{box-shadow:0 0 0 3px var(--gc),3px 4px 0 3px rgba(0,0,0,.12)}
+#toc li a.cur{font-weight:700;text-decoration:underline}
+#toc>ol>li:nth-child(1){--gc:#5F6B2A}#toc>ol>li:nth-child(2){--gc:#8A4B3A}#toc>ol>li:nth-child(3){--gc:#2F5238}#toc>ol>li:nth-child(4){--gc:#A06B2A}#toc>ol>li:nth-child(5){--gc:#55606B}#toc>ol>li:nth-child(6){--gc:#2F6A66}
+/* ① ブランド */
+[data-g="1"] img[src="boncreations_logo.png"]{filter:drop-shadow(0 3px 0 rgba(0,0,0,.14))}
+[data-g="1"] ul.cul{list-style:none;padding:0;display:grid;gap:8px}
+[data-g="1"] ul.cul li{padding:8px 12px;border:2px solid var(--gc);border-radius:10px;background:#FFFDF2}
+/* ③ ノート罫線 */
+.sheet[data-g="3"]{background-image:repeating-linear-gradient(transparent 0 31px,rgba(47,82,56,.08) 31px 32px)}
+/* ④ 年表を 道すじ風に */
+[data-g="4"] .tl{border-left-color:var(--gc)}[data-g="4"] .tl .dot{background:var(--gc)}[data-g="4"] .tl .tt{color:var(--gc)}
+/* ⑤ スケッチブック(らせん綴じ) */
+.sheet[data-g="5"]{padding-left:34px!important;background-image:radial-gradient(circle,rgba(85,70,50,.55) 3.5px,transparent 4.2px);background-size:22px 26px;background-repeat:repeat-y;background-position:6px 6px}
+/* ⑥ 案内カウンター */
+.sheet[data-g="6"]{border-top-width:7px}
+.cfd[data-g]{border-color:var(--gc)}.cfd[data-g]>summary{color:var(--gc)}
+/* さくしゃからの ひとこと(メモ・手紙) */
+.say2{background:#FFFBE6 repeating-linear-gradient(transparent 0 25px,rgba(160,107,42,.14) 25px 26px)!important;border:1px solid #CDB27A;border-radius:3px 12px 3px 12px!important;box-shadow:2px 3px 0 rgba(0,0,0,.1);line-height:26px}
+@media(max-width:600px){header#top h1{font-size:34px}}

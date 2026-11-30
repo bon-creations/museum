@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" data-room="library">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -243,6 +243,7 @@ h2{font-size:20px;margin-bottom:12px}
 .ntl{list-style:none;margin:10px 0 0 8px;padding:0}.ntl li{position:relative;margin:0 0 12px;padding:0 0 0 18px;border-left:3px solid #E3C79A}.ntl li::before{content:"";position:absolute;left:-8px;top:3px;width:13px;height:13px;border-radius:50%;background:#B07A3C;border:2px solid #fff}
 .ntt{font-size:13px}.nth{font-weight:700;font-size:16px;margin:2px 0}.ntd{font-size:14px;line-height:1.7}
 </style><style>.ncard{overflow:hidden}.ncard>.nth{float:right;width:120px;height:80px;object-fit:cover;border-radius:8px;margin:2px 0 6px 10px;border:2px solid var(--khaki,#BFB08A)}@media(max-width:380px){.ncard>.nth{width:96px;height:64px}}</style>
+<link rel="stylesheet" href="rooms.css">
 </head>
 <body data-list-first='section[aria-labelledby="k1"]' data-list-pos="after">
 
@@ -320,5 +321,5 @@ n.textContent=(v||f!=="all")?(c?c+"件 みつかったよ":"みつからなか�
 q.addEventListener("input",ap);[].forEach.call(document.querySelectorAll(".nflt button"),function(b){b.addEventListener("click",function(){f=b.getAttribute("data-f");[].forEach.call(document.querySelectorAll(".nflt button"),function(x){x.classList.toggle("on",x===b)});ap()})});
 function op(){var h=decodeURIComponent(location.hash.slice(1)),t=h&&document.getElementById(h);for(var p=t;p;p=p.parentElement)if(p.tagName==="DETAILS")p.open=true}
 window.addEventListener("hashchange",op);op();
-}catch(e){}})();</script></body>
+}catch(e){}})();</script><style>.wimg{display:inline-block;margin-left:8px;padding:1px 8px;border:2px solid var(--khaki,#55602A);border-radius:999px;font-size:12px;font-weight:700;vertical-align:middle;white-space:nowrap;background:var(--card,#FFF8EA)}details[open]>summary .wimg{display:none}</style><script>(function(){try{[].forEach.call(document.querySelectorAll("details"),function(d){var sm=d.querySelector(":scope>summary");if(!sm||sm.querySelector(".wimg"))return;var has=false;[].forEach.call(d.querySelectorAll("img,figure"),function(i){if(!sm.contains(i))has=true});if(!has)return;var h=sm.querySelector("h3,h4");var t=document.createElement("span");t.className="wimg";t.textContent="画像あり";(h||sm).appendChild(t)})}catch(e){}})();</script></body>
 </html>

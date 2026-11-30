@@ -1,0 +1,46 @@
+/* bonpedia.css — Bonpedia(ボン界の百科事典)専用の見た目。本文には 触れぬ */
+:root{--bp-green:#2F5238;--bp-brown:#6B4A2A;--bp-cream:#FBF7E8}
+/* 表紙(タイトルページ) */
+header#top{position:relative;margin:6px 0 10px;padding:22px 14px 14px;text-align:center;border:3px double var(--bp-green);border-radius:6px;background:linear-gradient(#FFFBEA,#F3EBCF);box-shadow:inset 0 0 0 5px #F6EFD6,inset 0 0 0 6px rgba(107,74,42,.35),3px 4px 0 rgba(47,82,56,.2)}
+header#top::before,header#top::after{content:"";position:absolute;width:34px;height:34px;pointer-events:none;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M3 37 C3 18 18 3 37 3' fill='none' stroke='%236B4A2A' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M9 31 C9 21 21 9 31 9' fill='none' stroke='%232F5238' stroke-width='1.4' stroke-linecap='round'/%3E%3Cpath d='M14 14 q6 -2 8 4 q-6 2 -8 -4z' fill='%232F5238' opacity='.5'/%3E%3C/svg%3E")}
+header#top::before{top:6px;left:6px}
+header#top::after{bottom:6px;right:6px;transform:rotate(180deg)}
+header#top .back{display:block;text-align:left;font-size:14px}
+header#top .kicker{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0 0;font-size:13px;letter-spacing:.5em;color:var(--bp-brown)}
+header#top .kicker::before,header#top .kicker::after{content:"";height:1px;width:28px;background:var(--bp-brown);opacity:.6}
+header#top h1{font-size:clamp(38px,11vw,58px);letter-spacing:.08em;color:var(--bp-green);margin:2px 0 4px;text-shadow:1px 1px 0 rgba(107,74,42,.25)}
+header#top .band{opacity:.55}
+header#top img{border:2px solid var(--bp-brown)!important;box-shadow:0 0 0 4px #F6EFD6,0 0 0 5px rgba(107,74,42,.4)}
+/* 利用案内 */
+.bp-guide{margin:12px 0;padding:12px 14px;border:2px solid var(--bp-brown);border-radius:6px;background:#FFFBEF;font-size:15px;line-height:1.85}
+.bp-guide b.t{display:block;font-size:12px;letter-spacing:.3em;color:var(--bp-brown);margin-bottom:2px}
+.bp-guide ol{margin:4px 0 0;padding-left:1.3em}
+.bp-find{display:flex;gap:8px;margin-top:8px}
+.bp-find input{flex:1;min-width:0;min-height:44px;padding:0 12px;border:2px solid var(--bp-green);border-radius:999px;background:#fff;font:inherit;font-size:16px;color:var(--ink,#2E241C)}
+.bp-find span{align-self:center;font-size:13px;color:var(--bp-brown);white-space:nowrap}
+/* もくじ(カード) */
+#toc{border:3px double var(--bp-green)!important;border-radius:6px!important;background:#FFFBEF!important;scroll-margin-top:60px}
+#toc>b{display:block;margin:0 0 4px;font-size:13px!important;letter-spacing:.4em!important;color:var(--bp-brown)!important}
+#toc ol{display:grid!important;gap:10px;grid-template-columns:1fr}
+@media(min-width:640px){#toc ol{grid-template-columns:1fr 1fr}}
+#toc>ol>li{margin:0!important;padding:8px 10px 6px;background:var(--card);border:2px solid var(--catc,#6B4A2A);border-left-width:8px;border-radius:6px;transition:box-shadow .2s}
+#toc>ol>li>b{display:block;color:var(--catc,#6B4A2A)!important;font-size:16px;border-bottom:1px dotted var(--catc,#6B4A2A);padding-bottom:3px;margin-bottom:2px}
+#toc>ol>li.cur{box-shadow:0 0 0 3px var(--catc),3px 4px 0 3px rgba(0,0,0,.12)}
+#toc a{border-bottom:1px dotted rgba(107,74,42,.25);text-decoration:none}
+#toc a.cur{font-weight:700;color:var(--catc,#2E241C)!important}
+#toc>ol>li:nth-child(1){--catc:#3F5E3A}#toc>ol>li:nth-child(2){--catc:#8A4B3A}#toc>ol>li:nth-child(3){--catc:#4C6B35}#toc>ol>li:nth-child(4){--catc:#A06B2A}#toc>ol>li:nth-child(5){--catc:#2F5D70}#toc>ol>li:nth-child(6){--catc:#3B6B66}#toc>ol>li:nth-child(7){--catc:#7A2434}#toc>ol>li:nth-child(8){--catc:#3A4A7A}#toc>ol>li:nth-child(9){--catc:#6B4E8A}
+/* 大分類の 見出しと 分野別の 装飾 */
+[data-cat="1"]{--catc:#3F5E3A}[data-cat="2"]{--catc:#8A4B3A}[data-cat="3"]{--catc:#4C6B35}[data-cat="4"]{--catc:#A06B2A}[data-cat="5"]{--catc:#2F5D70}[data-cat="6"]{--catc:#3B6B66}[data-cat="7"]{--catc:#7A2434}[data-cat="8"]{--catc:#3A4A7A}[data-cat="9"]{--catc:#6B4E8A}
+.wcat{color:var(--catc,#7A2434)!important;position:relative;padding-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.wcat::before{content:"";position:absolute;left:0;right:0;top:0;height:9px;background:no-repeat left center/auto 9px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='9'%3E%3Cpath d='M1 5 q14 -5 28 0 t28 0' fill='none' stroke='%236B4A2A' stroke-width='1.2'/%3E%3C/svg%3E"),linear-gradient(var(--catc,#6B4A2A),var(--catc,#6B4A2A)) 66px 4px/calc(100% - 66px) 1px no-repeat;opacity:.7}
+.wcat[data-tag]::after{content:attr(data-tag);font-size:12px;font-weight:700;letter-spacing:.1em;padding:1px 10px;border:1.5px solid var(--catc);border-radius:999px;background:var(--card)}
+[data-cat] h2{color:var(--catc)}
+[data-cat] .sheet.plain.wd-art{border-color:var(--catc)}
+[data-cat="5"] .sheet.plain.wd-art{background-image:radial-gradient(rgba(47,93,112,.16) 1px,transparent 1.3px);background-size:14px 14px}
+[data-cat="6"] .sheet.plain.wd-art{background-image:linear-gradient(rgba(59,107,102,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(59,107,102,.09) 1px,transparent 1px);background-size:24px 24px}
+[data-cat="7"] .sheet.plain.wd-art{background-image:repeating-linear-gradient(transparent 0 33px,rgba(122,36,52,.07) 33px 34px)}
+[data-cat="3"] .sheet.plain.wd-art,[data-cat="9"] .sheet.plain.wd-art{border-style:double;border-width:4px}
+[data-cat="8"] .sheet.plain.wd-art{border-left-width:7px}
+h2[id],.sheet[id],h3[id]{scroll-margin-top:64px}
+/* はみだし防止 */
+.wd-body{overflow-wrap:anywhere}.wd-body table,.sheet table{display:block;max-width:100%;overflow-x:auto}.wd-body img,.sheet img,figure img{max-width:100%;height:auto}

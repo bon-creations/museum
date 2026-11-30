@@ -402,5 +402,5 @@ if(show(h)){if(scroll)window.scrollTo(0,0);return}
 var el=document.getElementById(h);if(el){var p=el.closest(".hubpanel");if(p){show(p.id.slice(5));setTimeout(function(){el.scrollIntoView()},30);return}}show(first)}
 T.forEach(function(b){b.addEventListener("click",function(){var k=b.getAttribute("data-hub");try{history.replaceState(null,"",k===T[0].getAttribute("data-hub")?location.pathname+location.search:"#"+k)}catch(e){}show(k)})});
 window.addEventListener("hashchange",function(){route(true)});route(false)})();</script>
-</body>
+<style>.wimg{display:inline-block;margin-left:8px;padding:1px 8px;border:2px solid var(--khaki,#55602A);border-radius:999px;font-size:12px;font-weight:700;vertical-align:middle;white-space:nowrap;background:var(--card,#FFF8EA)}details[open]>summary .wimg{display:none}</style><script>(function(){try{[].forEach.call(document.querySelectorAll("details"),function(d){var sm=d.querySelector(":scope>summary");if(!sm||sm.querySelector(".wimg"))return;var has=false;[].forEach.call(d.querySelectorAll("img,figure"),function(i){if(!sm.contains(i))has=true});if(!has)return;var h=sm.querySelector("h3,h4");var t=document.createElement("span");t.className="wimg";t.textContent="画像あり";(h||sm).appendChild(t)})}catch(e){}})();</script></body>
 </html>
