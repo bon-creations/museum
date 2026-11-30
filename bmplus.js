@@ -103,7 +103,7 @@ var TOURS=[
   ["music.html#t1","虹彩漫談","BON CHARACTER(キャラクターの曲)。"],
   ["music.html#t2","UTOPIA SPIN!!!","BON GAME MUSIC(ゲームの曲)。"],
   ["music.html#t10","紅彩烈火(こうさいれっか)","BON CHARACTER(キャラクターの曲)。"]]},
- {id:"world",name:"ボン界探検ツアー",ico:"map",desc:"ボン界の Bonpedia・えちず・年表・きまりを めぐるのだ。",stops:[
+ {id:"world",name:"ボン界探検ツアー",ico:"map",desc:"ボン界の Bonpedia・年表・きまりを めぐるのだ。",stops:[
   ["world.html","ボン界の Bonpedia","ボン界の 社会や きまりの 資料。"],
   ["world.html#map","ボン界の えちず","梵京と いろどり町を、タップで たんけん。"],
   ["world.html#wnen","ボン界の 年表","ボン界の できごとの ながれ。"],
