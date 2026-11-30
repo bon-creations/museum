@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="site-version" content="20261201-826">
+<meta name="site-version" content="20261201-836">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -583,6 +583,7 @@ var ok=df>=0&&(last?(u>=last&&df<=14):df<=7);if(ok){var b=document.createElement
 <script>(function(){var g=document.querySelector(".bc-logo"),m=document.querySelector('meta[name="site-version"]');if(!g||!m)return;
 g.style.cursor="pointer";g.setAttribute("role","button");g.setAttribute("tabindex","0");g.setAttribute("aria-label","BON CREATIONS(タップでバージョン表示)");
 function fm(v){v=String(v||"").trim();var a=v.split("-");var n=+a[a.length-1];return n>0?"v"+n:"v?"}
+var vb=document.createElement("div");vb.id="bcver";vb.textContent=fm(m.content);vb.style.cssText="margin:0 0 8px;font:700 13px/1.4 sans-serif;color:#7a6a58;letter-spacing:.05em";g.parentNode.insertBefore(vb,g.nextSibling);
 var el=null,tm=0,n=0,nt=0;
 function toast(t){if(!el){el=document.createElement("div");el.setAttribute("role","status");el.style.cssText="position:fixed;left:50%;top:max(16px,env(safe-area-inset-top));transform:translateX(-50%);z-index:9999;max-width:88vw;padding:12px 18px;border:2px solid #2E241C;border-radius:16px;background:#FFF8EA;color:#2E241C;font:700 15px/1.6 sans-serif;box-shadow:0 3px 0 rgba(46,36,28,.35);text-align:center";document.body.appendChild(el)}
 el.textContent=t;el.style.display="block";clearTimeout(tm);tm=setTimeout(function(){el.style.display="none"},3200)}
