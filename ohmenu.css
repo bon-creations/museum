@@ -1,0 +1,36 @@
+/* ohmenu.css — おへや 第1段階(操作性)：きろくタブ・よく使う・生活ようす・押しやすさ */
+.ohtabs{grid-template-columns:repeat(auto-fit,minmax(70px,1fr))!important;grid-auto-flow:row!important;grid-auto-columns:auto!important}
+.ohtab{min-height:44px!important}
+.ohfreq{max-width:440px;margin:8px auto 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px}
+.ohfreq[hidden]{display:none}
+.ohfreq>span{color:var(--mute,#6b5b4b);font-weight:700}
+.ohfreq button{font:inherit;font-size:14px;font-weight:700;min-height:40px;padding:4px 12px;border:2px solid var(--khaki,#55602A);border-radius:999px;background:var(--card,#fff8e8);color:var(--ink,#2E241C);cursor:pointer}
+.ohst{max-width:440px;margin:8px auto 0;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.ohst span{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border:2px solid var(--khaki,#55602A);border-radius:999px;background:var(--card,#fff8e8);font-size:13px;font-weight:700;line-height:1.4}
+.ohst span.z{border-color:#5a6aa8}
+.ohkiroku{max-width:440px;margin:0 auto}
+.ohkiroku .ohkl{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.ohkiroku .ohkl button{font:inherit;font-weight:700;min-height:44px;padding:4px 14px;border:2.5px solid var(--ink,#2E241C);border-radius:12px;background:var(--card,#fff8e8);cursor:pointer}
+.ohkiroku .ohdiary{margin-top:6px}
+.ohac{max-width:440px;margin:6px auto 0;font-size:13px;display:flex;gap:8px;align-items:center;justify-content:center}
+.ohac input{width:20px;height:20px}
+/* 第3段階：思い出 */
+.oha{margin:10px 0;padding:8px 10px;border:2px solid var(--khaki,#55602A);border-radius:12px;background:var(--card,#fff8e8)}
+.oha h3{margin:0 0 6px;font-size:16px}
+.oha-lv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px}
+.oha-c{display:flex;gap:8px;align-items:center;padding:4px 6px;border-left:5px solid var(--c,#999);border-radius:8px;background:rgba(255,255,255,.55);font-size:13px;line-height:1.4}
+.oha-c img{border-radius:50%;flex:none}.oha-c span{display:block;font-size:12px}.oha-c em{font-style:normal;color:#d0607a;letter-spacing:1px}
+.oha-up,.oha-e{font-size:13px;margin:6px 0 0}
+.oha-alb{display:grid;gap:6px;max-height:340px;overflow:auto}
+.oha-card{padding:6px 10px;border-left:5px solid var(--c,#999);border-radius:8px;background:rgba(255,255,255,.65);font-size:14px;line-height:1.6}
+.oha-card small{font-weight:700;color:#7a5b2b}.oha-card p{margin:2px 0 0}
+#ohDiaryL li.ohd-h{list-style:none;font-weight:700;font-size:12px;color:#7a5b2b;border-bottom:1px dashed #b9a77a;margin-top:6px}
+#ohDiaryL li.ohd-sp::before{content:"★ ";color:#e0a020}
+/* 第4段階：もようがえ・きせつ */
+.ohrf{max-width:440px;margin:0 auto;padding:4px 2px}.ohrf h4{margin:10px 0 4px;font-size:14px}.ohrf-s{font-size:14px;font-weight:700;margin:4px 0}
+.ohrf-g{display:flex;flex-wrap:wrap;gap:6px}
+.ohrf-b{font:inherit;font-size:13px;font-weight:700;min-height:44px;padding:4px 12px;border:2.5px solid var(--ink,#2E241C);border-radius:12px;background:var(--sw,var(--card,#fff8e8));color:var(--ink,#2E241C);cursor:pointer}
+.ohrf-b.on{outline:3px solid #e0a020;outline-offset:1px}.ohrf-r{background:#fff;border-style:dashed}
+.ohseas{position:absolute;inset:0;pointer-events:none;z-index:2}
+.ohs-s{position:absolute;font-size:24px;line-height:1;top:4%}.ohs-s.a{left:4%}.ohs-s.b{left:46%;top:2%;font-size:18px}.ohs-s.c{right:4%}
+.ohs-x{position:absolute;font-size:26px;line-height:1;transform:translateX(-50%)}

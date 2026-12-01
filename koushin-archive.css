@@ -1,0 +1,43 @@
+/* koushin-archive.css — 更新のきろく：博物館の記録帳 */
+.ka-panel{margin:10px 0 14px;border:3px solid #6B4A2B;border-radius:14px;background:#FBF3DF;padding:10px 12px;box-shadow:0 2px 0 #c9b88a}
+.ka-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:0 0 10px}
+.ka-stat{border:2px solid #2F5238;border-radius:10px;background:#FFF8EA;padding:6px 8px;text-align:center;line-height:1.3}
+.ka-stat small{display:block;font-size:11px;color:#6B4A2B;font-weight:700}
+.ka-stat b{font-size:19px;color:#2F5238}
+.ka-btn{font:inherit;font-weight:700;min-height:44px;padding:6px 14px;border:2.5px solid #2F5238;border-radius:999px;background:#2F5238;color:#FFF8EA;cursor:pointer}
+.ka-btn.sub{background:#FFF8EA;color:#2F5238}
+.ka-jump{display:block;width:100%;margin:0 0 10px}
+.ka-form{display:grid;gap:8px}
+.ka-form input,.ka-form select{font:inherit;font-size:16px;min-height:44px;width:100%;box-sizing:border-box;border:2px solid #6B4A2B;border-radius:10px;background:#FFFDF6;padding:4px 10px;color:#2E241C}
+.ka-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ka-chips{display:flex;flex-wrap:wrap;gap:6px}
+.ka-chip{font:inherit;font-size:13px;font-weight:700;min-height:36px;padding:2px 12px;border:2px solid #6B4A2B;border-radius:999px;background:#FFF8EA;color:#6B4A2B;cursor:pointer}
+.ka-chip[aria-pressed=true]{background:#6B4A2B;color:#FFF8EA}
+.ka-count{font-size:14px;font-weight:700;color:#2F5238;min-height:1.4em}
+.ka-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+/* 目次 */
+.kt-toc{margin:8px 0 12px;border:2px dashed #2F5238;border-radius:10px;background:#FFF8EA;padding:2px 10px}
+.kt-toc>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:#2F5238}
+.kt-toc .ktoc{border:0;margin:0;padding:0 0 8px}
+.kt-toc a{display:inline-block;padding:6px 8px;margin:2px;border-radius:8px;text-decoration:none;color:#2F5238;border:1.5px solid transparent}
+.kt-toc a.cur{background:#2F5238;color:#FFF8EA}
+.kt-toc select{font:inherit;font-size:16px;min-height:44px;width:100%;box-sizing:border-box;border:2px solid #6B4A2B;border-radius:10px;background:#FFFDF6;margin:4px 0 8px}
+.ka-top{position:fixed;left:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:50;min-height:44px;padding:4px 14px;border:2.5px solid #2F5238;border-radius:999px;background:#FFF8EA;color:#2F5238;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 2px 0 #c9b88a}
+.ka-top[hidden]{display:none}
+/* 記録カード */
+.kr{border-color:#6B4A2B!important;background:#F6EBD0!important}
+.kr>summary{color:#2F5238}
+.kr time{display:inline-block;margin:6px 0 2px;padding:1px 10px;border-radius:6px;background:#2F5238;color:#FFF8EA;font-weight:700;font-size:14px}
+.kr ul.sub{list-style:none;padding-left:0!important;margin:6px 0 10px}
+.kr ul.sub>li{margin:8px 0;padding:8px 10px;border:2px solid #b9a77a;border-left:6px solid #6B4A2B;border-radius:10px;background:#FFFDF6;line-height:1.75}
+.kr ul.sub>li.ka-hit{outline:3px solid #D98A2B}
+.kr ul.sub>li>.ka-body b:first-child:is(.ka-ver){display:inline-block;margin-right:6px;padding:0 8px;border-radius:6px;background:#6B4A2B;color:#FFF8EA;font-size:12px;letter-spacing:.04em;vertical-align:1px}
+.kr .kgo a{display:inline-block;margin:2px 2px 2px 0;padding:1px 10px;border:1.5px solid #2F5238;border-radius:999px;background:#EEF2E2;color:#2F5238;font-size:13px;text-decoration:none;min-height:24px;line-height:1.7}
+.ka-body.ka-clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ka-more{font:inherit;font-size:13px;font-weight:700;min-height:36px;margin-top:2px;padding:0 10px;border:1.5px solid #6B4A2B;border-radius:8px;background:#FFF8EA;color:#6B4A2B;cursor:pointer}
+.ka-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.ka-tags span{font-size:11px;font-weight:700;padding:0 8px;border-radius:999px;background:#E8E2C8;color:#6B4A2B;border:1px solid #b9a77a}
+.ka-hide{display:none!important}
+.ka-empty{padding:14px;text-align:center;font-weight:700;color:#6B4A2B}
+@media(max-width:480px){.ka-row{grid-template-columns:1fr}}
+.kr>ul{list-style:none;padding-left:0!important}.kr>ul>li{list-style:none}
