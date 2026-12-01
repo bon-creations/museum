@@ -366,7 +366,7 @@ body:has(#ohRoom:not([hidden])) .ohg .ohbtn{min-height:44px;font-size:15px}
 <h2 id="oh0"><svg class="i fl" width="24" height="24" aria-hidden="true"><use href="#flower"/></svg><span class="t">だれの おへやに いく？</span></h2>
 <div class="gl-lead zintro"><p>7人の くらしを 見守ろう。ボンを えらぶと、その ボンの おへやに いけるぞ。「ふれあう」を えらぶと、なでなで・だっこ・ぎゅっ・てを つなぐ…ボンごとの はんのうが 見られるぞ。</p><p class="small">ノルマも ランキングも ないのだ。すきなボンと、すきなだけ すごしてくれ。なでなでの きろくは「なかよし度」に つながるよ（この端末のブラウザの中だけに保存）。</p></div><p style="margin:10px auto;text-align:center;max-width:640px"><img src="bn_fureai.webp" alt="ボンとふれあう。7人のボンの頭をなでたり、ほっぺをつまんだりしている手" width="1400" height="788" loading="lazy" style="width:100%;height:auto;border-radius:10px"></p>
 <div class="ohseg" role="group" aria-label="どちらに いく？"><button type="button" data-m="r" aria-pressed="true">おへやに いく</button><button type="button" data-m="f" aria-pressed="false">ふれあう</button></div>
-<div id="ohCards" class="ohcards" role="list"></div><details class="ohrel" id="ohRel"><summary>なかよし そうかんず</summary><div id="ohRelB"></div></details>
+<p id="ohSeasonBan" class="small" role="status" hidden style="margin:8px auto 0;text-align:center;max-width:640px;padding:8px 12px;border:2px dashed #B07A3C;border-radius:10px;background:#FFF1D6"></p><p id="ohModeNote" class="small" style="margin:6px 0 0;text-align:center" aria-live="polite"></p><script>(function(){var n=document.getElementById("ohModeNote"),bs=document.querySelectorAll(".ohseg button");var T={r:"おへやに いく：ボンの おへやを のぞいて、ごはんや くらしを 見守るぞ。",f:"ふれあう：なでなで・だっこ・ぎゅっ・てを つなぐ。ボンごとの はんのうが 見られるぞ。"};function s(){for(var i=0;i<bs.length;i++)if(bs[i].getAttribute("aria-pressed")==="true"){n.textContent=T[bs[i].getAttribute("data-m")]||"";return}}s();var o=new MutationObserver(s);for(var i=0;i<bs.length;i++)o.observe(bs[i],{attributes:true,attributeFilter:["aria-pressed"]});})();</script><div id="ohCards" class="ohcards" role="list"></div><details class="ohrel" id="ohRel"><summary>なかよし そうかんず</summary><div id="ohRelB"></div></details>
 </section>
 
 <section id="ohRoom" hidden aria-labelledby="ohName">
@@ -454,9 +454,10 @@ document.getElementById("bgCount").textContent="バッジ　"+n+" / "+L.length;
 }catch(e){}})();</script><p class="small" style="margin-top:14px">ボンの かおを タップしても なでなでできるぞ。ブラウザの「もどる」でも、おへや選びに もどれるぞ。</p>
 
 </section>
+<p class="small" style="margin:18px 0 6px;text-align:center"><a href="index.html" style="display:inline-block;padding:10px 14px;min-height:44px">← 博物館の トップへ</a>　<a href="#top" style="display:inline-block;padding:10px 14px;min-height:44px">↑ ページの 上へ</a></p>
 </main>
 
-<script src="bonshare.js"></script><script src="bonfure.js"></script><script src="bonlife.js"></script><script src="bonbaby.js"></script><script src="bonwish.js"></script><script src="bonmina.js"></script><script src="bondiary.js"></script><script src="bonhyoe.js"></script><script src="bonlives.js"></script><script src="bonextra.js"></script><script src="bonreno.js"></script><script src="bonhome.js"></script>
+<script src="bonshare.js"></script><script src="bonfure.js"></script><script src="bonlife.js"></script><script src="bonseason.js"></script><script src="bonbaby.js"></script><script src="bonwish.js"></script><script src="bonmina.js"></script><script src="bondiary.js"></script><script src="bonhyoe.js"></script><script src="bonlives.js"></script><script src="bonextra.js"></script><script src="bonreno.js"></script><script src="bonhome.js"></script>
 <script>
 (function(){
 var K="bm-nade",KO="bm-oheya",TH=[0,3,10,25,50,100],LV=["はじめまして","ちょっと なかよし","なかよし","とっても なかよし","しんゆう","ずっと いっしょ"];
