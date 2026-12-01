@@ -1,0 +1,13 @@
+/* 黄色系(--c:#E0A21F / #B8921A / #D2A400)の 背景に 白字、白っぽい 背景に 黄色字 が 見えにくかったので、字の 色だけ 直す */
+[style*="--c:#E0A21F" i] :is(.chip,.zc,.st,.tag),[style*="--c:#B8921A" i] :is(.chip,.zc,.st,.tag),[style*="--c:#D2A400" i] :is(.chip,.zc,.st,.tag),.chip[style*="#E0A21F" i],.chip[style*="#B8921A" i],.zc[style*="#E0A21F" i]{color:#2E241C}
+[style*="--c:#E0A21F" i] :is(h3,h4,em,b),[style*="--c:#B8921A" i] :is(h3,h4,em,b),[style*="--c:#D2A400" i] :is(h3,h4,em,b){color:#7A5A00}
+h3[style*="#E0A21F" i],h4[style*="#E0A21F" i],em[style*="#E0A21F" i],b[style*="#D2A400" i],b[style*="#E36FA4" i]{color:#7A5A00}
+b[style*="#E36FA4" i]{color:#B03A78}
+.wkp{color:#7A4E18}
+.st:not([style*="--c"]){color:#7F7458;border-color:#a89c7c}
+h3[style*="color:#E0A21F" i]{color:#7A5A00!important}
+.zbody h3,.sheet h3{--hc:currentColor}
+.wkc .wkp{color:#7A4E18}
+h3[style*="color:#B8921A" i]{color:#7A5A00!important}
+.say b{color:color-mix(in srgb,var(--c,#7A2434) 55%,#000)!important}
+.wkc .wkp{color:#7A4E18!important}
