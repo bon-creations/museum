@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="site-version" content="20261201-943">
+<meta name="site-version" content="20261201-953">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -589,8 +589,7 @@ function toast(t){if(!el){el=document.createElement("div");el.setAttribute("role
 el.textContent=t;el.style.display="block";clearTimeout(tm);tm=setTimeout(function(){el.style.display="none"},3200)}
 function go(){var now=Date.now();n=(now-nt<1500)?n+1:1;nt=now;var v=m.content;
 if(n>=7){n=0;toast("ひみつ：ボンは7人。ぜんぶ数えられたかな？ボーン！");return}
-if(!window.fetch){toast("いまは "+fm(v)+" だぞ");return}
-fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():v}).then(function(x){x=x.trim();toast(x&&fm(x)!==fm(v)?"新しい "+fm(x)+" があるぞ！更新するのだ。":"いまは "+fm(v)+"。いちばん新しいぞ！")}).catch(function(){toast("いまは "+fm(v)+" だぞ")})}
+}
 g.addEventListener("click",go);g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})})();</script>
 <script>(function(){var m=document.querySelector('meta[name="site-version"]');if(!m||!window.fetch)return;var v=m.content;
 fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():v}).then(function(n){n=n.trim();

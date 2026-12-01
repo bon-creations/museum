@@ -1,5 +1,5 @@
 /* 戦略のメガリス: オフライン用 Service Worker */
-const VER='tact-v2';
+const VER='tact-v3';
 const CORE=['./','index.html','manifest-oko.webmanifest'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VER).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VER).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
@@ -13,6 +13,7 @@ async function rangeResp(req,res){
 self.addEventListener('fetch',e=>{
   const req=e.request;if(req.method!=='GET')return;
   const u=new URL(req.url);if(u.origin!==location.origin)return;
+  if(u.pathname.endsWith('/version.txt'))return; /* 版数の確認は、いつもネットから(古いキャッシュを返さない) */
   const isDoc=req.mode==='navigate'||u.pathname.endsWith('/index.html')||u.pathname.endsWith('/');
   e.respondWith((async()=>{
     const cache=await caches.open(VER);
