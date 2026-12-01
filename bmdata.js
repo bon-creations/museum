@@ -99,6 +99,11 @@ window.BM_DATA={
     "n": "ひょえボンの あいさつ れんしゅう",
     "u": "novel_aisatsu.html",
     "d": "せかいの あいさつを 7人と れんしゅうする ミニ話"
+   },
+   {
+    "n": "もぐボンと みんなの お米づくり",
+    "u": "novel_farm.html",
+    "d": "ゲームの おはなし① BON FARMの 小説版"
    }
   ],
   "chara": [

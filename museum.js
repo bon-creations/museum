@@ -107,7 +107,7 @@ zukan:["7人のボンの性格や好きなものを知る","気になるボン�
 bon:["このボンの設定・好きなもの・口ぐせを読む","ほかのボンと見くらべる"],
 talk:["ボンを選んで、ことばを送ると返事がもらえる","名前を入れると、そのボン流の呼び方で話しかけてくれる"],
 shindan:["いくつかの質問に答える","いまのあなたに近いボンがわかる"],
-novels:["ひょえボンのおはなしを順番に読む(第1話から)","番外編「ちいさな日々」も読める"],
+novels:["ひょえボンのおはなしを順番に読む(第1話から)","「○.5」話の ミニ話も 読める"],
 world:["ボンたちの世界のきまりを知る","ボンの赤ちゃんや、すんでいる場所の設定を読む"],
 games:["ブラウザで ゲームをあそぶ","スマホでもパソコンでも あそべる"],
 
@@ -189,7 +189,14 @@ bd.appendChild(lab);bd.appendChild(tx);bd.appendChild(bt);box.appendChild(im);bo
 if(td&&td.parentNode)td.parentNode.insertBefore(box,td);else g.parentNode.insertBefore(box,g);
 g.style.display="none";
 var ai=0,tm=0,first=(g.textContent||"").trim();if(first)M.unshift(first);
-function show(){tx.textContent=M[ai%M.length];ai++}
+var WD=["日","月","火","水","木","金","土"],mo=now.getMonth()+1,dy=now.getDate();
+var SEA={1:"新春の空気が残る時季だな。",2:"寒さの底だが、ボンは寄りそってあたたまるぞ。",3:"春のけはいが、すこしずつ近づいているな。",4:"桜の季節だ。ボンも花の下で、ゆらゆら揺れるぞ。",5:"若葉のかおる、気持ちのよい時季だ。",6:"雨の季節だ。傘の下で、ボンは小さくなって歩くぞ。",7:"暑い日がつづくな。水分を忘れずにな。",8:"夏の盛りだ。ボンは冷たいものに目がないぞ。",9:"実りの秋のはじまりだ。食べ物がおいしくなるな。",10:"秋が深まってきたな。柿もおいしい時季だ。",11:"木枯らしの季節だな。ボンは丸くなりがちだぞ。",12:"師走だな。ボンたちも、年の瀬のしたくで、そわそわしているぞ。"};
+var dm="本日は"+now.getFullYear()+"年"+mo+"月"+dy+"日、"+WD[now.getDay()]+"曜日である。"+SEA[mo];
+if(dy===1)dm+="　ついたちだ。新しい月の、はじまりの日だぞ。";
+if(mo===12&&dy===31)dm="本日は大晦日、十二月三十一日である。よい年の瀬を過ごされよ。";
+if(mo===1&&dy===1)dm="あけましておめでとう。本日は"+now.getFullYear()+"年一月一日である。今年も、博物館をよろしく頼むぞ。";
+M.unshift(dm);
+function show(){tx.textContent=(ai>0&&ai%7===0)?dm:M[ai%M.length];ai++}
 function auto(){clearInterval(tm);if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;tm=setInterval(function(){if(!document.hidden)show()},12000)}
 show();auto();bt.addEventListener("click",function(){show();auto()})}
 var el=document.createElement("section");el.className="bm-ex";el.setAttribute("aria-label","展示一覧");
