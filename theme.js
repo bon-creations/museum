@@ -218,3 +218,4 @@ n.appendChild(u);m.insertBefore(n,m.firstChild)}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()
 }catch(e){}})();
 ;(function(){try{var s=document.createElement("script");s.src="nijiha.js";s.defer=true;document.head.appendChild(s)}catch(e){}})();
+;(function(){try{if(document.querySelector('script[src="foldtop.js"]'))return;var s=document.createElement("script");s.src="foldtop.js";s.defer=true;document.head.appendChild(s)}catch(e){}})();
