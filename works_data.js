@@ -21,7 +21,7 @@ window.BON_WORKS=[{"g":"GAME","n":"BON UTOPIA","th":"th_work_g00.webp","d":"ボ�
 {"g":"MUSIC","n":"砕けぬための闘争","th":"","d":"ゲームの中盤に立ちはだかる敵を思い描いて生まれた曲。","st":"公開中","tg":["Suno AI"],"l":"music.html#t7","rl":"music.html","tl":"Suno AI","od":"第3作目 / 全23作品中"},
 {"g":"ILLUSTRATION","n":"ボンたちのイラスト・壁紙","th":"th_creators_hug.webp","d":"ボンたちのイラスト、壁紙、アイコン、カレンダー。","st":"公開中","tg":[],"l":"gallery.html","rl":"wallpaper.html","tl":"Meta AI・Canva・Claude","od":"第13作目 / 全23作品中"},
 {"g":"DESIGN","n":"BON CREATIONSのロゴ","th":"","d":"ボンたち7人が勢ぞろいしているロゴ。肉球をあしらった丸いリースのロゴもあるのだ。","st":"公開中","tg":[],"l":"gallery.html","rl":"gallery.html","ym":"2026年11月","od":"第15作目 / 全23作品中"},
-{"g":"PUBLICATION","n":"LINEスタンプ(4セット)","th":"","d":"おこボン ぷんぷん・ひょえボン ひょえひょえ・日常スタンプ・色とりどりなボンちゃんたち。","st":"公開中","tg":["LINE STORE"],"l":"stamp.html","rl":"stamp.html","tl":"Meta AI","od":"第12作目 / 全23作品中"},
+{"g":"PUBLICATION","n":"LINEスタンプ(3セット)","th":"","d":"おこボン ぷんぷん・ひょえボン ひょえひょえ・日常スタンプ。","st":"公開中","tg":["LINE STORE"],"l":"stamp.html","rl":"stamp.html","tl":"Meta AI","od":"第12作目 / 全23作品中"},
 {"g":"PUBLICATION","n":"ひょえボンの小説","th":"th_ill_w10.webp","d":"ひょえボンが赤ちゃんのころから、ひとつずつできることをふやしていくおはなし。","st":"公開中・連載中","tg":["小説"],"l":"novels.html","rl":"novels.html","ym":"2026年11月","od":"第16作目 / 全23作品中"},
 {"g":"PUBLICATION","n":"ぷにの いちにち","th":"","d":"ぷに目線で描いた、ひょえボンとすごす1日のミニ話。","st":"公開中","tg":["ミニ話"],"l":"novel_puni.html","rl":"novels.html","ym":"2026年11月","od":"第20作目 / 全23作品中"},
 {"g":"WEB","n":"ボンちゃんの小さな博物館","th":"","d":"ボンたちのゲーム・音楽・小説・世界観をまとめた、このサイト。","st":"公開中・更新中","tg":[],"l":"index.html","rl":"koushin.html","tl":"Claude・GitHub Pages","od":"第7作目 / 全23作品中"},
