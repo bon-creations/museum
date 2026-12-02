@@ -92,6 +92,7 @@ header{display:flex;flex-direction:column;gap:8px}
 .me .bub{background:var(--khaki);color:var(--card);border-radius:10px 10px 2px 10px}
 .crisis .bub{background:var(--warn);border-color:var(--vermilion)}
 .stamp{width:min(42vw,150px);height:auto;max-height:200px;object-fit:contain;align-self:flex-end}
+.stamp.react{width:min(50vw,190px);max-height:240px;border-radius:14px;border:2px solid #d9c9a8;background:#fbf3e4;box-shadow:0 2px 6px rgba(80,60,30,.18)}
 .meta{display:block;margin-top:4px;font-size:13px;color:var(--mute)}
 .col{display:flex;flex-direction:column;gap:2px;min-width:0;max-width:min(80%,470px)}
 .col .bub{max-width:none}
@@ -302,7 +303,7 @@ body{font-size:16px;padding-block:26px 44px}@media (min-width:640px){.wall{colum
   <p>© BON CREATIONS</p>
 </footer>
 <noscript><p style="padding:16px">このページは JavaScript をオンにすると遊べるのだ。</p></noscript>
-<script src="stamp_data.js"></script><script>
+<script src="stamp_data.js"></script><script src="react_data.js"></script><script>
 (function () {
   "use strict";
 
@@ -1070,7 +1071,7 @@ body{font-size:16px;padding-block:26px 44px}@media (min-width:640px){.wall{colum
     var row = el("div", "row " + (m.me ? "me" : "bot") + (m.crisis ? " crisis" : ""));
     if (!m.me) { var av = el("span", "av"); av.innerHTML = avatar(k); row.appendChild(av); }
     if (m.st) {
-      var im = document.createElement("img"); im.className = "stamp"; im.src = typeof m.st === "string" ? m.st : STAMPS[k]; im.alt = ""; im.decoding = "async";
+      var im = document.createElement("img"); im.className = (typeof m.st === "string" && m.st.indexOf("react_") === 0) ? "stamp react" : "stamp"; im.src = typeof m.st === "string" ? m.st : STAMPS[k]; im.alt = ""; im.decoding = "async";
       row.appendChild(im); return row;
     }
     var b = el("div", "bub", m.t);
@@ -1118,11 +1119,24 @@ body{font-size:16px;padding-block:26px 44px}@media (min-width:640px){.wall{colum
   /* スタンプ素材(stamp_data.js)から、会話の感情に合うスタンプを選ぶ(素材と同じ画像を使う) */
   function bmPickStamp(k, ut, rt) {
     try {
-      var set = window.BM_STAMP_SET, E = window.BM_STAMP_EMO;
+      var txt = String(ut || "") + " " + String(rt || "");
+      var E = window.BM_STAMP_EMO;
+      /* つらい・かなしいときは、どの絵も出さない */
+      if (E && E[0][0] === "sad" && E[0][1].test(txt)) return { none: true };
+      /* 水彩の表情(react_data.js): 感情が合うときは高めの確率で出す */
+      var RS = window.BM_REACT, RE = window.BM_REACT_EMO;
+      if (RS && RE) {
+        for (var j = 0; j < RE.length; j++) {
+          if (!RE[j][1].test(txt)) continue;
+          var rm = RS.filter(function (x) { return x.bon === k && x.emo === RE[j][0]; });
+          if (rm.length) return { file: rm[Math.floor(Math.random() * rm.length)].file, p: 0.85 };
+        }
+      }
+      var set = window.BM_STAMP_SET;
       if (!set || !E) return {};
       var mine = set.filter(function (x) { return x.bon.indexOf(k) >= 0; });
       if (!mine.length) return {};
-      var txt = String(ut || "") + " " + String(rt || ""), emo = null;
+      var emo = null;
       for (var i = 0; i < E.length; i++) if (E[i][1].test(txt)) { emo = E[i][0]; break; }
       if (emo === "sad") return { none: true };
       var m = mine.filter(function (x) { return x.emo === emo; });
