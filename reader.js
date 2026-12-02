@@ -1,6 +1,6 @@
 /* 小説の読みやすさ: 文字の大きさ・行間(この端末だけに保存) */
 (function(){
-var K="bm-read",o={fs:1,lh:1};try{var v=JSON.parse(localStorage.getItem(K));if(v)o=v}catch(e){}
+var K="bm-readfs",o={fs:1,lh:1};try{var v=JSON.parse(localStorage.getItem(K));if(v)o=v}catch(e){}
 var FS=[["小",16],["中",18],["大",21]],LH=[["せまい",1.8],["ふつう",2],["ひろい",2.4]];
 var st=document.createElement("style");document.head.appendChild(st);
 function apply(){st.textContent='p[style*="line-height:2"]{font-size:'+FS[o.fs][1]+'px!important;line-height:'+LH[o.lh][1]+'!important}'}
