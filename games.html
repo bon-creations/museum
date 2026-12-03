@@ -507,10 +507,7 @@ clearTimeout(t);t=setTimeout(function(){b.classList.remove('on')},1600)});})();
 [].forEach.call(document.querySelectorAll("[data-new]"),function(e){var p=e.getAttribute("data-new").split("-");
 var u=new Date(+p[0],+p[1]-1,+p[2]).getTime();var df=Math.round((t-u)/864e5);
 if(df>=0&&df<=1){var b=document.createElement("span");b.className="newb";b.textContent="NEW";b.setAttribute("aria-label","新着");e.appendChild(b)}})})();</script>
-<script>(function(){var m=document.querySelector('meta[name="site-version"]');if(!m||!window.fetch)return;var v=m.content;
-fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():v}).then(function(n){n=n.trim();
-if(n&&n.split("-").pop()!==v.split("-").pop()){try{if(sessionStorage.getItem("bm-rl")===n)return;sessionStorage.setItem("bm-rl",n)}catch(e){}
-fetch(location.href.split("#")[0],{cache:"reload"}).then(function(){location.reload()}).catch(function(){})}}).catch(function(){})})();</script>
+<script src="autoupdate.js"></script>
 <script>(function(){var sa=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true||location.search.indexOf("btn=1")>=0;
 if(!sa)return;
 var b=document.createElement("button");b.type="button";b.textContent="↻ 更新";b.setAttribute("aria-label","ページを最新に更新");

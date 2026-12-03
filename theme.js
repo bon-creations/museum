@@ -219,3 +219,5 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 }catch(e){}})();
 ;(function(){try{var s=document.createElement("script");s.src="nijiha.js";s.defer=true;document.head.appendChild(s)}catch(e){}})();
 ;(function(){try{if(document.querySelector('script[src="foldtop.js"]'))return;var s=document.createElement("script");s.src="foldtop.js";s.defer=true;document.head.appendChild(s)}catch(e){}})();
+
+try{if(!window.BM_AU&&!window.BM_NO_AUTOUPDATE){var _au=document.createElement("script");_au.src="autoupdate.js";(document.head||document.documentElement).appendChild(_au)}}catch(e){}
