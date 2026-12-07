@@ -38,3 +38,12 @@ if(s8){var sec=s8.closest("section")||s8.parentNode;var h2=s8.closest("h2")||s8;
  ids.forEach(function(id){var b=document.createElement("button");b.type="button";b.dataset.id=id;b.textContent=D[id][0].replace("ボン","");b.addEventListener("click",function(){draw(id)});box.querySelector(".ib-tabs").appendChild(b)});
  draw("oko");h2.parentNode.insertBefore(box,h2.nextSibling);}
 }catch(e){}})();
+/* 折りたたみの 中の 場所へ とぶとき、親の details を 自動で ひらく */
+(function(){try{
+function openFor(el){for(var p=el&&el.parentElement;p;p=p.parentElement){if(p.tagName==="DETAILS"&&!p.open)p.open=true}}
+function go(){var id=decodeURIComponent((location.hash||"").slice(1));if(!id)return;var t=document.getElementById(id);if(t){openFor(t);setTimeout(function(){t.scrollIntoView()},50)}}
+window.addEventListener("hashchange",go);window.addEventListener("load",function(){setTimeout(go,200)});
+var q=document.getElementById("gl-q"),f=document.getElementById("gl-fold");
+if(q&&f){["focus","input"].forEach(function(ev){q.addEventListener(ev,function(){f.open=true})})}
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href^='#']");if(a){var t=document.getElementById(a.getAttribute("href").slice(1));if(t)openFor(t)}},true);
+}catch(e){}})();

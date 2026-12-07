@@ -90,3 +90,9 @@ body.bpw-on #bmToc{display:none}
 .bpw-dup{display:none!important}
 @media(max-width:899px){.bpw-bar .bpw-q{order:5;flex:1 1 100%;max-width:none}.bpw-bar a.logo{max-width:48vw}}
 body.bpw-gen .bpw-main header#top h1::after{content:none}
+.gl-fold{margin:10px 0;border:1px solid #B07A3C;background:#F6EFD6;border-radius:6px}
+.gl-fold>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:6px 12px;font:700 17px var(--hand);color:#55602A;list-style:none}
+.gl-fold>summary::-webkit-details-marker{display:none}
+.gl-fold>summary::before{content:"▶";font-size:13px;margin-right:8px;color:#7A2434}
+.gl-fold[open]>summary::before{content:"▼"}
+.gl-fold>article{margin:0!important;padding:8px 10px!important}
