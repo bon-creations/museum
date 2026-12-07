@@ -1,0 +1,10 @@
+.r3-box{max-width:760px;margin:12px auto;border:2px solid #55602A;border-radius:14px;background:#FFF8EA;color:#2E241C;padding:12px 14px}
+.r3-prof{display:flex;gap:14px;align-items:center}.r3-prof img{flex:none;width:68px;height:68px;border-radius:50%;border:3px solid #55602A;background:#fff}.r3-prof h2{margin:0;font-size:18px;border:0;padding:0}.r3-prof p{margin:2px 0 0;font-size:13px}
+.r3-st{display:flex;margin-top:10px;border-top:1px solid #D9C9A6;text-align:center}.r3-st div{flex:1;padding:8px 2px}.r3-st b{display:block;font-size:19px}.r3-st span{font-size:12px}
+.r3-btn{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:6px;border-radius:99px;border:2px solid #7A2434;background:#7A2434;color:#fff;font-weight:700;text-decoration:none}
+.r3-rel{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.r3-rel b{font-size:18px}.r3-rel small{opacity:.75}
+.r3-tag{display:inline-block;margin-right:6px;padding:0 8px;border-radius:99px;font-size:12px;font-weight:700;color:#fff;vertical-align:1px}.r3-new{background:#2E7D4F}.r3-fix{background:#B25B1E}.r3-imp{background:#3B5BA5}
+.r3-s{width:100%;box-sizing:border-box;min-height:46px;font:inherit;font-size:16px;padding:8px 14px;border:2px solid #B07A3C;border-radius:99px;margin:10px 0;background:#fff}
+.r3-h{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px dashed #D9C9A6;font-size:13px}.r3-h button{min-height:40px;padding:0 14px;border-radius:99px;border:2px solid #55602A;background:#fff;font:inherit;font-size:13px;cursor:pointer}
+.r3-cal{width:100%;border-collapse:collapse;text-align:center;font-size:14px}.r3-cal th{font-size:12px;padding:4px}.r3-cal td{height:42px;position:relative}.r3-cal td.ev{background:#E8D9B0;font-weight:700;border-radius:8px}.r3-cal td.today{outline:2px solid #7A2434;border-radius:8px}.r3-cal td small{display:block;font-size:9px;line-height:1;color:#7A2434}
+.r3-bar{height:10px;border-radius:99px;background:#E4D7B8;overflow:hidden;margin-top:6px}.r3-bar i{display:block;height:100%;background:#55602A}

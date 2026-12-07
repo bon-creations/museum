@@ -269,6 +269,8 @@ figure.wexh .wzoom{display:block;font-size:13px;color:var(--mute,#6b5a3c);margin
 </style>
 <link rel="stylesheet" href="rooms.css">
 <link rel="stylesheet" href="bonpedia.css"><link rel="stylesheet" href="bonpedia_wiki.css">
+<link rel="stylesheet" href="bonpedia_clean.css">
+<link rel="stylesheet" href="swipe.css">
 </head>
 <body>
 
@@ -593,5 +595,7 @@ function upd(){var y=window.scrollY+90,c=null;hs.forEach(function(h){if(h.getBou
 var tk=0;window.addEventListener("scroll",function(){if(tk)return;tk=requestAnimationFrame(function(){tk=0;upd()})},{passive:true});upd();
 now.addEventListener("click",function(){if(toc)toc.scrollIntoView({behavior:"smooth"})});
 })();</script>
-<script>(function(){try{[].forEach.call(document.querySelectorAll("details.wd"),function(d){if(!d.querySelector("img,figure"))return;var sm=d.querySelector(":scope>summary");if(!sm)return;var h=sm.querySelector("h3,h4");var t=document.createElement("span");t.className="wimg";t.textContent="画像あり";(h||sm).appendChild(t)})}catch(e){}})();</script><script src="bonpedia.js" defer></script><script src="bonpedia_fts.js" defer></script><script src="foldtop.js"></script><script src="bonpedia_wiki.js"></script></body>
+<script>(function(){try{[].forEach.call(document.querySelectorAll("details.wd"),function(d){if(!d.querySelector("img,figure"))return;var sm=d.querySelector(":scope>summary");if(!sm)return;var h=sm.querySelector("h3,h4");var t=document.createElement("span");t.className="wimg";t.textContent="画像あり";(h||sm).appendChild(t)})}catch(e){}})();</script><script src="bonpedia.js" defer></script><script src="bonpedia_fts.js" defer></script><script src="foldtop.js"></script><script src="bonpedia_wiki.js"></script><script src="swipe.js"></script>
+<script src="bonpedia_clean.js"></script>
+</body>
 </html>

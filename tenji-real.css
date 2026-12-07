@@ -1,0 +1,41 @@
+/* v1124 展示ページ: ゲーム=ストア風 / 小説=本棚 / じぶんの きろく=実績 / ボンたちに あう=連絡先 */
+/* ゲーム */
+#t-game .tjs .tjl{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#t-game .tjs .tjl li a.gcard{display:block;padding:0;border:0;border-radius:12px;overflow:hidden;background:#1B2431;color:#F4F1E8;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+#t-game .gcard img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#2c3a4f}
+#t-game .gcard .gb{display:block;padding:8px 10px 10px}
+#t-game .gcard .gt{display:block;font-size:14px;line-height:1.4;font-weight:700;color:#fff}
+#t-game .gcard .gs{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 8px}
+#t-game .gcard .gs i{font:700 11px/1 sans-serif;font-style:normal;background:#2f4259;color:#cfe0f5;border-radius:4px;padding:4px 6px}
+#t-game .gcard .gs i.on{background:#4C8A2B;color:#fff}
+#t-game .gcard .gp{display:inline-block;background:#B9D36A;color:#14210a;border-radius:6px;font:700 13px/1 sans-serif;padding:7px 14px}
+#t-game .tjs .tjl li a:not(.gcard){min-height:44px}
+/* 小説 */
+#t-novel .tjs .tjl{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:14px 10px 18px;margin:8px 0;background:linear-gradient(#EAD9B2 0 calc(100% - 10px),#8a5a2b calc(100% - 10px));border-radius:8px}
+#t-novel .tjs .tjl li{flex:none;width:112px;scroll-snap-align:start}
+#t-novel .tjs .tjl li a{height:150px;align-items:flex-end;padding:10px 8px;border:0;border-radius:3px 8px 8px 3px;border-left:8px solid rgba(0,0,0,.28);color:#fff;font-size:13px;line-height:1.4;box-shadow:3px 3px 6px rgba(0,0,0,.3);background:#55602A;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+#t-novel .tjs .tjl li:nth-child(5n+2) a{background:#7A2434}
+#t-novel .tjs .tjl li:nth-child(5n+3) a{background:#2E5E8C}
+#t-novel .tjs .tjl li:nth-child(5n+4) a{background:#8A5A1E}
+#t-novel .tjs .tjl li:nth-child(5n+5) a{background:#5B3E7A}
+#t-novel .tjs .tjl li a:hover{color:#fff;filter:brightness(1.15)}
+/* 実績 */
+#tAch{margin:6px 0 10px;padding:12px;border-radius:12px;background:#2B2417;color:#F6E7B8}
+#tAch b{display:block;font-size:13px;letter-spacing:.14em;color:#E9C46A}
+#tAch .n{font-size:26px;font-weight:700;color:#fff}#tAch .n small{font-size:14px;color:#cdbb8a}
+#tAch .bar{height:10px;border-radius:99px;background:#4a3f2a;overflow:hidden;margin:6px 0 8px}#tAch .bar i{display:block;height:100%;background:linear-gradient(90deg,#E9C46A,#F4A261)}
+#tAch ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+#tAch li{font:700 12px/1 sans-serif;background:#E9C46A;color:#2B2417;border-radius:99px;padding:6px 10px}
+#tAch li::before{content:"🏆 "}
+#tAch p{margin:6px 0 0;font-size:13px;color:#cdbb8a}
+/* 連絡先 */
+#t-bon .tjb>.tjl{grid-template-columns:repeat(3,1fr);gap:8px}
+#t-bon .tjb>.tjl li a{flex-direction:column;justify-content:center;text-align:center;border-radius:16px;font-size:13px;min-height:78px;padding:8px 4px}
+#t-bon .tjb>.tjl li a::before{font-size:24px;line-height:1.2}
+#t-bon .tjb>.tjl li:nth-child(1) a::before{content:"📖"}#t-bon .tjb>.tjl li:nth-child(2) a::before{content:"💬"}#t-bon .tjb>.tjl li:nth-child(3) a::before{content:"🏠"}
+#t-bon .tjb>.tjl li span{display:none}
+#t-bon .tjs:first-of-type .tjl{gap:0;background:#fff;border-radius:12px;overflow:hidden;border:1px solid #d8d8d8}
+#t-bon .tjs:first-of-type .tjl li a{border:0;border-bottom:1px solid #ececec;border-radius:0;background:#fff;color:#1c1c1c;gap:12px;min-height:56px}
+#t-bon .tjs:first-of-type .tjl li:last-child a{border-bottom:0}
+#t-bon .tjs:first-of-type .tjl li a img{width:40px;height:40px;border-radius:50%;border:2px solid #55602A;background:#fff;flex:none}
+@media(max-width:360px){#t-game .tjs .tjl{grid-template-columns:1fr}}

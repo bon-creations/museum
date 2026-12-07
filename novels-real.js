@@ -1,0 +1,16 @@
+/* v1132: 小説の一覧を 投稿サイトふうに(続きから読む・読了・進みぐあい)。きろくは この端末だけ */
+(function(){try{
+var o={};try{o=JSON.parse(localStorage.getItem("bm-nread")||"{}")||{}}catch(e){}
+var cards=[].slice.call(document.querySelectorAll(".ncard")),tot=0,done=0,last=null;
+cards.forEach(function(c){var a=c.querySelector('a[href^="novel"]');if(!a)return;var f=a.getAttribute("href").split("#")[0].split("?")[0];tot++;
+ var r=o[f];if(!r)return;var h=c.querySelector("h3");
+ var b=document.createElement("span");b.className="nr-b";
+ if(r.p>=0.9){done++;b.textContent="✓ 読了";b.className+=" nr-done"}else{b.textContent="読書中 "+Math.round(r.p*100)+"%"}
+ if(h)h.appendChild(b);
+ if(r.p<0.9&&(!last||r.t>last.t))last={f:f,t:r.t,p:r.p,n:h?h.childNodes[0].textContent:f}});
+var host=document.querySelector(".njg");if(!host||!tot)return;
+var w=document.createElement("div");w.className="nr-box";
+var pct=Math.round(done/tot*100);
+w.innerHTML='<div class="nr-h"><b>あなたの 読書記録</b><span>'+done+' / '+tot+' 話 読了</span></div><div class="nr-bar"><i style="width:'+pct+'%"></i></div>'+(last?'<a class="nr-go" href="'+last.f+'">▶ 続きから読む<small>'+last.n.replace(/</g,"&lt;")+'（'+Math.round(last.p*100)+'%）</small></a>':'<p class="nr-s">記録は この端末の ブラウザだけに 保存されるぞ。</p>');
+host.parentNode.insertBefore(w,host.nextSibling);
+}catch(e){}})();

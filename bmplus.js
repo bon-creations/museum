@@ -249,7 +249,12 @@ function renderCardPage(){
     box3(110,bw,"スタンプ",sT[1]?sT[0]+" / "+sT[1]:String(sT[0]));
     box3(110+bw+24,bw,"バッジ",bT[0]+" / "+bT[1]);
     box3(110+2*(bw+24),bw,"来館記念日",fd||"−");
-    ctx.fillStyle=d.ink;ctx.textAlign="center";ctx.font="700 30px sans-serif";ctx.fillText("bon-creations.github.io/museum",W/2,1262);
+    /* 会員証ふう: 会員番号・バーコード・有効期限(来館記念日から作る。意味のある番号では ありません) */
+    var mno=fd?("BM-"+fd.replace(/\./g,"")+"-"+(function(t){var h=0;for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))%97;return ("0"+h).slice(-2)})(fd)):"BM-まだ ありません";
+    var seed=fd?fd.replace(/\./g,""):"0",bx=110,by=1196,bh=44;ctx.fillStyle=d.ink;
+    for(var k=0;k<seed.length*3+12&&bx<560;k++){var c=seed.charCodeAt(k%seed.length)+k*7,w2=1+(c%4)*2,gap2=2+((c>>2)%3)*2;ctx.fillRect(bx,by,w2,bh);bx+=w2+gap2}
+    ctx.textAlign="right";ctx.fillStyle=d.ink;ctx.font="700 26px sans-serif";ctx.fillText("MEMBER No. "+mno,W-110,1218);ctx.font="700 22px sans-serif";ctx.fillText("有効期限：ずっと",W-110,1244);
+    ctx.fillStyle=d.ink;ctx.textAlign="center";ctx.font="700 30px sans-serif";ctx.fillText("bon-creations.github.io/museum",W/2,1290);
   }
   function save(){st={name:name,bg:BGS[bg].id};S("bm-card",st)}
   var inEl=document.getElementById("cdName"),msg=document.getElementById("cdMsg");
@@ -268,6 +273,20 @@ function renderCardPage(){
       m.textContent="ほぞんしたぞ！ 保存できない時は、カードを 長おしして がぞうを ほぞんしてくれ。"},"image/png")}
     catch(e){m.textContent="ほぞんに しっぱいしたのだ。カードを 長おしして ほぞんしてくれ。"}
   });
+  /* シェア: 端末の共有メニュー(がぞう付き)・X・LINE・Instagram(保存→投稿)・リンクコピー */
+  var sh=document.createElement("div");sh.className="cd-act";sh.style.cssText="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px";
+  var url="https://bon-creations.github.io/museum/card.html",txt="BON MUSEUM 来館カードを つくったよ！ #BON_CREATIONS #ボンちゃん";
+  function mk(l,f){var b=document.createElement("button");b.type="button";b.className="go";b.textContent=l;b.style.cssText="flex:1 1 140px;min-height:48px";b.addEventListener("click",f);sh.appendChild(b);return b}
+  var sm=document.getElementById("cdSaveMsg");
+  mk("📤 シェアする",function(){try{cv.toBlob(function(bl){var f=bl&&new File([bl],"BON-MUSEUM-card.png",{type:"image/png"});
+    if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:txt,url:url}).catch(function(){})}
+    else if(navigator.share){navigator.share({text:txt,url:url}).catch(function(){});sm.textContent="この端末では がぞうを つけられないぞ。「がぞうで ほぞんする」で 保存して 貼ってくれ。"}
+    else sm.textContent="この端末では 共有メニューが ひらけないぞ。下の ボタンを つかってくれ。"},"image/png")}catch(e){}});
+  mk("𝕏 で ポスト",function(){window.open("https://twitter.com/intent/tweet?text="+encodeURIComponent(txt)+"&url="+encodeURIComponent(url),"_blank","noopener");sm.textContent="がぞうは 「がぞうで ほぞんする」で 保存して、ポストに 貼ってくれ。"});
+  mk("LINEで おくる",function(){window.open("https://line.me/R/share?text="+encodeURIComponent(txt+" "+url),"_blank","noopener");sm.textContent="がぞうは 保存して、トークに 貼ってくれ。"});
+  mk("Instagramへ",function(){cv.toBlob(function(bl){if(bl){var u=URL.createObjectURL(bl),a=document.createElement("a");a.href=u;a.download="BON-MUSEUM-card.png";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}sm.textContent="がぞうを 保存したぞ。Instagramを ひらいて、ストーリーズや 投稿で えらんでくれ。(@irodoribon を つけてくれると うれしいぞ)"},"image/png")});
+  mk("🔗 リンクを コピー",function(){var done=function(){sm.textContent="リンクを コピーしたぞ！"};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(done,function(){sm.textContent=url});else sm.textContent=url});
+  sm.parentNode.insertBefore(sh,sm);
 }
 
 /* ---------- 4. きろくの バックアップ・復元 ---------- */

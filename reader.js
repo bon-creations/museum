@@ -70,3 +70,9 @@ nav.parentNode.insertBefore(box,nav);
 var h3=nav.querySelector("h3");if(h3)h3.textContent="エピソード一覧";
 }catch(e){}})
 })();
+
+/* v1132: 小説の読んだ きろく(この端末だけ)。novels.html の「続きから読む」に使う */
+(function(){try{var f=(location.pathname.split("/").pop()||"");if(!/^novel/.test(f)||f==="novels.html")return;
+var mx=0,tm=null;function save(){try{var o=JSON.parse(localStorage.getItem("bm-nread")||"{}");if(typeof o!=="object"||!o)o={};var p=Math.max(mx,(o[f]&&o[f].p)||0);o[f]={p:Math.round(p*100)/100,t:Date.now()};localStorage.setItem("bm-nread",JSON.stringify(o))}catch(e){}}
+function calc(){var d=document.documentElement,h=d.scrollHeight-innerHeight;var p=h>0?(scrollY+innerHeight*0.2)/(h+innerHeight*0.2):1;if(p>mx)mx=Math.min(1,p);clearTimeout(tm);tm=setTimeout(save,600)}
+addEventListener("scroll",calc,{passive:true});addEventListener("pagehide",save);setTimeout(calc,1500)}catch(e){}})();

@@ -1,0 +1,33 @@
+/* v1127 Bonpedia: Wikipediaふうのまま、すっきり(かざりを へらす・折りたたむ・余白を そろえる) */
+body.bpw-on .bpw-main{font-size:16px;line-height:1.85}
+body.bpw-on .bpw-main header#top img{max-width:300px!important;height:auto!important}
+body.bpw-on .bpw-main header#top p{margin:4px 0}
+body.bpw-on .bpw-main section{margin:0 0 22px}
+body.bpw-on .bpw-main h2{font-size:21px;margin:26px 0 10px;padding-bottom:4px;border-bottom:1px solid #C9BC9A}
+body.bpw-on .bpw-main h2::after{display:none}
+body.bpw-on .bpw-main .band,body.bpw-on .bpw-main .band.thin{display:none}
+body.bpw-on .bpw-main .sheet,body.bpw-on .bpw-main .sheet.plain,body.bpw-on .bpw-main article.sheet{box-shadow:none;border-width:1px;border-radius:6px;padding:12px 14px;margin-top:8px!important}
+body.bpw-on .bpw-main .sheet::before,body.bpw-on .bpw-main .sheet::after{display:none}
+body.bpw-on .bpw-main details.wd>summary{min-height:44px}
+body.bpw-on .bpw-main details.wd>summary h3{font-size:17px;margin:0}
+body.bpw-on .bpw-main .gl-lead.zintro{margin:6px 0 8px;font-size:15px}
+body.bpw-on .bpw-main p{margin:0 0 .7em}
+/* おねがい(寄付ふうバナー): ひらいた とき 全画面 */
+.bpk-ov{position:fixed;inset:0;z-index:2147483000;background:rgba(30,24,16,.72);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.bpk-card{position:relative;box-sizing:border-box;width:100%;max-width:560px;max-height:calc(100vh - 32px);overflow:auto;background:#FFF8EA;color:#2E241C;border:1px solid #B07A3C;border-top:8px solid #7A2434;border-radius:6px;padding:22px 22px 18px;font-size:16px;line-height:1.9;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.bpk-card h2{font-size:22px;margin:2px 0 10px;color:#7A2434;border:0;padding:0}
+.bpk-card h2::after{display:none}
+.bpk-card p{margin:0 0 .8em}
+.bpk-k{font:700 12px/1 sans-serif;letter-spacing:.2em;color:#B07A3C}
+.bpk-x{position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;background:transparent;font-size:28px;line-height:1;color:#2E241C;cursor:pointer}
+.bpk-lk{display:flex;flex-wrap:wrap;gap:8px}
+.bpk-lk a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid #7A2434;border-radius:8px;color:#7A2434;font-weight:700;text-decoration:none;background:#fff}
+.bpk-c{display:block;margin:6px 0 0 auto;min-height:44px;padding:0 14px;border:0;background:transparent;color:#5B4C3E;text-decoration:underline;cursor:pointer;font:inherit;font-size:15px}
+details.bpf-g{margin:10px 0;border:1px solid #B07A3C;border-radius:6px;background:#FFF8EA;color:#2E241C}
+details.bpf-g>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 12px;font-weight:700;color:#7A2434}
+details.bpf-g>div{padding:0 12px 10px}
+@media(max-width:700px){body.bpw-on .bpw-main header#top img{max-width:220px!important}body.bpw-on .bpw-main h2{font-size:19px}}
+.bpa-wrap{margin:10px 0 14px;display:flex;flex-direction:column;gap:6px}
+.bpa-box{display:flex;gap:12px;align-items:center;border:1px solid #a2a9b1;border-left:10px solid #3366cc;background:#f8f9fa;color:#202122;padding:8px 12px;font-size:14px;line-height:1.7}
+.bpa-box.bpa-s{border-left-color:#8a6d1e}
+.bpa-i{flex:none;font-size:26px;line-height:1;color:#3366cc}.bpa-s .bpa-i{color:#8a6d1e}

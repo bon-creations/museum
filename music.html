@@ -391,6 +391,6 @@ document.addEventListener("play",function(e){var me=e.target;if(!me||!me.pause)r
 setInterval(function(){var b=window.bmBgm;if(b&&b.on&&b.on()){others(null).forEach(function(m){m.pause()})}},400);
 })();</script>
 <script>(function(){document.addEventListener("contextmenu",function(e){var t=e.target;if(t&&t.closest&&t.closest("img,picture,video,canvas"))e.preventDefault()});document.addEventListener("dragstart",function(e){if(e.target&&e.target.tagName==="IMG")e.preventDefault()})})();</script>
-<script src="music-stream.js"></script>
+<link rel="stylesheet" href="music-mini.css"><script src="music-mini.js" defer></script><script src="music-stream.js"></script>
 </body>
 </html>
