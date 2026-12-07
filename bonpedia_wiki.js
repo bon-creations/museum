@@ -1,0 +1,40 @@
+/* bonpedia_wiki.js — Bonpedia の 配置を Wikipedia ふうに くみかえる(本文は そのまま) */
+(function(){try{
+var main=document.querySelector("main");if(!main||document.querySelector(".bpw"))return;
+var toc=document.getElementById("toc"),fts=document.getElementById("bp-fts"),guide=document.querySelector(".bp-guide"),top=document.getElementById("top");
+document.body.classList.add("bpw-on");
+var bar=document.createElement("div");bar.className="bpw-bar";
+var btn=document.createElement("button");btn.type="button";btn.className="menu";btn.textContent="☰ もくじ";btn.setAttribute("aria-expanded","false");bar.appendChild(btn);
+var logo=document.createElement("a");logo.className="logo";logo.href="#top";logo.innerHTML='Bonpedia <small>ボン界の百科事典</small>';bar.appendChild(logo);
+if(fts)bar.appendChild(fts);
+var back=document.createElement("a");back.className="back";back.href="index.html";back.textContent="← 博物館";bar.appendChild(back);
+var wrap=document.createElement("div");wrap.className="bpw";
+var side=document.createElement("aside");side.className="bpw-side";side.setAttribute("aria-label","ナビゲーション");
+var mn=document.createElement("div");mn.className="bpw-main";
+if(guide)side.appendChild(guide);if(toc)side.appendChild(toc);
+while(main.firstChild)mn.appendChild(main.firstChild);
+/* 寄付バナーふう(寄付は募っていない。感想・修正案を もらう おねがい) */
+var kb=document.createElement("aside");kb.className="bpw-kifu";kb.setAttribute("aria-label","おねがい");
+kb.innerHTML='<button type="button" class="x" aria-label="とじる">×</button><b>ボンペディアより おねがい</b><p>寄付…は募っていないが、<b>感想や修正案をくれると助かるぞ！</b>「ここ まちがってるよ」「これも のせて」など、ひとことで うれしい。</p><p class="lk"><a href="https://x.com/BON_CREATIONS" target="_blank" rel="noopener">X(旧Twitter)で おくる</a><a href="https://www.instagram.com/bon__creations/" target="_blank" rel="noopener">Instagramで おくる</a></p>';
+kb.querySelector(".x").addEventListener("click",function(){kb.remove()});
+mn.insertBefore(kb,mn.firstChild);
+wrap.appendChild(side);wrap.appendChild(mn);main.appendChild(wrap);
+main.parentNode.insertBefore(bar,main);
+btn.addEventListener("click",function(){var o=wrap.classList.toggle("open");btn.setAttribute("aria-expanded",o?"true":"false")});
+side.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href^='#']");if(a&&innerWidth<900){wrap.classList.remove("open");btn.setAttribute("aria-expanded","false")}});
+/* 固定バーの 分だけ アンカーを ずらす */
+var st=document.createElement("style");st.textContent="html{scroll-padding-top:70px}";document.head.appendChild(st);
+/* 7人の ボン: じょうほう ボックス */
+var D={oko:["おこボン","アタシ","みんなの名前を呼び捨て","10月29日","おにぎり 5こぶん","赤い ボブカット"],niko:["にこボン","わたし","名前+ちゃん(「おこちゃん」)","10月29日","おにぎり 5こぶん","黄色い ボブカット"],hyoe:["ひょえボン","ボン","名前+さん(にこだけ「にこちゃん」)","3月10日","おにぎり 4こぶん","青い ボブカット"],mogu:["もぐボン","うち","名前+っち(ひょえだけ呼び捨て)","10月29日","おにぎり 5こぶん","緑の ボブカット"],nemu:["ねむボン","僕","みんなの名前を呼び捨て","10月29日","おにぎり 5こぶん","紫の ボブカット"],tere:["てれボン","私","名前+さん(ひょえとみのだけ「ちゃん」)","10月29日","おにぎり 5こぶん","ピンクの ボブカット"],niji:["にじボン","我輩","名前+ボン(「ひょえボン」)","9月15日","おにぎり 6こぶん","白い ボブカット"]};
+var L=["一人称","呼び方","誕生日","身長","髪"];
+var s8=document.getElementById("w8");
+if(s8){var sec=s8.closest("section")||s8.parentNode;var h2=s8.closest("h2")||s8;
+ var box=document.createElement("aside");box.className="bpw-info";box.setAttribute("aria-label","7人の ボン(情報ボックス)");
+ var ids=["oko","niko","hyoe","mogu","nemu","tere","niji"];
+ function draw(id){var d=D[id];box.querySelector(".ib-h").textContent=d[0];box.querySelector(".ib-img").innerHTML='<img src="icon_round_'+id+'.png" alt="'+d[0]+'" width="96" height="96">';
+  var t="";for(var i=0;i<5;i++)t+="<tr><th>"+L[i]+"</th><td>"+d[i+1]+"</td></tr>";box.querySelector("tbody").innerHTML=t;
+  [].forEach.call(box.querySelectorAll(".ib-tabs button"),function(b){b.setAttribute("aria-pressed",b.dataset.id===id?"true":"false")})}
+ box.innerHTML='<div class="ib-h"></div><div class="ib-tabs"></div><div class="ib-img"></div><table><tbody></tbody></table><div class="ib-f"><a href="zukan.html">ずかんで くわしく 見る</a></div>';
+ ids.forEach(function(id){var b=document.createElement("button");b.type="button";b.dataset.id=id;b.textContent=D[id][0].replace("ボン","");b.addEventListener("click",function(){draw(id)});box.querySelector(".ib-tabs").appendChild(b)});
+ draw("oko");h2.parentNode.insertBefore(box,h2.nextSibling);}
+}catch(e){}})();

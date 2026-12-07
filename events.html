@@ -278,7 +278,7 @@ h2{font-size:20px;margin-bottom:12px}
 var E=window.bmEvents,l=document.getElementById("evL"),a=E.active(E.now()).map(function(e){return e[2]});
 E.list.slice().sort(function(x,y){return x[0]-y[0]}).forEach(function(e){var c=document.createElement("div");c.className="jbc";
 c.innerHTML='<img src="icon_round_'+e[3]+'.png" alt="" width="56" height="56"><div><p class="n"></p><span class="s"></span><p class="l"></p></div>';
-c.querySelector(".n").textContent=e[2]+"（"+E.names[e[3]]+"）";var u=E.until(e,E.now()),cdn=(a.indexOf(e[2])<0&&u>0&&u<=30)?E.cd(u)+"・":"";c.querySelector(".s").textContent=(a.indexOf(e[2])>=0?"いま・":cdn)+E.range(e);c.querySelector(".l").textContent=e[4];l.appendChild(c)})
+c.querySelector(".n").textContent=e[2]+"（"+E.names[e[3]]+"）";var u=E.until(e,E.now()),cdn=(a.indexOf(e[2])<0&&u>0&&u<=30&&!E.nocd(e))?E.cd(u)+"・":"";c.querySelector(".s").textContent=(a.indexOf(e[2])>=0?"いま・":cdn)+E.range(e);c.querySelector(".l").textContent=e[4];l.appendChild(c)})
 })();
 </script>
 <script>(function(){var sa=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true||location.search.indexOf("btn=1")>=0;

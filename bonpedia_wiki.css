@@ -1,0 +1,92 @@
+/* bonpedia_wiki.css — Bonpedia を Wikipedia みたいな 配置に する(色と 手書きの ふんいきは 博物館のまま) */
+body.bpw-on{padding:0;background-image:none;background-color:#EFE3C8}
+body.bpw-on .corner,body.bpw-on .vine,body.bpw-on main>.band,body.bpw-on #top .band{display:none}
+body.bpw-on main{max-width:none;margin:0;display:block;gap:0}
+/* 上の バー */
+.bpw-bar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;padding:8px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));background:#55602A;color:#fff;border-bottom:3px solid #B07A3C}
+.bpw-bar a.logo{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-family:var(--hand);font-weight:700;font-size:22px;letter-spacing:.04em;white-space:nowrap}
+.bpw-bar a.logo small{font-size:11px;opacity:.85;letter-spacing:.08em;display:none}
+.bpw-bar .menu{flex:none;min-height:44px;min-width:44px;border:2px solid rgba(255,255,255,.7);background:transparent;color:#fff;border-radius:8px;font:700 14px var(--font);cursor:pointer;padding:0 10px}
+.bpw-bar .back{color:#fff;font-size:13px;white-space:nowrap;text-decoration:none;opacity:.9;margin-left:auto}
+.bpw-bar #bp-fts{position:relative;flex:1;min-width:0;max-width:520px;margin:0;padding:0;border:0;background:transparent;box-shadow:none;border-radius:0}
+.bpw-bar #bp-fts .t{display:none}
+.bpw-bar #bp-fts .row{margin:0}
+.bpw-bar #bp-fts input{width:100%;min-height:40px;border:2px solid #fff;border-radius:6px;padding:0 10px;font:16px var(--font);color:#2E241C;background:#FFF8EA}
+.bpw-bar #bp-fts #bp-fts-n{color:#fff;font-size:12px}
+.bpw-bar #bp-fts #bp-fts-list{position:absolute;left:0;right:0;top:100%;max-height:60vh;overflow:auto;background:#FFF8EA;color:#2E241C;border:2px solid #55602A;border-radius:0 0 8px 8px;margin:0;padding:0 8px;list-style:none;z-index:60}
+.bpw-bar #bp-fts #bp-fts-list:empty{display:none}
+/* ぜんたいの わく */
+.bpw{display:block;max-width:1240px;margin:0 auto;padding:0}
+.bpw-side{display:none;background:#FFF8EA;border-bottom:2px solid #55602A;padding:8px 12px;max-height:75vh;overflow:auto}
+.bpw.open .bpw-side{display:block}
+.bpw-side .bp-guide{margin:0 0 10px}
+.bpw-side #toc{margin:0!important;border:0!important;padding:0!important;background:transparent!important}
+.bpw-main{background:#FFFDF5;padding:14px 14px 40px;min-width:0}
+/* 記事の あたま */
+.bpw-main header#top{margin:0 0 14px;padding:0 0 10px;border:0;border-bottom:1px solid #B07A3C;border-radius:0;background:none;box-shadow:none;text-align:left}
+.bpw-main header#top::before,.bpw-main header#top::after{display:none}
+.bpw-main header#top .back,.bpw-main header#top .kicker{display:none}
+.bpw-main header#top h1{font-size:clamp(30px,7vw,38px);letter-spacing:.02em;margin:0 0 6px;text-align:left;color:#2E241C;border-bottom:1px solid #B07A3C;padding-bottom:4px}
+.bpw-main header#top h1::after{content:"ボン界の 百科事典";display:block;font:13px var(--font);color:#5B4C3E;letter-spacing:.08em;margin-top:2px}
+.bpw-main header#top p{margin:6px 0!important;text-align:left!important}
+.bpw-main header#top img{max-height:150px;width:auto!important;max-width:100%!important;object-fit:cover}
+.bpw-main section{margin:0 0 26px}
+.bpw-main h2{font-size:26px;border-bottom:1px solid #B07A3C;padding-bottom:3px;margin:28px 0 12px;color:#2E241C}
+.bpw-main h2 .i{color:#55602A}
+.bpw-main .toc-back{display:none}
+.bpw-main .sheet,.bpw-main .sheet.plain{background:transparent;border:0;box-shadow:none;padding:0;border-radius:0}
+.bpw-main article.sheet{border-bottom:1px solid #E3D6B4;padding-bottom:4px}
+.bpw-main summary h3{font-size:19px;border-bottom:1px solid #D9C9A0;padding-bottom:2px;color:#2E241C}
+.bpw-main details.wd>summary{cursor:pointer}
+.bpw-main a{color:#3F6A8C}
+.bpw-main a:visited{color:#6B4A8C}
+.bpw-main .gl-lead{background:#F6EFD6;border:1px solid #D9C9A0;border-left:4px solid #55602A;border-radius:0 6px 6px 0}
+.bpw-main .wrel{font-size:14px;border-top:1px dotted #B07A3C;padding-top:6px}
+.bpw-main .skcall{max-width:none!important}
+/* じょうほう ボックス(7にんの ボン) */
+.bpw-info{float:none;width:100%;margin:0 0 14px;border:1px solid #B07A3C;background:#F6EFD6;font-size:14px;line-height:1.55}
+.bpw-info .ib-h{background:#55602A;color:#fff;text-align:center;font:700 17px var(--hand);padding:6px}
+.bpw-info .ib-tabs{display:flex;flex-wrap:wrap;gap:4px;padding:6px;justify-content:center;background:#EAD9B2}
+.bpw-info .ib-tabs button{min-height:36px;padding:0 8px;border:1px solid #B07A3C;border-radius:14px;background:#FFF8EA;font:13px var(--font);color:#2E241C;cursor:pointer}
+.bpw-info .ib-tabs button[aria-pressed=true]{background:#55602A;color:#fff;border-color:#55602A}
+.bpw-info .ib-img{text-align:center;padding:8px 0 2px}
+.bpw-info .ib-img img{width:96px;height:96px;border-radius:50%;border:2px solid #55602A;background:#fff}
+.bpw-info table{width:100%;border-collapse:collapse}
+.bpw-info th{width:34%;text-align:left;vertical-align:top;padding:4px 8px;background:#EAD9B2;border-top:1px solid #D9C9A0;font-weight:700}
+.bpw-info td{padding:4px 8px;border-top:1px solid #D9C9A0}
+.bpw-info .ib-f{padding:6px 8px;text-align:center;border-top:1px solid #D9C9A0}
+@media(min-width:900px){
+ .bpw-bar a.logo small{display:inline}
+ .bpw-bar .menu{display:none}
+ .bpw{display:grid;grid-template-columns:270px minmax(0,1fr);gap:0;align-items:start}
+ .bpw-side{display:block;position:sticky;top:62px;max-height:calc(100vh - 62px);border:0;border-right:1px solid #B07A3C;background:#F6EFD6;padding:12px 14px}
+ .bpw-main{padding:18px 36px 60px;border-left:0;min-height:100vh}
+ .bpw-info{float:right;width:300px;margin:4px 0 14px 20px}
+}
+
+.bpw-kifu{position:relative;margin:0 0 16px;padding:10px 40px 8px 14px;border:1px solid #B07A3C;border-left:6px solid #7A2434;background:#FFF3D6;color:#2E241C;font-size:15px;line-height:1.7;border-radius:0 6px 6px 0}
+.bpw-kifu>b{display:block;color:#7A2434;font:700 16px var(--hand)}
+.bpw-kifu p{margin:2px 0}
+.bpw-kifu .lk a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;margin:4px 8px 0 0;border:2px solid #7A2434;border-radius:8px;background:#fff;color:#7A2434;font-weight:700;text-decoration:none}
+.bpw-kifu .x{position:absolute;top:2px;right:2px;width:44px;height:44px;border:0;background:transparent;font-size:24px;color:#5B4C3E;cursor:pointer}
+body.bpw-on #topTabs{margin-left:0!important;margin-right:0!important;width:auto!important;max-width:100%;box-sizing:border-box;overflow-x:auto}
+body.bpw-on{overflow-x:hidden}
+.bpw-main{overflow-x:clip}
+.bpw-main table.wtbl{display:block;max-width:100%;overflow-x:auto}
+body.bpw-on main{overflow-x:clip}
+body.bpw-on #bmToc{display:none}
+.bpw-side #toc ol{display:block!important;columns:auto!important;grid-template-columns:none!important}
+.bpw-side #toc ol>li{display:block!important;width:auto!important;max-width:none!important;float:none!important;margin:6px 0!important}
+.bpw-side #toc ol>li>div{padding-left:8px!important}
+@media(max-width:899px){.bpw-bar{flex-wrap:wrap}.bpw-bar #bp-fts{order:5;flex:1 1 100%;max-width:none}.bpw-bar .back{margin-left:auto}}
+/* 汎用(wiki_page.js) */
+.bpw-bar .bpw-q{flex:1;min-width:0;max-width:360px;min-height:40px;border:2px solid #fff;border-radius:6px;padding:0 10px;font:16px var(--font);color:#2E241C;background:#FFF8EA}
+.bpw-bar a.logo{overflow:hidden;text-overflow:ellipsis;max-width:42vw}
+.bpw-toct{display:block;font-size:12px;letter-spacing:.2em;color:#7A2434;margin:0 0 6px}
+.bpw-toc a{display:block;padding:5px 8px;min-height:24px;color:#2E241C;text-decoration:none;border-left:3px solid transparent;line-height:1.5;font-size:15px}
+.bpw-toc a:hover{background:#EAD9B2}
+.bpw-toc a.cur{border-left-color:#7A2434;background:#EAD9B2;font-weight:700}
+.bpw-toc a[hidden]{display:none}
+.bpw-dup{display:none!important}
+@media(max-width:899px){.bpw-bar .bpw-q{order:5;flex:1 1 100%;max-width:none}.bpw-bar a.logo{max-width:48vw}}
+body.bpw-gen .bpw-main header#top h1::after{content:none}
