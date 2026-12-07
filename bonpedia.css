@@ -44,3 +44,23 @@ header#top img{border:2px solid var(--bp-brown)!important;box-shadow:0 0 0 4px #
 h2[id],.sheet[id],h3[id]{scroll-margin-top:64px}
 /* はみだし防止 */
 .wd-body{overflow-wrap:anywhere}.wd-body table,.sheet table{display:block;max-width:100%;overflow-x:auto}.wd-body img,.sheet img,figure img{max-width:100%;height:auto}
+
+/* === 全文検索(bonpedia_fts.js) === */
+#bp-fts{margin:12px 0 14px;padding:10px 12px;border:2px solid var(--bp-green);border-radius:10px;background:var(--card,#FFF8EA);color:var(--ink,#2E241C)}
+#bp-fts .t{display:block;font-weight:700;color:var(--vermilion,#7A2434);margin-bottom:6px}
+#bp-fts .row{display:flex;gap:8px;align-items:center}
+#bp-fts input{flex:1;min-width:0;min-height:44px;padding:0 12px;border:2px solid var(--bp-green);border-radius:999px;background:var(--bg,#fff);font:inherit;font-size:16px;color:var(--ink,#2E241C)}
+#bp-fts button.clr{min-width:44px;min-height:44px;border:2px solid var(--bp-green);border-radius:999px;background:var(--card,#FFF8EA);color:var(--ink,#2E241C);font:inherit;font-size:14px;cursor:pointer}
+#bp-fts button.clr[hidden]{display:none}
+#bp-fts-n{display:block;min-height:1.4em;margin:6px 2px 0;font-size:13px;color:var(--mute,#6B4A2A)}
+#bp-fts-list{list-style:none;margin:0;padding:0;max-height:60vh;overflow:auto;overscroll-behavior:contain}
+#bp-fts-list li{margin:6px 0}
+#bp-fts-list li.none{padding:8px 4px;font-size:15px}
+#bp-fts-list button{display:block;width:100%;text-align:left;box-sizing:border-box;min-height:44px;padding:8px 12px;border:2px solid var(--khaki,#BFB08A);border-radius:8px;background:var(--bg,#fff);color:var(--ink,#2E241C);font:inherit;font-size:15px;line-height:1.6;cursor:pointer;word-break:break-word}
+#bp-fts-list button:focus-visible,#bp-fts input:focus-visible,#bp-fts button.clr:focus-visible{outline:3px solid var(--ink,#2E241C);outline-offset:2px}
+#bp-fts-list .c{display:block;font-size:12px;color:var(--vermilion,#7A2434)}
+#bp-fts-list .x{display:block;font-size:14px;color:var(--mute,#5a4a3a)}
+#bp-fts mark,.bp-hit mark{background:#F6D86B;color:#2E241C;border-radius:3px;padding:0 1px}
+::highlight(bp-hit){background:#F6D86B;color:#2E241C}
+.bp-hit{outline:3px solid var(--vermilion,#7A2434);outline-offset:3px;border-radius:4px;scroll-margin-top:80px}
+@media (prefers-reduced-motion:no-preference){.bp-hit{transition:outline-color .6s}}
