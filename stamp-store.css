@@ -1,0 +1,11 @@
+/* v1121 LINEスタンプ = LINE STORE風 (tenji.html #t-line) */
+.tjline .stgrid{grid-template-columns:1fr;gap:10px}
+.tjline .stc{display:grid;grid-template-columns:112px minmax(0,1fr);grid-template-areas:"img ttl" "img tg" "img go";column-gap:12px;row-gap:4px;align-items:center;background:#fff;color:#1c1c1c;border:1px solid #d6d6d6;border-radius:14px;padding:10px;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.tjline .stc h3{grid-area:ttl;font-size:16px;line-height:1.4;color:#1c1c1c;align-self:end}
+.tjline .stc .stamps{grid-area:img;margin:0;display:block;background:#f2f2f2;border-radius:12px;padding:6px;align-self:stretch;display:flex;align-items:center;justify-content:center}
+.tjline .stc .stamps img{max-height:100px;width:auto;max-width:100%;transform:none;height:auto}
+.tjline .stc .tags{grid-area:tg;display:flex;flex-wrap:wrap;gap:4px}
+.tjline .stc .tag{font-size:12px}
+.tjline .stc .go{grid-area:go;justify-self:start;margin-top:4px;background:#06C755;color:#06280F;border:0;border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;box-shadow:0 2px 0 #04903E;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.tjline .stc .go::before{content:"LINE";font:900 11px/1 sans-serif;background:#06280F;color:#06C755;border-radius:4px;padding:3px 4px;margin-right:8px;letter-spacing:.04em}
+@media(max-width:380px){.tjline .stc{grid-template-columns:92px minmax(0,1fr)}}

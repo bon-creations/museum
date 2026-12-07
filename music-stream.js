@@ -1,0 +1,2 @@
+(function(){var a=[].slice.call(document.querySelectorAll('.track audio'));function clr(){document.querySelectorAll('.track.playing').forEach(function(t){t.classList.remove('playing')})}
+a.forEach(function(e){e.addEventListener('play',function(){clr();var t=e.closest('.track');if(t)t.classList.add('playing');a.forEach(function(o){if(o!==e&&!o.paused)o.pause()})});e.addEventListener('pause',function(){var t=e.closest('.track');if(t)t.classList.remove('playing')});e.addEventListener('ended',function(){var t=e.closest('.track');if(t)t.classList.remove('playing')})})})();

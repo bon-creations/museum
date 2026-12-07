@@ -1,0 +1,17 @@
+/* v1116: おへやを トモダチコレクションふうの 見た目に。 機能は 変えない(見た目だけ) */
+.ohcards{gap:12px}
+#ohCards .ohc{position:relative;padding:8px 8px 10px;border:3px solid var(--c,#999);border-radius:20px;background:#FFFDF6;box-shadow:0 5px 0 var(--c,#999);transition:transform .12s,box-shadow .12s;overflow:visible}
+#ohCards .ohc:hover,#ohCards .ohc:focus-visible{transform:translateY(-2px);box-shadow:0 7px 0 var(--c,#999)}
+#ohCards .ohc:active{transform:translateY(3px);box-shadow:0 2px 0 var(--c,#999)}
+#ohCards .ohc img{display:block;width:100%;aspect-ratio:1/1;height:auto;object-fit:cover;object-position:50% 12%;border-radius:14px;border:3px solid var(--c,#999);background:#FFF8EA}
+#ohCards .ohc b{display:inline-block;margin:-16px 0 4px;position:relative;padding:1px 14px;border-radius:999px;background:var(--c,#999);color:#fff;font-size:15px;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+#ohCards .ohc>span:not(.mn){display:block;font-size:13px;line-height:1.5;color:#5B4C3E}
+#ohCards .ohc .mn{position:relative;margin-top:10px;padding:6px 10px;border:2px solid var(--c,#999);border-radius:14px;background:#fff;font-size:13px;line-height:1.5}
+#ohCards .ohc .mn::before{content:"";position:absolute;left:18px;top:-9px;width:12px;height:12px;background:#fff;border-left:2px solid var(--c,#999);border-top:2px solid var(--c,#999);transform:rotate(45deg)}
+.ohsay{position:relative;margin:12px 6px 8px;padding:10px 14px;border:3px solid #55602A;border-radius:20px;background:#fff;box-shadow:0 4px 0 rgba(85,96,42,.35)}
+.ohsay::before{content:"";position:absolute;left:34px;top:-11px;width:16px;height:16px;background:#fff;border-left:3px solid #55602A;border-top:3px solid #55602A;transform:rotate(45deg)}
+.ohsay:empty{display:none}
+.ndh{letter-spacing:.1em}
+.ohseg button,#ohRoom button.go,#ohSel button.go{border-radius:999px;box-shadow:0 4px 0 rgba(0,0,0,.2);transition:transform .1s,box-shadow .1s}
+.ohseg button:active,#ohRoom button.go,#ohSel button.go:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
+@media(prefers-reduced-motion:reduce){#ohCards .ohc,.ohseg button{transition:none}}

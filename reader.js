@@ -48,3 +48,25 @@ var n=0;[].forEach.call(document.querySelectorAll("main article.sheet.plain"),fu
 if(n<300)return;var m=Math.max(1,Math.round(n/500));if(m>=10)m=Math.round(m/5)*5;
 var d=document.createElement("div");d.style.cssText="margin-top:6px;font-size:14px";d.textContent="よむ時間の目安：約"+m+"分（"+n.toLocaleString()+"字）";bar.appendChild(d)})
 })();
+
+/* 小説の 作品情報(小説投稿サイトふう): ページの 内容から 自動で つくる */
+(function(){
+function ready(f){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",f);else f()}
+ready(function(){try{
+var nav=document.querySelector('nav[aria-label="もくじ"]');if(!nav||document.getElementById("nvInfo"))return;
+var heads=[].slice.call(document.querySelectorAll("main h2[id]")).filter(function(h){return /^n\d+$/.test(h.id)});if(heads.length<2)return;
+var ks=[].slice.call(document.querySelectorAll("header .kicker")).map(function(k){return k.textContent.trim()}).filter(Boolean);
+var n=0;[].forEach.call(document.querySelectorAll("main article.sheet.plain"),function(a){n+=a.textContent.replace(/\s+/g,"").length});
+var m=Math.max(1,Math.round(n/500));if(m>=10)m=Math.round(m/5)*5;
+var cat=(ks[0]||"");if(/^BON STORY/.test(cat))cat=cat.replace(/^BON STORY\s*[／\/]?\s*/,"");
+var box=document.createElement("div");box.id="nvInfo";box.className="sheet plain";box.style.cssText="margin-top:10px";
+var rows=[];if(cat)rows.push(["ジャンル",cat]);rows.push(["エピソード","全"+heads.length+"章"]);rows.push(["文字数","約"+(Math.round(n/100)*100).toLocaleString()+"字"]);rows.push(["よむ時間","約"+m+"分"]);
+var t='<h3 style="margin:0 0 6px">作品情報</h3><dl style="margin:0;display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:15px;line-height:1.7">';
+rows.forEach(function(r){t+='<dt style="font-weight:700;color:#55602A">'+r[0]+'</dt><dd style="margin:0">'+r[1].replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</dd>'});
+box.innerHTML=t+'</dl>';
+var lead=document.querySelector(".gl-lead");
+if(lead&&!lead.querySelector(".nv-ab")){var ab=document.createElement("b");ab.className="nv-ab";ab.style.cssText="display:block;font-size:13px;letter-spacing:.08em;color:#55602A;margin-bottom:2px";ab.textContent="あらすじ";lead.insertBefore(ab,lead.firstChild)}
+nav.parentNode.insertBefore(box,nav);
+var h3=nav.querySelector("h3");if(h3)h3.textContent="エピソード一覧";
+}catch(e){}})
+})();

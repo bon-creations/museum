@@ -105,3 +105,6 @@ body.bpw-gen .bpw-main header#top h1::after{content:none}
 /* v1108: 青い枠つきの ページ(小説など)では、本文が 枠に くっつかないよう 余白を もどす */
 html:has(#pro-frame) body.bpw-gen .bpw-main .sheet.plain{padding:20px 18px 18px!important}
 html:has(#pro-frame) body.bpw-gen .bpw-main article.sheet{border-bottom:0}
+/* v1119: ダークモードで 本文が 白く 見えなくなる 直し + ボタン文字の 色 */
+html[data-bm-theme="dark"] .bpw-main{color:#2E241C;--ink:#2E241C;--mute:#5B4C3E;--card:#FFF8EA;--khaki:#55602A;--vermilion:#7A2434;--ochre:#B07A3C;--ochre-soft:#EAD9B2}
+.bpw-main a.go,.bpw-main a.go:visited{color:#FFF8EA}
