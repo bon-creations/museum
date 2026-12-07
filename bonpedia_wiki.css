@@ -96,3 +96,12 @@ body.bpw-gen .bpw-main header#top h1::after{content:none}
 .gl-fold>summary::before{content:"▶";font-size:13px;margin-right:8px;color:#7A2434}
 .gl-fold[open]>summary::before{content:"▼"}
 .gl-fold>article{margin:0!important;padding:8px 10px!important}
+/* v1107 */
+.bpw-rand{display:block;width:100%;min-height:44px;margin:0 0 10px;border:2px solid #55602A;background:#FFF8EA;color:#2E241C;border-radius:8px;font:700 15px var(--font);cursor:pointer}
+.bpw-hit{outline:3px solid #E3C21A;outline-offset:2px;transition:outline-color 2s}
+.bpw-foot{margin:28px 0 12px;padding:10px 12px;border:1px solid #BFB08A;background:#F4EEDC;border-radius:6px;font-size:14px;line-height:1.9;color:#2E241C}
+.bpw-foot .cats a{white-space:nowrap}
+.bpw-foot .upd{margin:8px 0 0;font-size:13px;color:#5a4a3a}
+/* v1108: 青い枠つきの ページ(小説など)では、本文が 枠に くっつかないよう 余白を もどす */
+html:has(#pro-frame) body.bpw-gen .bpw-main .sheet.plain{padding:20px 18px 18px!important}
+html:has(#pro-frame) body.bpw-gen .bpw-main article.sheet{border-bottom:0}

@@ -1,5 +1,7 @@
 /* wiki_page.js — 長い ページを Wikipedia ふうの 並び(左に もくじ・上に バー)に する。本文は そのまま */
+/* v1110: Wikipedia ふうの 並びは Bonpedia(bonpedia.html)だけに する。ほかの ページでは はたらかない */
 (function(){try{
+return;
 var main=document.querySelector("main");if(!main||document.querySelector(".bpw")||document.getElementById("bp-fts"))return;
 var hs=[].slice.call(main.querySelectorAll("h2")).filter(function(h){return !h.closest("details:not([open]) .wd-body")&&h.textContent.trim()});
 if(hs.length<3)return;

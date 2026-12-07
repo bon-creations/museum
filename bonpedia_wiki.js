@@ -47,3 +47,25 @@ var q=document.getElementById("gl-q"),f=document.getElementById("gl-fold");
 if(q&&f){["focus","input"].forEach(function(ev){q.addEventListener(ev,function(){f.open=true})})}
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href^='#']");if(a){var t=document.getElementById(a.getAttribute("href").slice(1));if(t)openFor(t)}},true);
 }catch(e){}})();
+/* v1107: おまかせ表示 / ページ下の カテゴリ・最終更新(Wikipedia ふう) */
+(function(){try{
+function init(){
+var mn=document.querySelector(".bpw-main"),side=document.querySelector(".bpw-side");if(!mn||!side||document.querySelector(".bpw-foot"))return;
+/* おまかせ表示 */
+var rb=document.createElement("button");rb.type="button";rb.className="bpw-rand";rb.textContent="🎲 おまかせ表示";
+rb.addEventListener("click",function(){var ds=[].slice.call(mn.querySelectorAll("details.wd")).filter(function(d){return d.querySelector(":scope>summary h3")});if(!ds.length)return;
+ var d=ds[Math.floor(Math.random()*ds.length)];if(!d.id)d.id="bpw-r"+ds.indexOf(d);
+ for(var p=d.parentElement;p;p=p.parentElement){if(p.tagName==="DETAILS")p.open=true}d.open=true;
+ var wrap=document.querySelector(".bpw");if(wrap)wrap.classList.remove("open");
+ d.scrollIntoView({block:"start"});d.classList.add("bpw-hit");setTimeout(function(){d.classList.remove("bpw-hit")},2400);try{history.replaceState(null,"","#"+d.id)}catch(e){}});
+side.insertBefore(rb,side.firstChild);
+/* ページ下 */
+var foot=document.createElement("footer");foot.className="bpw-foot";
+var hs=[].slice.call(mn.querySelectorAll("h2[id]")).filter(function(h){return h.querySelector(".t")});
+var seen={},cats=[];hs.forEach(function(h){var t=h.querySelector(".t").textContent.trim();if(!t||seen[t])return;seen[t]=1;cats.push('<a href="#'+h.id+'">'+t.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</a>')});
+var v="",m=document.querySelector('meta[name="site-version"]');if(m){var c=m.content||"";var r=/^(\d{4})(\d{2})(\d{2})-(\d+)$/.exec(c);if(r)v=parseInt(r[1])+"年"+parseInt(r[2])+"月"+parseInt(r[3])+"日 (v"+parseInt(r[4])+")"}
+foot.innerHTML='<div class="cats"><b>カテゴリ:</b> '+cats.join(" | ")+'</div>'+(v?'<p class="upd">このページの 最終更新は '+v+' だぞ。 <a href="koushin.html">更新の 履歴を 見る</a></p>':'<p class="upd"><a href="koushin.html">更新の 履歴を 見る</a></p>')+'<p class="upd">この 百科事典は、ボン界の ことを まとめた ものだぞ。まちがいや 足りない ところは、えんりょなく おしえてくれ。</p>';
+mn.appendChild(foot);
+if(!v&&window.fetch){fetch("version.txt",{cache:"no-store"}).then(function(r){var d=r.headers.get("Last-Modified");return r.text().then(function(t){return [t,d]})}).then(function(a){var n=parseInt(a[0],10);if(!n)return;var d=a[1]?new Date(a[1]):null;var u=foot.querySelector(".upd");var txt=(d&&!isNaN(d)?d.getFullYear()+"年"+(d.getMonth()+1)+"月"+d.getDate()+"日 ":"")+"(v"+n+")";u.innerHTML='このページの 最終更新は '+txt+' だぞ。 <a href="koushin.html">更新の 履歴を 見る</a>'}).catch(function(){})}}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(init,0)});else setTimeout(init,0);
+}catch(e){}})();
