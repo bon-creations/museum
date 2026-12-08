@@ -57,6 +57,7 @@ var EV=[
  {a:"みんなで おしゃべり",lead:["niko","みんなで おしゃべり しよ〜！ きょう なにが あった？"],steps:[["mogu","うちね、おいしい おやつ みつけたよ〜"],["oko","…アタシは べつに なにも なかったわよ"],["tere","きょうは、すてきな ほんに であいました"],["hyoe","…ボン、ピアノ、ちょっと ひけたよ…"],["nemu","ふあ…ゆめで ね、くもに のったんだ…"],["niji","ふむ、みな それぞれ 興味ぶかいのである"]]},
  {a:"みんなで わらう",lead:["niko","ねえねえ、みんなで おもいっきり わらおう〜！ あはは〜！"],steps:[["mogu","あはは〜、うち、おなか いたいよ〜"],["oko","ふ、ふふっ…わ、わらってないわよ！ …ふふっ"],["tere","ふふ…すみません、つられて しまいました"],["hyoe","…ふふ…ボン、たのしい…"],["nemu","ふあ…ふふ…つられちゃった…"],["niji","ぬははっ、実に 愉快であるぞ"]]},
  {a:"あつまって のんびり",lead:["niko","みんなで あつまって のんびり しよ〜"],steps:[["nemu","ふあ…ここ、おちつく…"],["tere","しずかで、いい じかん ですね"],["mogu","おちゃと おやつ、あるよ〜"],["hyoe","…みんな いっしょ…ボン、うれしい…"],["oko","…ま、たまには いいわね"],["niji","うむ、こういう 時間も 記録に 値するのである"]]}];
+(function(){var K=window.BM_KW;if(K&&K.ev)K.ev.forEach(function(e){EV.push(e)})})();
 var lastEv=-1,lastT=0;
 /* もぐ: たべものリアクション。カテゴリごとに 「まえ・たべてる・あと」 */
 var CAT={onigiri:"main",sekihan:"main",pan:"main",ramen:"main",pasta:"main",curry:"main",gohan:"main",potato:"side",omurice:"side",ebiten:"side",oden:"side",gyoza:"side",dango:"sweet",cookie:"sweet",cake:"sweet",donut:"sweet",ice:"sweet",apple:"fruit",ichigo:"fruit",mikan:"fruit",banana:"fruit",budou:"fruit",milk:"drink",ocha:"drink",juice:"drink"};
@@ -66,6 +67,7 @@ side:{pre:["おかずだ〜。いいね〜","これ、ごはんが すすむや�
 sweet:{pre:["おやつの じかんだ〜！ やったー〜","あまい におい〜。たのしみ〜"],eat:["ん〜、あまい〜。ほっぺが とろけるよ〜","ひと口、ふた口…しあわせ〜"],post:["ごちそうさま〜。おやつって しあわせだね〜","おいしかった〜。みんなにも わけたいな〜"]},
 fruit:{pre:["くだものだ〜。つやつやしてる〜","みずみずしくて おいしそう〜"],eat:["しゃくっ。あまずっぱい〜","もぐもぐ…からだに よさそうだよ〜"],post:["ごちそうさま〜。さっぱり したよ〜","おいしかった〜。また たべたいな〜"]},
 drink:{pre:["のみものだ〜。ほっとするね〜","いい かおり〜"],eat:["ごくごく…ふう〜","ゆっくり のむと おいしいよ〜"],post:["ごちそうさま〜。ほかほか〜","おいしかった〜。ほっと したよ〜"]}};
+(function(){var K=window.BM_KW;if(!K||!K.food)return;Object.keys(K.food).forEach(function(c){if(!MF[c])return;["pre","eat","post"].forEach(function(p){if(K.food[c][p])MF[c][p]=MF[c][p].concat(K.food[c][p])})})})();
 var NJ={pre:["ほう、馳走であるか。感謝するぞ","ふむ、これは 目にも 楽しいのだ"],eat:["ぱくり。…なかなか であるな","ふむ、実に よい あじである"],post:["ごちそうさま、である。満足したぞ","うむ、よい 時間であった"]};
 var NEWF=["わあ、はじめて みる かたちだよ〜。どんな あじかな〜？","うち、これ はじめて〜。どきどき するよ〜"];
 function mseen(){try{return JSON.parse(localStorage.getItem("bm-mogufood"))||{}}catch(e){return {}}}

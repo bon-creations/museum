@@ -117,6 +117,7 @@ niko:{sl:["朝","昼前"],e:[{a:"あさから げんきに あるきまわって
 tere:{sl:["深夜","夜ふけ","早朝"],e:[{a:"しずかな じかんに ほんを ひらいている",t:"…しずかな ときに よむ ほんは、とくべつ です",k:"nod",d:"しずかな じかんに ほんを よんでいた",mv:"books"},{a:"ランプの そばで ページを めくっている",t:"…もうすこし だけ、つづきを…",k:"nod",d:"よふけに そっと ほんを めくっていた",mv:"books"}]},
 mogu:{sl:["昼前","午後","夕"],e:[{a:"おやつの じかんを まちきれずに そわそわ している",t:"まだかな〜。おやつ、まだかな〜",k:"hop",d:"おやつの じかんを たのしみに していた"},{a:"ごはんの におい を すんすん している",t:"ん〜、いい におい〜。おなか すいたね〜",k:"sniff",d:"ごはんの においに うっとり していた"}]},
 hyoe:{sl:["夜","夜ふけ","深夜"],e:[{a:"ぬいぐるみを ぎゅっと だいている",t:"…よるは、ぬいぐるみと いっしょ…",k:"squish",d:"よるに ぬいぐるみを だいていた",mv:"teddy"},{a:"ぬいぐるみに ほっぺを うずめている",t:"…あったかい…ボン、ほっと する",k:"slow",d:"ぬいぐるみに ほっぺを うずめていた"}]}};
+(function(){var K=window.BM_KW;if(!K||!K.lives)return;Object.keys(K.lives).forEach(function(b){if(b==="hyoe"||!L[b])return;Object.keys(K.lives[b]).forEach(function(m){if(L[b][m])L[b][m]=L[b][m].concat(K.lives[b][m])})})})();
 var last="",lastV=0;
 function pk(a){return a[Math.floor(Math.random()*a.length)]}
 window.BonLives={

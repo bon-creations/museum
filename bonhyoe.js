@@ -19,6 +19,7 @@ neu:[{a:"ほんを ぱらぱら めくっている",t:"…えほん…やさし�
  {a:"ぺたん、と すわりこんだ",t:"…ふう。…ちょっと やすむ",k:"slow",d:"ぺたんと すわりこんでいた"},
  {a:"ぼーっと そらを みている",t:"…ボン、ぼんやり…",k:"gaze",d:"ぼんやり すごしていた"},
  {a:"こっちを じーっと みつめている",t:"…あ、ボン、みつめちゃってた…",k:"gaze",d:"こっちを じーっと みつめていた"}]};
+(function(){var K=window.BM_KW;if(!K||!K.lives||!K.lives.hyoe)return;Object.keys(K.lives.hyoe).forEach(function(m){if(A[m])A[m]=A[m].concat(K.lives.hyoe[m])})})();
 var last=-1,lastK="";
 function pk(a){return a[Math.floor(Math.random()*a.length)]}
 window.BonHyoe={
