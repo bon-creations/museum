@@ -4,6 +4,7 @@ var KEY="bm-life",G={"oko": ["…やっときたわね。べつに まってな�
 function ld(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&typeof d==="object")return d}catch(e){}return {s:{},p:{}}}
 function sv(d){try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
 function pk(a){return a[Math.floor(Math.random()*a.length)]}
+(function(){var K=window.BM_KW;if(!K||!K.sl)return;Object.keys(K.sl).forEach(function(c){if(!SL[c])return;Object.keys(K.sl[c]).forEach(function(t){SL[c][t]=(SL[c][t]||[]).concat(K.sl[c][t])})})})();
 var BL=window.BonLife={lastM:0,
  beat:function(id){if(!id)return;var d=ld();d.s=d.s||{};d.s[id]=Date.now();sv(d)},
  rec:function(id,kind,v){if(!id)return;var d=ld();d[kind]=d[kind]||{};d[kind][id]={v:v,t:Date.now()};sv(d)},

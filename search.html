@@ -255,6 +255,7 @@ h2{font-size:20px;margin-bottom:12px}
 </header><div class="njg" style="display:flex;gap:10px;align-items:center;margin:10px auto 14px;max-width:760px;padding:8px 12px;border:2px solid #55602A;border-radius:12px;background:#FFF8EA;color:#2E241C;font-size:14px;line-height:1.7"><img src="icon_round_niji.png" alt="にじボン" width="48" height="48" style="flex:none;width:48px;height:48px;border-radius:50%;border:2px solid #55602A;background:#fff"><p style="margin:0"><b>にじボン</b>「探しものか？ 館内の ことなら、副館長の 我輩に おまかせあれ。ことばを 入れるだけで よいぞ。」</p></div>
 <section aria-labelledby="sh"><h2 id="sh"><svg class="i fl" width="24" height="24" aria-hidden="true"><use href="#leaf"/></svg><span class="t">さがす</span></h2>
 <form id="sf" role="search" style="display:flex;gap:8px"><input id="sq" type="search" placeholder="例: おにぎり / 診断 / 壁紙" autocomplete="off" aria-label="さがすことば" style="flex:1;min-width:0;font:inherit;font-size:17px;min-height:48px;padding:0 14px;border:2.5px solid var(--khaki);border-radius:10px;background:var(--card);color:var(--ink)"><button type="submit" class="go" style="margin:0;min-height:48px;padding:0 20px;font-size:18px">さがす</button></form>
+<div id="ssg" role="listbox" aria-label="候補" style="display:none;margin-top:6px;border:2px solid var(--khaki);border-radius:10px;background:var(--card);overflow:hidden"></div>
 <div id="sf2" role="group" aria-label="種類でしぼる" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px"></div>
 <div id="sf3" role="group" aria-label="ボンの名前で さがす" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"></div>
 <div style="margin-top:8px"><label for="ssort" style="font-size:15px">ならびかえ：</label><select id="ssort" style="font:inherit;font-size:16px;min-height:44px;padding:0 10px;border:2px solid var(--khaki);border-radius:8px;background:var(--card);color:var(--ink)"><option value="rel">ひっかかった じゅん</option><option value="new">新着じゅん</option><option value="upd">更新じゅん</option></select></div>
@@ -264,7 +265,7 @@ h2{font-size:20px;margin-bottom:12px}
 (function(){var I=window.BM_INDEX||[],q=document.getElementById("sq"),r=document.getElementById("sr"),n=document.getElementById("sn");
 function kata(t){return t.replace(/[\u30a1-\u30f6]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-96)})}
 function nm(t){return kata(String(t).normalize("NFKC").toLowerCase())}
-var CATS=[["すべて",null],["小説",/^novel/],["ゲーム",/^(games|mini|shindan|nadenade|punicare|puni_mini|shiritori)/],["音楽",/^music/],["イラスト",/^(gallery|wallpaper|haifu|calendar)/],["図鑑・設定",/^(zukan|world|chara|sukimono|creators|hajimete|events|job|map)/],["その他","other"]],cat=0,SORT="rel";
+var CATS=[["すべて",null],["小説",/^novel/],["ゲーム",/^(games|mini|shindan|nadenade|punicare|puni_mini|shiritori)/],["ボンペディア",/^bonpedia/],["音楽",/^music/],["イラスト",/^(gallery|wallpaper|haifu|calendar)/],["図鑑・設定",/^(zukan|world|chara|sukimono|creators|hajimete|events|job|map)/],["その他","other"]],cat=0,SORT="rel";
 var NEW=["novel_niji","novel16","novel_sakusha2","novel_sakusha1","novel15","novel14","music","novel_aisatsu","hajimete","world","novel13","koushin","games","novel12","nadenade","punicare","letter","sleep","job","events","shindan","novel11","novel10","zukan","creators","novels","novel9","novel8","novel5","novel4","sukimono"];
 var UPD=["novel8","novel9","novel4","novel7","novel1b","novel5","novel6","novel","novels"].concat(NEW);
 function pg(e){return e.p.replace(/[#?].*$/,"").replace(/\.html$/,"")}
@@ -272,19 +273,37 @@ function rank(L,e){var i=L.indexOf(pg(e));return i<0?999:i}
 function inCat(e){var c=CATS[cat][1];if(!c)return true;if(c==="other"){for(var i=1;i<CATS.length-1;i++)if(CATS[i][1].test(e.p))return false;return true}return c.test(e.p)}
 (function(){var box=document.getElementById("sf2");CATS.forEach(function(c,i){var b=document.createElement("button");b.type="button";b.textContent=c[0];function st(){var on=cat===i;b.setAttribute("aria-pressed",on?"true":"false");b.style.cssText="font:inherit;font-size:15px;min-height:40px;padding:4px 14px;border-radius:999px;border:2px solid #5E7A1E;font-weight:700;cursor:pointer;background:"+(on?"#5E7A1E":"transparent")+";color:"+(on?"#fff":"#5E7A1E")}st();b.addEventListener("click",function(){cat=i;[].forEach.call(box.children,function(x,j){x.setAttribute("aria-pressed",j===i?"true":"false");x.style.background=j===i?"#5E7A1E":"transparent";x.style.color=j===i?"#fff":"#5E7A1E"});run()});box.appendChild(b)})})();
 function esc(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML}
-function run(){var raw=q.value.trim();r.innerHTML="";if(!raw){n.textContent="ことばを入れると、博物館のページから探すよ。スペースで区切ると、ぜんぶ含むものだけ出るよ。";return}
+var RK="bm_recent_q";
+function rec(){try{return JSON.parse(localStorage.getItem(RK)||"[]")}catch(_){return[]}}
+function saveRec(t){t=String(t).trim();if(!t)return;try{var a=rec().filter(function(x){return x!==t});a.unshift(t);localStorage.setItem(RK,JSON.stringify(a.slice(0,6)))}catch(_){}}
+function chip(label,fn,col){var b=document.createElement("button");b.type="button";b.textContent=label;b.style.cssText="font:inherit;font-size:15px;min-height:44px;padding:4px 14px;border-radius:999px;border:2px solid "+(col||"#5E7A1E")+";font-weight:700;cursor:pointer;background:transparent;color:inherit";b.addEventListener("click",fn);return b}
+function setCat(i){cat=i;[].forEach.call(document.getElementById("sf2").children,function(x,j){x.setAttribute("aria-pressed",j===i?"true":"false");x.style.background=j===i?"#5E7A1E":"transparent";x.style.color=j===i?"#fff":"#5E7A1E"})}
+function go(t){q.value=t;hideSg();run();saveRec(t);try{history.replaceState(null,"",location.pathname+"?q="+encodeURIComponent(t))}catch(_){}}
+function guide(){var w=document.createElement("div");w.style.cssText="display:flex;flex-direction:column;gap:14px";
+function sec(t,items){var d=document.createElement("div"),h=document.createElement("p");h.textContent=t;h.style.cssText="margin:0 0 6px;font-weight:700";d.appendChild(h);var f=document.createElement("div");f.style.cssText="display:flex;flex-wrap:wrap;gap:6px";items.forEach(function(c){f.appendChild(c)});d.appendChild(f);w.appendChild(d)}
+var rc=rec();if(rc.length)sec("さいきん さがしたことば",rc.map(function(t){return chip(t,function(){go(t)},"#7A5A2E")}));
+sec("どこから さがす？（えらぶと、その中だけで さがせるよ）",CATS.slice(1,CATS.length-1).map(function(c,k){return chip(c[0],function(){setCat(k+1);q.focus()})}));
+sec("ためしに さがしてみる ことば",["おにぎり","戦国","ごはん","おまつり","学校","ねむ"].map(function(t){return chip(t,function(){go(t)},"#B4485C")}));
+r.appendChild(w)}
+var SG=document.getElementById("ssg");
+function hideSg(){SG.style.display="none";SG.innerHTML=""}
+function showSg(){var raw=q.value.trim();if(!raw){hideSg();return}var t=nm(raw);if(t.indexOf(" ")>=0&&/\s$/.test(raw)){hideSg();return}var seen={},st=[],ct=[];
+I.forEach(function(e){var h=nm(e.h);if(seen[e.h])return;var k=h.indexOf(t);if(k<0)return;seen[e.h]=1;(k===0?st:ct).push(e.h)});
+var L=st.concat(ct).slice(0,6);SG.innerHTML="";if(!L.length){hideSg();return}
+L.forEach(function(h){var b=document.createElement("button");b.type="button";b.setAttribute("role","option");b.textContent=h;b.style.cssText="display:block;width:100%;text-align:left;font:inherit;font-size:16px;min-height:44px;padding:6px 14px;border:0;border-bottom:1px solid var(--khaki);background:transparent;color:inherit;cursor:pointer";b.addEventListener("click",function(){go(h);q.blur()});SG.appendChild(b)});SG.style.display="block"}
+function run(){var raw=q.value.trim();r.innerHTML="";if(!raw){n.textContent="ことばを入れると、博物館のページから探すよ。スペースで区切ると、ぜんぶ含むものだけ出るよ。";guide();return}
 var ts=nm(raw).split(/\s+/).filter(Boolean),out=[];
 I.forEach(function(e){if(!inCat(e))return;var h=nm(e.h),x=nm(e.x),sc=0,ok=true;ts.forEach(function(t){var a=h.indexOf(t)>=0,b=x.indexOf(t)>=0;if(!a&&!b)ok=false;sc+=(a?5:0)+(b?1:0)});if(ok)out.push([sc,e])});
 out.sort(function(a,b){if(SORT==="new"){var d=rank(NEW,a[1])-rank(NEW,b[1]);if(d)return d}else if(SORT==="upd"){var d2=rank(UPD,a[1])-rank(UPD,b[1]);if(d2)return d2}return b[0]-a[0]});
 n.textContent=out.length?out.length+"件 見つかったよ":"見つからなかったよ。ひらがなやカタカナを変えたり、しぼりこみを「すべて」に もどして、もういちど探してみてね。";
 out.slice(0,30).forEach(function(o){var e=o[1],t0=nm(ts[0]),nx=nm(e.x),k=nx.indexOf(t0),sn="";var src=e.x;if(k<0)sn=src.slice(0,80);else{var s0=Math.max(0,k-25);sn=(s0>0?"…":"")+src.slice(s0,s0+90)}
 var href=e.p+(e.a&&e.p.indexOf("?")<0?"#"+e.a:"");
-var a=document.createElement("a");a.className="link";a.href=href;a.style.alignItems="flex-start";a.innerHTML='<span class="lt"><small>'+esc(e.pn)+'</small><b>'+esc(e.h)+'</b><small>'+esc(sn)+'</small></span>';r.appendChild(a)})}
+var a=document.createElement("a");a.className="link";a.href=href;a.style.alignItems="flex-start";a.addEventListener("click",function(){saveRec(q.value)});a.innerHTML='<span class="lt"><small>'+esc(e.pn)+'</small><b>'+esc(e.h)+'</b><small>'+esc(sn)+'</small></span>';r.appendChild(a)})}
 (function(){var box=document.getElementById("sf3");[["おこ","おこ"],["にこ","にこ"],["ひょえ","ひょえ"],["もぐ","もぐ"],["ねむ","ねむ"],["てれ","てれ"],["にじ","にじ"]].forEach(function(x){var b=document.createElement("button");b.type="button";b.textContent=x[0]+"ボン";b.style.cssText="font:inherit;font-size:15px;min-height:44px;padding:4px 14px;border-radius:999px;border:2px solid #B4485C;font-weight:700;cursor:pointer;background:transparent;color:inherit";b.addEventListener("click",function(){q.value=x[1];run();try{history.replaceState(null,"",location.pathname+"?q="+encodeURIComponent(x[1]))}catch(_){}});box.appendChild(b)});
 document.getElementById("ssort").addEventListener("change",function(){SORT=this.value;run()})})();
-document.getElementById("sf").addEventListener("submit",function(e){e.preventDefault();run();var u=location.pathname+"?q="+encodeURIComponent(q.value);try{history.replaceState(null,"",u)}catch(_){}});
-q.addEventListener("input",run);
-var m=location.search.match(/[?&]q=([^&]*)/);if(m){try{q.value=decodeURIComponent(m[1])}catch(_){}run()}
+document.getElementById("sf").addEventListener("submit",function(e){e.preventDefault();hideSg();run();saveRec(q.value);var u=location.pathname+"?q="+encodeURIComponent(q.value);try{history.replaceState(null,"",u)}catch(_){}});
+q.addEventListener("input",function(){run();showSg()});q.addEventListener("keydown",function(e){if(e.key==="Escape")hideSg()});document.addEventListener("click",function(e){if(!SG.contains(e.target)&&e.target!==q)hideSg()});
+var m=location.search.match(/[?&]q=([^&]*)/);if(m){try{q.value=decodeURIComponent(m[1])}catch(_){}run()}else run()
 })();
 </script>
 <div class="band" aria-hidden="true"></div>

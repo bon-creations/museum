@@ -304,3 +304,20 @@ var p=(location.pathname.split("/").pop()||"");
 if(/^novel(\d+|_sakusha\d+|_aisatsu)?\.html$/.test(p)&&p!=="novels.html"&&p!=="novel_order.html")add("bm-read",p);
 document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"";var m=h.match(/^https:\/\/bon-creations\.github\.io\/([^\/]+)\//);if(m&&m[1]!=="museum")add("bm-played",m[1])},true)
 }catch(e){}})();
+
+/* ホーム画面アプリ(単独ウィンドウ)のときだけ、画面の したに もどる・ホーム・さがす・すすむ を 出す */
+(function(){try{
+var app=window.__BPAPP||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true;
+if(!app||window.__bpHist||window.__mnav||!document.body)return;
+var p=location.pathname.split("/").pop()||"index.html";
+if(/^bp_|^bonpedia|^shinjitsu/.test(p))return;
+window.__mnav=1;
+var st=document.createElement("style");st.textContent="#m-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;gap:6px;padding:6px;background:#FFF8EA;border:2px solid #B07A3C;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25)}#m-nav button,#m-nav a{min-width:64px;min-height:44px;padding:0 12px;border:0;border-radius:999px;background:#EAD9B2;color:#2E241C;font:700 14px/1 inherit;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}#m-nav button:active,#m-nav a:active{background:#B07A3C;color:#fff}body{padding-bottom:70px}";document.head.appendChild(st);
+var d=document.createElement("div");d.id="m-nav";d.setAttribute("role","group");d.setAttribute("aria-label","ページの いきき");
+function btn(t,l,fn){var b=document.createElement("button");b.type="button";b.textContent=t;b.setAttribute("aria-label",l);b.onclick=fn;d.appendChild(b)}
+function link(t,l,h){var a=document.createElement("a");a.href=h;a.textContent=t;a.setAttribute("aria-label",l);d.appendChild(a)}
+btn("◀ もどる","ひとつ まえの ページへ もどる",function(){history.back()});
+if(p!=="index.html")link("ホーム","トップページへ","index.html");
+if(p!=="search.html")link("さがす","サイトを さがす","search.html");
+btn("すすむ ▶","ひとつ さきの ページへ すすむ",function(){history.forward()});
+document.body.appendChild(d)}catch(e){}})();

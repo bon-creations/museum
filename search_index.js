@@ -11,7 +11,7 @@ window.BM_INDEX=[
 {"p":"bonpedia.html","pn":"Bonpedia","h":"耳・鼻・さわった感じ(かんかく)","a":"g4-kando","x":"聴覚 嗅覚 触覚 音 匂い におい くすぐったい 感覚 個体差"},
 {"p":"bonpedia.html","pn":"Bonpedia","h":"体の感じとごはん・怖いとき","a":"g4-karada","x":"食事 好き嫌い 空腹 不老不死 身体感覚 恐怖 守る 仲間 慰める 疲れ 痛み 暑さ 寒さ"},
 {"p":"bonpedia.html","pn":"Bonpedia","h":"名前・姿・気持ちの分かり方","a":"g4-kokoro","x":"別れ 再会 名前 鏡 自分の姿 感情 理解 察する 表情 声の調子"},
-{"p":"bonpedia.html","pn":"Bonpedia","h":"うそ・秘密・や気持ち","a":"g4-himitsu","x":"嘘 秘密 嫉妬 やきもち 拗ねる 隠し事 罪悪感"},
+{"p":"bonpedia.html","pn":"Bonpedia","h":"うそ・秘密・やきもち","a":"g4-himitsu","x":"嘘 秘密 嫉妬 やきもち 拗ねる 隠し事 罪悪感"},
 {"p":"bonpedia.html","pn":"Bonpedia","h":"失敗・ほめられた・叱られた・ごめんね","a":"g4-hanno","x":"失敗 褒められた 叱られた 謝罪 ごめんね 仲直り 反省 照れる"},
 {"p":"bonpedia.html","pn":"Bonpedia","h":"夢・寝言・癖・夢中・幸せ","a":"g4-yume","x":"夢 寝言 寝相 癖 ほっぺをいじる 夢中 退屈 好きなもの 幸せ 動き 感情表現"},
 {"p":"bonpedia.html","pn":"Bonpedia","h":"親愛の表し方(キス・ほおずり・ふれあい)","a":"g7-shinai","x":"キス ほおずり 頬ずり ほっぺ ぷにぷに 親愛表現 ハグ 頭をなでる 髪 寄り添う 手をつなぐ 同意 いやがる"},

@@ -15,7 +15,6 @@ var emp=document.createElement("p");emp.className="gp-empty";emp.hidden=true;emp
 var q=P.querySelector("#gp-q"),cw=P.querySelector("#gp-c"),sS=P.querySelector("#gp-s"),nE=P.querySelector("#gp-n");
 var CH=[["play","あそべる"],["short","短時間で あそべる"],["save","セーブあり"],["sp","スマホ対応"],["pc","PC対応"]],on={};
 CH.forEach(function(c){var b=document.createElement("button");b.type="button";b.className="gp-chip";b.textContent=c[1];b.setAttribute("aria-pressed","false");b.addEventListener("click",function(){on[c[0]]=!on[c[0]];b.setAttribute("aria-pressed",on[c[0]]?"true":"false");apply()});cw.appendChild(b)});
-if(window.matchMedia&&matchMedia("(min-width:700px)").matches)P.querySelector("#gp-d").open=true;
 function apply(){var terms=nf(q.value).split(/\s+/).filter(Boolean),keys=CH.map(function(c){return c[0]}).filter(function(k){return on[k]}),shown=0;
  D.forEach(function(o){var ok=terms.every(function(t){return o.key.indexOf(t)>=0})&&keys.every(function(k){return o.f[k]});o.a.classList.toggle("gp-hide",!ok);if(ok&&o.a.style.display!=="none")shown++});
  var s=sS.value;D.forEach(function(o){var v="";if(s==="new"){v=o.nw?String(-(+o.nw.replace(/-/g,""))):"0"}else if(s==="title"){v=""}o.a.style.order=""});

@@ -24,10 +24,9 @@ var R=[["すぐ あそびたい 人むけ","10分ぐらいで あそべる",func
 ["スマホで あそびたい 人むけ","スマホで あそべる",function(o){return o.dv.some(function(d){return /スマホ/.test(d)})&&play(o)}],
 ["はじめての 人に おすすめ","ボンたちの ゲームで、10分ぐらい・スマホでもPCでも あそべる",function(o){var s=o.a.closest("section");return s&&s.getAttribute("aria-labelledby")==="s1"&&/すぐ/.test(o.tm)&&o.dv.indexOf("スマホ・PC")>=0&&play(o)}]];
 var rec=document.createElement("section");rec.className="gp-rec";rec.setAttribute("aria-label","おすすめゲーム");
-var h='<details open><summary>おすすめゲーム</summary><p class="gp-note">いまの 作品じょうほうから 自動で えらんでいるよ。人気ランキングでは ないぞ。</p>';
+var h='<details><summary>おすすめゲーム</summary><p class="gp-note">いまの 作品じょうほうから 自動で えらんでいるよ。人気ランキングでは ないぞ。</p>';
 R.forEach(function(r){var m=info.filter(r[2]);if(!m.length)return;h+='<div class="gp-rc"><b>'+r[0]+'</b><small>'+r[1]+'</small><div class="gp-rl">'+m.map(function(o){return '<a href="#'+o.h.id+'">'+o.h.textContent.replace(/\s+/g," ").trim()+'</a>'}).join("")+'</div></div>'});
 rec.innerHTML=h+"</details>";gp.parentNode.insertBefore(rec,gp.nextSibling);
-if(window.matchMedia&&!matchMedia("(min-width:700px)").matches)rec.querySelector("details").open=false;
 /* 3) シリーズ ナビ */
 var sn=document.createElement("nav");sn.className="gp-series";sn.setAttribute("aria-label","シリーズべつ");
 sn.innerHTML='<a href="#s1"><b>ボンたちの ゲーム</b><small>BON CREATIONSの オリジナル作品</small></a><a href="#s2"><b>メガリスシリーズ</b><small>サガ フロンティア2の 二次創作</small></a><a href="#sp"><b>ミニゲーム広場</b><small>すぐ あそべる 小さな あそび</small></a>';
