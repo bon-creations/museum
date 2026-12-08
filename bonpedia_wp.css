@@ -67,3 +67,21 @@ html[data-bm-oyasumi] .wp-box a,html[data-bm-oyasumi] .wp-fn a,html[data-bm-oyas
 @media (max-width:640px){.wp-pn a{max-width:46%;font-size:13px}.bpw-bar #bp-pgsearch{flex:1 1 100%;order:5;max-width:none}}
 html[data-bm-oyasumi] .wp-subcard,html[data-bm-oyasumi] .wp-subs,html[data-bm-oyasumi] .wp-pn a,html[data-bm-oyasumi] .bpw-bar #bp-pgl{background:#1F1B14;color:#EADFC8}
 html[data-bm-oyasumi] .wp-bc a,html[data-bm-oyasumi] .wp-subcard a,html[data-bm-oyasumi] .wp-subs a,html[data-bm-oyasumi] .wp-pn a,html[data-bm-oyasumi] .wp-terms a{color:#8AB4F8}
+
+/* 入口ページ(bonpedia.html) */
+.wp-portal-card{margin:14px 0;padding:10px 14px;border:1px solid var(--bpw-line,#d8d2b8);border-radius:10px;background:rgba(255,255,255,.55)}
+.wp-portal-card h2{margin:0 0 6px;font-size:1.05rem}
+.wp-portal-card ul{list-style:none;margin:0;padding:0}
+.wp-portal-card li{padding:5px 0;border-top:1px dashed rgba(0,0,0,.12);line-height:1.5}
+.wp-portal-card li:first-child{border-top:0}
+.wp-portal-card li.sub{padding-left:1.2em}
+.wp-portal-card li.sub::before{content:"└ ";opacity:.5}
+.wp-portal-card li span{display:block;font-size:.82rem;opacity:.7}
+.wp-allbtn{margin:10px 0;line-height:2}
+.wp-allbtn a{display:inline-block;padding:4px 12px;border:1px solid currentColor;border-radius:999px;text-decoration:none;font-size:.9rem}
+html[data-bm-oyasumi] .wp-portal-card{background:rgba(255,255,255,.06)}
+.wp-portal-card summary{cursor:pointer;font-size:1.02rem;padding:2px 0;list-style:none}
+.wp-portal-card summary::-webkit-details-marker{display:none}
+.wp-portal-card summary::before{content:"▸ ";opacity:.6}
+.wp-portal-card[open] summary::before{content:"▾ "}
+.wp-portal-card[open] summary{margin-bottom:6px}
