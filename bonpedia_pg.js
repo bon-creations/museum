@@ -128,3 +128,10 @@ var d=document.createElement("div");d.id="bp-hist";d.setAttribute("role","group"
 var b=document.createElement("button");b.type="button";b.textContent="◀ もどる";b.setAttribute("aria-label","ひとつ まえの ページへ もどる");b.onclick=function(){history.back()};
 var f=document.createElement("button");f.type="button";f.textContent="すすむ ▶";f.setAttribute("aria-label","ひとつ さきの ページへ すすむ");f.onclick=function(){history.forward()};
 d.appendChild(b);d.appendChild(f);document.body.appendChild(d)}catch(e){}})();
+/* 関連項目: bp_rel.js(tools/build_related.py で作る)を読んで、ページの下に 並べる */
+(function(){try{var ft=document.querySelector("footer.bpw-foot");if(!ft)return;var me=location.pathname.split("/").pop()||"";
+function go(){var R=window.BP_REL&&window.BP_REL[me],I=window.BP_INDEX;if(!R||!I)return;var T={};for(var i=0;i<I.length;i++)T[I[i][0]]=I[i][1];
+var s=document.createElement("section");s.className="bpw-rel";s.setAttribute("aria-label","関連項目");var h=document.createElement("b");h.textContent="関連項目";s.appendChild(h);var ul=document.createElement("ul");
+for(var j=0;j<R.length;j++){if(!T[R[j]])continue;var li=document.createElement("li"),a=document.createElement("a");a.href=R[j];a.textContent=T[R[j]];li.appendChild(a);ul.appendChild(li)}
+if(!ul.firstChild)return;s.appendChild(ul);ft.parentNode.insertBefore(s,ft)}
+if(window.BP_REL){go();return}var sc=document.createElement("script");sc.src="bp_rel.js";sc.onload=go;document.head.appendChild(sc)}catch(e){}})();

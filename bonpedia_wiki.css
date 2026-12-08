@@ -108,3 +108,5 @@ html:has(#pro-frame) body.bpw-gen .bpw-main article.sheet{border-bottom:0}
 /* v1119: ダークモードで 本文が 白く 見えなくなる 直し + ボタン文字の 色 */
 html[data-bm-theme="dark"] .bpw-main{color:#2E241C;--ink:#2E241C;--mute:#5B4C3E;--card:#FFF8EA;--khaki:#55602A;--vermilion:#7A2434;--ochre:#B07A3C;--ochre-soft:#EAD9B2}
 .bpw-main a.go,.bpw-main a.go:visited{color:#FFF8EA}
+.bpw-rel{margin:22px 0 0;padding:10px 12px;border:1px solid #BFB08A;border-radius:6px;font-size:14px;line-height:1.9;color:#2E241C}
+.bpw-rel ul{margin:4px 0 0;padding-left:1.3em}
