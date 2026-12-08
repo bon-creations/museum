@@ -1,0 +1,69 @@
+/* bonpedia_wp.css — Bonpedia を Wikipedia に 近づける(bonpedia_wp.js 用) */
+.bpw-main header#top h1{font-family:"Linux Libertine","Georgia","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:400;border-bottom:1px solid #B9A98A;padding-bottom:4px}
+.wp-from{margin:2px 0 8px;font-size:13px;color:var(--mute,#6B5B45);text-align:left}
+.wp-tabs{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:6px;margin:8px 0 2px;border-bottom:1px solid #B9A98A;font-size:14px}
+.wp-tabs .wp-tl,.wp-tabs .wp-tr{display:flex;gap:2px;flex-wrap:wrap}
+.wp-tabs span,.wp-tabs a{display:inline-block;padding:6px 12px;min-height:20px;border:1px solid transparent;border-bottom:0;color:#7A2434;text-decoration:none;background:transparent}
+.wp-tabs span.on{color:#2E241C;background:var(--card,#FFF8EA);border-color:#B9A98A;border-bottom:1px solid var(--card,#FFF8EA);margin-bottom:-1px;font-weight:700}
+.wp-tabs a:hover{background:#F3E6C8;text-decoration:underline}
+.wp-main{margin:14px 0 18px;padding:12px 14px;border:1px solid #B9A98A;background:var(--card,#FFF8EA);border-radius:6px}
+.wp-lead{margin:0 0 12px;line-height:1.9;font-size:15px}
+.wp-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wp-box{border:1px solid #B9A98A;border-radius:4px;background:#FFFDF6;padding:0 12px 10px}
+.wp-box h3{margin:0 -12px 8px;padding:5px 12px;font-size:15px;background:#F3E6C8;border-bottom:1px solid #B9A98A;color:#2E241C;font-family:inherit}
+.wp-box p{margin:0 0 6px;line-height:1.75;font-size:14px}
+.wp-box ul{margin:0;padding-left:1.1em;font-size:13px;line-height:1.7}
+.wp-box .wp-sm{font-size:12.5px;color:var(--mute,#6B5B45)}
+.wp-ct{grid-column:1/-1}
+.wp-box a,.wp-lead a{color:#0645AD}
+.wp-box a:visited{color:#0B0080}
+.wp-fn{font-size:.78em;line-height:0;vertical-align:super;margin-left:1px}
+.wp-fn a{color:#0645AD;text-decoration:none;white-space:nowrap}
+.wp-fn a:hover{text-decoration:underline}
+.wp-refs{margin:0 0 12px;padding:8px 12px;border:1px solid #B9A98A;background:#FFFDF6;border-radius:4px;font-size:13.5px}
+.wp-refs b{display:block;margin-bottom:4px;border-bottom:1px solid #B9A98A}
+.wp-refs ol{margin:4px 0 0;padding-left:1.6em;columns:2;column-gap:20px}
+.wp-refs a{color:#0645AD}
+.wp-pv{position:fixed;z-index:10002;padding:10px 12px;border:1px solid #B9A98A;border-radius:6px;background:var(--card,#FFF8EA);color:var(--ink,#2E241C);box-shadow:0 6px 18px rgba(0,0,0,.28);font-size:13px;line-height:1.6;pointer-events:none}
+.wp-pv p{margin:4px 0 0}
+@media (max-width:640px){.wp-grid{grid-template-columns:1fr}.wp-refs ol{columns:1}.wp-tabs{font-size:13px;flex-wrap:nowrap}.wp-tabs .wp-tl,.wp-tabs .wp-tr{flex-wrap:nowrap}.wp-tabs span,.wp-tabs a{padding:6px 8px}}
+html[data-bm-oyasumi] .wp-box,html[data-bm-oyasumi] .wp-refs{background:#1F1B14}
+html[data-bm-oyasumi] .wp-box h3{background:#2A2418;color:#EADFC8}
+html[data-bm-oyasumi] .wp-box a,html[data-bm-oyasumi] .wp-fn a,html[data-bm-oyasumi] .wp-refs a{color:#8AB4F8}
+
+.wp-leadp{margin:6px 0 10px;line-height:1.95;font-size:15.5px}
+
+/* ---- 個別ページ(bp_*.html) ---- */
+.bpw-bar #bp-pgsearch{position:relative;flex:1 1 220px;max-width:520px;min-width:120px}
+.bpw-bar #bp-pgsearch input{width:100%;box-sizing:border-box;padding:8px 12px;font-size:16px;border:2px solid #B07A3C;border-radius:8px;background:#FFF8EA;color:#2E241C}
+.bpw-bar #bp-pgl{display:none;position:absolute;left:0;right:0;top:100%;margin:4px 0 0;padding:4px 0;list-style:none;max-height:60vh;overflow:auto;background:#FFF8EA;border:2px solid #B07A3C;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.28);z-index:10003}
+.bpw-bar #bp-pgl.on{display:block}
+.bpw-bar #bp-pgl li{margin:0;padding:0}
+.bpw-bar #bp-pgl a{display:block;padding:7px 12px;color:#2E241C;text-decoration:none;line-height:1.4}
+.bpw-bar #bp-pgl a:hover,.bpw-bar #bp-pgl a:focus{background:#F3E6C8}
+.bpw-bar #bp-pgl small{display:block;color:#5B4C3E;font-size:12px}
+.bpw-bar #bp-pgl .none{padding:8px 12px;color:#2E241C;font-size:14px}
+.wp-bc{margin:6px 0 12px;font-size:13px;color:var(--mute,#5B4C3E);line-height:1.6}
+.wp-bc a{color:#0645AD}
+.wp-article{margin:0 0 18px}
+.wp-article>section{margin:0}
+.wp-article .wd-art{margin-top:10px}
+.wp-subcard{margin:10px 0;padding:8px 12px;border:1px dashed #B07A3C;background:#FFFDF6;border-radius:4px;font-size:15px}
+.wp-subcard a{color:#0645AD}
+.wp-subs{margin:0 0 14px;padding:8px 12px;border:1px solid #B9A98A;background:#FFFDF6;border-radius:4px;font-size:14px}
+.wp-subs b{display:block;margin-bottom:2px}
+.wp-subs ul{margin:0;padding-left:1.2em}
+.wp-subs a{color:#0645AD}
+.wp-terms{list-style:none;margin:2px 0 10px;padding:0}
+.wp-terms li{padding:6px 0;border-bottom:1px dashed #B9A98A;line-height:1.7}
+.wp-terms a{color:#0645AD}
+.wp-terms span{font-size:13px;color:var(--mute,#5B4C3E)}
+.wp-term{line-height:1.9}
+.wp-pn{display:flex;justify-content:space-between;gap:10px;margin:16px 0;font-size:14px}
+.wp-pn a{display:block;max-width:48%;padding:8px 12px;border:1px solid #B9A98A;background:#FFFDF6;border-radius:6px;color:#0645AD;text-decoration:none;line-height:1.4}
+.wp-pn .n{margin-left:auto;text-align:right}
+.bpw-side nav#toc a.cur{background:#F3E6C8;font-weight:700}
+.wp-solo{display:inline-block;margin-left:8px;padding:0 8px;border:1px solid #B07A3C;border-radius:999px;font-size:12px;line-height:1.7;color:#0645AD;background:#FFFDF6;text-decoration:none;white-space:nowrap;font-weight:400;vertical-align:middle}
+@media (max-width:640px){.wp-pn a{max-width:46%;font-size:13px}.bpw-bar #bp-pgsearch{flex:1 1 100%;order:5;max-width:none}}
+html[data-bm-oyasumi] .wp-subcard,html[data-bm-oyasumi] .wp-subs,html[data-bm-oyasumi] .wp-pn a,html[data-bm-oyasumi] .bpw-bar #bp-pgl{background:#1F1B14;color:#EADFC8}
+html[data-bm-oyasumi] .wp-bc a,html[data-bm-oyasumi] .wp-subcard a,html[data-bm-oyasumi] .wp-subs a,html[data-bm-oyasumi] .wp-pn a,html[data-bm-oyasumi] .wp-terms a{color:#8AB4F8}
