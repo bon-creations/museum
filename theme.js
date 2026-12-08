@@ -241,3 +241,38 @@ var seen=false;try{seen=localStorage.getItem("bm-notice")==="1"}catch(e){}
 if(!seen){function show(){if(document.getElementById("bmNotice"))return;var n=el("div","","");n.id="bmNotice";n.setAttribute("role","region");n.setAttribute("aria-label","記録の保存について");n.innerHTML='<img src="st_niko3.webp" alt="" width="64" height="64"><p>このサイトでは、スタンプ・お気に入り・設定などの記録を、お使いの端末のブラウザにだけ保存します。サーバーには送信されません。(動画など外部サービスの表示には、各サービスの規約が適用されます。)</p><button type="button">わかりました</button>';n.querySelector("button").addEventListener("click",function(){try{localStorage.setItem("bm-notice","1")}catch(e){}n.remove()});document.body.appendChild(n)}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(show,800)});else setTimeout(show,800)}
 }catch(e){}})();
+
+/* 来館のあいさつ: セッションの はじめに 1回だけ、にじボンが ひとこと */
+(function(){try{if(sessionStorage.getItem("bm-greet"))return;sessionStorage.setItem("bm-greet","1")}catch(e){return}
+var p=location.pathname;if(/shinjitsu|age|gate/i.test(p))return;
+var now=new Date(),h=now.getHours(),last=0;try{last=+localStorage.getItem("bm-lastvisit")||0;localStorage.setItem("bm-lastvisit",String(now.getTime()))}catch(e){}
+var t=h>=5&&h<10?"出勤だぞ！ おはよう、来館者よ。ゆっくり 見ていくのだ":h>=10&&h<17?"ようこそ、小さな博物館へ。副館長の にじボンが 見守っているぞ":h>=17&&h<22?"夕方の 来館とは 感心である。ゆっくり していってくれ":"夜の 展示室へ ようこそ。しずかに 見ていってくれ";
+if(last&&now.getTime()-last>3*3600000)t="また 来てくれたのか。待っていたぞ";
+function go(){var o=document.createElement("div");o.id="bmgreet";o.setAttribute("role","status");o.textContent="にじボン：「"+t+"」";
+o.style.cssText="position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);max-width:88vw;z-index:10000;padding:10px 18px;border-radius:999px;border:2px solid var(--ink,#2E241C);background:var(--card,#FFF8EA);color:var(--ink,#2E241C);font:700 14px/1.6 sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.3);text-align:center;pointer-events:none;opacity:0;transition:opacity .4s";
+document.body.appendChild(o);setTimeout(function(){o.style.opacity="1"},50);setTimeout(function(){o.style.opacity="0";setTimeout(function(){if(o.parentNode)o.remove()},500)},4200)}
+setTimeout(go,900)})();
+
+
+/* v1153: 左上に 小さな ロゴ(押すと トップへ)。バージョンも ここに 小さく */
+(function(){try{
+var f=(location.pathname.split("/").pop()||"index.html").toLowerCase();
+var st=document.createElement("style");
+st.textContent='#bmlogo{display:flex;flex-direction:column;align-items:center;justify-content:center;margin-right:auto;flex:none;text-decoration:none;color:#7a6a58;min-width:44px;min-height:44px}#bmlogo img{width:34px;height:34px;display:block;border-radius:50%}#bmlogo small{font:700 9px/1.1 sans-serif;letter-spacing:.03em;min-height:10px;margin-top:1px}'
++'@media(max-width:430px){#bmcopylink button[aria-label="このページのリンクをコピー"]:not(#bmgear):not(#bmx){font-size:0!important;width:40px;min-width:40px!important;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center}#bmcopylink button[aria-label="このページのリンクをコピー"]:not(#bmgear):not(#bmx) svg{width:22px!important;height:22px!important}}';
+document.head.appendChild(st);
+var tries=0;(function add(){var row=document.getElementById("bmcopylink");if(!row){if(tries++<60)setTimeout(add,100);return}
+ if(document.getElementById("bmlogo"))return;
+ var a=document.createElement("a");a.id="bmlogo";a.href="index.html";a.setAttribute("aria-label","BON CREATIONS トップへもどる");
+ var im=document.createElement("img");im.src="bc_logo_s.webp";im.width=34;im.height=34;im.alt="";var sm=document.createElement("small");a.appendChild(im);a.appendChild(sm);
+ row.insertBefore(a,row.firstChild);
+ function fm(v){v=String(v||"").trim();var p=v.split("-");var n=+p[p.length-1];return n>0?"v"+n:""}
+ var m=(f==="index.html"||f==="")?document.querySelector('meta[name="site-version"]'):null;
+ if(m)sm.textContent=fm(m.content);
+ else{try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var n=parseInt(t,10);if(n>0)sm.textContent="v"+n}).catch(function(){})}catch(e){}}
+ /* ひみつ: ロゴの バージョンを 1.5秒いないに 7回 押す */
+ var n=0,nt=0,el=null,tm=0;
+ sm.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();var now=Date.now();n=(now-nt<1500)?n+1:1;nt=now;
+  if(n>=7){n=0;if(!el){el=document.createElement("div");el.setAttribute("role","status");el.style.cssText="position:fixed;left:50%;top:max(70px,env(safe-area-inset-top));transform:translateX(-50%);z-index:9999;max-width:88vw;padding:12px 18px;border:2px solid #2E241C;border-radius:16px;background:#FFF8EA;color:#2E241C;font:700 15px/1.6 sans-serif;text-align:center";document.body.appendChild(el)}
+   el.textContent="ひみつ：ボンは7人。ぜんぶ数えられたかな？ボーン！";el.style.display="block";clearTimeout(tm);tm=setTimeout(function(){el.style.display="none"},3200)}})
+})()}catch(e){}})();

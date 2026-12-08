@@ -111,3 +111,18 @@ html[data-bm-oyasumi] details.wp-fold{border-color:rgba(255,255,255,.2)}
 .wp-pl.small{font-size:.82rem;opacity:.75}
 .wp-fixlog{font-size:.9rem}
 .wp-tabs [data-tab]{cursor:pointer}
+/* 目次ふうの メニュー */
+details.wp-menu{margin:8px 0 10px;border:1px solid rgba(0,0,0,.18);border-radius:8px;background:rgba(255,255,255,.5);padding:2px 10px}
+details.wp-menu>summary{cursor:pointer;list-style:none;padding:6px 0;font-weight:700;font-size:.95rem}
+details.wp-menu>summary::-webkit-details-marker{display:none}
+details.wp-menu>summary::before{content:"▸ ";opacity:.6}
+details.wp-menu[open]>summary::before{content:"▾ "}
+details.wp-menu .wp-tabs{margin:0 0 6px;border:0}
+.wp-tocl{margin:6px 0 2px;font-size:.82rem;opacity:.7}
+ol.wp-toc{margin:0 0 8px;padding-left:1.4em;font-size:.92rem;line-height:1.7}
+ol.wp-toc li.l2{margin-left:1em;list-style:circle}
+html[data-bm-oyasumi] details.wp-menu{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2)}
+/* サイト共通ボタンを 目次メニューの 中へ */
+details.wp-menu #bmcopylink{position:static!important;background:none!important;padding:4px 0!important;justify-content:flex-start!important;flex-wrap:wrap;z-index:auto!important}
+details.wp-menu #topTabs{position:static!important;margin:6px 0 4px!important;z-index:auto!important}
+details.wp-menu #bmcopylink button{min-height:40px}

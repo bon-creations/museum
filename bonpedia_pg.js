@@ -38,6 +38,23 @@ function show(k){var rd=k==="read";art.hidden=!rd;note.hidden=k!=="note";fix.hid
  if(k==="fix")loadlog()}
 tabs.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-tab]");if(!a)return;e.preventDefault();show(a.getAttribute("data-tab"));try{history.replaceState(null,"",a.getAttribute("data-tab")==="read"?url:"#"+a.getAttribute("data-tab"))}catch(x){}});
 if(location.hash==="#note")show("note");else if(location.hash==="#fix")show("fix")})();
+/* 上の タブを 目次みたいに たたんで しまう */
+(function(){var tabs=document.querySelector(".wp-tabs"),art=document.querySelector(".wp-article");if(!tabs)return;
+var d=document.createElement("details"),s=document.createElement("summary");d.className="wp-menu";s.textContent="目次・ノート・修正案";
+tabs.parentNode.insertBefore(d,tabs);d.appendChild(s);d.appendChild(tabs);
+var hs=art?[].slice.call(art.querySelectorAll("details.wp-fold>summary h3, details.wp-fold>summary h4")):[];
+if(hs.length){var ol=document.createElement("ol");ol.className="wp-toc";
+ hs.forEach(function(h,i){h.id=h.id||"wp-h"+i;var li=document.createElement("li"),a=document.createElement("a");a.href="#"+h.id;a.textContent=h.textContent.trim();if(h.tagName==="H4")li.className="l2";
+  a.addEventListener("click",function(e){e.preventDefault();for(var p=h.parentElement;p;p=p.parentElement){if(p.tagName==="DETAILS")p.open=true}h.scrollIntoView();d.open=false});li.appendChild(a);ol.appendChild(li)});
+ var b=document.createElement("p");b.className="wp-tocl";b.textContent="この ページの 見出し";d.appendChild(b);d.appendChild(ol)}
+tabs.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-tab]"))d.open=false});
+/* サイト共通の ボタン(リンクをコピー・走る！・設定・メインメニュー・更新…)も この中へ */
+var site=document.createElement("div");site.className="wp-site";var sl=document.createElement("p");sl.className="wp-tocl";sl.textContent="サイトの メニュー";site.appendChild(sl);d.appendChild(site);
+var tries=0;(function adopt(){var cl=document.getElementById("bmcopylink"),tt=document.getElementById("topTabs"),got=0;
+ if(cl&&cl.parentNode!==site){var sp=cl.nextElementSibling;if(sp&&!sp.id&&sp.getAttribute("aria-hidden")==="true"&&sp.tagName==="DIV")sp.style.display="none";site.appendChild(cl);cl.classList.add("wp-moved")}if(cl)got++;
+ if(tt&&tt.parentNode!==site){site.appendChild(tt);tt.classList.add("wp-moved")}if(tt)got++;
+ if(got<2&&tries++<50)setTimeout(adopt,150);else{document.documentElement.classList.add("wp-site-moved");try{document.body.style.paddingTop=""}catch(e){}}})();
+})();
 /* 全部ひらく / 全部閉じる */
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button[data-w]");if(!b)return;var open=b.getAttribute("data-w")==="open";var root=b.closest(".wp-article")||document;[].forEach.call(root.querySelectorAll("details.wd"),function(d){d.open=open})});
 /* ハッシュで とぶとき、親の details を ひらく */
