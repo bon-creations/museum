@@ -24,10 +24,11 @@ if(f==="hajimete.html"){
   inp.addEventListener("input",function(){var v=inp.value.trim().toLowerCase(),c=0;q.forEach(function(x){var h=!v||x.textContent.toLowerCase().indexOf(v)>=0;x.style.display=h?"":"none";if(h)c++});m.textContent=v?(c?c+"件 見つかったぞ":"見つからないぞ。ことばを かえて みてくれ。"):""});
   q[0].parentNode.insertBefore(m,q[0]);q[0].parentNode.insertBefore(inp,m);
   q.forEach(function(x,i){var a=x.querySelector(".ans");if(!a)return;var h=document.createElement("div");h.className="r3-h";h.innerHTML='<span>この回答は 役に立った？</span><button type="button">👍 はい</button><button type="button">👎 いいえ</button>';
-   h.addEventListener("click",function(e){if(e.target.tagName!=="BUTTON")return;h.innerHTML=e.target.textContent.indexOf("はい")>=0?"<span>ありがとう！ よかったぞ。</span>":'<span>ごめんな。まだ わからない ときは、X や Instagram の DM で きいてくれ。</span>'});a.appendChild(h)})}
+   h.addEventListener("click",function(e){if(e.target.tagName!=="BUTTON")return;h.innerHTML=e.target.textContent.indexOf("はい")>=0?'<img class="r3-st" src="st_niko1.webp" alt="" width="64" height="64"><span>ありがとう！ よかったぞ。</span>':'<img class="r3-st" src="st_hyoe1.webp" alt="" width="64" height="64"><span>ごめんな。まだ わからない ときは、X や Instagram の DM で きいてくれ。</span>'});a.appendChild(h)})}
 }
 if(f==="zukan.html"){
  var ids=[].map.call(document.querySelectorAll(".znav a"),function(a){return a.getAttribute("href").slice(1)}),seen={};try{seen=JSON.parse(LS("bm-zvis")||"{}")||{}}catch(e){}
+ var SK={oko:"oko",niko:"niko",hyoe:"hyoe",mogu:"mogu",nemu:"nemu",tere:"tere",rain:"niji"};Object.keys(SK).forEach(function(k){var z=document.querySelector("#"+k+" .zdesc");if(!z||z.nextElementSibling&&z.nextElementSibling.className==="r3-stg")return;var g=document.createElement("div");g.className="r3-stg";for(var i=1;i<=4;i++){var m=document.createElement("img");m.src="st_"+SK[k]+i+".webp";m.alt="";m.loading="lazy";m.width=360;m.height=360;g.appendChild(m)}z.parentNode.insertBefore(g,z.nextSibling)});
  var d=box('<b>ずかん 発見率</b> <span id="r3zn"></span><div class="r3-bar"><i id="r3zb"></i></div><p class="small" style="margin:6px 0 0">ボンの ページを 見ると 発見に なるぞ(この端末だけの きろく)。</p>');
  function upd(){var c=ids.filter(function(i){return seen[i]}).length;document.getElementById("r3zn").textContent=c+" / "+ids.length+" 人";document.getElementById("r3zb").style.width=(ids.length?c/ids.length*100:0)+"%"}
  var z=document.querySelector(".znav");if(z)z.parentNode.insertBefore(d,z);upd();

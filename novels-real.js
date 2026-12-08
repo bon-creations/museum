@@ -11,6 +11,6 @@ cards.forEach(function(c){var a=c.querySelector('a[href^="novel"]');if(!a)return
 var host=document.querySelector(".njg");if(!host||!tot)return;
 var w=document.createElement("div");w.className="nr-box";
 var pct=Math.round(done/tot*100);
-w.innerHTML='<div class="nr-h"><b>あなたの 読書記録</b><span>'+done+' / '+tot+' 話 読了</span></div><div class="nr-bar"><i style="width:'+pct+'%"></i></div>'+(last?'<a class="nr-go" href="'+last.f+'">▶ 続きから読む<small>'+last.n.replace(/</g,"&lt;")+'（'+Math.round(last.p*100)+'%）</small></a>':'<p class="nr-s">記録は この端末の ブラウザだけに 保存されるぞ。</p>');
+w.innerHTML='<div class="nr-h"><b>あなたの 読書記録</b><span>'+done+' / '+tot+' 話 読了</span></div><div class="nr-bar"><i style="width:'+pct+'%"></i></div>'+(last?'<a class="nr-go" href="'+last.f+'">▶ 続きから読む<small>'+last.n.replace(/</g,"&lt;")+'（'+Math.round(last.p*100)+'%）</small></a>':'<p class="nr-s">記録は この端末の ブラウザだけに 保存されるぞ。</p>')+(done?'<img class="nr-st" src="st_niko2.webp" alt="いいね〜♪と言うにこボン" width="72" height="72">':'');
 host.parentNode.insertBefore(w,host.nextSibling);
 }catch(e){}})();

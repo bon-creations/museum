@@ -5,3 +5,4 @@
 .nr-go small{font-weight:400;font-size:13px;opacity:.9}.nr-s{margin:8px 0 0;font-size:13px}
 .nr-b{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:700;vertical-align:middle;background:#E4D7B8;color:#2E241C}
 .nr-b.nr-done{background:#55602A;color:#fff}
+.nr-st{float:right;width:72px;height:auto;border-radius:12px;background:#fff;margin:-46px 0 0 8px}

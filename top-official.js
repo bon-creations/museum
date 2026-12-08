@@ -33,3 +33,14 @@ BN.forEach(function(b){h+='<li><a href="'+b[1]+'">'+e(b[0])+'</a></li>'});
 h+='</ul>';
 var s=document.createElement("section");s.id="bmOff";s.setAttribute("aria-label","ピックアップとニュース");s.innerHTML=h;at.parentNode.insertBefore(s,at);
 }catch(x){}})();
+
+/* v1135: 今日のボンの ひとことに、そのボンの スタンプを 1まい 添える */
+(function(){try{
+var M={"おこボン":"oko","にこボン":"niko","ひょえボン":"hyoe","もぐボン":"mogu","ねむボン":"nemu","てれボン":"tere","にじボン":"niji"};
+function go(){var n=document.getElementById("tdName"),s=document.getElementById("tdSay");if(!n||!s)return;var k=M[(n.textContent||"").trim()],e=document.getElementById("tdStk");
+ if(!k){if(e)e.style.display="none";return}
+ if(!e){e=document.createElement("img");e.id="tdStk";e.alt="";e.width=96;e.height=96;e.style.cssText="width:96px;height:auto;border-radius:12px;background:#fff;margin:6px 0 0;box-shadow:0 1px 4px rgba(0,0,0,.2)";s.parentNode.insertBefore(e,s.nextSibling)}
+ var src="st_"+k+(1+Math.floor(Math.random()*4))+".webp";if(e.getAttribute("data-k")!==k+s.textContent){e.setAttribute("data-k",k+s.textContent);e.src=src}e.style.display=""}
+var n=document.getElementById("tdName"),s=document.getElementById("tdSay");if(!n||!s)return;
+new MutationObserver(go).observe(s,{childList:true,characterData:true,subtree:true});new MutationObserver(go).observe(n,{childList:true,characterData:true,subtree:true});go();
+}catch(e){}})();
