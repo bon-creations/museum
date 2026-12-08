@@ -26,7 +26,7 @@ if(document.body)add();else document.addEventListener("DOMContentLoaded",add);
 var subs=[];function fire(){subs.forEach(function(f){try{f()}catch(e){}})}
 function other(){try{if(window.bmBgm&&bmBgm.on())bmBgm.stop()}catch(e){}}
 function savePos(){if(a.currentTime>0){st.ts[cur]=a.currentTime;sv()}}
-function go(){other();var t=st.ts[cur];if(t&&!isNaN(t)){try{a.currentTime=t}catch(e){}}var p=a.play();if(p&&p.then)p.then(fire,fire);fire()}
+var held=false;function go(){if(document.hidden){held=true;return}other();var t=st.ts[cur];if(t&&!isNaN(t)){try{a.currentTime=t}catch(e){}}var p=a.play();if(p&&p.then)p.then(fire,fire);fire()}
 function stop(){a.pause();fire()}
 function pick(k){if(!S[k]||!S[k].f||k===cur)return;var was=!a.paused;savePos();a.pause();cur=k;a.src=S[k].f;try{a.load()}catch(e){}if(was)go();else fire()}
 /* ボンを えらぶボタン(カードと⚙で共通) */
@@ -76,7 +76,7 @@ b.addEventListener("click",function(){sa(v==="1"?"0":"1");draw();if(ga()==="1")c
 /* 場面で 曲が かわる ときは、フェードアウト→フェードイン(ゆっくり 小さく→もとの 大きさへ) */
 var ft=null;function tgt(){return(typeof st.v==="number")?st.v:.6}
 function fade(to,ms,cb){clearInterval(ft);var from=a.volume,t0=Date.now();ft=setInterval(function(){var q=Math.min(1,(Date.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(to-from)*q));if(q>=1){clearInterval(ft);ft=null;if(cb)cb()}},40)}
-function fire(sc){if(ga()!=="1"||muted||(fired[sc.id]&&cur===sc.k))return;fired[sc.id]=1;
+function fire(sc){if(document.hidden||ga()!=="1"||muted||(fired[sc.id]&&cur===sc.k))return;fired[sc.id]=1;
 if(sc.k!==cur&&!a.paused){fade(0,1000,function(){pick(sc.k);a.volume=0;fade(tgt(),1200)});fire_ui();return}
 if(sc.k!==cur)pick(sc.k);
 a.volume=0;var p=a.play();other();fade(tgt(),1200);
@@ -93,6 +93,8 @@ a.addEventListener("play",function(){muted=false});
 ["pointerdown","keydown","touchend"].forEach(function(t){document.addEventListener(t,function(){if(pend&&ga()==="1"&&!muted){var sc=pend;pend=null;fired[sc.id]=0;fire(sc)}},{passive:true})});
 draw()}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",card);else card();
+/* 他の 画面や タブを ひらいたら 止める(裏では 流さない)。もどってきたら つづきから */
+document.addEventListener("visibilitychange",function(){if(document.hidden){if(!a.paused){held=true;savePos();a.pause()}}else if(held){held=false;var p=a.play();if(p&&p.catch)p.catch(function(){})}});
 window.bmNiji={play:go,stop:stop,on:function(){return !a.paused},pick:pick};
 if(!window.bmNijiNoPanel)bmSet.add(function(d){var l=document.createElement("div");l.className="lb";l.textContent="ボンの テーマ曲";d.appendChild(l);
 var pb=document.createElement("button");pb.type="button";pb.className="sb";
