@@ -140,7 +140,7 @@ if(window.BP_REL){go();return}var sc=document.createElement("script");sc.src="bp
 var map={},i,t,f,m,k;
 function add(k,f){if(!k||k.length<2||k==="殿"||/[「」…]/.test(k)||f===me)return;if(!map[k]||/^bp_g22-/.test(f))map[k]=f}
 for(i=0;i<I.length;i++){f=I[i][0];t=I[i][1];
-if(/^bp_g22-/.test(f)){m=t.match(/^(.+?)（.+?がモデル）/);if(m)add(m[1],f)}
+if(/^bp_g22-/.test(f)){if(!/gyoji/.test(f))add(t.replace(/（.+?がモデル）$/,""),f)}
 else if(/^bp_g7-(oko|hyoe|niji)\.html$/.test(f)){m=t.match(/^(.+?ボン)のプロフィール/);if(m)add(m[1],f)}
 else if(/^bp_gl/.test(f)){k=t.replace(/\((ボン界|戦国の呼び名|[^)]*期)\)$/,"").replace(/\(([^)]*)\)$/,"");if(/期$/.test(t.replace(/\([^)]*\)$/,""))||k.length>1)add(k,f);var b=t.replace(/\([^)]*\)$/,"");if(b!==k)add(b,f)}}
 var base=Object.keys(map),blk={};for(i=0;i<I.length;i++){t=I[i][1].replace(/\([^)]*\)$/,"");if(map[t]||I[i][0]===me)continue;for(var q=0;q<base.length;q++)if(t.indexOf(base[q])>=0){blk[t]=1;break}}

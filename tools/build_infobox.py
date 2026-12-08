@@ -20,11 +20,12 @@ for f in sorted(glob.glob('bp_*.html')):
         rows=[tuple(p.split('：',1)) for p in parts if '：' in p]
         b=box(rows[0][1] if rows else strip(h1.group(1)),rows[1:] if rows and rows[0][0]=='名前' else rows)
     elif f.startswith('bp_g22-') and not f.endswith('gyoji.html') and h1:
-        t=strip(h1.group(1)); mm=re.match(r'(.+?)（(.+?)がモデル）',t)
+        t=strip(h1.group(1)); mm=None
         txt=strip(re.sub(r'<[^>]+>','|',s2.split(OPEN,1)[1].split('<nav class="wp-pn"')[0]))
         cap=re.search(r'首都は「([^」]+)」',txt); gr=re.search(r'あいさつは「([^」]+)」',txt)
-        if mm and cap and gr:
-            b=box(mm.group(1),[('モデル',mm.group(2)),('首都',cap.group(1)),('あいさつ',gr.group(1))])
+        md=re.search(re.escape(t)+r'は、(.+?)がモデルの国だ',txt)
+        if md and cap and gr:
+            b=box(t,[('モデル',md.group(1)),('首都',cap.group(1)),('あいさつ',gr.group(1))])
     if b and OPEN in s2:
         s2=s2.replace(OPEN,OPEN+b,1); n+=1
     if s2!=s: open(f,'w',encoding='utf8').write(s2)
