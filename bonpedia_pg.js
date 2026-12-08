@@ -135,3 +135,20 @@ var s=document.createElement("section");s.className="bpw-rel";s.setAttribute("ar
 for(var j=0;j<R.length;j++){if(!T[R[j]])continue;var li=document.createElement("li"),a=document.createElement("a");a.href=R[j];a.textContent=T[R[j]];li.appendChild(a);ul.appendChild(li)}
 if(!ul.firstChild)return;s.appendChild(ul);ft.parentNode.insertBefore(s,ft)}
 if(window.BP_REL){go();return}var sc=document.createElement("script");sc.src="bp_rel.js";sc.onload=go;document.head.appendChild(sc)}catch(e){}})();
+/* 本文の自動リンク: 項目名と まったく 同じ 言葉だけ、1ページに つき 1回だけ リンクにする(国名・7人の名前・用語集) */
+(function(){try{var art=document.querySelector(".wp-article");var I=window.BP_INDEX;if(!art||!I)return;var me=location.pathname.split("/").pop()||"";
+var map={},i,t,f,m,k;
+function add(k,f){if(!k||k.length<2||k==="殿"||/[「」…]/.test(k)||f===me)return;if(!map[k]||/^bp_g22-/.test(f))map[k]=f}
+for(i=0;i<I.length;i++){f=I[i][0];t=I[i][1];
+if(/^bp_g22-/.test(f)){m=t.match(/^(.+?)（.+?がモデル）/);if(m)add(m[1],f)}
+else if(/^bp_g7-(oko|hyoe|niji)\.html$/.test(f)){m=t.match(/^(.+?ボン)のプロフィール/);if(m)add(m[1],f)}
+else if(/^bp_gl/.test(f)){k=t.replace(/\((ボン界|戦国の呼び名|[^)]*期)\)$/,"").replace(/\(([^)]*)\)$/,"");if(/期$/.test(t.replace(/\([^)]*\)$/,""))||k.length>1)add(k,f);var b=t.replace(/\([^)]*\)$/,"");if(b!==k)add(b,f)}}
+var base=Object.keys(map),blk={};for(i=0;i<I.length;i++){t=I[i][1].replace(/\([^)]*\)$/,"");if(map[t]||I[i][0]===me)continue;for(var q=0;q<base.length;q++)if(t.indexOf(base[q])>=0){blk[t]=1;break}}
+var keys=base.concat(Object.keys(blk)).sort(function(a,b){return b.length-a.length});if(!keys.length)return;
+var re=new RegExp(keys.map(function(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}).join("|"));
+var done={},w=document.createTreeWalker(art,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode;while(p&&p!==art){if(/^(A|H1|H2|H3|H4|H5|H6|SUMMARY|ASIDE|NAV|SCRIPT|STYLE|BUTTON|FIGCAPTION)$/.test(p.nodeName)||/wp-lead|wp-pn/.test(p.className||""))return NodeFilter.FILTER_REJECT;p=p.parentNode}return NodeFilter.FILTER_ACCEPT}});
+var nodes=[],n;while(n=w.nextNode())nodes.push(n);
+for(i=0;i<nodes.length;i++){var node=nodes[i];while(node&&node.nodeValue){m=re.exec(node.nodeValue);if(!m)break;var key=m[0],file=map[key];
+if(!file||done[file]){if(m.index+key.length>=node.nodeValue.length)break;node=node.splitText(m.index+key.length);continue}
+done[file]=1;var after=node.splitText(m.index);var tail=after.splitText(key.length);var a=document.createElement("a");a.className="wp-ai";a.href=file;a.textContent=key;after.parentNode.replaceChild(a,after);node=tail}}
+}catch(e){}})();
