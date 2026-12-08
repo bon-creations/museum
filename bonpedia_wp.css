@@ -85,3 +85,29 @@ html[data-bm-oyasumi] .wp-portal-card{background:rgba(255,255,255,.06)}
 .wp-portal-card summary::before{content:"▸ ";opacity:.6}
 .wp-portal-card[open] summary::before{content:"▾ "}
 .wp-portal-card[open] summary{margin-bottom:6px}
+.wp-subcard .wp-sc-s{display:block;font-size:.84rem;opacity:.72;margin:1px 0 0 1.1em;line-height:1.5}
+a.wp-ai{color:#2d5fa3;text-decoration:none;border-bottom:1px dotted currentColor}
+a.wp-ai:hover{background:rgba(45,95,163,.1)}
+html[data-bm-oyasumi] a.wp-ai{color:#8fb4ea}
+/* 見出しの折りたたみ */
+details.wp-fold{margin:10px 0;border-bottom:1px solid rgba(0,0,0,.14)}
+details.wp-fold>summary{cursor:pointer;list-style:none;padding:6px 0;display:flex;align-items:center;gap:6px}
+details.wp-fold>summary::-webkit-details-marker{display:none}
+details.wp-fold>summary::before{content:"▸";flex:none;opacity:.6;font-size:.9em;transition:transform .15s}
+details.wp-fold[open]>summary::before{transform:rotate(90deg)}
+details.wp-fold>summary>h3,details.wp-fold>summary>h4{margin:0!important;display:block;flex:1}
+details.wp-fold>summary+*{margin-top:4px}
+details.wp-fold details.wp-fold{margin-left:.4em}
+.wp-foldctl{margin:4px 0 8px;font-size:.82rem;display:flex;gap:8px;flex-wrap:wrap}
+.wp-foldctl button{border:1px solid rgba(0,0,0,.25);background:transparent;border-radius:999px;padding:2px 10px;font:inherit;cursor:pointer;color:inherit}
+html[data-bm-oyasumi] details.wp-fold{border-color:rgba(255,255,255,.2)}
+/* ノート・修正案 */
+.wp-pane{margin:10px 0 18px;line-height:1.8}
+.wp-pane[hidden]{display:none}
+.wp-ph{font-size:1.15rem;margin:6px 0 8px}.wp-ph3{font-size:1rem;margin:14px 0 4px;border-bottom:1px solid rgba(0,0,0,.15)}
+.wp-pane ul{margin:4px 0;padding-left:1.3em}
+.wp-pbtn{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.wp-xb{display:inline-block;padding:6px 14px;border:1px solid currentColor;border-radius:999px;text-decoration:none;font-size:.92rem}
+.wp-pl.small{font-size:.82rem;opacity:.75}
+.wp-fixlog{font-size:.9rem}
+.wp-tabs [data-tab]{cursor:pointer}

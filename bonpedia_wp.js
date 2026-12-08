@@ -67,7 +67,7 @@ var BM=window.BP_MAP;
 if(BM){
  function solo(host,url,label){if(!host||host.querySelector(".wp-solo"))return;var a=document.createElement("a");a.className="wp-solo";a.href=url;a.textContent=label||"単独ページ";a.title="この項目だけを ひとつの ページで ひらく";a.addEventListener("click",function(e){e.stopPropagation()});host.appendChild(a)}
  Object.keys(BM).forEach(function(k){if(k.indexOf("term:")===0)return;var el=document.getElementById(k);if(!el)return;
-  var host=el.tagName==="H2"?(el.querySelector(".t")?el:el):(el.tagName==="H3"?el:(el.querySelector("summary h3")||el.querySelector("h3")));if(host)solo(host,BM[k])});
+  var host=el.tagName==="H2"?(el.querySelector(".t")?el:el):(el.tagName==="H3"?el:(el.querySelector("summary h3")||el.querySelector("h3")||el.querySelector("summary")));if(host)solo(host,BM[k])});
  [].forEach.call(mn.querySelectorAll("details.gl-item>summary"),function(sm){var b=sm.querySelector("b");if(!b)return;var u=BM["term:"+b.textContent.trim()];if(u)solo(sm,u,"単独ページ")})}
 
 /* ---- 記事の見た目 2: 脚注ふう [小説第10話] ---- */

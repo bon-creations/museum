@@ -3,6 +3,41 @@
 var wrap=document.querySelector(".bpw"),btn=document.querySelector(".bpw-bar .menu");
 if(wrap&&btn){btn.addEventListener("click",function(){var o=wrap.classList.toggle("open");btn.setAttribute("aria-expanded",o?"true":"false")});
  var side=document.querySelector(".bpw-side");if(side)side.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(a&&innerWidth<900){wrap.classList.remove("open");btn.setAttribute("aria-expanded","false")}})}
+/* 見出しを 折りたたみに(本家ふう。せまい画面では とじて おく) */
+(function(){var art=document.querySelector(".wp-article");if(!art||document.body.getAttribute("data-bp-portal"))return;var wide=innerWidth>=720;
+var hs=[].slice.call(art.querySelectorAll("h3,h4")).filter(function(h){return !h.closest("summary")});
+hs.forEach(function(h){if(!h.parentNode)return;var L=+h.tagName.charAt(1),d=document.createElement("details"),s=document.createElement("summary");d.className="wp-fold";if(wide)d.open=true;
+ h.parentNode.insertBefore(d,h);s.appendChild(h);d.appendChild(s);var n=d.nextSibling;
+ while(n){var nx=n.nextSibling;if(n.nodeType===1&&/^H[1-6]$/.test(n.tagName)&&+n.tagName.charAt(1)<=L)break;d.appendChild(n);n=nx}});
+var ctl=document.createElement("p");ctl.className="wp-foldctl";ctl.innerHTML='<button type="button" data-f="open">見出しを ぜんぶ ひらく</button><button type="button" data-f="close">ぜんぶ とじる</button>';
+if(art.querySelector("details.wp-fold"))art.insertBefore(ctl,art.firstChild);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button[data-f]");if(!b)return;var o=b.getAttribute("data-f")==="open";[].forEach.call(art.querySelectorAll("details.wp-fold"),function(d){d.open=o})})})();
+/* ノート・修正案 タブ(項目ごとの せつめい) */
+(function(){var art=document.querySelector(".wp-article"),tabs=document.querySelector(".wp-tabs");if(!art||!tabs)return;
+var h1=document.querySelector("header#top h1"),title=h1?h1.textContent.trim():document.title,url=location.href.split("#")[0].split("?")[0];
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function xl(txt){return "https://x.com/intent/post?text="+encodeURIComponent(txt)}
+var refs=[].map.call(document.querySelectorAll(".wp-refs li a"),function(a){return '<li><a href="'+esc(a.getAttribute("href"))+'">'+esc(a.textContent)+'</a></li>'}).join("");
+var rel={},relh="";[].forEach.call(art.querySelectorAll("a.wp-ai"),function(a){var k=a.getAttribute("href");if(!rel[k]){rel[k]=1;relh+='<li><a href="'+esc(k)+'">'+esc(a.textContent)+'</a></li>'}});
+var heads=[].map.call(art.querySelectorAll("details.wp-fold>summary h3, details.wp-fold>summary h4"),function(h){return '<li>'+esc(h.textContent.trim())+'</li>'}).join("");
+function pane(id,html){var d=document.createElement("section");d.className="wp-pane";d.id=id;d.hidden=true;d.innerHTML=html;art.parentNode.insertBefore(d,art);return d}
+var note=pane("wp-note",'<h2 class="wp-ph">ノート:'+esc(title)+'</h2><p class="wp-pl">この項目を 読んで 気づいたこと、感想、「こうだったら うれしい」を 書きとめる ところだぞ。ひとこと 送ってくれると、作者の 励みに なる。</p>'
+ +'<p class="wp-pbtn"><a class="wp-xb" target="_blank" rel="noopener" href="'+xl("【Bonpedia ノート】"+title+"\n"+url+"\n#BONCREATIONS")+'">Xで この項目の ノートを 送る</a> <a class="wp-xb" target="_blank" rel="noopener" href="https://www.instagram.com/bon__creations/">Instagram</a></p>'
+ +(refs?'<h3 class="wp-ph3">出典(小説)</h3><ul>'+refs+'</ul>':'')+(relh?'<h3 class="wp-ph3">この項目から つながる 項目</h3><ul class="wp-ul2">'+relh+'</ul>':'')+(heads?'<h3 class="wp-ph3">この項目の 見出し</h3><ul>'+heads+'</ul>':'')
+ +'<p class="wp-pl small">※ ここに 送った ひとことは、公開の ノートには ならないぞ。X(旧Twitter)で 作者に 届くだけだ。</p>');
+var fix=pane("wp-fix",'<h2 class="wp-ph">修正案:'+esc(title)+'</h2><p class="wp-pl">まちがい、ぬけ、わかりにくい 所を 見つけたら 教えてくれ。「ここが こうなってた」と ひとこと 書いてくれるだけで よいぞ。</p>'
+ +'<p class="wp-pbtn"><a class="wp-xb" target="_blank" rel="noopener" href="'+xl("【Bonpedia 修正案】"+title+"\n"+url+"\n直してほしい所：")+'">Xで 修正案を 送る</a></p>'
+ +'<h3 class="wp-ph3">この項目の 更新の 履歴</h3><div id="wp-fixlog" class="wp-fixlog">しらべて いるぞ…</div><p class="wp-pl small"><a href="koushin.html">すべての 更新の 履歴を 見る</a></p>');
+var loaded=false;
+function loadlog(){if(loaded)return;loaded=true;var box=document.getElementById("wp-fixlog");
+ try{fetch("koushin.html").then(function(r){return r.text()}).then(function(t){var d=new DOMParser().parseFromString(t,"text/html"),key=title.replace(/[(（].*$/,"").trim(),hit=[];
+  [].forEach.call(d.querySelectorAll("ul.sub > li"),function(li){var tx=li.textContent;if(key.length>=3&&tx.indexOf(key)>=0&&hit.length<6)hit.push(li.textContent.trim().replace(/\s+/g," ").slice(0,110))});
+  box.innerHTML=hit.length?'<ul>'+hit.map(function(x){return '<li>'+esc(x)+(x.length>=110?"…":"")+'</li>'}).join("")+'</ul>':'この項目だけの 更新の 記録は まだ ないぞ。'}).catch(function(){box.textContent="いまは 読みこめなかったぞ。"})}catch(e){box.textContent="いまは 読みこめなかったぞ。"}}
+function show(k){var rd=k==="read";art.hidden=!rd;note.hidden=k!=="note";fix.hidden=k!=="fix";
+ [].forEach.call(tabs.querySelectorAll("[data-tab]"),function(e){var on=e.getAttribute("data-tab")===k||(k==="read"&&e.getAttribute("data-tab")==="read");e.classList.toggle("on",on)});
+ if(k==="fix")loadlog()}
+tabs.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-tab]");if(!a)return;e.preventDefault();show(a.getAttribute("data-tab"));try{history.replaceState(null,"",a.getAttribute("data-tab")==="read"?url:"#"+a.getAttribute("data-tab"))}catch(x){}});
+if(location.hash==="#note")show("note");else if(location.hash==="#fix")show("fix")})();
 /* 全部ひらく / 全部閉じる */
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button[data-w]");if(!b)return;var open=b.getAttribute("data-w")==="open";var root=b.closest(".wp-article")||document;[].forEach.call(root.querySelectorAll("details.wd"),function(d){d.open=open})});
 /* ハッシュで とぶとき、親の details を ひらく */
