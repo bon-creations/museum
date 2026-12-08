@@ -32,7 +32,7 @@ function pick(k){if(!S[k]||!S[k].f||k===cur)return;var was=!a.paused;savePos();a
 /* ボンを えらぶボタン(カードと⚙で共通) */
 function chips(box){var w=document.createElement("div");w.style.cssText="display:flex;flex-wrap:wrap;gap:6px;margin:4px 0";
 ORD.forEach(function(k){var s=S[k],b=document.createElement("button");b.type="button";b.className="sb nj-chip";b.setAttribute("data-k",k);
-b.textContent=s.n.replace("ボン","")+(s.f?"":"(じゅんび中)");
+b.textContent=s.n.replace(/ボン(?=$|\()/,"")+(s.f?"":"(じゅんび中)");
 if(!s.f){b.disabled=true;b.setAttribute("aria-disabled","true")}
 b.addEventListener("click",function(){pick(k)});w.appendChild(b)});box.appendChild(w);
 function r(){[].forEach.call(w.children,function(b){var k=b.getAttribute("data-k");var on=k===cur;b.setAttribute("aria-pressed",on?"true":"false");if(b.disabled){b.style.opacity=".5"}})}
@@ -73,7 +73,7 @@ if(v===null){var q=document.createElement("span");q.textContent="♪ 音楽つ�
 [["はい","1"],["いいえ","0"]].forEach(function(p){var b=document.createElement("button");b.type="button";b.textContent=p[0];b.style.cssText="margin-left:8px;min-height:40px;padding:0 14px;font-size:13px";b.addEventListener("click",function(){sa(p[1]);draw();if(p[1]==="1")check(true)});box.appendChild(b)});return}
 var b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed",v==="1"?"true":"false");b.textContent="場面で 自動で 流す: "+(v==="1"?"する":"しない");b.style.cssText="min-height:40px;padding:0 14px;font-size:13px";
 b.addEventListener("click",function(){sa(v==="1"?"0":"1");draw();if(ga()==="1")check(true)});box.appendChild(b)}
-function fire(sc){if(ga()!=="1"||muted||fired[sc.id])return;fired[sc.id]=1;
+function fire(sc){if(ga()!=="1"||muted||(fired[sc.id]&&cur===sc.k))return;fired[sc.id]=1;
 if(sc.k!==cur)pick(sc.k);
 var p=a.play();other();
 if(p&&p.catch)p.catch(function(){pend=sc;fired[sc.id]=0});fire_ui()}
