@@ -126,3 +126,16 @@ html[data-bm-oyasumi] details.wp-menu{background:rgba(255,255,255,.06);border-co
 details.wp-menu #bmcopylink{position:static!important;background:none!important;padding:4px 0!important;justify-content:flex-start!important;flex-wrap:wrap;z-index:auto!important}
 details.wp-menu #topTabs{position:static!important;margin:6px 0 4px!important;z-index:auto!important}
 details.wp-menu #bmcopylink button{min-height:40px}
+
+/* v1156: 題名の 折り返しを やさしく */
+.bpw-main h1,header#top h1{word-break:auto-phrase;overflow-wrap:anywhere;line-break:strict}
+
+/* v1158: 上部の整理 */
+details.wd.wp-dup>summary{display:none}
+details.wd.wp-dup>.wd-body{padding-top:0}
+details.wp-notes{margin:8px 0;border:1px solid #cdbf9c;border-radius:8px;background:rgba(255,248,234,.6)}
+details.wp-notes>summary{cursor:pointer;min-height:40px;display:flex;align-items:center;padding:0 12px;font-size:13px;color:#6b5a3a}
+details.wp-notes .bpa-wrap{margin:0;padding:0 8px 8px}
+details.wp-menu details.wp-theme{margin:10px 0 0}
+html[data-bm-oyasumi] details.wp-notes{background:rgba(40,36,30,.6);border-color:#5a5040}
+html[data-bm-oyasumi] details.wp-notes>summary{color:#d8c9a8}

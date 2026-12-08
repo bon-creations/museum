@@ -66,6 +66,11 @@ function norm(s){return String(s).toLowerCase().replace(/\s+/g,"")}
 if(q&&ul){q.addEventListener("input",function(){var v=norm(q.value);ul.innerHTML="";if(!v){ul.className="";return}
  var hits=[];for(var i=0;i<idx.length&&hits.length<12;i++){var r=idx[i];if(norm(r[1]).indexOf(v)>=0)hits.push(r)}
  for(var j=0;j<idx.length&&hits.length<12;j++){var r2=idx[j];if(hits.indexOf(r2)<0&&norm(r2[3]).indexOf(v)>=0)hits.push(r2)}
+ var tx=window.BP_TEXT;
+ if(tx){var th=[];for(var k=0;k<idx.length;k++){var r3=idx[k];if(hits.indexOf(r3)<0&&tx[k]){var nt=norm(tx[k]).split(v).length-1;if(nt>0)th.push([nt/(1+tx[k].length/4000),r3])}}
+  th.sort(function(a,b){return b[0]-a[0]});var seen={};hits.forEach(function(h){seen[h[1]]=1});
+  for(var m=0;m<th.length&&hits.length<20;m++){if(!seen[th[m][1][1]]){seen[th[m][1][1]]=1;hits.push(th[m][1])}}}
+ else if(!window.__bpTL){window.__bpTL=1;var sc=document.createElement("script");sc.src="bp_text.js";sc.onload=function(){q.dispatchEvent(new Event("input"))};document.head.appendChild(sc)}
  ul.className="on";
  if(!hits.length){ul.innerHTML='<li class="none">みつからないよ。<a href="bonpedia.html">Bonpedia 全体から さがす</a></li>';return}
  ul.innerHTML=hits.map(function(r){return '<li><a href="'+r[0]+'"><b>'+r[1].replace(/</g,"&lt;")+'</b><small>'+String(r[2]).replace(/</g,"&lt;")+'</small></a></li>'}).join("")});
@@ -73,4 +78,26 @@ if(q&&ul){q.addEventListener("input",function(){var v=norm(q.value);ul.innerHTML
 /* おまかせ表示 */
 var rb=document.getElementById("bp-rand");
 if(rb&&idx.length)rb.addEventListener("click",function(){var r=idx[Math.floor(Math.random()*idx.length)];location.href=r[0]});
+}catch(e){}})();
+
+/* v1158: ページ上部の整理 — 帯とテーマ曲を たたんで、題名の かぶりを けす */
+(function(){try{
+var main=document.querySelector(".bpw-main");if(!main)return;
+function norm(s){return String(s||"").replace(/\s+/g,"")}
+/* 題名と おなじ 見出しを 本文の さいしょで かくす */
+var h1=main.querySelector("header#top h1");
+function dup(){if(!h1)return;var art=main.querySelector(".wp-article");if(!art)return;
+ var d=art.querySelector(":scope > article > details.wd, :scope > details.wd");if(!d||d.dataset.wpdup)return;
+ var sm=d.querySelector(":scope > summary");var hh=sm&&sm.querySelector("h3,h2");
+ if(hh&&norm(hh.textContent)===norm(h1.textContent)){d.dataset.wpdup="1";d.open=true;d.classList.add("wp-dup")}}
+dup();
+/* 書きかけ・出典の帯 → ひとつに たたむ / テーマ曲カード → メニューの なかへ */
+var tries=0;
+function tidy(){tries++;
+ var bw=main.querySelector(".bpa-wrap");
+ if(bw&&!bw.dataset.wpn){bw.dataset.wpn="1";var dt=document.createElement("details");dt.className="wp-notes";var sm=document.createElement("summary");sm.textContent="ⓘ この ページに ついて（書きかけ・出典）";dt.appendChild(sm);bw.parentNode.insertBefore(dt,bw);dt.appendChild(bw)}
+ var ft=main.querySelector("details.fold-top");var menu=main.querySelector("details.wp-menu");
+ if(ft&&menu&&!ft.dataset.wpm){var host=menu.querySelector(".wp-menu-body")||menu;ft.dataset.wpm="1";ft.classList.add("wp-theme");host.appendChild(ft)}
+ if(tries<30)setTimeout(tidy,200)}
+tidy();
 }catch(e){}})();
