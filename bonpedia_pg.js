@@ -111,3 +111,6 @@ a.href="bp_apple-touch-icon.png";
 function meta(n,c){var e=document.querySelector('meta[name="'+n+'"]');if(!e){e=document.createElement("meta");e.name=n;document.head.appendChild(e)}e.content=c}
 meta("apple-mobile-web-app-title","Bonpedia");meta("apple-mobile-web-app-capable","yes");meta("mobile-web-app-capable","yes");
 }catch(e){}})();
+
+/* v1163: アプリで ひらいた ときは ボンペディアの なかに とどめる */
+(function(){try{var sc=document.createElement("script");sc.src="bp_app.js";document.head.appendChild(sc)}catch(e){}})();
