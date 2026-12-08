@@ -101,3 +101,13 @@ function tidy(){tries++;
  if(tries<30)setTimeout(tidy,200)}
 tidy();
 }catch(e){}})();
+
+/* v1161: Bonpedia を アプリとして ホーム画面に 入れられる ように(PWA) */
+(function(){try{
+var m=document.querySelector('link[rel="manifest"]');if(!m){m=document.createElement("link");m.rel="manifest";document.head.appendChild(m)}
+m.href="manifest-bonpedia.webmanifest";
+var a=document.querySelector('link[rel="apple-touch-icon"]');if(!a){a=document.createElement("link");a.rel="apple-touch-icon";document.head.appendChild(a)}
+a.href="bp_apple-touch-icon.png";
+function meta(n,c){var e=document.querySelector('meta[name="'+n+'"]');if(!e){e=document.createElement("meta");e.name=n;document.head.appendChild(e)}e.content=c}
+meta("apple-mobile-web-app-title","Bonpedia");meta("apple-mobile-web-app-capable","yes");meta("mobile-web-app-capable","yes");
+}catch(e){}})();
