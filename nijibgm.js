@@ -12,11 +12,13 @@ nemu:{n:"ねむボン",t:"夢彩揺籠",g:"ドリームアンビエント／オ�
 tere:{n:"てれボン",t:"桃彩詩篇",g:"フレンチ・ミュゼット／パリ風アコースティック",f:"theme_tere.mp3"},
 niji:{n:"にじボン",t:"虹彩漫談",g:"文豪風の、語るような一曲",f:"world_prism_v2.mp3"}};
 var ORD=["oko","niko","hyoe","mogu","nemu","tere","niji"];
+/* ページ専用の曲(window.bmNijiExtra=[{k,n,t,g,f}])。あれば ボンの 並びの 最後に足し、最初の曲にする */
+var EX=null;try{if(window.bmNijiExtra&&bmNijiExtra.length){EX=bmNijiExtra[0];bmNijiExtra.forEach(function(e){S[e.k]={n:e.n,t:e.t,g:e.g,f:e.f};ORD.push(e.k)})}}catch(e){}
 var K="bm-niji";
 function ld(){try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return{}}}
 var st=ld();if(!st.ts)st.ts={};function sv(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
 function favs(){var a=[];try{a=JSON.parse(localStorage.getItem("bm-oshis")||"[]")||[]}catch(e){}return a.filter(function(k){return S[k]&&S[k].f})}
-var cur=(function(){var a=favs();return a.length?a[Math.floor(Math.random()*a.length)]:"niji"})();
+var cur=(function(){if(EX)return EX.k;var a=favs();return a.length?a[Math.floor(Math.random()*a.length)]:"niji"})();
 var a=document.createElement("audio");a.src=S[cur].f;a.loop=true;a.preload="none";a.hidden=true;
 a.volume=(typeof st.v==="number")?st.v:.6;
 function add(){document.body&&document.body.appendChild(a)}
