@@ -157,7 +157,7 @@ done[file]=1;var after=node.splitText(m.index);var tail=after.splitText(key.leng
 /* v1246: Bonpedia の記事目次・更新記録・記事種別・設定マーク */
 (function(){try{
 var ol=document.querySelector("#toc.mtoc ol");
-if(ol&&!ol.querySelector('a[href="#about"]')){var li=document.createElement("li");li.style.cssText="margin:6px 0 2px";var b=document.createElement("b");b.style.color="#7A2434";b.textContent="10. Bonpediaについて";var a=document.createElement("a");a.href="#about";a.textContent="Bonpediaの概要・設立経緯・編集方針";a.style.cssText="display:block;padding:3px 0 3px 12px;min-height:24px;color:#2E241C";li.appendChild(b);li.appendChild(a);ol.appendChild(li)}
+if(document.getElementById("about")&&ol&&!ol.querySelector('a[href="#about"]')){var li=document.createElement("li");li.style.cssText="margin:6px 0 2px";var b=document.createElement("b");b.style.color="#7A2434";b.textContent="10. Bonpediaについて";var a=document.createElement("a");a.href="#about";a.textContent="Bonpediaの概要・設立経緯・編集方針";a.style.cssText="display:block;padding:3px 0 3px 12px;min-height:24px;color:#2E241C";li.appendChild(b);li.appendChild(a);ol.appendChild(li)}
 var art=document.querySelector(".bpw-main .wp-article"),main=document.querySelector(".bpw-main"),file=location.pathname.split("/").pop()||"";
 if(art&&main&&file!=="bonpedia.html"){
  var title=(main.querySelector("header#top h1")||{}).textContent||document.title;title=title.replace(/\s+/g," ").trim();
