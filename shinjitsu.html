@@ -288,7 +288,7 @@ async function open(pw){
 var inp=document.getElementById("sh-in"),msg=document.getElementById("sh-msg");
 async function go(){msg.textContent="…";if(!window.crypto||!crypto.subtle){msg.textContent="この ブラウザでは ひらけないよ。";return}
  var h=await open(inp.value);if(h===null){msg.textContent="ひらかなかった。あいことばを たしかめてね。";return}
- var o=document.getElementById("sh-out");o.innerHTML=h;try{sessionStorage.setItem("bm-shinjitsu","1")}catch(e){}var im=document.getElementById("sh-img");im.alt=im.getAttribute("data-alt");im.src=im.getAttribute("data-src");document.getElementById("sh-fig").hidden=false;o.insertAdjacentHTML("beforeend",'<div class="sheet plain" style="margin:22px 0 0"><h3 style="margin:0">小説「ボンって なあに ① ボンが うまれた ひ」</h3><p>ひみつの ページを ひらいた 人だけが、よめる おはなしだぞ。</p><a class="go" href="novel_sakusha1.html">よむ →</a></div>');o.hidden=false;document.getElementById("sh-gate").hidden=true;window.scrollTo(0,0)}
+ var o=document.getElementById("sh-out");o.innerHTML=h;try{sessionStorage.setItem("bm-shinjitsu","1")}catch(e){}var im=document.getElementById("sh-img");im.alt=im.getAttribute("data-alt");im.src=im.getAttribute("data-src");document.getElementById("sh-fig").hidden=false;o.insertAdjacentHTML("beforeend",'<div class="sheet plain" style="margin:22px 0 0"><h3 style="margin:0">小説「ボンって なあに ⓪ さくしゃボンが うまれた よる」</h3><p>ひみつの ページを ひらいた 人だけが、よめる おはなしだぞ。</p><a class="go" href="novel_sakusha0.html">よむ →</a></div>');o.hidden=false;document.getElementById("sh-gate").hidden=true;window.scrollTo(0,0)}
 document.getElementById("sh-go").addEventListener("click",go);inp.addEventListener("keydown",function(e){if(e.key==="Enter")go()});
 })();
 </script>
