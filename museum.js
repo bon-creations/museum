@@ -314,12 +314,12 @@ if(/^bp_|^bonpedia|^shinjitsu/.test(p))return;
 window.__mnav=1;
 var st=document.createElement("style");st.textContent="#m-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;gap:6px;padding:6px;background:#FFF8EA;border:2px solid #B07A3C;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25)}#m-nav button,#m-nav a{min-width:56px;min-height:44px;padding:0 12px;border:0;border-radius:999px;background:#EAD9B2;color:#2E241C;font:700 20px/1 inherit;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}#m-nav button:active,#m-nav a:active{background:#B07A3C;color:#fff}body{padding-bottom:70px}";document.head.appendChild(st);
 var d=document.createElement("div");d.id="m-nav";d.setAttribute("role","group");d.setAttribute("aria-label","ページの いきき");
-function btn(t,l,fn){var b=document.createElement("button");b.type="button";b.textContent=t;b.setAttribute("aria-label",l);b.title=l;b.onclick=fn;d.appendChild(b)}
-function link(t,l,h){var a=document.createElement("a");a.href=h;a.textContent=t;a.setAttribute("aria-label",l);a.title=l;d.appendChild(a)}
-btn("◀","ひとつ まえの ページへ もどる",function(){history.back()});
-if(p!=="index.html")link("⌂","トップページへ","index.html");
-if(p!=="search.html")link("🔍","サイトを さがす","search.html");
-btn("▶","ひとつ さきの ページへ すすむ",function(){history.forward()});
+function btn(t,l,fn){var b=document.createElement("button");b.type="button";b.innerHTML=t;b.setAttribute("aria-label",l);b.title=l;b.onclick=fn;d.appendChild(b)}
+function link(t,l,h){var a=document.createElement("a");a.href=h;a.innerHTML=t;a.setAttribute("aria-label",l);a.title=l;d.appendChild(a)}
+btn('<svg viewBox="0 0 24 24" width="22" height="22" fill="rgba(46,36,28,.12)" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.9 5.5C13.2 8 9.9 10 6.3 12C9.9 14.2 13.2 16.3 17 18.6C17.2 14.3 17 9.8 16.9 5.5Z"/></svg>',"ひとつ まえの ページへ もどる",function(){history.back()});
+if(p!=="index.html")link('<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 12.2L12 4.6L20.5 12.1"/><path d="M5.8 10.7L5.9 19.5L18.2 19.4L18.1 10.6"/><path d="M10 19.4L10.1 14L14 14.1L14 19.3"/></svg>',"トップページへ","index.html");
+if(p!=="search.html")link('<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.4 4.8C13.6 4.6 16.1 7.2 16 10.4C15.9 13.6 13.3 16 10.2 15.9C7 15.8 4.6 13.2 4.8 10C4.9 7.2 7.3 4.9 10.4 4.8Z"/><path d="M14.6 14.8L19.7 19.8"/></svg>',"サイトを さがす","search.html");
+btn('<svg viewBox="0 0 24 24" width="22" height="22" fill="rgba(46,36,28,.12)" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.1 5.5C10.8 8 14.1 10 17.7 12C14.1 14.2 10.8 16.3 7 18.6C6.8 14.3 7 9.8 7.1 5.5Z"/></svg>',"ひとつ さきの ページへ すすむ",function(){history.forward()});
 document.body.appendChild(d)}catch(e){}})();
 /* Bonpediaの ページでも、新しい版が あったら 自動で こうしんする(autoupdate.js)。更新中の 絵は Bonpedia用 */
 (function(){try{if(/\/(bonpedia|bp_)[^\/]*?(\.html)?$/.test(location.pathname)&&!window.BM_AU){var s=document.createElement("script");s.src="autoupdate.js";document.head.appendChild(s)}}catch(e){}})();

@@ -190,9 +190,9 @@ var bar=sb.parentNode;if(!bar||bar.querySelector("[data-bmfw]"))return true;
 var btns=[].slice.call(bar.querySelectorAll("button"));
 var bk=null;btns.forEach(function(x){if(/もどる/.test(x.textContent+" "+(x.getAttribute("aria-label")||"")))bk=x});
 var css=sb.style.cssText;
-function mk(t,lab,fn){var x=document.createElement("button");x.type="button";x.textContent=t;x.setAttribute("aria-label",lab);x.style.cssText=css;x.addEventListener("click",fn);return x}
-if(!bk){bk=mk("←","もどる",function(){if(history.length>1)history.back()});if(history.length<=1)bk.style.opacity=".45";bar.insertBefore(bk,bar.firstChild)}
-var fw=mk("→","すすむ",function(){history.forward()});fw.setAttribute("data-bmfw","1");
+function mk(t,lab,fn){var x=document.createElement("button");x.type="button";x.innerHTML=t;x.setAttribute("aria-label",lab);x.style.cssText=css;x.addEventListener("click",fn);return x}
+if(!bk){bk=mk('<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.2 12.4C16.2 11.7 9.2 12.3 4.5 12"/><path d="M10.3 6.1C8.1 8.4 6.1 10.4 4.4 12.1C6.5 13.9 8.3 15.7 10.5 18"/></svg>',"もどる",function(){if(history.length>1)history.back()});if(history.length<=1)bk.style.opacity=".45";bar.insertBefore(bk,bar.firstChild)}
+var fw=mk('<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.8 12.3C7.8 11.6 14.8 12.4 19.5 12"/><path d="M13.7 6.1C15.9 8.5 17.9 10.4 19.6 12.1C17.5 13.9 15.7 15.7 13.5 18"/></svg>',"すすむ",function(){history.forward()});fw.setAttribute("data-bmfw","1");
 bar.insertBefore(fw,bk.nextSibling);
 bar.style.gap="4px";
 bar.style.position="sticky";bar.style.top="0";bar.style.zIndex="9995";
