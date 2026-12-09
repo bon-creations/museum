@@ -17,10 +17,11 @@ function overlay(){
   var st=document.createElement("style");
   st.textContent="@keyframes bmauD{0%,80%,100%{opacity:.25}40%{opacity:1}}#bmau .d{display:inline-block;animation:bmauD 1.2s infinite}#bmau .d:nth-child(2){animation-delay:.2s}#bmau .d:nth-child(3){animation-delay:.4s}@media(prefers-reduced-motion:reduce){#bmau .d{animation:none;opacity:1}}";
   o.appendChild(st);
-  var im=new Image();im.alt="更新中。副館長の にじボンが 博物館を 整えているよ";im.decoding="async";
+  var bp=/\/(bonpedia|bp_)[^\/]*?(\.html)?$/.test(location.pathname);
+  var im=new Image();im.alt=bp?"Bonpediaの 記事を 更新中。にじボンが 本を 読んで わらっている":"更新中。副館長の にじボンが 博物館を 整えているよ";im.decoding="async";
   im.style.cssText="max-width:min(92vw,520px);max-height:74vh;width:auto;height:auto;object-fit:contain;border-radius:18px;box-shadow:0 4px 18px rgba(80,50,120,.25)";
   im.onerror=function(){im.style.display="none"};
-  im.src="koushin_chu.webp";
+  im.src=bp?"bp_updating.webp":"koushin_chu.webp";
   o.appendChild(im);
   var p=document.createElement("p");p.style.cssText="margin:0";
   p.innerHTML='あたらしい 版に こうしん中<span class="d">.</span><span class="d">.</span><span class="d">.</span><br><small style="font-weight:400">すこし まっててね</small>';

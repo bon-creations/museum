@@ -321,3 +321,5 @@ if(p!=="index.html")link("ホーム","トップページへ","index.html");
 if(p!=="search.html")link("さがす","サイトを さがす","search.html");
 btn("すすむ ▶","ひとつ さきの ページへ すすむ",function(){history.forward()});
 document.body.appendChild(d)}catch(e){}})();
+/* Bonpediaの ページでも、新しい版が あったら 自動で こうしんする(autoupdate.js)。更新中の 絵は Bonpedia用 */
+(function(){try{if(/\/(bonpedia|bp_)[^\/]*?(\.html)?$/.test(location.pathname)&&!window.BM_AU){var s=document.createElement("script");s.src="autoupdate.js";document.head.appendChild(s)}}catch(e){}})();
