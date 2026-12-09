@@ -263,7 +263,7 @@ h2{font-size:20px;margin-bottom:12px}
 <main>
 <p style="margin:8px 12px"><a href="bonpedia.html#w11">← ボンペディアに もどる</a></p>
 <h1 style="text-align:center">ひみつの ページ</h1>
-<figure style="margin:12px auto 16px;max-width:420px;text-align:center"><img src="shinjitsu_top.webp" alt="館長と副館長。左が虹の カチューシャの 副館長、右が 赤い カチューシャの 館長。ふたりで ピース" style="display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 3px 0 rgba(46,36,28,.25)"><figcaption style="margin-top:8px;font-size:14px;color:#2E241C">館長 と 副館長</figcaption></figure>
+<figure id="sh-fig" hidden style="margin:12px auto 16px;max-width:420px;text-align:center"><img id="sh-img" data-src="shinjitsu_top.webp" data-alt="館長と副館長。左が虹の カチューシャの 副館長、右が 赤い カチューシャの 館長。ふたりで ピース" alt="" style="display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 3px 0 rgba(46,36,28,.25)"><figcaption style="margin-top:8px;font-size:14px;color:#2E241C">館長 と 副館長</figcaption></figure>
 <div class="sh-box" id="sh-gate"><p style="margin:0 0 10px">ここは、ほんとうの 歴史の へや。<b>あいことば</b>を 入れてね。</p>
 <p style="margin:0 0 12px;font-size:1.1em;font-weight:bold;color:#7A2434">「お主の名前は？」</p>
 <label for="sh-in" style="display:block;margin-bottom:6px">あいことば</label>
@@ -288,7 +288,7 @@ async function open(pw){
 var inp=document.getElementById("sh-in"),msg=document.getElementById("sh-msg");
 async function go(){msg.textContent="…";if(!window.crypto||!crypto.subtle){msg.textContent="この ブラウザでは ひらけないよ。";return}
  var h=await open(inp.value);if(h===null){msg.textContent="ひらかなかった。あいことばを たしかめてね。";return}
- var o=document.getElementById("sh-out");o.innerHTML=h;o.hidden=false;document.getElementById("sh-gate").hidden=true;window.scrollTo(0,0)}
+ var o=document.getElementById("sh-out");o.innerHTML=h;try{sessionStorage.setItem("bm-shinjitsu","1")}catch(e){}var im=document.getElementById("sh-img");im.alt=im.getAttribute("data-alt");im.src=im.getAttribute("data-src");document.getElementById("sh-fig").hidden=false;o.insertAdjacentHTML("beforeend",'<div class="sheet plain" style="margin:22px 0 0"><h3 style="margin:0">小説「ボンって なあに ① ボンが うまれた ひ」</h3><p>ひみつの ページを ひらいた 人だけが、よめる おはなしだぞ。</p><a class="go" href="novel_sakusha1.html">よむ →</a></div>');o.hidden=false;document.getElementById("sh-gate").hidden=true;window.scrollTo(0,0)}
 document.getElementById("sh-go").addEventListener("click",go);inp.addEventListener("keydown",function(e){if(e.key==="Enter")go()});
 })();
 </script>
