@@ -55,3 +55,7 @@
 html[data-bm-oyasumi] .bpw-main .bp-home-welcome,html[data-bm-oyasumi] .bpw-main .bp-home-recent,html[data-bm-oyasumi] .bpw-main .bp-home-cat{background:#211D16;color:#EADFC8}
 html[data-bm-oyasumi] .bpw-main .bp-home-welcome h2,html[data-bm-oyasumi] .bpw-main .bp-home-cat-title b{color:#EADFC8}
 html[data-bm-oyasumi] .bpw-main .bp-home-cat-desc,html[data-bm-oyasumi] .bpw-main .bp-home-about,html[data-bm-oyasumi] .bpw-main .bp-home-recent li>span{color:#D5C7AA}
+
+/* Bonpedia header version label */
+.bpw-bar .logo .bp-home-version{display:inline-flex;align-items:center;vertical-align:middle;margin-left:7px;padding:2px 7px;border:1px solid #B07A3C;border-radius:999px;background:#FFF1D5;color:#7A2434;font-size:11px;font-weight:800;letter-spacing:.04em;line-height:1.5}
+html[data-bm-oyasumi] .bpw-bar .logo .bp-home-version{background:#332B20;color:#F0D8A8;border-color:#8D744C}
