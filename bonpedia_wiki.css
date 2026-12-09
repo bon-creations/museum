@@ -116,3 +116,41 @@ html[data-bm-theme="dark"] .bpw-main{color:#2E241C;--ink:#2E241C;--mute:#5B4C3E;
 .bpw-info th{width:34%;padding:4px 6px;text-align:left;vertical-align:top;border-top:1px solid #D9CBA3;font-weight:bold}
 .bpw-info td{padding:4px 6px;vertical-align:top;border-top:1px solid #D9CBA3}
 @media (max-width:560px){.bpw-info{float:none;width:auto;margin:0 0 12px 0}}
+
+
+/* v1349: Bonpediaの記事本文を共通の読みやすい組版へ */
+.bpw-main .wp-article{min-width:0;max-width:100%;font-size:16px;line-height:1.9;overflow-wrap:anywhere}
+.bpw-main .wp-article>article,
+.bpw-main .wp-article>section,
+.bpw-main .wp-article>.sheet{min-width:0}
+.bpw-main .wp-article p{margin:0 0 1em;line-height:1.9}
+.bpw-main .wp-article p:last-child{margin-bottom:0}
+.bpw-main .wp-article h3{font-size:1.18rem;line-height:1.55;margin:1.5em 0 .55em;padding:0 0 .3em;border-bottom:1px solid #D9C9A0;color:#2E241C}
+.bpw-main .wp-article h4{font-size:1.02rem;line-height:1.6;margin:1.35em 0 .45em;padding-left:.65em;border-left:3px solid #B07A3C;color:#6B4A2A}
+.bpw-main .wp-article h5{font-size:.96rem;line-height:1.6;margin:1.1em 0 .35em;color:#55602A}
+.bpw-main .wp-article ul,.bpw-main .wp-article ol{margin:.45em 0 1.1em;padding-left:1.5em;line-height:1.85}
+.bpw-main .wp-article li{padding-left:.12em;margin:.22em 0}
+.bpw-main .wp-article blockquote{margin:1em 0;padding:10px 14px;border-left:4px solid #B07A3C;background:#F6EFD6;border-radius:0 6px 6px 0}
+.bpw-main .wp-article hr{border:0;border-top:1px dashed #B9A98A;margin:1.5em 0}
+.bpw-main .wp-article figure{margin:1.2em auto;text-align:center;max-width:100%}
+.bpw-main .wp-article figure img,.bpw-main .wp-article>img{max-width:100%;height:auto;border-radius:6px}
+.bpw-main .wp-article figcaption{margin-top:.35em;font-size:.84rem;line-height:1.6;color:#5B4C3E}
+.bpw-main .wp-article table{width:100%;max-width:100%;border-collapse:collapse;margin:.8em 0 1.2em;font-size:.92rem;line-height:1.65}
+.bpw-main .wp-article th,.bpw-main .wp-article td{padding:8px 10px;border:1px solid #D9C9A0;vertical-align:top;text-align:left}
+.bpw-main .wp-article th{background:#EAD9B2;font-weight:700}
+.bpw-main .wp-article a{text-underline-offset:3px;text-decoration-thickness:1px}
+.bpw-main .wp-article a:focus-visible,.bpw-main .wp-pn a:focus-visible{outline:3px solid #7A2434;outline-offset:3px}
+.bpw-main .wp-article .note,.bpw-main .wp-article .bp-note{margin:.8em 0!important;padding:9px 12px;border-left:4px solid #B07A3C;background:#F6EFD6;border-radius:0 6px 6px 0;font-size:.92rem;line-height:1.8}
+.bpw-main .wp-article details{max-width:100%}
+.bpw-main .wp-article summary{line-height:1.65}
+.bpw-main .wp-article pre{max-width:100%;overflow-x:auto;padding:12px;background:#F1E4CC;border:1px solid #D9C9A0;border-radius:6px}
+.bpw-main .wp-article code{overflow-wrap:anywhere}
+.bpw-main .bpw-info{box-sizing:border-box}
+.bpw-main .wp-article:after{content:"";display:block;clear:both}
+@media(max-width:560px){
+ .bpw-main{padding:14px 12px 36px}
+ .bpw-main .wp-article{font-size:15.5px;line-height:1.9}
+ .bpw-main .wp-article h3{font-size:1.12rem}
+ .bpw-main .wp-article table{font-size:.86rem}
+ .bpw-main .wp-article th,.bpw-main .wp-article td{padding:6px 7px}
+}
