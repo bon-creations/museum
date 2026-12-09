@@ -8,7 +8,7 @@ def ids(f):
 BP=json.loads(open('bp_ids.js',encoding='utf-8').read().split('=',1)[1].strip().rstrip(';'))
 bad=[];n=0
 SKIP={'note','fix','top','toc'}
-files=glob.glob('bp_*.html')+['bonpedia.html','bonpedia_all.html']
+files=glob.glob('bp_*.html')+['bonpedia.html']
 for f in files:
     s=open(f,encoding='utf-8').read()
     for h in re.findall(r'(?:href|src)="([^"]+)"',s):
@@ -25,15 +25,15 @@ for f in files:
 # 他のページから bonpedia.html#id / bp_ へ
 ext=[]
 for f in glob.glob('*.html'):
-    if f.startswith('bp_') or f in('bonpedia.html','bonpedia_all.html'): continue
+    if f.startswith('bp_') or f in('bonpedia.html',): continue
     s=open(f,encoding='utf-8').read()
-    for h in re.findall(r'href="((?:bonpedia(?:_all)?|bp_[^"#]*)\.html[^"]*)"',s):
+    for h in re.findall(r'href="((?:bonpedia|bp_[^"#]*)\.html[^"]*)"',s):
         path,_,fr=h.partition('#')
         if not os.path.exists(path): ext.append((f,h,'nofile')); continue
         if fr:
             fr=unquote(fr)
             if path=='bonpedia.html':
-                if fr in BP or fr in SKIP or fr in (ids('bonpedia_all.html') or ()) or fr in (ids('bonpedia.html') or ()): continue
+                if fr in BP or fr in SKIP or fr in (ids('bonpedia.html') or ()): continue
                 ext.append((f,h,'no id anywhere'))
             elif fr not in (ids(path) or ()): ext.append((f,h,'noid'))
 print('checked',n,'links in',len(files),'files')
