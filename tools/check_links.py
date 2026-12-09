@@ -33,7 +33,7 @@ for f in glob.glob('*.html'):
         if fr:
             fr=unquote(fr)
             if path=='bonpedia.html':
-                if fr in BP or fr in SKIP or fr in (ids('bonpedia_all.html') or ()): continue
+                if fr in BP or fr in SKIP or fr in (ids('bonpedia_all.html') or ()) or fr in (ids('bonpedia.html') or ()): continue
                 ext.append((f,h,'no id anywhere'))
             elif fr not in (ids(path) or ()): ext.append((f,h,'noid'))
 print('checked',n,'links in',len(files),'files')
