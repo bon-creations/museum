@@ -43,8 +43,8 @@ window.bmRun=function(){go(true)};
 if(who.length&&f==="index")setInterval(go,20000);
 /* 走る！ボタン */
 var tries=0;(function addBtn(){var row=document.getElementById("bmcopylink");if(!row){if(tries++<30)setTimeout(addBtn,100);return}
-{var rb=document.createElement("button");rb.type="button";rb.innerHTML=(window.bmIco?bmIco("run"):"")+" 走る！";rb.setAttribute("aria-label","ボンを走らせる");
-rb.style.cssText="min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--ink,#2E241C);background:var(--card,#FFF8EA);color:var(--ink,#2E241C);font:700 14px/1 sans-serif;cursor:pointer;box-shadow:0 2px 0 rgba(46,36,28,.25)";
+{var rb=document.createElement("button");rb.type="button";rb.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="14.6" cy="4.8" r="2.1"/><path d="M13.2 8.6L10.6 13.1L14.3 15.6L13.4 20.4"/><path d="M13.1 8.8L16.6 11.3L19.5 10.6"/><path d="M12 9.7L8.4 10.4L6.2 13.4"/><path d="M10.7 13.3L7.9 16.7L4.6 17.6"/></svg>';rb.setAttribute("aria-label","ボンを走らせる");rb.setAttribute("title","走る！");
+rb.style.cssText="min-height:44px;min-width:44px;padding:0 11px;border-radius:999px;border:2px solid var(--ink,#2E241C);background:var(--card,#FFF8EA);color:var(--ink,#2E241C);font:700 14px/1 sans-serif;cursor:pointer;box-shadow:0 2px 0 rgba(46,36,28,.25)";
 rb.addEventListener("click",function(){window.bmRun()});var g=document.getElementById("bmgear");row.insertBefore(rb,g||null)}})();
 }
 if(f!=="index")return;
