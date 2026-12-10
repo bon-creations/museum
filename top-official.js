@@ -2,10 +2,10 @@
    【足すとき】 下の PICK / NEWS の配列に 1行 足すだけ(新しいものを 上に)。 */
 (function(){try{
 var PICK=[
- {k:"小説",t:"いいたい ことが ある ひょえボン",d:"ぜんぶで17章。ボンの「いいたい こと」が とどくまでの おはなし",u:"novel_iitai.html",i:"novel_iitai_ill.webp"},
- {k:"ゲーム",t:"ゲームの ひろば",d:"ボンたちと あそべる ゲームを ストアみたいに ならべたぞ",u:"games.html",i:"ogp_games.png"},
- {k:"おへや",t:"ボンの おへや",d:"7人の くらしを のぞこう。ごはん・ふれあい・おねがいごとも あるよ",u:"oheya.html",i:"bn_oheya.webp"},
- {k:"ずかん",t:"7人の ボン ずかん",d:"No.つきの 図鑑カードで、身長・誕生日・せいちょうが ひと目で わかる",u:"zukan.html",i:"top_welcome.webp"}
+ {k:"資料",t:"Bonpedia",d:"ボン界の しくみや 暮らしを しらべる、ボン界の 百科事典だぞ",u:"bonpedia.html",i:"world_dinner.webp"},
+ {k:"おへや",t:"ボンの おへや",d:"7人の くらしを のぞこう。ごはん・ふれあい・おねがいごとも あるよ",u:"oheya.html",i:"promo_oheya.png"},
+ {k:"配布",t:"BON HOME COLLECTION",d:"ボンたちの 刺繍ワッペン風アプリアイコン、全24種類を 配布中だぞ",u:"wallpaper.html#app-icons",i:"ogp_wallpaper.png"},
+ {k:"ゲーム",t:"戦略の メガリス",d:"ボンたちと ジニーが たたかう、ターン制シミュレーションRPG。体験版を あそべるぞ",u:"https://bon-creations.github.io/sf2srpg/",i:"senryaku_title.webp"}
 ];
 var NEWS=[
  ["12/07","おへや","おへやの 見た目を トモダチコレクションふうに したよ","oheya.html"],
