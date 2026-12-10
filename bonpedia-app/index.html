@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#55602A">
+<meta name="application-name" content="Bonpedia">
+<meta name="description" content="ボン界の百科事典 Bonpedia">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="../bp_icon-192.png" type="image/png">
+<title>Bonpedia</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#FFFBF0}
+iframe{display:block;width:100%;height:100%;border:0;background:#FFFBF0}
+</style>
+</head>
+<body>
+<iframe src="../bonpedia.html" title="Bonpedia"></iframe>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./sw.js", {scope:"./"}).catch(function(error) {
+      console.error("Bonpedia app service worker registration failed:", error);
+    });
+  });
+}
+</script>
+</body>
+</html>
