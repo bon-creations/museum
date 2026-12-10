@@ -5,7 +5,7 @@ var PICK=[
  {k:"資料",t:"Bonpedia",d:"ボン界の しくみや 暮らしを しらべる、ボン界の 百科事典だぞ",u:"bonpedia.html",i:"world_dinner.webp"},
  {k:"おへや",t:"ボンの おへや",d:"7人の くらしを のぞこう。ごはん・ふれあい・おねがいごとも あるよ",u:"oheya.html",i:"promo_oheya.png"},
  {k:"配布",t:"BON HOME COLLECTION",d:"ボンたちの 刺繍ワッペン風アプリアイコン、全24種類を 配布中だぞ",u:"wallpaper.html#app-icons",i:"ogp_wallpaper.png"},
- {k:"ゲーム",t:"戦略の メガリス",d:"ボンたちと ジニーが たたかう、ターン制シミュレーションRPG。体験版を あそべるぞ",u:"https://bon-creations.github.io/sf2srpg/",i:"senryaku_title.webp"}
+ {k:"ゲーム",t:"戦略の メガリス",d:"ボンたちと ジニーが たたかう、ターン制シミュレーションRPG。体験版を あそべるぞ",u:"https://bon-creations.github.io/tact/",i:"senryaku_title.webp"}
 ];
 var NEWS=[
  ["12/07","おへや","おへやの 見た目を トモダチコレクションふうに したよ","oheya.html"],
