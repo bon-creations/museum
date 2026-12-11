@@ -1,5 +1,0 @@
-checked 13271 links in 228 files
-inside: Counter()
-[]
-from other pages: Counter()
-[]
