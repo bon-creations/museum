@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Build the Bonpedia homepage's recent article changes from Git history."""
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 import json
 import re
 import subprocess
@@ -52,9 +54,20 @@ for line in log.splitlines():
     if len(recent) == 3:
         break
 
+last_commit = subprocess.run(
+    ["git", "log", "-1", "--format=%cI", "--", "bp_*.html"],
+    cwd=ROOT, check=True, capture_output=True, text=True, encoding="utf-8"
+).stdout.strip()
+if last_commit:
+    last_updated = datetime.fromisoformat(last_commit).astimezone(ZoneInfo("Asia/Tokyo")).strftime("%Y年%-m月%-d日")
+else:
+    last_updated = ""
+
 OUTPUT.write_text(
     "/* tools/build_recent.py が Git の更新履歴から生成 */\n"
-    "window.BP_RECENT=" + json.dumps(recent, ensure_ascii=False, separators=(",", ":")) + ";\n",
+    "window.BP_RECENT=" + json.dumps(recent, ensure_ascii=False, separators=(",", ":")) + ";\n"
+    "window.BP_LAST_UPDATED=" + json.dumps(last_updated, ensure_ascii=False) + ";\n",
     encoding="utf-8"
 )
 print(f"最近の更新を {len(recent)} 件生成しました。")
+print(f"Bonpedia最終更新日: {last_updated or '不明'}")
