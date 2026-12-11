@@ -276,3 +276,31 @@ var tries=0;(function add(){var row=document.getElementById("bmcopylink");if(!ro
   if(n>=7){n=0;if(!el){el=document.createElement("div");el.setAttribute("role","status");el.style.cssText="position:fixed;left:50%;top:max(70px,env(safe-area-inset-top));transform:translateX(-50%);z-index:9999;max-width:88vw;padding:12px 18px;border:2px solid #2E241C;border-radius:16px;background:#FFF8EA;color:#2E241C;font:700 15px/1.6 sans-serif;text-align:center";document.body.appendChild(el)}
    el.textContent="ひみつ：ボンは7人。ぜんぶ数えられたかな？ボーン！";el.style.display="block";clearTimeout(tm);tm=setTimeout(function(){el.style.display="none"},3200)}})
 })()}catch(e){}})();
+
+/* 絵文字を手描きの質感に整える(文字・意味はそのまま) */
+(function(){
+ if(window.__bmHandEmoji)return;window.__bmHandEmoji=1;
+ var css='.bm-hand-emoji{display:inline-block;filter:url(#bm-hand-emoji-filter);transform:rotate(-1.2deg);transform-origin:50% 60%;vertical-align:-.08em}.bm-hand-emoji:nth-of-type(even){transform:rotate(1.1deg)}';
+ function install(){
+  if(!document.body)return;
+  if(!document.getElementById('bm-hand-emoji-style')){var st=document.createElement('style');st.id='bm-hand-emoji-style';st.textContent=css;document.head.appendChild(st)}
+  if(!document.getElementById('bm-hand-emoji-defs')){
+   var svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.id='bm-hand-emoji-defs';svg.setAttribute('aria-hidden','true');svg.setAttribute('width','0');svg.setAttribute('height','0');svg.style.cssText='position:absolute;overflow:hidden';
+   svg.innerHTML='<defs><filter id="bm-hand-emoji-filter" x="-18%" y="-18%" width="136%" height="136%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="1" seed="11" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale="1.15" xChannelSelector="R" yChannelSelector="G"/></filter></defs>';
+   document.body.insertBefore(svg,document.body.firstChild);
+  }
+  var re=/(?:\p{Extended_Pictographic}(?:\uFE0F|\uFE0E)?(?:\u200D\p{Extended_Pictographic}(?:\uFE0F|\uFE0E)?)*(?:\p{Emoji_Modifier})?|\p{Regional_Indicator}{2}|[#*0-9]\uFE0F?\u20E3)/gu;
+  function walk(root){
+   if(!root)return;
+   var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    if(!n.nodeValue||!re.test(n.nodeValue)){re.lastIndex=0;return NodeFilter.FILTER_REJECT}re.lastIndex=0;
+    var p=n.parentElement;if(!p||p.closest('script,style,textarea,input,select,option,code,pre,svg,[aria-hidden="true"],.bm-hand-emoji'))return NodeFilter.FILTER_REJECT;
+    return NodeFilter.FILTER_ACCEPT;
+   }}),nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+   nodes.forEach(function(n){var frag=document.createDocumentFragment(),last=0,m;re.lastIndex=0;while((m=re.exec(n.nodeValue))){if(m.index>last)frag.appendChild(document.createTextNode(n.nodeValue.slice(last,m.index)));var span=document.createElement('span');span.className='bm-hand-emoji';span.textContent=m[0];span.setAttribute('aria-label',m[0]);frag.appendChild(span);last=re.lastIndex}if(last<n.nodeValue.length)frag.appendChild(document.createTextNode(n.nodeValue.slice(last)));n.parentNode.replaceChild(frag,n)});
+  }
+  walk(document.body);
+  if(window.MutationObserver){var ob=new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===Node.TEXT_NODE)walk(n.parentNode);else if(n.nodeType===Node.ELEMENT_NODE&&!n.classList.contains('bm-hand-emoji'))walk(n)})})});ob.observe(document.body,{childList:true,subtree:true})}
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
+})();
