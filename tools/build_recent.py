@@ -44,7 +44,7 @@ for line in log.splitlines():
         continue
     row = by_path[name]
     title = row[1]
-    description = subject or row[3]
+    description = subject if subject and re.search(r"[ぁ-んァ-ヶ一-龯]", subject) else row[3]
     description = re.sub(r"\s+", " ", description).strip()
     if len(description) > 90:
         description = description[:89].rstrip() + "…"
