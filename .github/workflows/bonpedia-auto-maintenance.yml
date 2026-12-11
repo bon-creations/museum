@@ -6,10 +6,8 @@ on:
     paths:
       - 'bp_*.html'
       - 'bonpedia.html'
-      - 'bp_index.js'
       - 'bp_ids.js'
       - 'bp_map.js'
-      - 'bp_rel.js'
       - 'tools/build_related.py'
       - 'tools/build_bp_index.py'
       - 'tools/audit_bonpedia.py'
