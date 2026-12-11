@@ -52,6 +52,24 @@ for filename, title, category, summary in rows:
     titles[normalize(title)].append((filename, title))
 duplicate_titles = [items for items in titles.values() if len(items) > 1]
 
+indexed_titles = defaultdict(list)
+for filename, title, category, summary in rows:
+    indexed_titles[normalize(title)].append((filename, title))
+duplicate_title_candidates = []
+for path in ARTICLES:
+    if path.name in indexed:
+        continue
+    source = read(path)
+    h1 = re.search(r'<header\b[^>]*id=["\']top["\'][^>]*>.*?<h1\b[^>]*>(.*?)</h1>', source, re.I | re.S)
+    if not h1:
+        h1 = re.search(r'<h1\b[^>]*>(.*?)</h1>', source, re.I | re.S)
+    if not h1:
+        continue
+    title = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h1.group(1))).strip()
+    matches = indexed_titles.get(normalize(title), [])
+    if matches:
+        duplicate_title_candidates.append((path.name, title, matches))
+
 incoming = Counter()
 for path in ARTICLES:
     source = read(path)
@@ -75,6 +93,7 @@ report = {
     "not_in_search_index": missing_index,
     "index_points_to_missing_files": missing_files,
     "duplicate_titles": duplicate_titles,
+    "duplicate_title_candidates": duplicate_title_candidates,
     "orphan_candidates": orphans,
     "broken_legacy_id_targets": bad_ids,
     "broken_page_map_targets": bad_map,
@@ -87,6 +106,7 @@ lines = [
     f"- 検索インデックス未登録: {len(missing_index)}",
     f"- 存在しない記事への登録: {len(missing_files)}",
     f"- 題名重複候補: {len(duplicate_titles)}",
+    f"- 未登録記事の題名重複候補: {len(duplicate_title_candidates)}",
     f"- 孤立記事候補: {len(orphans)}",
     f"- 古いIDリンクの不正な転送先: {len(bad_ids)}",
     f"- ページ対応表の不正な転送先: {len(bad_map)}",
@@ -102,6 +122,8 @@ section("検索インデックス未登録", missing_index)
 section("存在しない記事への登録", missing_files)
 section("題名重複候補", duplicate_titles,
         lambda group: " / ".join(f"{title} ({file})" for file, title in group))
+section("未登録記事の題名重複候補", duplicate_title_candidates,
+        lambda item: f"{item[1]} ({item[0]}) → " + " / ".join(file for file, title in item[2]))
 section("孤立記事候補", orphans)
 section("古いIDリンクの不正な転送先", bad_ids, lambda item: f"{item[0]} → {item[1]}")
 section("ページ対応表の不正な転送先", bad_map, lambda item: f"{item[0]} → {item[1]}")
