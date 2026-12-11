@@ -12,6 +12,7 @@ on:
       - 'bp_rel.js'
       - 'tools/build_related.py'
       - 'tools/audit_bonpedia.py'
+      - '.github/workflows/bonpedia-auto-maintenance.yml'
   schedule:
     - cron: '55 14 * * *'
   workflow_dispatch:
@@ -33,12 +34,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
+      - name: 記事構造を点検
+        run: python3 tools/audit_bonpedia.py
       - name: 関連項目データを再生成
         run: python3 tools/build_related.py
       - name: リンクとアンカーを検査
         run: python3 tools/check_links.py
-      - name: 記事構造を点検
-        run: python3 tools/audit_bonpedia.py
       - name: 生成された関連項目を保存
         run: |
           if ! git diff --quiet -- bp_rel.js; then
