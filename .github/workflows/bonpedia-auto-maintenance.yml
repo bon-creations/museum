@@ -10,6 +10,7 @@ on:
       - 'bp_map.js'
       - 'tools/build_related.py'
       - 'tools/build_bp_index.py'
+      - 'tools/build_recent.py'
       - 'tools/audit_bonpedia.py'
       - '.github/workflows/bonpedia-auto-maintenance.yml'
   schedule:
@@ -29,22 +30,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
       - name: 新しい記事を検索インデックスへ登録
         run: python3 tools/build_bp_index.py
+      - name: 最近の更新一覧を生成
+        run: python3 tools/build_recent.py
       - name: 記事構造を点検
         run: python3 tools/audit_bonpedia.py
       - name: 関連項目データを再生成
         run: python3 tools/build_related.py
       - name: 生成された検索・関連項目データを保存
         run: |
-          if ! git diff --quiet -- bp_rel.js bp_index.js; then
+          if ! git diff --quiet -- bp_rel.js bp_index.js bp_recent.js; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add bp_rel.js bp_index.js
+            git add bp_rel.js bp_index.js bp_recent.js
             git commit -m "chore: refresh Bonpedia indexes"
             git pull --rebase origin main
             git push
