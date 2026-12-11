@@ -1,10 +1,10 @@
-/* bonhouse.js v1527: 部屋ごとの家具・生活道具と、GitHub Actionsで毎日更新する家の出来事 */
+/* bonhouse.js v1529: 部屋ごとの家具・生活道具と、GitHub Actionsで毎日更新する家の出来事 */
 (function(){
 "use strict";
 var BS=window.BonShare;if(!BS||!BS.R||!window.BonHome)return;
 var R=BS.R,ids=R.map(function(x){return x.id}),N={oko:"おこ",niko:"にこ",hyoe:"ひょえ",mogu:"もぐ",nemu:"ねむ",tere:"てれ",niji:"にじ"};
 var rooms=[{id:"living",name:"みんなの居間",members:["oko","niko","hyoe","nemu","tere","niji"]},{id:"kitchen",name:"台所",members:["mogu"]},{id:"oko",name:"おこ個室",members:["oko"]},{id:"niko",name:"にこ個室",members:["niko"]},{id:"hyoe",name:"ひょえ個室",members:["hyoe"]},{id:"mogu",name:"もぐ個室",members:["mogu"]},{id:"nemu",name:"ねむ個室",members:["nemu"]},{id:"tere",name:"てれ個室",members:["tere"]},{id:"niji",name:"にじ個室",members:["niji"]}];
-var current="living",called=[],members=[],timer=null,autoTimer=null,dayEvent=null,eventLogged="",lastAutoDiary=0,autoBusy=false;
+var current="living",called=[],members=[],timer=null,autoTimer=null,dayEvent=null,eventLogged="",lastAutoDiary=0,autoBusy=false,collabTimers=[],collabSeq=0,lastCollab=0;
 function $(id){return document.getElementById(id)}
 function el(tag,cls,txt){var n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n}
 function byId(id){return R.filter(function(x){return x.id===id})[0]}
@@ -54,11 +54,56 @@ function layout(){
  var note=$("bhRoomNote");if(note){if(!members.length)note.textContent="いまは だれも いないみたい。ボンを よんでみよう。";else if(current==="kitchen")note.textContent=members.indexOf("mogu")>=0?"もぐボンが 台所に 立っているよ。":"台所は ひとやすみ中。";else if(current==="living")note.textContent="居間では みんなが のんびり すごしているよ。";else note.textContent="この部屋の ボンは、いま 何をしているかな？"}
  furniture();drawCalls();
 }
-function choose(id){current=id;called=[];var base=room(id).members.slice();
+function choose(id){cancelCollaborative();autoBusy=false;current=id;called=[];var base=room(id).members.slice();
  if(id==="living"){if(away("hyoe"))base=base.filter(function(x){return x!=="hyoe"});if(away("niji"))base=base.filter(function(x){return x!=="niji"});if(Math.random()<.35)base.push("mogu")}
  else if(id==="kitchen"){base=Math.random()<.88?["mogu"]:[];if(Math.random()<.28)base.push("niko")}
  else if(ids.indexOf(id)>=0)base=away(id)?[]:[id];
  members=base.filter(function(x,i,a){return a.indexOf(x)===i});try{localStorage.setItem("bm-house-room",current)}catch(e){}layout();
+}
+function cancelCollaborative(){
+ collabSeq++;collabTimers.forEach(function(t){clearTimeout(t)});collabTimers=[];
+}
+function collabLog(textValue,who,where){
+ var note=$("bhRoomNote");if(note)note.textContent=textValue;
+ var log=$("hmLog");if(log){var entry=el("div","",textValue);log.appendChild(entry);while(log.children.length>3)log.removeChild(log.firstChild)}
+ try{if(window.BonDiary&&who)BonDiary.add(who,textValue,where||room(current).name)}catch(e){}
+}
+function collabMove(id,x,y,mark){
+ var b=$("hmb-"+id);if(!b)return;
+ b.style.display="block";b.style.left=x+"%";b.style.top=y+"%";
+ var bd=b.querySelector(".bd");if(bd){bd.dataset.collabOld=bd.textContent;bd.textContent=mark||"♪";bd.style.display=""}
+}
+function collabKitchen(){
+ if(current!=="kitchen"||members.indexOf("mogu")<0||Date.now()-lastCollab<4*60000)return false;
+ var eligible=["niko","oko","tere","hyoe","nemu","niji"].filter(function(id){return !away(id)||isPresent(id)});
+ if(!eligible.length)return false;
+ var helper=members.filter(function(id){return id!=="mogu"})[0];
+ if(!helper){helper=eligible[Math.floor(Math.random()*eligible.length)];members.push(helper);called.push(helper);layout()}
+ var peeker=null;
+ if(Math.random()<.42){var peekers=["hyoe","tere","niko"].filter(function(id){return id!==helper&&(!away(id)||isPresent(id))});if(peekers.length){peeker=peekers[Math.floor(Math.random()*peekers.length)];if(!isPresent(peeker)){members.push(peeker);called.push(peeker);layout()}}}
+ lastCollab=Date.now();autoBusy=true;cancelCollaborative();var token=collabSeq;
+ collabMove("mogu",30,72,"♪");collabLog("もぐボンが 台所で 料理を はじめた。", "mogu","台所");
+ function later(ms,fn){collabTimers.push(window.setTimeout(function(){if(token!==collabSeq||document.hidden||current!=="kitchen")return;fn()},ms))}
+ later(2600,function(){
+  collabMove(helper,55,67,"♪");
+  collabLog(label(helper)+"が 台所へやってきて、食器や 料理の じゅんびを 手伝った。",helper,"台所");
+  try{if(window.BonExtra&&window.BonExtra.rel)window.BonExtra.rel("mogu",helper,"いっしょに 食事の じゅんびを した")}catch(e){}
+ });
+ if(peeker)later(5100,function(){
+  collabMove(peeker,83,58,"!");
+  collabLog(label(peeker)+"が 料理の いいにおいに さそわれて、台所を のぞきにきた。",peeker,"台所");
+ });
+ later(7900,function(){
+  var group=["mogu",helper];if(peeker)group.push(peeker);
+  group.forEach(function(id,i){collabMove(id,[25,48,76][i]||50, i===0?73: i===1?75:72,"♥")});
+  collabLog("料理が できあがった。みんなで 食卓を かこんで、なかよく ごはんの 時間。","mogu","みんなの食卓");
+  group.forEach(function(id){try{if(window.BonDiary)BonDiary.add(id,"みんなで 食卓を かこんで ごはんを たべた","みんなの食卓")}catch(e){}});
+ });
+ later(11200,function(){
+  members.forEach(function(id){var b=$("hmb-"+id),bd=b&&b.querySelector(".bd");if(bd&&bd.dataset.collabOld!==undefined){bd.textContent=bd.dataset.collabOld;delete bd.dataset.collabOld}});
+  autoBusy=false;layout();collabTimers=[];
+ });
+ return true;
 }
 function autonomousAct(){
  var sel=$("ohSel");
@@ -114,7 +159,7 @@ function renderDay(){
  if(who)box.appendChild(el("small","",who+" ／ "+dayEvent.room_name));
  try{var k=dayEvent.date+"|"+dayEvent.title;if(eventLogged!==k){eventLogged=k;if(localStorage.getItem("bm-house-day-log")!==k){localStorage.setItem("bm-house-day-log",k);if(window.BonDiary&&dayEvent.participants&&dayEvent.participants[0])BonDiary.add(dayEvent.participants[0],"ボンハウスの きょうの出来事："+dayEvent.title+"。"+dayEvent.action,dayEvent.room_name)}}}catch(e){}
 }
-function loadDay(){fetch("bonhouse-day.json?v=1527",{cache:"no-store"}).then(function(r){if(!r.ok)throw Error("daily file");return r.json()}).then(function(x){var today=new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Tokyo"});if(x.date!==today)throw Error("date mismatch");dayEvent=x;renderDay()}).catch(function(){var today=new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Tokyo"});dayEvent={date:today,title:"いつもの くらし",room_name:"みんなの居間",participants:["mogu"],action:"もぐボンが 台所を ととのえ、みんなの ごはんの じゅんびを しているよ。",line:"みんなで たべると おいしいよ〜"};renderDay()})}
+function loadDay(){fetch("bonhouse-day.json?v=1529",{cache:"no-store"}).then(function(r){if(!r.ok)throw Error("daily file");return r.json()}).then(function(x){var today=new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Tokyo"});if(x.date!==today)throw Error("date mismatch");dayEvent=x;renderDay()}).catch(function(){var today=new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Tokyo"});dayEvent={date:today,title:"いつもの くらし",room_name:"みんなの居間",participants:["mogu"],action:"もぐボンが 台所を ととのえ、みんなの ごはんの じゅんびを しているよ。",line:"みんなで たべると おいしいよ〜"};renderDay()})}
 function enhance(){
  var box=$("hmBox"),stage=$("hmSt");if(!box||!stage||$("bhRooms"))return;
  var panel=el("section","bh-house"),head=el("div","bh-head");head.appendChild(el("h3","","ボンハウス"));head.appendChild(el("p","","ひとつ屋根の下で、7人が それぞれの時間を すごしているよ。"));panel.appendChild(head);
