@@ -292,6 +292,30 @@ function tabs(id,mode){
  else if(!booted&&/[?&]tab=puni/.test(location.search)&&hy)d="puni";
  booted=true;T.sel(d,false)}
 
+/* ---------- るすちゅうの くらし ---------- */
+/* ページを開いていない時間を少しずつ積み立て、次の来館時に各ボンの留守中の出来事を日記へ反映する。
+   既存の BonLives.absent / BonDiary を利用し、初回は基準時刻だけを保存する。 */
+function simulateAwayLife(){
+ var key="bm-oh-sim-v1",now=Date.now(),s={last:0,pending:0},out=[];
+ try{s=JSON.parse(localStorage.getItem(key))||s}catch(e){}
+ if(typeof s.last!=="number"||!s.last){
+  s={last:now,pending:0};
+  try{localStorage.setItem(key,JSON.stringify(s))}catch(e){}
+  return out;
+ }
+ var gap=Math.max(0,Math.min(now-s.last,12*3600000));
+ s.last=now;s.pending=Math.min(12*3600000,Math.max(0,Number(s.pending)||0)+gap);
+ if(s.pending>=60*60000&&window.BonLives&&typeof BonLives.absent==="function"){
+  R.forEach(function(r){
+   try{var note=BonLives.absent(r.id,s.pending);if(note)out.push(r.nm+"は るすちゅうに "+note+" していた")}
+   catch(e){}
+  });
+  s.pending=0;
+ }
+ try{localStorage.setItem(key,JSON.stringify(s))}catch(e){}
+ return out;
+}
+
 /* ---------- 公開 ---------- */
 function afterHome(){if(!$("hmNav"))return;var m=location.hash.match(/^#v-(today|care|memo)$/),k=m?m[1]:(V!=="home"&&!location.hash?V:"home");if(location.hash&&!m)k="home";showView(k,true)}
 window.BonHome={
