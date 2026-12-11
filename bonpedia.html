@@ -77,7 +77,7 @@
 // Bonpedia PWA registration
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () {
-    navigator.serviceWorker.register("./bp_sw.js?v=1488", { scope: "./", updateViaCache: "none" }).then(function (registration) { return registration.update(); }).catch(function (error) {
+    navigator.serviceWorker.register("./bp_sw.js?v=1489", { scope: "./", updateViaCache: "none" }).then(function (registration) { return registration.update(); }).catch(function (error) {
       console.error("Bonpedia service worker registration failed:", error);
     });
   });
