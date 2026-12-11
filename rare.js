@@ -3,16 +3,16 @@
 if(window.bmRare)return;
 var KEY="bm-rare-discoveries";
 var LIST=[
-{id:"hyoe-writing",name:"ひょえの手書き",desc:"Bonpediaの見出しが、ひょえの幼い手書き文字になる。",mark:"ぼ",rate:"Bonpedia限定・0.5%"},
-{id:"oko-peek",name:"おこのぷんぷん",desc:"おこボンが、画面の端で一瞬だけぷんっとする。",mark:"ぷん",rate:"0.5%"},
-{id:"hyoe-peek",name:"ひょえのひょっこり",desc:"ひょえボンが、そっと顔を出してすぐ隠れる。",mark:"ひょ",rate:"0.5%"},
-{id:"niko-flower",name:"にこのお花",desc:"にこボンの通ったあとに、小さなお花が咲く。",mark:"✿",rate:"0.5%"},
-{id:"mogu-snack",name:"もぐのおやつ",desc:"もぐボンが、おやつを持ってきてくれる。",mark:"もぐ",rate:"0.5%"},
-{id:"nemu-sleep",name:"ねむのおひるね",desc:"ねむボンが、画面の隅ですやすや眠る。",mark:"Z",rate:"0.5%"},
-{id:"tere-shy",name:"てれのかくれんぼ",desc:"てれボンが、恥ずかしそうに隠れる。",mark:"///",rate:"0.5%"},
-{id:"niji-rainbow",name:"にじの虹",desc:"にじボンの小さな虹が、画面を横切る。",mark:"虹",rate:"0.5%"},
-{id:"tiny-footprints",name:"なぞの足あと",desc:"小さな足あとが、画面の隅に残る。",mark:"••",rate:"0.5%"},
-{id:"secret-letter",name:"秘密のお手紙",desc:"ボンからの短い手書きメモが、そっと現れる。",mark:"手紙",rate:"0.5%"}
+{id:"hyoe-writing",name:"ひょえの手書き",desc:"Bonpediaの見出しが、ひょえの幼い手書き文字になる。",mark:"ぼ",chance:0.005,rate:"Bonpedia限定・0.5%"},
+{id:"oko-peek",name:"おこのぷんぷん",desc:"おこボンが、画面の端で一瞬だけぷんっとする。",mark:"ぷん",chance:0.001,rate:"0.1%"},
+{id:"hyoe-peek",name:"ひょえのひょっこり",desc:"ひょえボンが、そっと顔を出してすぐ隠れる。",mark:"ひょ",chance:0.001,rate:"0.1%"},
+{id:"niko-flower",name:"にこのお花",desc:"にこボンの通ったあとに、小さなお花が咲く。",mark:"✿",chance:0.001,rate:"0.1%"},
+{id:"mogu-snack",name:"もぐのおやつ",desc:"もぐボンが、おやつを持ってきてくれる。",mark:"もぐ",chance:0.001,rate:"0.1%"},
+{id:"nemu-sleep",name:"ねむのおひるね",desc:"ねむボンが、画面の隅ですやすや眠る。",mark:"Z",chance:0.001,rate:"0.1%"},
+{id:"tere-shy",name:"てれのかくれんぼ",desc:"てれボンが、恥ずかしそうに隠れる。",mark:"///",chance:0.001,rate:"0.1%"},
+{id:"niji-rainbow",name:"にじの虹",desc:"にじボンの小さな虹が、画面を横切る。",mark:"虹",chance:0.001,rate:"0.1%"},
+{id:"tiny-footprints",name:"なぞの足あと",desc:"小さな足あとが、画面の隅に残る。",mark:"••",chance:0.001,rate:"0.1%"},
+{id:"secret-letter",name:"秘密のお手紙",desc:"ボンからの短い手書きメモが、そっと現れる。",mark:"手紙",chance:0.001,rate:"0.1%"}
 ];
 function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||"{}");return v&&typeof v==="object"?v:{}}catch(e){return{}}}
 function save(o){try{localStorage.setItem(KEY,JSON.stringify(o));return true}catch(e){return false}}
@@ -36,16 +36,19 @@ setTimeout(function(){d.style.transition="opacity .5s";d.style.opacity="0";setTi
 function run(){
 try{
 if(localStorage.getItem("bm-nofx")==="1"||localStorage.getItem("bm-still")==="1")return;
+var page=(location.pathname.split("/").pop()||"").toLowerCase();
+if(page==="rare.html")return;
 var pool=LIST.filter(function(x){return x.id!=="hyoe-writing"||isPedia()});
-if(Math.random()>=0.005)return;
-var item=pool[Math.floor(Math.random()*pool.length)];
+var hits=pool.filter(function(x){return Math.random()<x.chance});
+if(!hits.length)return;
+var item=hits[Math.floor(Math.random()*hits.length)];
 if(item.id==="hyoe-writing"){
 var h=document.querySelector("h1");
 if(!h||!/ボンペディア|bonpedia/i.test(h.textContent))return;
-h.dataset.bmRareOriginal=h.textContent;
+h.dataset.bmRareOriginal=h.innerHTML;
 h.textContent="ぼんぺでぃあ";
 h.classList.add("bm-rare-title");
-setTimeout(function(){if(h.dataset.bmRareOriginal){h.textContent=h.dataset.bmRareOriginal;h.classList.remove("bm-rare-title");delete h.dataset.bmRareOriginal}},5200)
+setTimeout(function(){if(h.dataset.bmRareOriginal){h.innerHTML=h.dataset.bmRareOriginal;h.classList.remove("bm-rare-title");delete h.dataset.bmRareOriginal}},5200)
 }
 var isNew=discover(item.id);
 announce(item,isNew)
