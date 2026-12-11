@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="site-version" content="20261211-1491">
+<meta name="site-version" content="20261211-1492">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -630,8 +630,30 @@ sb.setAttribute("data-bmsb","1");sb.addEventListener("click",function(){var g=do
 var o=pn.style.display==="none";pn.style.display=o?"block":"none";sb.setAttribute("aria-expanded",o?"true":"false")});
 w.style.justifyContent="space-between";w.appendChild(sb);
 w.appendChild(t);
-function run(){b.textContent=t.textContent="更新中…";b.disabled=t.disabled=true;var go=function(){location.reload()};
-try{fetch(location.href.split("#")[0],{cache:"reload"}).then(go,go)}catch(e){go()}}
+function run(){
+ b.textContent=t.textContent="更新中…";b.disabled=t.disabled=true;
+ var page=location.href.split("#")[0];
+ function go(){
+   try{var u=new URL(page);u.searchParams.set("_bm_refresh",String(Date.now()));location.replace(u.toString())}
+   catch(e){location.reload()}
+ }
+ var jobs=[];
+ try{
+   if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){
+     jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){
+       return Promise.all(rs.map(function(r){return r.update().catch(function(){})}));
+     }).catch(function(){}));
+   }
+   if(window.caches&&caches.keys){
+     jobs.push(caches.keys().then(function(ks){
+       return Promise.all(ks.map(function(k){return caches.delete(k).catch(function(){return false})}));
+     }).catch(function(){}));
+   }
+ }catch(e){}
+ Promise.all(jobs).then(function(){
+   return fetch("version.txt?t="+Date.now(),{cache:"no-store"}).catch(function(){});
+ }).then(go,go);
+}
 b.addEventListener("click",run);t.addEventListener("click",run);
 document.body.insertBefore(w,document.body.firstChild);var fx=function(){var bar=document.getElementById("bmcopylink");if(!bar)return;var need=bar.getBoundingClientRect().bottom+4-(w.getBoundingClientRect().top+(window.pageYOffset||0)-(parseFloat(w.style.marginTop)||0));w.style.marginTop=Math.max(0,need)+"px"};[100,500,1200,2500].forEach(function(t){setTimeout(fx,t)});window.addEventListener("resize",fx);})();</script>
 <script>(function(){
