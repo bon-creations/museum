@@ -261,8 +261,9 @@ h2{font-size:20px;margin-bottom:12px}
 <div style="margin-top:8px"><label for="ssort" style="font-size:15px">ならびかえ：</label><select id="ssort" style="font:inherit;font-size:16px;min-height:44px;padding:0 10px;border:2px solid var(--khaki);border-radius:8px;background:var(--card);color:var(--ink)"><option value="rel">ひっかかった じゅん</option><option value="new">新着じゅん</option><option value="upd">更新じゅん</option></select></div>
 <p class="small" id="sn" style="margin:8px 0 0">ことばを入れると、博物館のページから探すぞ。スペースで区切ると、ぜんぶ含むものだけ出るぞ。</p>
 <div id="sr" style="display:flex;flex-direction:column;gap:12px;margin-top:14px" aria-live="polite"></div></section>
-<script src="search_index.js"></script><script>
+<script>
 (function(){var I=window.BM_INDEX||[],q=document.getElementById("sq"),r=document.getElementById("sr"),n=document.getElementById("sn");
+function ensureIndex(){if(window.BM_INDEX){I=window.BM_INDEX;return}if(window.__bmIndexLoading)return;window.__bmIndexLoading=1;var s=document.createElement("script");s.src="search_index.js";s.onload=function(){I=window.BM_INDEX||[];window.__bmIndexLoading=0;run();showSg()};s.onerror=function(){window.__bmIndexLoading=0;n.textContent="検索データを読み込めなかったぞ。通信を確かめて、もう一度入力してみるがよい。"};document.head.appendChild(s)}
 function kata(t){return t.replace(/[\u30a1-\u30f6]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-96)})}
 function nm(t){return kata(String(t).normalize("NFKC").toLowerCase())}
 var CATS=[["すべて",null],["小説",/^novel/],["ゲーム",/^(games|mini|shindan|nadenade|punicare|puni_mini|shiritori)/],["ボンペディア",/^bonpedia/],["音楽",/^music/],["イラスト",/^(gallery|wallpaper|haifu|calendar)/],["図鑑・設定",/^(zukan|world|chara|sukimono|creators|hajimete|events|job|map)/],["その他","other"]],cat=0,SORT="rel";
@@ -287,11 +288,11 @@ sec("ためしに さがしてみる ことば",["おにぎり","戦国","ごは
 r.appendChild(w)}
 var SG=document.getElementById("ssg");
 function hideSg(){SG.style.display="none";SG.innerHTML=""}
-function showSg(){var raw=q.value.trim();if(!raw){hideSg();return}var t=nm(raw);if(t.indexOf(" ")>=0&&/\s$/.test(raw)){hideSg();return}var seen={},st=[],ct=[];
+function showSg(){if(!window.BM_INDEX){hideSg();return}I=window.BM_INDEX;var raw=q.value.trim();if(!raw){hideSg();return}var t=nm(raw);if(t.indexOf(" ")>=0&&/\s$/.test(raw)){hideSg();return}var seen={},st=[],ct=[];
 I.forEach(function(e){var h=nm(e.h);if(seen[e.h])return;var k=h.indexOf(t);if(k<0)return;seen[e.h]=1;(k===0?st:ct).push(e.h)});
 var L=st.concat(ct).slice(0,6);SG.innerHTML="";if(!L.length){hideSg();return}
 L.forEach(function(h){var b=document.createElement("button");b.type="button";b.setAttribute("role","option");b.textContent=h;b.style.cssText="display:block;width:100%;text-align:left;font:inherit;font-size:16px;min-height:44px;padding:6px 14px;border:0;border-bottom:1px solid var(--khaki);background:transparent;color:inherit;cursor:pointer";b.addEventListener("click",function(){go(h);q.blur()});SG.appendChild(b)});SG.style.display="block"}
-function run(){var raw=q.value.trim();r.innerHTML="";if(!raw){n.textContent="ことばを入れると、博物館のページから探すよ。スペースで区切ると、ぜんぶ含むものだけ出るよ。";guide();return}
+function run(){if(!window.BM_INDEX){ensureIndex();return}I=window.BM_INDEX;var raw=q.value.trim();r.innerHTML="";if(!raw){n.textContent="ことばを入れると、博物館のページから探すよ。スペースで区切ると、ぜんぶ含むものだけ出るよ。";guide();return}
 var ts=nm(raw).split(/\s+/).filter(Boolean),out=[];
 I.forEach(function(e){if(!inCat(e))return;var h=nm(e.h),x=nm(e.x),sc=0,ok=true;ts.forEach(function(t){var a=h.indexOf(t)>=0,b=x.indexOf(t)>=0;if(!a&&!b)ok=false;sc+=(a?5:0)+(b?1:0)});if(ok)out.push([sc,e])});
 out.sort(function(a,b){if(SORT==="new"){var d=rank(NEW,a[1])-rank(NEW,b[1]);if(d)return d}else if(SORT==="upd"){var d2=rank(UPD,a[1])-rank(UPD,b[1]);if(d2)return d2}return b[0]-a[0]});
@@ -303,7 +304,7 @@ var a=document.createElement("a");a.className="link";a.href=href;a.style.alignIt
 document.getElementById("ssort").addEventListener("change",function(){SORT=this.value;run()})})();
 document.getElementById("sf").addEventListener("submit",function(e){e.preventDefault();hideSg();run();saveRec(q.value);var u=location.pathname+"?q="+encodeURIComponent(q.value);try{history.replaceState(null,"",u)}catch(_){}});
 q.addEventListener("input",function(){run();showSg()});q.addEventListener("keydown",function(e){if(e.key==="Escape")hideSg()});document.addEventListener("click",function(e){if(!SG.contains(e.target)&&e.target!==q)hideSg()});
-var m=location.search.match(/[?&]q=([^&]*)/);if(m){try{q.value=decodeURIComponent(m[1])}catch(_){}run()}else run()
+var m=location.search.match(/[?&]q=([^&]*)/);if(m){try{q.value=decodeURIComponent(m[1])}catch(_){}run()}else guide()
 })();
 </script>
 <div class="band" aria-hidden="true"></div>
