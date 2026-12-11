@@ -4,6 +4,14 @@ on:
     paths:
       - "tools/optimize_images.py"
       - ".github/workflows/optimize-images.yml"
+      - "*.png"
+      - "*.jpg"
+      - "*.jpeg"
+      - "*.webp"
+      - "**/*.png"
+      - "**/*.jpg"
+      - "**/*.jpeg"
+      - "**/*.webp"
   workflow_dispatch:
 permissions:
   contents: write
