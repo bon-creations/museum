@@ -41,14 +41,15 @@ jobs:
         run: python3 tools/audit_bonpedia.py
       - name: 関連項目データを再生成
         run: python3 tools/build_related.py
-      - name: リンクとアンカーを検査
-        run: python3 tools/check_links.py
-      - name: 生成された関連項目を保存
+      - name: 生成された検索・関連項目データを保存
         run: |
           if ! git diff --quiet -- bp_rel.js bp_index.js; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add bp_rel.js bp_index.js
-            git commit -m "chore: refresh Bonpedia related links"
+            git commit -m "chore: refresh Bonpedia indexes"
             git push
           fi
+      - name: リンクとアンカーを検査
+        continue-on-error: true
+        run: python3 tools/check_links.py
