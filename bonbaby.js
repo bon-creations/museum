@@ -6,24 +6,30 @@ BS.R.forEach(function(r){NEWA.forEach(function(n){r[n.a]=[FALL[n.a]]})});
 var ko=BS.kindOf;BS.kindOf=function(a){var x=ko(a);if(x)return x;for(var i=0;i<NEWA.length;i++)if(NEWA[i].a===a)return NEWA[i].kind;return null};
 function pk(a){return a[Math.floor(Math.random()*a.length)]}
 (function(){var K=window.BM_KW;if(K&&K.baby)for(var k in K.baby)BABYA[k]=K.baby[k]})();
-var B=window.BonBaby={AUTO:1e15,t:0,lastE:"",lastB:-1,tE:0,tV:0,tNeed:0,
+var B=window.BonBaby={AUTO:1e15,t:0,lastE:"",lastB:-1,tE:0,tV:0,tNeed:0,hungryAt:0,sleepyAt:0,comfortAt:0,
  save:function(on){try{if(on)localStorage.setItem("bm-hbaby","1");else localStorage.removeItem("bm-hbaby")}catch(e){}},
  saved:function(){try{return localStorage.getItem("bm-hbaby")==="1"}catch(e){return false}},
- start:function(){B.t=Date.now();B.lastE="";B.tE=0;B.tV=Date.now();B.tNeed=Date.now()},
- touched:function(){B.t=Date.now();B.tNeed=Date.now()},
+ start:function(){var n=Date.now();B.t=n;B.lastE="";B.tE=0;B.tV=n;B.tNeed=n;B.hungryAt=n;B.sleepyAt=n;B.comfortAt=n},
+ touched:function(a){var n=Date.now();B.t=n;B.tNeed=n;if(a==="feed")B.hungryAt=n;if(a==="sleep"||a==="wake")B.sleepyAt=n;if(["nade","hug","gyu","hand","yoshi","ponpon","hizadak","hiza","soine","mimamori","play","kusu"].indexOf(a)>=0)B.comfortAt=n},
  R:{feed:["ボン！（おくちを あーん って あけた）","ボン〜♡（もぐもぐ… ほっぺが ふくらんだ）","ボン……ボン！（もっと、って てを のばした）"],solo:["ボン……（ひとりで ぬいぐるみを ぎゅっ。でも ちらっと こっちを みた）","ボン？（きょろきょろ。だれか いる？）","ボン……（おへやの すみで ちいさく ゆれて いる）"],play:["ボン！ボン！（きゃっきゃっ って わらった）","ボン〜♡（てを ぱちぱち。もっと！）","ボンボン！（あしを ぱたぱた させて よろこんだ）"],sleep:["ボン……（めを こすって、うとうと…）","ボン〜……（ゆびを くわえて、すやすや…）","ボン……（ちいさな あくびを ひとつ。ねんね…）"],wake:["ボン…？（ねぼけまなこで きょろきょろ）","ボン〜！（おきた！ って てを あげた）","ボン……♡（ふにゃっと わらった）"]},
  lineR:function(a){var l=B.R[a];return l?pk(l):null},
  line:function(a,kind){var l=BABYA[a];return pk(l||BS.BABY[kind]||BS.BABY.soft)},
  /* 一つ ぶんの じぶんの うごき。env: say2 say walkTo showGuest later(ms,f) ok() lastSay() night() lv() mode() */
  step:function(env){var now=Date.now();if(now-B.t>B.AUTO)return"end";if(now-env.lastSay()<7000)return"";
-  /* あかちゃんらしい「かまって」の段階。ふれあいがあれば落ち着き、少しずつ甘え方が変わる */
-  var idleFor=now-B.t;
-  if(idleFor>45000&&now-B.tNeed>42000){
-   B.tNeed=now;
-   if(idleFor>135000){env.say2("（めに なみだが たまって、くちを へのじにした）　ぼ、ボン……！ ふぇ……","squish",1500)}
-   else if(idleFor>85000){env.say2("（ちいさな こえで ふぇ、ふぇ……。だっこを さがして てを のばした）　ボン……","lean",1400)}
-   else{env.say2("（あそぶのを やめて、こちらを じーっと みつめている）　ボン？ ボン〜……","gaze",1300)}
-   return"";
+  /* おなか・ねむけ・あまえたい気持ちが、それぞれ別の時計で育つ */
+  if(now-B.tNeed>55000){
+   if(now-B.hungryAt>300000){
+    B.tNeed=now;env.say2("（おなかを ちいさな てで ぽんぽん。こちらを みあげた）　ボン……ごはん、ほしいな……","lean",1450);return"";
+   }
+   if(now-B.hungryAt>180000){
+    B.tNeed=now;env.say2("（おくちを もぐもぐ。ごはんの ほうを ちらちら みている）　ボン？ ボーン……？","gaze",1300);return"";
+   }
+   if(now-B.sleepyAt>420000||(env.night()&&now-B.sleepyAt>300000)){
+    B.tNeed=now;env.say2("（めを こすって、あくびを ひとつ。ぬいぐるみを ぎゅっ）　……ボン。ねんね、したい……","slow",1500);return"";
+   }
+   if(now-B.comfortAt>210000){
+    B.tNeed=now;env.say2("（あそぶのを やめて、こちらへ ちいさな てを のばした）　ボン〜……だっこ……","lean",1400);return"";
+   }
   }
   var r=Math.random();
   if(r<.16&&now-B.tV>150000){B.tV=now;var ids=["oko","niko","mogu","nemu","tere","niji"],id=pk(ids),v=pk(VIS[id]),nm=BS.byId(id).nm;
