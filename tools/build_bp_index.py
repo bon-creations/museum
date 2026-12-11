@@ -4,6 +4,7 @@ from html import unescape
 from pathlib import Path
 import json
 import re
+import unicodedata
 
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "bp_index.js"
@@ -25,7 +26,11 @@ if not match:
 
 rows = json.loads(match.group(1))
 known = {row[0] for row in rows if isinstance(row, list) and row}
+def normalize_title(value):
+    return re.sub(r"\s+", "", unicodedata.normalize("NFKC", value)).casefold()
+known_titles = {normalize_title(row[1]) for row in rows if isinstance(row, list) and len(row) > 1}
 added = []
+duplicate_candidates = []
 
 for path in sorted(ROOT.glob("bp_*.html")):
     if path.name in known:
@@ -47,6 +52,10 @@ for path in sorted(ROOT.glob("bp_*.html")):
     title = text_of(h1.group(1))
     if not title:
         continue
+    normalized_title = normalize_title(title)
+    if normalized_title in known_titles:
+        duplicate_candidates.append((path.name, title))
+        continue
 
     desc = re.search(r'<meta\b[^>]*name=["\']description["\'][^>]*content=["\']([^"\']*)["\']', html, re.I)
     summary = unescape(desc.group(1)).strip() if desc else ""
@@ -66,7 +75,13 @@ for path in sorted(ROOT.glob("bp_*.html")):
 
     rows.append([path.name, title, category, summary])
     known.add(path.name)
+    known_titles.add(normalized_title)
     added.append(path.name)
+
+if duplicate_candidates:
+    print("題名が既存記事と重なるため、検索登録を保留:")
+    for name, title in duplicate_candidates:
+        print(" - " + name + ": " + title)
 
 if added:
     encoded = json.dumps(rows, ensure_ascii=False, separators=(",", ":"))
