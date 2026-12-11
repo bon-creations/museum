@@ -57,7 +57,7 @@ var mark=document.createElement("span");mark.className="bm-rm";mark.textContent=
 var label=document.createElement("span");label.textContent=" "+item.name;
 var small=document.createElement("small");
 if(item.id==="hyoe-writing"){
-small.textContent="ひょえだよ。にじさんのまねっこしてかいてみたんだ。";
+small.textContent="ひょえだよ。にじさんのまねっこして、ぼんぺでぃあをかいてみたんだ。";
 var portrait=document.createElement("img");portrait.className="bm-rare-doodle";portrait.src="images/hyoe-doodle.jpg";portrait.alt="ひょえボンがクレヨンで描いた自画像";
 d.appendChild(mark);d.appendChild(label);d.appendChild(portrait);d.appendChild(small);
 }else{
