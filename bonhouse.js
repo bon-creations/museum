@@ -1,10 +1,10 @@
-/* bonhouse.js v1523: 共同住宅の部屋めぐり・いつでも呼び出し。個別の暮らし記録は既存 BonDiary/BonLives を利用 */
+/* bonhouse.js v1524: 部屋ごとの家具・生活道具と、GitHub Actionsで毎日更新する家の出来事 */
 (function(){
 "use strict";
 var BS=window.BonShare;if(!BS||!BS.R||!window.BonHome)return;
 var R=BS.R,ids=R.map(function(x){return x.id}),N={oko:"おこ",niko:"にこ",hyoe:"ひょえ",mogu:"もぐ",nemu:"ねむ",tere:"てれ",niji:"にじ"};
 var rooms=[{id:"living",name:"みんなの居間",members:["oko","niko","hyoe","nemu","tere","niji"]},{id:"kitchen",name:"台所",members:["mogu"]},{id:"oko",name:"おこ個室",members:["oko"]},{id:"niko",name:"にこ個室",members:["niko"]},{id:"hyoe",name:"ひょえ個室",members:["hyoe"]},{id:"mogu",name:"もぐ個室",members:["mogu"]},{id:"nemu",name:"ねむ個室",members:["nemu"]},{id:"tere",name:"てれ個室",members:["tere"]},{id:"niji",name:"にじ個室",members:["niji"]}];
-var current="living",called=[],members=[],timer=null;
+var current="living",called=[],members=[],timer=null,dayEvent=null,eventLogged="";
 function $(id){return document.getElementById(id)}
 function el(tag,cls,txt){var n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n}
 function byId(id){return R.filter(function(x){return x.id===id})[0]}
@@ -13,68 +13,58 @@ function room(id){return rooms.filter(function(x){return x.id===id})[0]||rooms[0
 function label(id){var r=byId(id);return r?r.nm:"ボン"}
 function isPresent(id){return members.indexOf(id)>=0}
 function drawCalls(){
- var box=$("bhCalls");if(!box)return;box.innerHTML="";
- box.appendChild(el("p","bh-call-cap","ボンを よぶ"));
- R.forEach(function(r){
-  var b=el("button","bh-call"+(isPresent(r.id)?" here":""),isPresent(r.id)?"ここに いるよ":N[r.id]+"を よぶ");b.type="button";
-  b.setAttribute("aria-label",label(r.id)+(isPresent(r.id)?"は この部屋に いる":"を この部屋に 呼び出す"));
-  b.addEventListener("click",function(){
-   if(isPresent(r.id))return;called.push(r.id);members.push(r.id);
-   try{if(window.BonDiary)BonDiary.add(r.id,room(current).name+"に 呼ばれて やってきた",room(current).name)}catch(e){}
-   var log=$("hmLog");if(log){var d=el("div","",label(r.id)+"を "+room(current).name+"に よんだ");log.appendChild(d);while(log.children.length>3)log.removeChild(log.firstChild)}
-   layout();
-  });box.appendChild(b);
- });
+ var box=$("bhCalls");if(!box)return;box.innerHTML="";box.appendChild(el("p","bh-call-cap","ボンを よぶ"));
+ R.forEach(function(r){var b=el("button","bh-call"+(isPresent(r.id)?" here":""),isPresent(r.id)?"ここに いるよ":N[r.id]+"を よぶ");b.type="button";b.setAttribute("aria-label",label(r.id)+(isPresent(r.id)?"は この部屋に いる":"を この部屋に 呼び出す"));
+  b.addEventListener("click",function(){if(isPresent(r.id))return;called.push(r.id);members.push(r.id);try{if(window.BonDiary)BonDiary.add(r.id,room(current).name+"に 呼ばれて やってきた",room(current).name)}catch(e){}
+   var log=$("hmLog");if(log){var d=el("div","",label(r.id)+"を "+room(current).name+"に よんだ");log.appendChild(d);while(log.children.length>3)log.removeChild(log.firstChild)}layout()});box.appendChild(b)});
+}
+function furniture(){
+ var stage=$("hmSt");if(!stage)return;
+ stage.querySelectorAll(".bh-furniture").forEach(function(x){x.remove()});
+ var items=current==="living"?[["rug","ラグ"],["sofa","ソファ"],["table","テーブル"],["shelf","本だな"]]
+ :current==="kitchen"?[["counter","ながし台"],["stove","コンロ"],["cupboard","食器だな"],["basket","かご"]]
+ :[["bed","ベッド"],["desk","つくえ"],["lamp","ランプ"],["shelf","たな"]];
+ items.forEach(function(x){var f=el("span","bh-furniture bh-"+x[0]);f.setAttribute("aria-hidden","true");f.title=x[1];stage.insertBefore(f,stage.querySelector(".dim"))});
 }
 function layout(){
  var stage=$("hmSt");if(!stage)return;
  ids.forEach(function(id){var b=$("hmb-"+id);if(!b)return;b.style.display=isPresent(id)?"block":"none";b.classList.toggle("away",away(id)&&called.indexOf(id)<0)});
  var pos=[[22,64],[50,62],[78,64],[18,91],[39,91],[61,91],[82,91]];
  members.forEach(function(id,i){var p=pos[i]||[50,90],b=$("hmb-"+id);if(!b)return;b.style.width="18%";b.style.left=p[0]+"%";b.style.top=p[1]+"%"});
- stage.classList.remove("house-kitchen","house-bedroom","house-living");
- stage.classList.add(current==="kitchen"?"house-kitchen":current==="living"?"house-living":"house-bedroom");
+ stage.classList.remove("house-kitchen","house-bedroom","house-living");stage.classList.add(current==="kitchen"?"house-kitchen":current==="living"?"house-living":"house-bedroom");
  var t=$("bhRoomName");if(t)t.textContent=room(current).name;
- var note=$("bhRoomNote");if(note){
-  if(!members.length)note.textContent="いまは だれも いないみたい。ボンを よんでみよう。";
-  else if(current==="kitchen")note.textContent=members.indexOf("mogu")>=0?"もぐボンが 台所に 立っているよ。":"台所は ひとやすみ中。";
-  else if(current==="living")note.textContent="居間では みんなが のんびり すごしているよ。";
-  else note.textContent="この部屋の ボンは、いま 何をしているかな？";
- }
- drawCalls();
+ var note=$("bhRoomNote");if(note){if(!members.length)note.textContent="いまは だれも いないみたい。ボンを よんでみよう。";else if(current==="kitchen")note.textContent=members.indexOf("mogu")>=0?"もぐボンが 台所に 立っているよ。":"台所は ひとやすみ中。";else if(current==="living")note.textContent="居間では みんなが のんびり すごしているよ。";else note.textContent="この部屋の ボンは、いま 何をしているかな？"}
+ furniture();drawCalls();
 }
-function choose(id){
- current=id;called=[];var base=room(id).members.slice();
- if(id==="living"){
-  if(away("hyoe"))base=base.filter(function(x){return x!=="hyoe"});
-  if(away("niji"))base=base.filter(function(x){return x!=="niji"});
-  if(Math.random()<.35)base.push("mogu");
- }else if(id==="kitchen"){
-  base=Math.random()<.88?["mogu"]:[];
-  if(Math.random()<.28)base.push("niko");
- }else if(ids.indexOf(id)>=0)base=away(id)?[]:[id];
- members=base.filter(function(x,i,a){return a.indexOf(x)===i});
- try{localStorage.setItem("bm-house-room",current)}catch(e){}
- layout();
+function choose(id){current=id;called=[];var base=room(id).members.slice();
+ if(id==="living"){if(away("hyoe"))base=base.filter(function(x){return x!=="hyoe"});if(away("niji"))base=base.filter(function(x){return x!=="niji"});if(Math.random()<.35)base.push("mogu")}
+ else if(id==="kitchen"){base=Math.random()<.88?["mogu"]:[];if(Math.random()<.28)base.push("niko")}
+ else if(ids.indexOf(id)>=0)base=away(id)?[]:[id];
+ members=base.filter(function(x,i,a){return a.indexOf(x)===i});try{localStorage.setItem("bm-house-room",current)}catch(e){}layout();
 }
+function renderDay(){
+ var box=$("bhDay");if(!box)return;box.innerHTML="";
+ if(!dayEvent){box.appendChild(el("b","","きょうの ボンハウス"));box.appendChild(el("p","","きょうの 出来事を じゅんびしているよ。"));return}
+ box.appendChild(el("b","","きょうの ボンハウス・"+dayEvent.title));
+ box.appendChild(el("p","bh-day-desc",dayEvent.action));
+ if(dayEvent.line)box.appendChild(el("p","bh-day-line","「"+dayEvent.line+"」"));
+ var who=(dayEvent.participants||[]).map(function(id){return N[id]||id}).join("・");
+ if(who)box.appendChild(el("small","",who+" ／ "+dayEvent.room_name));
+ try{var k=dayEvent.date+"|"+dayEvent.title;if(eventLogged!==k){eventLogged=k;if(localStorage.getItem("bm-house-day-log")!==k){localStorage.setItem("bm-house-day-log",k);if(window.BonDiary&&dayEvent.participants&&dayEvent.participants[0])BonDiary.add(dayEvent.participants[0],"ボンハウスの きょうの出来事："+dayEvent.title+"。"+dayEvent.action,dayEvent.room_name)}}}catch(e){}
+}
+function loadDay(){fetch("bonhouse-day.json?v=1524",{cache:"no-store"}).then(function(r){if(!r.ok)throw Error("daily file");return r.json()}).then(function(x){var today=new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Tokyo"});if(x.date!==today)throw Error("date mismatch");dayEvent=x;renderDay()}).catch(function(){var today=new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Tokyo"});dayEvent={date:today,title:"いつもの くらし",room_name:"みんなの居間",participants:["mogu"],action:"もぐボンが 台所を ととのえ、みんなの ごはんの じゅんびを しているよ。",line:"みんなで たべると おいしいよ〜"};renderDay()})}
 function enhance(){
  var box=$("hmBox"),stage=$("hmSt");if(!box||!stage||$("bhRooms"))return;
- var panel=el("section","bh-house"),head=el("div","bh-head");
- head.appendChild(el("h3","","ボンハウス"));head.appendChild(el("p","","ひとつ屋根の下で、7人が それぞれの時間を すごしているよ。"));panel.appendChild(head);
+ var panel=el("section","bh-house"),head=el("div","bh-head");head.appendChild(el("h3","","ボンハウス"));head.appendChild(el("p","","ひとつ屋根の下で、7人が それぞれの時間を すごしているよ。"));panel.appendChild(head);
+ var day=el("div","bh-day");day.id="bhDay";panel.appendChild(day);
  var title=el("h4","bh-room-name","みんなの居間");title.id="bhRoomName";panel.appendChild(title);
  var tabs=el("div","bh-rooms");tabs.id="bhRooms";tabs.setAttribute("role","group");tabs.setAttribute("aria-label","部屋を えらぶ");
- rooms.forEach(function(r){var text=r.id==="living"?"居間":r.id==="kitchen"?"台所":N[r.id]+"の部屋",b=el("button","bh-room",text);b.type="button";b.dataset.room=r.id;
-  b.addEventListener("click",function(){choose(r.id);tabs.querySelectorAll("button").forEach(function(x){var on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")})});
-  b.setAttribute("aria-pressed",r.id==="living"?"true":"false");if(r.id==="living")b.classList.add("on");tabs.appendChild(b)});
- panel.appendChild(tabs);
- var note=el("p","bh-room-note","");note.id="bhRoomNote";panel.appendChild(note);
- var calls=el("div","bh-calls");calls.id="bhCalls";panel.appendChild(calls);box.appendChild(panel);
- var style=el("style");style.textContent='.bh-house{margin:12px 0 4px;padding:12px;border:2.5px solid var(--ink,#2E241C);border-radius:15px;background:var(--card,#FFF8EA);box-shadow:3px 3px 0 rgba(46,36,28,.14)}.bh-head h3{margin:0;font-size:20px}.bh-head p,.bh-room-note{margin:3px 0 8px;font-size:13px;line-height:1.6}.bh-room-name{margin:8px 0 6px;font-size:18px}.bh-rooms{display:flex;gap:6px;overflow-x:auto;padding:3px 2px 9px;scrollbar-width:thin}.bh-room{flex:none;min-height:40px;padding:4px 12px;border:2px solid var(--ink);border-radius:999px;background:var(--ochre-soft);font:inherit;font-size:13px;color:var(--ink)}.bh-room.on{background:var(--khaki);color:#fff}.bh-calls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.bh-call{min-height:40px;padding:4px;border:1.8px solid var(--ink);border-radius:9px;background:#fff;font:inherit;font-size:12px;color:var(--ink)}.bh-call.here{background:var(--ochre-soft);opacity:.75}.hmst.house-kitchen{background:linear-gradient(#FFF0D5 0 55%,#C99A5D 55%)}.hmst.house-bedroom{background:linear-gradient(#E8E1F2 0 55%,#B69C80 55%)}.hmst.house-living{background:linear-gradient(#FFF3D6 0 56%,#E4C493 56%)}@media(max-width:380px){.bh-calls{grid-template-columns:repeat(2,minmax(0,1fr))}}';
- document.head.appendChild(style);
- var saved="living";try{saved=localStorage.getItem("bm-house-room")||"living"}catch(e){}
- choose(rooms.some(function(x){return x.id===saved})?saved:"living");
- tabs.querySelectorAll("button").forEach(function(b){var on=b.dataset.room===current;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false")});
+ rooms.forEach(function(r){var txt=r.id==="living"?"居間":r.id==="kitchen"?"台所":N[r.id]+"の部屋",b=el("button","bh-room",txt);b.type="button";b.dataset.room=r.id;b.addEventListener("click",function(){choose(r.id);tabs.querySelectorAll("button").forEach(function(x){var on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")})});b.setAttribute("aria-pressed",r.id==="living"?"true":"false");if(r.id==="living")b.classList.add("on");tabs.appendChild(b)});
+ panel.appendChild(tabs);var note=el("p","bh-room-note","");note.id="bhRoomNote";panel.appendChild(note);var calls=el("div","bh-calls");calls.id="bhCalls";panel.appendChild(calls);box.appendChild(panel);
+ var style=el("style");style.textContent='.bh-house{margin:12px 0 4px;padding:12px;border:2.5px solid var(--ink,#2E241C);border-radius:15px;background:var(--card,#FFF8EA);box-shadow:3px 3px 0 rgba(46,36,28,.14)}.bh-head h3{margin:0;font-size:20px}.bh-head p,.bh-room-note{margin:3px 0 8px;font-size:13px;line-height:1.6}.bh-day{margin:8px 0;padding:9px 11px;border:1.8px dashed var(--ink);border-radius:11px;background:#fff9e9;font-size:14px;line-height:1.6}.bh-day p{margin:3px 0}.bh-day small{font-size:11px;opacity:.7}.bh-day-line{font-style:italic}.bh-room-name{margin:8px 0 6px;font-size:18px}.bh-rooms{display:flex;gap:6px;overflow-x:auto;padding:3px 2px 9px;scrollbar-width:thin}.bh-room{flex:none;min-height:40px;padding:4px 12px;border:2px solid var(--ink);border-radius:999px;background:var(--ochre-soft);font:inherit;font-size:13px;color:var(--ink)}.bh-room.on{background:var(--khaki);color:#fff}.bh-calls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.bh-call{min-height:40px;padding:4px;border:1.8px solid var(--ink);border-radius:9px;background:#fff;font:inherit;font-size:12px;color:var(--ink)}.bh-call.here{background:var(--ochre-soft);opacity:.75}.hmst.house-kitchen{background:linear-gradient(#FFF0D5 0 55%,#C99A5D 55%)}.hmst.house-bedroom{background:linear-gradient(#E8E1F2 0 55%,#B69C80 55%)}.hmst.house-living{background:linear-gradient(#FFF3D6 0 56%,#E4C493 56%)}.bh-furniture{position:absolute;z-index:1;display:block;pointer-events:none;filter:drop-shadow(1px 2px 0 rgba(46,36,28,.18))}.bh-rug{left:28%;bottom:4%;width:44%;height:15%;border:3px solid #8B6245;border-radius:50%;background:repeating-linear-gradient(0deg,#D8B58C 0 5px,#EAD2AE 5px 10px)}.bh-sofa{left:5%;bottom:23%;width:27%;height:17%;border:3px solid #76533D;border-radius:12px 12px 5px 5px;background:#C58C68}.bh-sofa:after{content:"";position:absolute;left:8%;right:8%;top:18%;height:55%;border-radius:8px;background:#E3B18C}.bh-table{right:8%;bottom:25%;width:24%;height:7%;border:3px solid #76533D;border-radius:50%;background:#C99562}.bh-shelf{right:5%;top:18%;width:15%;height:26%;border:3px solid #76533D;background:repeating-linear-gradient(0deg,#A9794E 0 4px,#D9B28A 4px 8px)}.bh-counter{left:6%;bottom:24%;width:54%;height:15%;border:3px solid #76533D;border-radius:6px;background:#D5A66F}.bh-stove{right:7%;bottom:24%;width:29%;height:18%;border:3px solid #76533D;border-radius:7px;background:#B6A69A}.bh-stove:before,.bh-stove:after{content:"";position:absolute;top:15%;width:28%;height:25%;border:2px solid #59483B;border-radius:50%;background:#5D514A}.bh-stove:before{left:13%}.bh-stove:after{right:13%}.bh-cupboard{left:8%;top:16%;width:31%;height:24%;border:3px solid #76533D;background:repeating-linear-gradient(90deg,#C18D5C 0 46%,#79543B 46% 50%)}.bh-basket{right:10%;top:18%;width:18%;height:14%;border:3px solid #986A40;border-radius:4px 4px 12px 12px;background:repeating-linear-gradient(90deg,#D6B27E 0 5px,#B98B55 5px 8px)}.bh-bed{left:9%;bottom:23%;width:47%;height:20%;border:3px solid #76533D;border-radius:12px 12px 5px 5px;background:#A9B9D1}.bh-bed:after{content:"";position:absolute;left:7%;top:12%;width:34%;height:45%;border-radius:8px;background:#F5F0E6}.bh-desk{right:7%;bottom:23%;width:28%;height:9%;border:3px solid #76533D;background:#C99562}.bh-lamp{right:18%;top:12%;width:5%;height:22%;border-left:3px solid #76533D}.bh-lamp:before{content:"";position:absolute;left:-13px;top:-5px;width:28px;height:18px;border:2px solid #76533D;border-radius:50% 50% 4px 4px;background:#F2D58B}.bh-furniture{opacity:.92}@media(max-width:380px){.bh-calls{grid-template-columns:repeat(2,minmax(0,1fr))}}';
+ document.head.appendChild(style);var saved="living";try{saved=localStorage.getItem("bm-house-room")||"living"}catch(e){}
+ choose(rooms.some(function(x){return x.id===saved})?saved:"living");tabs.querySelectorAll("button").forEach(function(b){var on=b.dataset.room===current;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false")});loadDay();
 }
-var original=BonHome.init;
-BonHome.init=function(o){var result=original.call(BonHome,o);enhance();if(timer)clearInterval(timer);timer=setInterval(function(){if(!document.hidden&&$("ohSel")&&!$("ohSel").hidden)layout()},12000);return result};
+var original=BonHome.init;BonHome.init=function(o){var result=original.call(BonHome,o);enhance();if(timer)clearInterval(timer);timer=setInterval(function(){if(!document.hidden&&$("ohSel")&&!$("ohSel").hidden)layout()},12000);return result};
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&$("ohSel")&&!$("ohSel").hidden)layout()});
 })();
