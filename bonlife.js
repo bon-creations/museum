@@ -5,6 +5,42 @@ function ld(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&typeof d==="
 function sv(d){try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
 function pk(a){return a[Math.floor(Math.random()*a.length)]}
 (function(){var K=window.BM_KW;if(!K||!K.sl)return;Object.keys(K.sl).forEach(function(c){if(!SL[c])return;Object.keys(K.sl[c]).forEach(function(t){SL[c][t]=(SL[c][t]||[]).concat(K.sl[c][t])})})})();
+
+/* ほかの6人の暮らしを、時間帯ごとにもう少し細やかに */
+var EXTRA={
+"oko":{
+"morning":[{"a":"くつを そろえて、きょうの じゅんびを している","t":"よし！ いつでも かかってきなさい！","k":"hop"}],
+"day":[{"a":"かべに むかって シャドーボクシングを している","t":"ふっ、ふっ！ きょうの アタシは きれきれよ！","k":"hop"}],
+"evening":[{"a":"つかった ものを きちんと もとの ばしょへ もどしている","t":"ちらかってると おちつかないの。…なによ","k":"turn"}],
+"night":[{"a":"まくらを なおして、あしたの じゅんびを している","t":"あしたこそ、ぜったい いちばんに なるんだから","k":"nod"}]},
+"niko":{
+"morning":[{"a":"きょうの ポーズを かがみの まえで れんしゅうしている","t":"きょうの きめポーズ、これに しよっと！","k":"wiggle"}],
+"day":[{"a":"てを たたいて、じぶんで リズムを とっている","t":"ぱん、ぱん♪ つぎは みんなで おどろう！","k":"wiggle"}],
+"evening":[{"a":"きょう うたった うたを くちずさんでいる","t":"この うた、あしたも うたいたいな〜♪","k":"nod"}],
+"night":[{"a":"ぬいぐるみに おやすみの ポーズを おしえている","t":"おててを こうして…えへへ、おやすみ！","k":"squish"}]},
+"mogu":{
+"morning":[{"a":"たべものの ことを かんがえながら おなかを さすっている","t":"あさは なにから たべようかな〜","k":"squish"}],
+"day":[{"a":"はっぱの ようすを ひとつずつ たしかめている","t":"おおきく なってね〜。うち、みてるよ〜","k":"sniff"}],
+"evening":[{"a":"おさらを ならべて、ごはんの じゅんびを している","t":"みんなで たべると おいしいよね〜","k":"hop"}],
+"night":[{"a":"あした たべたいものを ゆびおり かぞえている","t":"あしたの おたのしみ、もう きめちゃった〜","k":"nod"}]},
+"nemu":{
+"morning":[{"a":"ねぼけながら、ゆめの のこりを おもいだそうとしている","t":"ふあ…あと すこしで おもいだせそう…","k":"slow"}],
+"day":[{"a":"ひなたで うとうとしながら、ゆめの つづきを みている","t":"ん…ここちいい ゆめ…","k":"relax"}],
+"evening":[{"a":"ゆめの にっきに、きょうの ことを かきとめている","t":"ふあ…わすれないうちに、かいとこう…","k":"nod"}],
+"night":[{"a":"まくらの いちを なんども なおしている","t":"ここが いちばん ねむりやすい…すぴ","k":"roll"}]},
+"tere":{
+"morning":[{"a":"きょう あいさつする ことばを ちいさく れんしゅうしている","t":"お、おはようございます…よし、いえました","k":"squish"}],
+"day":[{"a":"ほんの すきな ところに しおりを はさんでいる","t":"こ、この ことば…とても すてきです","k":"nod"}],
+"evening":[{"a":"ノートに きょうの きもちを そっと かいている","t":"うまく かけたら…いつか よんで ほしいです","k":"squish"}],
+"night":[{"a":"ほんを とじて、そっと むねに かかえている","t":"きょうも いい おはなしに あえました…","k":"relax"}]},
+"niji":{
+"morning":[{"a":"資料集を ひらき、きょうの 観察項目を たしかめている","t":"うむ、今日も 記録を 怠らぬぞ","k":"nod"}],
+"day":[{"a":"ボンたちの しぐさを 手帳に 書きとめている","t":"この小さな違いこそ、記録する価値があるのだ","k":"turn"}],
+"evening":[{"a":"博物館の 資料を ならべなおしている","t":"ふむ、分類を整えると 見通しもよくなるな","k":"look"}],
+"night":[{"a":"クラシックの 旋律を 口ずさみながら 一日を ふりかえっている","t":"今宵の記録も、なかなか興味深いものであった","k":"relax"}]}
+};
+Object.keys(EXTRA).forEach(function(id){Object.keys(EXTRA[id]).forEach(function(t){SL[id][t]=SL[id][t].concat(EXTRA[id][t])})});
+
 var BL=window.BonLife={lastM:0,
  beat:function(id){if(!id)return;var d=ld();d.s=d.s||{};d.s[id]=Date.now();sv(d)},
  rec:function(id,kind,v){if(!id)return;var d=ld();d[kind]=d[kind]||{};d[kind][id]={v:v,t:Date.now()};sv(d)},
