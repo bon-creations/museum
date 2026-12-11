@@ -2,9 +2,9 @@
 """ボンペディアの「関連項目」データ(bp_rel.js)を作る。
 記事の中のリンク(本文のリンク)と、そのページへのリンクだけから決める。新しい設定は作らない。
 使い方: python3 tools/build_related.py   (サイトのフォルダで実行)"""
-import re,json,collections
+import re,json,collections,os
 idx=open('bp_index.js',encoding='utf8').read()
-T={m.group(1):m.group(2) for m in re.finditer(r'\["(bp_[^"]+\.html)","([^"]*)"',idx)}
+T={m.group(1):m.group(2) for m in re.finditer(r'\["(bp_[^"]+\.html)","([^"]*)"',idx) if os.path.isfile(m.group(1))}
 out=collections.defaultdict(collections.Counter)
 for f in T:
     s=open(f,encoding='utf8').read()
