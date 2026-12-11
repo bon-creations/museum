@@ -319,7 +319,7 @@ function simulateAwayLife(){
 /* ---------- 公開 ---------- */
 function afterHome(){if(!$("hmNav"))return;var m=location.hash.match(/^#v-(today|care|memo)$/),k=m?m[1]:(V!=="home"&&!location.hash?V:"home");if(location.hash&&!m)k="home";showView(k,true)}
 window.BonHome={
- init:function(o){E=o||{};var st=mk("style");st.textContent=CSS;document.head.appendChild(st);buildNav();buildStage();
+ init:function(o){E=o||{};var st=mk("style");st.textContent=CSS;document.head.appendChild(st);var awayNotes=simulateAwayLife();buildNav();buildStage();awayNotes.forEach(addLog);
   var m=location.hash.match(/^#v-(today|care|memo)$/);var sel=$("ohSel");if(sel&&!sel.hidden||m)showView(m?m[1]:"home",true);
   document.addEventListener("visibilitychange",function(){if(!document.hidden&&V==="home")stageTick()});
   window.addEventListener("hashchange",function(){var mm=location.hash.match(/^#v-(today|care|memo)$/);if(mm&&$("ohRoom")&&$("ohRoom").hidden)showView(mm[1],true)})},
