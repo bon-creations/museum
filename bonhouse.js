@@ -71,7 +71,7 @@ function collabLog(textValue,who,where){
 function collabMove(id,x,y,mark){
  var b=$("hmb-"+id);if(!b)return;
  b.style.display="block";b.style.left=x+"%";b.style.top=y+"%";
- var bd=b.querySelector(".bd");if(bd){bd.dataset.collabOld=bd.textContent;bd.textContent=mark||"♪";bd.style.display=""}
+ var bd=b.querySelector(".bd");if(bd){if(bd.dataset.collabOld===undefined)bd.dataset.collabOld=bd.textContent;bd.textContent=mark||"♪";bd.style.display=""}
 }
 function collabKitchen(){
  if(current!=="kitchen"||members.indexOf("mogu")<0||Date.now()-lastCollab<4*60000)return false;
