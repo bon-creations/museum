@@ -1,4 +1,4 @@
-import re,os,glob,json
+import re,os,glob,json,sys
 from urllib.parse import unquote
 cache={}
 def ids(f):
@@ -40,3 +40,5 @@ print('checked',n,'links in',len(files),'files')
 from collections import Counter
 print('inside:',Counter(b[2] for b in bad)); print(bad)
 print('from other pages:',Counter(b[2] for b in ext)); print(ext)
+if bad or ext:
+    sys.exit(1)
