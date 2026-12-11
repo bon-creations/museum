@@ -1,5 +1,5 @@
 /* Bonpedia PWA Service Worker */
-const CACHE_NAME = "bonpedia-pwa-v1493";
+const CACHE_NAME = "bonpedia-pwa-v1494";
 self.addEventListener("install", event => { event.waitUntil(self.skipWaiting()); });
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
