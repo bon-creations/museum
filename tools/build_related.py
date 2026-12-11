@@ -9,7 +9,7 @@ out=collections.defaultdict(collections.Counter)
 for f in T:
     s=open(f,encoding='utf8').read()
     m=re.search(r'<div class="wp-article">(.*?)(?:<nav class="wp-pn"|<footer)',s,re.S) or re.search(r'<article.*?</article>',s,re.S)
-    body=m.group(1) if m else ''
+    body=(m.group(1) if m.lastindex else m.group(0)) if m else ''
     for l in re.findall(r'href="(bp_[^"#]+\.html)',body):
         if l!=f and l in T: out[f][l]+=1
 hub={f for f in T if len(out[f])>25}   # たくさんリンクする目次ページは、逆向きの関連には使わない
