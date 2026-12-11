@@ -1,0 +1,32 @@
+name: Bon House daily event
+on:
+  schedule:
+    - cron: '5 15 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: bon-house-daily
+  cancel-in-progress: false
+jobs:
+  daily-event:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: 日本時間の今日の出来事を生成
+        run: python3 tools/build_bonhouse_day.py
+      - name: 変更があれば保存
+        run: |
+          if [ -n "$(git status --porcelain -- bonhouse-day.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add bonhouse-day.json
+            git commit -m "chore: refresh daily Bon House event"
+            git pull --rebase origin main
+            git push
+          fi
