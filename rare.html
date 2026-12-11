@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#55602A">
+<meta name="description" content="博物館で見つけた、めずらしい演出の記録。">
+<title>ボンの ひみつ発見帳</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yomogi&family=Zen+Kurenaido&display=swap">
+<script src="theme.js"></script>
+<style>
+:root{--bg:#F1E4CC;--card:#FFF8EA;--ink:#2E241C;--khaki:#55602A;--red:#7A2434;--ochre:#B07A3C;--mute:#5B4C3E}
+*{box-sizing:border-box}
+body{margin:0;padding:24px 16px 48px;background:var(--bg);color:var(--ink);font:16px/1.75 "Yomogi","Zen Kurenaido",sans-serif}
+main{max-width:720px;margin:auto}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--khaki);font-weight:700;text-decoration:none}
+.kicker{margin:14px 0 0;color:var(--khaki);letter-spacing:.18em;font-size:13px}
+h1{font-size:clamp(30px,8vw,44px);line-height:1.3;margin:0 0 8px}
+.lead,.board{background:var(--card);border:2px solid var(--khaki);border-radius:12px;padding:14px 16px;box-shadow:3px 3px 0 rgba(85,96,42,.18)}
+.lead p{margin:0}
+.count{font-size:22px;font-weight:700;color:var(--red);margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-top:14px}
+.bm-rare-card{min-width:0;min-height:170px;padding:12px 10px;border:2px dashed #b9ad92;border-radius:12px;background:rgba(255,255,255,.35);display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;gap:5px;color:#8a7d66}
+.bm-rare-card.found{border:2px solid var(--khaki);background:var(--card);color:var(--ink)}
+.bm-rare-card-mark{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px dashed #b9ad92;font-size:22px;color:#b9ad92}
+.bm-rare-card.found .bm-rare-card-mark{border:3px solid var(--ochre);background:#EAD9B2;color:var(--red);font-size:25px;transform:rotate(-5deg)}
+.bm-rare-card b{font-size:16px}
+.bm-rare-card p{font-size:13px;line-height:1.5;margin:0}
+.bm-rare-card small{font-size:11px;color:var(--mute)}
+footer{margin-top:28px;padding-top:12px;border-top:2px dashed var(--ochre);font-size:13px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="mine.html">← じぶんの きろくへ</a>
+<p class="kicker">SECRET COLLECTION</p>
+<h1>ボンの ひみつ発見帳</h1>
+<section class="lead"><p>博物館のどこかで、ときどき起こる小さなできごと。見つけた秘密は、この端末のブラウザに記録されるよ。まだ見つけていないものは「？？？」のまま。ゆっくり探してみてね。</p></section>
+<p class="count" id="rareCount" aria-live="polite">0 / 10 こ 発見</p>
+<section class="board" aria-label="ひみつのコレクション"><div class="grid" id="rareGrid"></div></section>
+<footer>記録はこの端末のブラウザだけに保存されます。ブラウザのデータを消すと、発見記録も消えます。<br>© BON CREATIONS</footer>
+</main>
+<script src="rare.js"></script>
+<script>
+(function(){var r=window.bmRare;if(!r)return;r.render(document.getElementById("rareGrid"));document.getElementById("rareCount").textContent=r.count()+" / "+r.list.length+" こ 発見";})();
+</script>
+</body>
+</html>
