@@ -165,7 +165,7 @@ window.BonLives={
    }
   });
   return out.length?out.join("、"):null
- }
+ },
  react:function(id,asleep){var w=RT[id]||{join:1};if(asleep&&RL[id]&&RL[id].sleepy)return "sleepy";var r=Math.random(),a=0,k;for(k in w){a+=w[k];if(r<a)return k}return "join"},
  reply:function(id,t){var l=(RL[id]||{})[t];return l?pk(l):null},
  slotPick:function(id,slot){var x=SH[id];if(!x||x.sl.indexOf(slot)<0||Math.random()>.4)return null;var e=pk(x.e);return{a:e.a,t:e.t,k:e.k,d:e.d,mv:e.mv||""}},
