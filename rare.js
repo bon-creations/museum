@@ -8,7 +8,6 @@ var LIST=[
 {id:"hyoe-writing",name:"ひょえのクレヨン文字",desc:"ページの見出しが、ひょえの青・水色・紫のクレヨン文字になる。",mark:"ぼ",chance:0.10,rate:"ちょいレア・10%"},
 {id:"oko-peek",name:"おこのぷんぷん",desc:"おこボンが、画面の端で一瞬だけぷんっとする。",mark:"ぷん",chance:0.05,rate:"レア・5%"},
 {id:"hyoe-peek",name:"ひょえのひょっこり",desc:"ひょえボンが、そっと顔を出してすぐ隠れる。",mark:"ひょ",chance:0.05,rate:"レア・5%"},
-{id:"hyoe-doodle",name:"ひょえの自画像",desc:"館長どのが描いた、ひょえボンのクレヨン自画像が現れる。",mark:"ひょ",chance:0.025,rate:"スーパーレア・2.5%"},
 {id:"niko-flower",name:"にこのお花",desc:"にこボンの通ったあとに、小さなお花が咲く。",mark:"✿",chance:0.02,rate:"スーパーレア・2%"},
 {id:"mogu-snack",name:"もぐのおやつ",desc:"もぐボンが、おやつを持ってきてくれる。",mark:"もぐ",chance:0.02,rate:"スーパーレア・2%"},
 {id:"nemu-sleep",name:"ねむのおひるね",desc:"ねむボンが、画面の隅ですやすや眠る。",mark:"Z",chance:0.02,rate:"スーパーレア・2%"},
@@ -54,10 +53,18 @@ function announce(item,isNew){
 style();
 var d=document.createElement("div");d.className="bm-rare-pop"+(item.id==="niji-rainbow"?" rain":item.id==="secret-letter"?" note":item.id==="nemu-sleep"?" sleep":"");
 d.setAttribute("role","status");
-var mark;if(item.id==="hyoe-doodle"){mark=document.createElement("img");mark.className="bm-rare-doodle";mark.src="images/hyoe-doodle.jpg";mark.alt="ひょえボンがクレヨンで描かれた自画像";}else{mark=document.createElement("span");mark.className="bm-rm";mark.textContent=item.mark;}
+var mark=document.createElement("span");mark.className="bm-rm";mark.textContent=item.mark;
 var label=document.createElement("span");label.textContent=" "+item.name;
-var small=document.createElement("small");small.textContent=isNew?"ひみつを発見！ 発見帳に記録したよ。":"また会えたね。";
-d.appendChild(mark);d.appendChild(label);d.appendChild(small);document.body.appendChild(d);
+var small=document.createElement("small");
+if(item.id==="hyoe-writing"){
+small.textContent="ひょえだよ。にじさんのまねっこしてかいてみたんだ。";
+var portrait=document.createElement("img");portrait.className="bm-rare-doodle";portrait.src="images/hyoe-doodle.jpg";portrait.alt="ひょえボンがクレヨンで描いた自画像";
+d.appendChild(mark);d.appendChild(label);d.appendChild(portrait);d.appendChild(small);
+}else{
+small.textContent=isNew?"ひみつを発見！ 発見帳に記録したよ。":"また会えたね。";
+d.appendChild(mark);d.appendChild(label);d.appendChild(small);
+}
+document.body.appendChild(d);
 setTimeout(function(){d.style.transition="opacity .5s";d.style.opacity="0";setTimeout(function(){d.remove()},550)},3800)
 }
 function draw(pool){
