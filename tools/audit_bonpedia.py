@@ -11,7 +11,15 @@ ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "bp_index.js"
 IDS = ROOT / "bp_ids.js"
 MAP = ROOT / "bp_map.js"
-ARTICLES = sorted(ROOT.glob("bp_*.html"))
+def is_published_article(path):
+    source = read(path)
+    if re.search(r'<meta\\b[^>]*name=["\\']robots["\\'][^>]*content=["\\'][^"\\']*noindex', source, re.I):
+        return False
+    if re.search(r'<meta\\b[^>]*http-equiv=["\\']refresh["\\']', source, re.I):
+        return False
+    return bool(re.search(r'<div\\b[^>]*class=["\\'][^"\\']*\\bwp-article\\b', source, re.I))
+
+ARTICLES = [p for p in sorted(ROOT.glob("bp_*.html")) if is_published_article(p)]
 
 def read(path):
     return path.read_text(encoding="utf-8") if path.exists() else ""
