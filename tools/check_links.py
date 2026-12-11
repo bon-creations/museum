@@ -38,5 +38,5 @@ for f in glob.glob('*.html'):
             elif fr not in (ids(path) or ()): ext.append((f,h,'noid'))
 print('checked',n,'links in',len(files),'files')
 from collections import Counter
-print('inside:',Counter(b[2] for b in bad)); print(bad[:12])
-print('from other pages:',Counter(b[2] for b in ext)); print(ext[:20])
+print('inside:',Counter(b[2] for b in bad)); print(bad)
+print('from other pages:',Counter(b[2] for b in ext)); print(ext)
