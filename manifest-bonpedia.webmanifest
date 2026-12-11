@@ -4,7 +4,7 @@
  "short_name": "Bonpedia",
  "description": "ボン界の百科事典",
  "lang": "ja",
- "start_url": "./bonpedia.html?v=1494&app=1",
+ "start_url": "./bonpedia.html?v=1495&app=1",
  "scope": "./",
  "display": "standalone",
  "background_color": "#FFFBF0",
