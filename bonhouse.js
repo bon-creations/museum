@@ -83,7 +83,7 @@ function collabKitchen(){
  if(Math.random()<.42){var peekers=["hyoe","tere","niko"].filter(function(id){return id!==helper&&(!away(id)||isPresent(id))});if(peekers.length){peeker=peekers[Math.floor(Math.random()*peekers.length)];if(!isPresent(peeker)){members.push(peeker);called.push(peeker);layout()}}}
  lastCollab=Date.now();autoBusy=true;cancelCollaborative();var token=collabSeq;
  collabMove("mogu",30,72,"♪");collabLog("もぐボンが 台所で 料理を はじめた。", "mogu","台所");
- function later(ms,fn){collabTimers.push(window.setTimeout(function(){if(token!==collabSeq||document.hidden||current!=="kitchen")return;fn()},ms))}
+ function later(ms,fn){collabTimers.push(window.setTimeout(function(){if(token!==collabSeq||current!=="kitchen")return;fn()},ms))}
  later(2600,function(){
   collabMove(helper,55,67,"♪");
   collabLog(label(helper)+"が 台所へやってきて、食器や 料理の じゅんびを 手伝った。",helper,"台所");
