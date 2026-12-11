@@ -1,10 +1,10 @@
-/* bonhouse.js v1525: 部屋ごとの家具・生活道具と、GitHub Actionsで毎日更新する家の出来事 */
+/* bonhouse.js v1527: 部屋ごとの家具・生活道具と、GitHub Actionsで毎日更新する家の出来事 */
 (function(){
 "use strict";
 var BS=window.BonShare;if(!BS||!BS.R||!window.BonHome)return;
 var R=BS.R,ids=R.map(function(x){return x.id}),N={oko:"おこ",niko:"にこ",hyoe:"ひょえ",mogu:"もぐ",nemu:"ねむ",tere:"てれ",niji:"にじ"};
 var rooms=[{id:"living",name:"みんなの居間",members:["oko","niko","hyoe","nemu","tere","niji"]},{id:"kitchen",name:"台所",members:["mogu"]},{id:"oko",name:"おこ個室",members:["oko"]},{id:"niko",name:"にこ個室",members:["niko"]},{id:"hyoe",name:"ひょえ個室",members:["hyoe"]},{id:"mogu",name:"もぐ個室",members:["mogu"]},{id:"nemu",name:"ねむ個室",members:["nemu"]},{id:"tere",name:"てれ個室",members:["tere"]},{id:"niji",name:"にじ個室",members:["niji"]}];
-var current="living",called=[],members=[],timer=null,dayEvent=null,eventLogged="";
+var current="living",called=[],members=[],timer=null,autoTimer=null,dayEvent=null,eventLogged="",lastAutoDiary=0,autoBusy=false;
 function $(id){return document.getElementById(id)}
 function el(tag,cls,txt){var n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n}
 function byId(id){return R.filter(function(x){return x.id===id})[0]}
@@ -60,6 +60,50 @@ function choose(id){current=id;called=[];var base=room(id).members.slice();
  else if(ids.indexOf(id)>=0)base=away(id)?[]:[id];
  members=base.filter(function(x,i,a){return a.indexOf(x)===i});try{localStorage.setItem("bm-house-room",current)}catch(e){}layout();
 }
+function autonomousAct(){
+ var sel=$("ohSel");
+ if(document.hidden||!sel||sel.hidden||!members.length||autoBusy)return;
+ if(Math.random()>.72)return;
+ var actor=members[Math.floor(Math.random()*members.length)];
+ if(away(actor)&&called.indexOf(actor)<0)return;
+ var choices=current==="living"?[
+  ["sofa","ソファに すわって ひとやすみした",[18,68]],
+  ["rug","ラグの上で ごろりと くつろいだ",[50,78]],
+  ["table","テーブルの そばで のんびり おしゃべりした",[80,70]],
+  ["shelf","本だなから 本をえらんで よみはじめた",[88,40]]
+ ]:current==="kitchen"?[
+  ["counter","ながし台で お料理のしたくを はじめた",[30,72]],
+  ["stove","コンロの前で おなべを ことこと まぜている",[80,72]],
+  ["cupboard","食器だなから おさらを とりだした",[25,40]],
+  ["basket","かごの中の 食材を のぞいている",[82,42]]
+ ]:[
+  ["bed","ベッドに ちょこんと すわって ひとやすみした",[32,70]],
+  ["desk","つくえで おえかきを はじめた",[80,72]],
+  ["lamp","ランプの あかりの下で すごしている",[78,40]],
+  ["shelf","たなから お気に入りを とりだした",[85,40]]
+ ];
+ var pick=choices[Math.floor(Math.random()*choices.length)],b=$("hmb-"+actor),bd=b&&b.querySelector(".bd"),old=bd?bd.textContent:"";
+ autoBusy=true;
+ if(b){b.style.left=pick[2][0]+"%";b.style.top=pick[2][1]+"%";if(bd){bd.textContent="♪";bd.style.display=""}}
+ var note=$("bhRoomNote");if(note)note.textContent=label(actor)+"が "+pick[1]+"よ。";
+ var log=$("hmLog");if(log){var entry=el("div","",label(actor)+"が "+pick[1]);log.appendChild(entry);while(log.children.length>3)log.removeChild(log.firstChild)}
+ if(Date.now()-lastAutoDiary>4*60000){
+  lastAutoDiary=Date.now();
+  try{if(window.BonDiary)BonDiary.add(actor,pick[1],room(current).name)}catch(e){}
+ }
+ window.setTimeout(function(){
+  var live=$("hmb-"+actor);
+  if(live){var pos=[[22,64],[50,62],[78,64],[18,91],[39,91],[61,91],[82,91]],idx=members.indexOf(actor),p=pos[idx]||[50,90];live.style.left=p[0]+"%";live.style.top=p[1]+"%";var badge=live.querySelector(".bd");if(badge)badge.textContent=old}
+  autoBusy=false;
+ },6500);
+}
+function scheduleAutonomous(){
+ if(autoTimer)clearTimeout(autoTimer);
+ autoTimer=window.setTimeout(function(){
+  autonomousAct();
+  scheduleAutonomous();
+ },26000+Math.random()*17000);
+}
 function renderDay(){
  var box=$("bhDay");if(!box)return;box.innerHTML="";
  if(!dayEvent){box.appendChild(el("b","","きょうの ボンハウス"));box.appendChild(el("p","","きょうの 出来事を じゅんびしているよ。"));return}
@@ -70,7 +114,7 @@ function renderDay(){
  if(who)box.appendChild(el("small","",who+" ／ "+dayEvent.room_name));
  try{var k=dayEvent.date+"|"+dayEvent.title;if(eventLogged!==k){eventLogged=k;if(localStorage.getItem("bm-house-day-log")!==k){localStorage.setItem("bm-house-day-log",k);if(window.BonDiary&&dayEvent.participants&&dayEvent.participants[0])BonDiary.add(dayEvent.participants[0],"ボンハウスの きょうの出来事："+dayEvent.title+"。"+dayEvent.action,dayEvent.room_name)}}}catch(e){}
 }
-function loadDay(){fetch("bonhouse-day.json?v=1525",{cache:"no-store"}).then(function(r){if(!r.ok)throw Error("daily file");return r.json()}).then(function(x){var today=new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Tokyo"});if(x.date!==today)throw Error("date mismatch");dayEvent=x;renderDay()}).catch(function(){var today=new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Tokyo"});dayEvent={date:today,title:"いつもの くらし",room_name:"みんなの居間",participants:["mogu"],action:"もぐボンが 台所を ととのえ、みんなの ごはんの じゅんびを しているよ。",line:"みんなで たべると おいしいよ〜"};renderDay()})}
+function loadDay(){fetch("bonhouse-day.json?v=1527",{cache:"no-store"}).then(function(r){if(!r.ok)throw Error("daily file");return r.json()}).then(function(x){var today=new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Tokyo"});if(x.date!==today)throw Error("date mismatch");dayEvent=x;renderDay()}).catch(function(){var today=new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Tokyo"});dayEvent={date:today,title:"いつもの くらし",room_name:"みんなの居間",participants:["mogu"],action:"もぐボンが 台所を ととのえ、みんなの ごはんの じゅんびを しているよ。",line:"みんなで たべると おいしいよ〜"};renderDay()})}
 function enhance(){
  var box=$("hmBox"),stage=$("hmSt");if(!box||!stage||$("bhRooms"))return;
  var panel=el("section","bh-house"),head=el("div","bh-head");head.appendChild(el("h3","","ボンハウス"));head.appendChild(el("p","","ひとつ屋根の下で、7人が それぞれの時間を すごしているよ。"));panel.appendChild(head);
@@ -83,6 +127,6 @@ function enhance(){
  document.head.appendChild(style);var saved="living";try{saved=localStorage.getItem("bm-house-room")||"living"}catch(e){}
  choose(rooms.some(function(x){return x.id===saved})?saved:"living");tabs.querySelectorAll("button").forEach(function(b){var on=b.dataset.room===current;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false")});loadDay();
 }
-var original=BonHome.init;BonHome.init=function(o){var result=original.call(BonHome,o);enhance();if(timer)clearInterval(timer);timer=setInterval(function(){if(!document.hidden&&$("ohSel")&&!$("ohSel").hidden)layout()},12000);return result};
-document.addEventListener("visibilitychange",function(){if(!document.hidden&&$("ohSel")&&!$("ohSel").hidden)layout()});
+var original=BonHome.init;BonHome.init=function(o){var result=original.call(BonHome,o);enhance();if(timer)clearInterval(timer);timer=setInterval(function(){if(!document.hidden&&$("ohSel")&&!$("ohSel").hidden)layout()},12000);scheduleAutonomous();return result};
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&$("ohSel")&&!$("ohSel").hidden){layout();if(!autoTimer)scheduleAutonomous()}});
 })();
