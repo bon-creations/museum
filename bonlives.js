@@ -122,9 +122,50 @@ var last="",lastV=0;
 function pk(a){return a[Math.floor(Math.random()*a.length)]}
 window.BonLives={
  has:function(id){return !!L[id]},
- absent:function(id,away){if(away==null||away<60*60000||!window.BonShare||!window.BonDiary)return null;var BS=window.BonShare,me=BS.byId(id);if(!me)return null;var span=Math.min(away,12*3600000),n=away<3*3600000?1:2,ts=[],i;for(i=0;i<n;i++)ts.push(Date.now()-Math.random()*span);ts.sort();var ids=["oko","niko","hyoe","mogu","nemu","tere","niji"].filter(function(x){return x!==id}),out=[];
-  ts.forEach(function(t,k){var r=Math.random();if(r<.4){var g=BS.byId(pk(ids));if(!g)return;window.BonDiary.add(id,g.nm+"が あそびに きてくれた（るすちゅう）",g.nm,t);window.BonDiary.add(g.id,me.nm+"の おへやに あそびに いった（るすちゅう）",me.nm,t);if(window.BonExtra)window.BonExtra.rel(g.id,id,"るすちゅうに あそびに きた");out.push(g.nm+"が あそびに きた")}else if(r<.65){window.BonDiary.add(id,"ひとりで うとうと していた（るすちゅう）","",t);out.push("ひとりで うとうと")}else if(r<.85){window.BonDiary.add(id,"こものを ながめて すごした（るすちゅう）","",t);out.push("こものを ながめて すごした")}else{window.BonDiary.add(id,"ぼんやり まどの そとを みていた（るすちゅう）","",t);out.push("ぼんやり すごした")}});
-  return out.length?out.join("、"):null},
+ absent:function(id,away){
+  if(away==null||away<60*60000||!window.BonShare||!window.BonDiary)return null;
+  var BS=window.BonShare,me=BS.byId(id);if(!me)return null;
+  var span=Math.min(away,12*3600000),n=away<3*3600000?1:away<8*3600000?2:3,ts=[],i;
+  for(i=0;i<n;i++)ts.push(Date.now()-Math.random()*span);
+  ts.sort();
+  var ids=["oko","niko","hyoe","mogu","nemu","tere","niji"].filter(function(x){return x!==id}),out=[];
+  var rel={};try{if(window.BonExtra&&BonExtra.relAll)rel=BonExtra.relAll()||{}}catch(e){}
+  function score(x){var k=id<x?id+"-"+x:x+"-"+id;return Math.max(0,Number(rel[k])||0)}
+  function guest(exclude){
+   var pool=ids.filter(function(x){return !exclude||exclude.indexOf(x)<0}),sum=0,w=[];
+   pool.forEach(function(x){var v=1+Math.min(8,score(x));sum+=v;w.push([x,v])});
+   if(!w.length)return null;
+   var q=Math.random()*sum;for(var j=0;j<w.length;j++){q-=w[j][1];if(q<0)return BS.byId(w[j][0])}
+   return BS.byId(w[w.length-1][0]);
+  }
+  var h=new Date().getHours(),slot=h<5?"深夜":h<7?"早朝":h<10?"朝":h<12?"昼前":h<14?"昼":h<17?"午後":h<19?"夕":h<23?"夜":"夜ふけ";
+  ts.forEach(function(t){
+   var r=Math.random(),g=guest(),visitChance=.32+Math.min(.2,(g?score(g.id):0)*.025);
+   if(g&&r<visitChance){
+    var g2=guest([g.id]);
+    if(g2&&score(g.id)>=4&&score(g2.id)>=4&&r<.055){
+     var both=g.nm+"と "+g2.nm;
+     window.BonDiary.add(id,both+"が いっしょに あそびに きてくれた（るすちゅう）",both,t);
+     window.BonDiary.add(g.id,me.nm+"の おへやに "+g2.nm+"と いっしょに あそびに いった（るすちゅう）",me.nm,t);
+     window.BonDiary.add(g2.id,me.nm+"の おへやに "+g.nm+"と いっしょに あそびに いった（るすちゅう）",me.nm,t);
+     if(window.BonExtra){BonExtra.rel(g.id,id,"るすちゅうに "+g2.nm+"と いっしょに あそびに きた");BonExtra.rel(g2.id,id,"るすちゅうに "+g.nm+"と いっしょに あそびに きた")}
+     out.push(g.nm+"と "+g2.nm+"が いっしょに あそびに きた");
+    }else{
+     window.BonDiary.add(id,g.nm+"が あそびに きてくれた（るすちゅう）",g.nm,t);
+     window.BonDiary.add(g.id,me.nm+"の おへやに あそびに いった（るすちゅう）",me.nm,t);
+     if(window.BonExtra)BonExtra.rel(g.id,id,"るすちゅうに あそびに きた");
+     out.push(g.nm+"が あそびに きた");
+    }
+   }else{
+    var act=null;try{act=window.BonLives.slotPick(id,slot)}catch(e){}
+    if(!act){try{act=window.BonLives.pick(id,away,BS.tod4())}catch(e){}}
+    var desc=act&&(act.d||act.a);
+    if(desc){window.BonDiary.add(id,desc+"（るすちゅう）","",t);out.push(desc)}
+    else{window.BonDiary.add(id,"ひとりで ゆっくり すごしていた（るすちゅう）","",t);out.push("ひとりで ゆっくり すごした")}
+   }
+  });
+  return out.length?out.join("、"):null
+ }
  react:function(id,asleep){var w=RT[id]||{join:1};if(asleep&&RL[id]&&RL[id].sleepy)return "sleepy";var r=Math.random(),a=0,k;for(k in w){a+=w[k];if(r<a)return k}return "join"},
  reply:function(id,t){var l=(RL[id]||{})[t];return l?pk(l):null},
  slotPick:function(id,slot){var x=SH[id];if(!x||x.sl.indexOf(slot)<0||Math.random()>.4)return null;var e=pk(x.e);return{a:e.a,t:e.t,k:e.k,d:e.d,mv:e.mv||""}},
