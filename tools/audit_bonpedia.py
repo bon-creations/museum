@@ -44,9 +44,11 @@ def normalize(value):
 
 rows = extract_index()
 indexed = {row[0] for row in rows}
+all_article_files = {p.name for p in ROOT.glob("bp_*.html")}
 actual = {p.name for p in ARTICLES}
 missing_index = sorted(actual - indexed)
-missing_files = sorted(indexed - actual)
+missing_files = sorted(indexed - all_article_files)
+non_article_refs = sorted((indexed & all_article_files) - actual)
 titles = defaultdict(list)
 for filename, title, category, summary in rows:
     titles[normalize(title)].append((filename, title))
@@ -92,6 +94,7 @@ report = {
     "indexed_count": len(rows),
     "not_in_search_index": missing_index,
     "index_points_to_missing_files": missing_files,
+    "index_points_to_non_article_files": non_article_refs,
     "duplicate_titles": duplicate_titles,
     "duplicate_title_candidates": duplicate_title_candidates,
     "orphan_candidates": orphans,
@@ -104,7 +107,8 @@ lines = [
     f"- 記事ファイル: {len(ARTICLES)}",
     f"- 検索インデックス登録: {len(rows)}",
     f"- 検索インデックス未登録: {len(missing_index)}",
-    f"- 存在しない記事への登録: {len(missing_files)}",
+    f"- 存在しないファイルへの登録: {len(missing_files)}",
+    f"- リダイレクト等への登録: {len(non_article_refs)}",
     f"- 題名重複候補: {len(duplicate_titles)}",
     f"- 未登録記事の題名重複候補: {len(duplicate_title_candidates)}",
     f"- 孤立記事候補: {len(orphans)}",
@@ -119,7 +123,8 @@ def section(title, items, render=str):
         lines.extend("- " + render(item) for item in items)
 
 section("検索インデックス未登録", missing_index)
-section("存在しない記事への登録", missing_files)
+section("存在しないファイルへの登録", missing_files)
+section("リダイレクト等への登録", non_article_refs)
 section("題名重複候補", duplicate_titles,
         lambda group: " / ".join(f"{title} ({file})" for file, title in group))
 section("未登録記事の題名重複候補", duplicate_title_candidates,
