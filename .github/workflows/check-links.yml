@@ -19,8 +19,7 @@ jobs:
         continue-on-error: true
         run: |
           python3 tools/check_links.py | tee result.txt
-          if grep -E '^\\[.+\\]
- result.txt; then exit 1; fi
+          if grep -E '^\[.+\]$' result.txt; then exit 1; fi
       - name: 診断レポートを保存
         if: always()
         run: |
