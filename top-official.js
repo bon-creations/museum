@@ -1,4 +1,4 @@
-/* v1115: トップページを「公式サイトのトップ」ふうに。ピックアップ + ニュース + バナー。
+/* v1534: トップページを「公式サイトのトップ」ふうに。ピックアップ + ニュース + バナー。
    【足すとき】 下の PICK / NEWS の配列に 1行 足すだけ(新しいものを 上に)。 */
 (function(){try{
 var PICK=[
@@ -26,12 +26,40 @@ var h='<style>#bmOff{margin:14px 0 18px}#bmOff h2.of{display:flex;align-items:ba
 +'@media(min-width:760px){.of-pk a{flex-basis:calc(33.3% - 8px)}}</style>';
 h+='<h2 class="of">PICK UP <small>ピックアップ</small></h2><div class="of-pk" role="list">';
 PICK.forEach(function(p){h+='<a role="listitem" href="'+p.u+'"><img src="'+p.i+'" alt="" loading="lazy"><span class="cap"><span class="k">'+e(p.k)+'</span><b>'+e(p.t)+'</b><span class="d">'+e(p.d)+'</span></span></a>'});
-h+='</div><h2 class="of" style="margin-top:14px">NEWS <small>ニュース</small></h2><ul class="of-nw">';
+h+='</div><h2 class="of" style="margin-top:14px">NEWS <small>ニュース</small></h2><ul class="of-nw" id="bmOffNews">';
 NEWS.forEach(function(n){h+='<li><a href="'+n[3]+'"><span class="dt">'+e(n[0])+'</span><span class="c">'+e(n[1])+'</span><span class="t">'+e(n[2])+'</span></a></li>'});
 h+='</ul><p style="margin:8px 0 0;text-align:right"><a href="koushin.html" style="font-weight:700">ぜんぶの 更新を 見る →</a></p><ul class="of-bn">';
 BN.forEach(function(b){h+='<li><a href="'+b[1]+'">'+e(b[0])+'</a></li>'});
 h+='</ul>';
 var s=document.createElement("section");s.id="bmOff";s.setAttribute("aria-label","ピックアップとニュース");s.innerHTML=h;at.parentNode.insertBefore(s,at);
+try{
+ var feed=document.getElementById("bmOffNews");
+ var version=(document.querySelector('meta[name="site-version"]')||{}).content||"";
+ fetch("daily-news.json?v="+encodeURIComponent(version),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("news feed unavailable");return r.json()}).then(function(data){
+  if(!feed||!data||!Array.isArray(data.entries)||!data.entries.length)return;
+  feed.textContent="";
+  var date=String(data.date||"").slice(5).replace("-","/");
+  function category(href){
+   href=String(href||"");
+   if(/oheya|bonhouse/i.test(href))return "おへや";
+   if(/bonpedia|bp_/i.test(href))return "ボンペディア";
+   if(/novel/i.test(href)||/novels/i.test(href))return "小説";
+   if(/games|game/i.test(href))return "ゲーム";
+   if(/zukan/i.test(href))return "ずかん";
+   if(/wallpaper/i.test(href))return "配布";
+   return "博物館";
+  }
+  data.entries.slice(0,6).forEach(function(n){
+   var li=document.createElement("li"),a=document.createElement("a");
+   a.href=n.href||"koushin.html";
+   var dt=document.createElement("span");dt.className="dt";dt.textContent=date;
+   var c=document.createElement("span");c.className="c";c.textContent=category(n.href);
+   var t=document.createElement("span");t.className="t";t.textContent=n.text||"更新しました";
+   a.appendChild(dt);a.appendChild(c);a.appendChild(t);li.appendChild(a);feed.appendChild(li);
+  });
+ }).catch(function(){});
+}catch(e){}
+
 }catch(x){}})();
 
 /* v1135: 今日のボンの ひとことに、そのボンの スタンプを 1まい 添える */
