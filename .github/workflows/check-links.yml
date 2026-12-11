@@ -1,7 +1,11 @@
 name: check-links
 on:
   push:
+    paths-ignore:
+      - '.github/link-check-report.txt'
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -11,7 +15,25 @@ jobs:
         with:
           python-version: "3.x"
       - name: ボンペディアのリンクチェック
+        id: linkcheck
+        continue-on-error: true
         run: |
           python3 tools/check_links.py | tee result.txt
-          # 壊れたリンクがあれば失敗にする(結果の [] 以外の行を探す)
-          if grep -E '^\[.+\]$' result.txt; then exit 1; fi
+          if grep -E '^\\[.+\\]
+ result.txt; then exit 1; fi
+      - name: 診断レポートを保存
+        if: always()
+        run: |
+          mkdir -p .github
+          cp result.txt .github/link-check-report.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/link-check-report.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "Save internal link-check diagnostics"
+            git push
+          fi
+      - name: リンクチェック結果を確定
+        if: always()
+        run: |
+          if [ "${{ steps.linkcheck.outcome }}" = "failure" ]; then exit 1; fi
