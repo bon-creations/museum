@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#55602A">
+<meta name="description" content="おためしバイトのボンたちの日誌と、お仕事の記録。">
+<title>ボンたちの バイト日誌｜ボンちゃんの小さな博物館</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yomogi&family=Zen+Kurenaido&display=swap">
+<style>
+:root{--ink:#30271f;--paper:#fff8ea;--edge:#55602a;--muted:#776d5d}
+*{box-sizing:border-box}body{margin:0;padding:18px 14px 40px;background:#f1e4cc;color:var(--ink);font-family:"Yomogi","Zen Kurenaido",sans-serif;line-height:1.75}
+main{max-width:820px;margin:auto;background:var(--paper);border:3px double var(--edge);border-radius:18px;padding:clamp(16px,4vw,30px);box-shadow:0 5px 18px #4a38221a}
+a{color:#385b46}header{text-align:center}header .back{display:inline-block;margin:0 auto 14px;padding:7px 14px;border:2px solid var(--edge);border-radius:999px;text-decoration:none;font-weight:bold}
+.kicker{margin:8px 0 0;color:var(--muted);letter-spacing:.16em;font-size:13px}h1{font-size:clamp(26px,6vw,38px);margin:4px 0 10px}h2{font-size:22px;margin:0 0 10px}
+.note{padding:12px 14px;border:2px solid var(--edge);border-radius:12px;background:#f5eddc;margin:14px 0}
+.greet{display:flex;align-items:center;gap:12px}.greet img{width:58px;height:58px;object-fit:cover;border-radius:50%;border:2px solid var(--edge);background:white}.greet p{margin:0}
+.staff{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:14px 0}
+.worker{border:2px solid var(--edge);border-radius:13px;padding:12px;background:#fffdf6}
+.worker h3{margin:0;font-size:18px}.worker .job{font-weight:bold;color:#52613a}.worker p{margin:5px 0 0;font-size:14px}
+.diary{border:2px solid var(--edge);border-radius:14px;padding:14px;background:#fffdf6;margin:12px 0}
+.diary-head{display:flex;align-items:center;gap:10px}.diary-head img{width:48px;height:48px;border-radius:50%;border:2px solid var(--edge);background:white}.diary-head h3{margin:0;font-size:19px}.diary-head small{color:var(--muted)}
+.diary p{margin:10px 0 0}.diary .role{font-size:13px;color:var(--muted)}
+button{font:inherit;font-weight:bold;min-height:44px;padding:8px 14px;border:2px solid var(--edge);border-radius:999px;background:#e8eddb;color:var(--ink);cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #b47a25;outline-offset:3px}
+.achievements{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:9px}
+.achievement{border:2px solid #a89c80;border-radius:12px;padding:10px;background:#f4eddf}
+.achievement.unlocked{border-color:#657b3d;background:#edf2df}.achievement b{display:block}.achievement small{color:var(--muted)}
+footer{text-align:center;margin-top:22px;font-size:14px}
+@media(max-width:420px){body{padding:8px}main{padding:14px 11px}.greet{align-items:flex-start}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<a class="back" href="index.html">← 博物館の トップへ</a>
+<p class="kicker">BON STAFF ROOM</p>
+<h1>ボンたちの バイト日誌</h1>
+<p>おためしバイトたちの仕事ぶりを、そっとのぞいてみよう。</p>
+</header>
+<section class="note greet" aria-live="polite">
+<img id="guideImg" src="icon_round_niji.png" alt="">
+<p id="guideLine"><b>にじボン</b><br>うむ、日誌を開いたな。副館長の我輩が案内しよう。</p>
+</section>
+<section>
+<h2>今日のスタッフ</h2>
+<div class="staff">
+<article class="worker"><h3>おこボン</h3><div class="job">館内巡回・点検報告</div><p>展示や通路を見回り、気づいたことを報告する。</p></article>
+<article class="worker"><h3>にこボン</h3><div class="job">お仕事イベントの案内</div><p>開催中の催しや参加方法を来館者に伝える。</p></article>
+<article class="worker"><h3>ひょえボン</h3><div class="job">発見日誌・落書き日誌</div><p>館内で見つけたことを、日誌に書き留める。</p></article>
+<article class="worker"><h3>もぐボン</h3><div class="job">展示・おすすめ紹介</div><p>季節の展示や、見てほしい作品を紹介する。</p></article>
+<article class="worker"><h3>ねむボン</h3><div class="job">夜間日誌・静かな展示紹介</div><p>静かな時間の館内の様子を記録する。</p></article>
+<article class="worker"><h3>てれボン</h3><div class="job">来館者の感想・おたより整理</div><p>届いた感想やおたよりを大切に整理する。</p></article>
+</div>
+<p class="note"><b>副館長：にじボン</b><br>スタッフ全体を見守り、報告を確認する。なお、来館者のお出迎えは担当を変えない。いつでも、設定した推しボンが最初に迎えるのだ。</p>
+</section>
+<section>
+<h2 id="todayTitle">今日の日誌</h2>
+<p id="dateLine" class="role"></p>
+<div id="diaryList" aria-live="polite"></div>
+<p style="text-align:center"><button type="button" id="readAll">今日の日誌を読んだ！</button></p>
+<p id="saveNote" class="role" role="status">読んだ記録は、この端末のブラウザに保存される。</p>
+</section>
+<section class="note">
+<h2>バイトの称号・実績</h2>
+<p>日誌を読んだり、スタッフ全員の日誌を見たりすると記録が増えるぞ。</p>
+<div id="achievements" class="achievements"></div>
+</section>
+<footer><a href="oheya.html">ボンのおへやへ</a>　・　<a href="index.html">博物館トップへ</a></footer>
+</main>
+<script>
+(function(){
+"use strict";
+var staff=[
+{id:"oko",name:"おこボン",job:"館内巡回・点検報告",icon:"icon_round_oko.png",color:"#c8402f",lines:["館内をひとまわりしてきたわ。展示の並びも、通路も、ちゃんと見てきたんだから！","点検の報告をまとめたわ。気になるところは副館長に伝えておくわよ。"]},
+{id:"niko",name:"にこボン",job:"お仕事イベントの案内",icon:"icon_round_niko.png",color:"#d5a51a",lines:["イベントの案内を確認したよ。みんなが迷わず参加できるように、説明を整えておいたよ！","今日のお仕事はイベントのお知らせ。楽しんでもらえるといいな！"]},
+{id:"hyoe",name:"ひょえボン",job:"発見日誌・落書き日誌",icon:"icon_round_hyoe.png",color:"#4267a8",lines:["きょう、館内で気になったものを見つけたんだ……！ わすれないうちに、日誌にかいておくね。","日誌に絵もかいてみたよ。うまくかけたかな……？"]},
+{id:"mogu",name:"もぐボン",job:"展示・おすすめ紹介",icon:"icon_round_mogu.png",color:"#4b8150",lines:["今日のおすすめを見つけたよ。気になる展示があったら、のんびり見ていってね。","展示を見てまわるのも楽しいね。うちのおすすめ、あとで紹介するね。"]},
+{id:"nemu",name:"ねむボン",job:"夜間日誌・静かな展示紹介",icon:"icon_round_nemu.png",color:"#7956a5",lines:["夜の館内は静かだね……。今日のことを、ゆっくり日誌に書いておくよ。","静かな展示を見てきたよ……。落ち着いて眺めるのも、いいものだね。"]},
+{id:"tere",name:"てれボン",job:"来館者の感想・おたより整理",icon:"icon_round_tere.png",color:"#d56d91",lines:["届いた感想を大切に整理しました。読んでくださった方の気持ちが伝わるといいですね。","おたよりを読み返していました。ひとつひとつ、ありがたく受け取っています。"]}
+];
+var day=new Date(),date=day.getFullYear()+"-"+String(day.getMonth()+1).padStart(2,"0")+"-"+String(day.getDate()).padStart(2,"0");
+var keys={diary:"bm-baito-diary-days",all:"bm-baito-all-read",ach:"bm-baito-achievements"};
+function get(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var days=get(keys.diary,[]),all=get(keys.all,[]),earned=get(keys.ach,[]);
+var names={oko:"おこボン",niko:"にこボン",hyoe:"ひょえボン",mogu:"もぐボン",nemu:"ねむボン",tere:"てれボン",niji:"にじボン"};
+var oshi=get("bm-oshis",[]);if(!Array.isArray(oshi)||!oshi.length){var one="";try{one=localStorage.getItem("bm-oshi")||""}catch(e){}oshi=one?[one]:[]}
+var guide=names[oshi[0]]?oshi[0]:"niji";
+var img=document.getElementById("guideImg"),line=document.getElementById("guideLine");
+img.src="icon_round_"+guide+".png";img.alt=names[guide];
+var greet={oko:"「日誌を読むの？ いいわよ、ちゃんと見ていきなさい！」",niko:"「日誌を見に来てくれたの？ いっしょに読もうね！」",hyoe:"「ボンの にっし……みるの？ えへへ、ちょっと はずかしいな……」",mogu:"「日誌を読んでいってね。ゆっくり見ていってな。」",nemu:"「日誌かぁ……。僕と一緒に、ゆっくり読もう……。」",tere:"「日誌を読んでくださるのですね。ありがとうございます。」",niji:"「うむ、日誌を開いたな。副館長の我輩が案内しよう。」"};
+line.innerHTML="<b>"+names[guide]+"</b><br>"+greet[guide];
+document.getElementById("dateLine").textContent=day.getFullYear()+"年"+(day.getMonth()+1)+"月"+day.getDate()+"日";
+var list=document.getElementById("diaryList");
+staff.forEach(function(s,i){
+var card=document.createElement("article");card.className="diary";card.style.borderColor=s.color;
+var head=document.createElement("div");head.className="diary-head";
+var face=document.createElement("img");face.src=s.icon;face.alt=s.name;
+var info=document.createElement("div");var h=document.createElement("h3");h.textContent=s.name;var small=document.createElement("small");small.textContent=s.job;info.appendChild(h);info.appendChild(small);head.appendChild(face);head.appendChild(info);
+var p=document.createElement("p");p.textContent=s.lines[(day.getDate()+i)%s.lines.length];
+card.appendChild(head);card.appendChild(p);list.appendChild(card);
+});
+function unlock(id){if(earned.indexOf(id)<0){earned.push(id);put(keys.ach,earned)}}
+function refresh(){
+var defs=[
+{id:"first",title:"日誌の読者",desc:"はじめて日誌を読んだ",ok:days.length>=1},
+{id:"six",title:"スタッフ見守り隊",desc:"6人全員の日誌を読んだ",ok:all.length>=1},
+{id:"week",title:"日誌の常連",desc:"7日分の日誌を読んだ",ok:days.length>=7}
+];
+defs.forEach(function(a){if(a.ok)unlock(a.id)});
+var box=document.getElementById("achievements");box.textContent="";
+defs.forEach(function(a){var d=document.createElement("div");d.className="achievement"+(earned.indexOf(a.id)>=0?" unlocked":"");var b=document.createElement("b");b.textContent=(earned.indexOf(a.id)>=0?"★ ":"？ ")+a.title;var sm=document.createElement("small");sm.textContent=a.desc;d.appendChild(b);d.appendChild(sm);box.appendChild(d)});
+}
+document.getElementById("readAll").addEventListener("click",function(){
+if(days.indexOf(date)<0)days.push(date);if(all.indexOf(date)<0)all.push(date);
+put(keys.diary,days);put(keys.all,all);refresh();
+document.getElementById("saveNote").textContent="今日の日誌を読んだ記録を保存したぞ。";
+});
+if(days.indexOf(date)<0)days.push(date);put(keys.diary,days);refresh();
+})();
+</script>
+</body>
+</html>
