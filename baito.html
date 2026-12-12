@@ -26,6 +26,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #b47a25;outline-offset:3p
 .achievements{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:9px}
 .achievement{border:2px solid #a89c80;border-radius:12px;padding:10px;background:#f4eddf}
 .achievement.unlocked{border-color:#657b3d;background:#edf2df}.achievement b{display:block}.achievement small{color:var(--muted)}
+.report{border:2px solid #657b3d;border-radius:14px;padding:13px;background:#fffdf6;margin:10px 0}.report h3{margin:0 0 5px}.report .meta{font-size:13px;color:var(--muted)}.report .issues{margin:8px 0 0;padding-left:1.2em;font-size:14px}.report .clear{margin-top:10px}
 footer{text-align:center;margin-top:22px;font-size:14px}
 @media(max-width:420px){body{padding:8px}main{padding:14px 11px}.greet{align-items:flex-start}}
 </style>
@@ -83,6 +84,14 @@ footer{text-align:center;margin-top:22px;font-size:14px}
 <article class="worker"><h3>ボン図鑑</h3><p>ボンたちのプロフィールや特徴を調べられるよ。</p><a href="zukan.html">図鑑を開く →</a></article>
 <article class="worker"><h3>小説の部屋</h3><p>ボンたちの物語をゆっくり読んでみよう。</p><a href="novels.html">小説を読む →</a></article>
 </div>
+</section>
+<section class="note" id="deputyReports">
+<h2>副館長への報告帳</h2>
+<p>おこボンが巡回ページで保存した点検記録を、にじボンが確認する場所である。報告は保存したブラウザの中にのみ残るぞ。</p>
+<p><a href="patrol.html">おこボンの館内巡回へ →</a></p>
+<div id="patrolReports" aria-live="polite"><p class="role">まだ巡回報告は届いておらぬ。</p></div>
+<button type="button" id="clearPatrolReports" class="clear">このブラウザの報告記録を消去</button>
+<p id="reportStatus" class="role" role="status">報告記録はこの端末のブラウザ内に保存される。</p>
 </section>
 <section class="note">
 <h2>バイトの称号・実績</h2>
@@ -148,6 +157,22 @@ var info=document.createElement("div");var h=document.createElement("h3");h.text
 var p=document.createElement("p");p.textContent=s.lines[(day.getDate()+i)%s.lines.length];
 card.appendChild(head);card.appendChild(p);list.appendChild(card);
 });
+function drawPatrolReports(){
+var host=document.getElementById("patrolReports"),reports=get("bm-patrol-reports",[]);
+host.textContent="";
+if(!Array.isArray(reports)||!reports.length){var empty=document.createElement("p");empty.className="role";empty.textContent="まだ巡回報告は届いておらぬ。おこボンに巡回を頼むとよい。";host.appendChild(empty);return}
+reports.slice().reverse().forEach(function(r){
+var card=document.createElement("article");card.className="report";
+var h=document.createElement("h3");h.textContent="巡回報告："+new Date(r.date).toLocaleString("ja-JP");card.appendChild(h);
+var meta=document.createElement("p");meta.className="meta";meta.textContent="ページ "+r.pages+" 件 ／ リンク・画像 "+r.checked+" 件 ／ 要確認 "+r.failures+" 件";card.appendChild(meta);
+var p=document.createElement("p");p.textContent=r.failures===0?"うむ、今回の巡回では問題候補は見つからなかったようだ。":"要確認の項目が "+r.failures+" 件ある。通信の一時的な失敗もあり得るため、内容をひとつずつ確かめるのだ。";card.appendChild(p);
+var issues=(r.items||[]).filter(function(x){return x.kind==="bad"}).slice(0,8);
+if(issues.length){var ul=document.createElement("ul");ul.className="issues";issues.forEach(function(x){var li=document.createElement("li");li.textContent=x.label+"： "+x.detail;ul.appendChild(li)});card.appendChild(ul)}
+host.appendChild(card);
+});
+}
+document.getElementById("clearPatrolReports").addEventListener("click",function(){if(!window.confirm("このブラウザに保存された巡回報告をすべて消去するか？"))return;try{localStorage.removeItem("bm-patrol-reports")}catch(e){}drawPatrolReports();document.getElementById("reportStatus").textContent="このブラウザの巡回報告を消去したぞ。"});
+drawPatrolReports();
 function unlock(id){if(earned.indexOf(id)<0){earned.push(id);put(keys.ach,earned)}}
 function refresh(){
 var defs=[
