@@ -419,3 +419,5 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 window.addEventListener("bm:oshi-change",paint);
 window.addEventListener("storage",function(e){if(!e||e.key==="bm-oshis"||e.key==="bm-oshi"||e.key==="bp-favorite-bon")paint()});
 })();
+/* ダークテーマでは各ボンの色を明るくして読みやすさを保つ */
+(function(){var C={oko:"#F08C7E",niko:"#F3CB68",hyoe:"#AFC4FF",mogu:"#9AD8A4",nemu:"#CBB0F3",tere:"#F3A5C1",niji:"#D7CBB5"};var st=document.createElement("style");st.id="bmOshiDarkContrast";st.textContent=Object.keys(C).map(function(k){return 'html[data-bm-theme="dark"].bm-oshi-'+k+' body :is(h1,h2,h3,h4,h5,p,li,dd,dt,summary,label,blockquote,figcaption,td,th,small,strong,em,.wp-leadp,.wp-article,.wd-body,.hc-voice,.njg,.njg2){color:'+C[k]+'!important}'}).join("");document.head.appendChild(st)})();
