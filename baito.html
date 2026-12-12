@@ -106,7 +106,7 @@ footer{text-align:center;margin-top:22px;font-size:14px}
 var staff=[
 {id:"oko",name:"おこボン",job:"館内巡回・点検報告",icon:"icon_round_oko.png",color:"#c8402f",lines:["館内をひとまわりしてきたわ。展示の並びも、通路も、ちゃんと見てきたんだから！","点検の報告をまとめたわ。気になるところは副館長に伝えておくわよ。"]},
 {id:"niko",name:"にこボン",job:"お仕事イベントの案内",icon:"icon_round_niko.png",color:"#d5a51a",lines:["イベントの案内を確認したよ。みんなが迷わず参加できるように、説明を整えておいたよ！","今日のお仕事はイベントのお知らせ。楽しんでもらえるといいな！"]},
-{id:"hyoe",name:"ひょえボン",job:"発見日誌・落書き日誌",icon:"icon_round_hyoe.png",color:"#4267a8",lines:["きょう、館内で気になったものを見つけたんだ……！ わすれないうちに、日誌にかいておくね。","日誌に絵もかいてみたよ。うまくかけたかな……？"]},
+{id:"hyoe",name:"ひょえボン",job:"発見日誌・落書き日誌",icon:"icon_round_hyoe.png",color:"#4267a8",lines:["今日、館内で気になるものを見つけたよ。忘れないうちに、日誌に書いておこう。","日誌に絵も描いてみたよ。細かいところまで描けたかな。"]},
 {id:"mogu",name:"もぐボン",job:"展示・おすすめ紹介",icon:"icon_round_mogu.png",color:"#4b8150",lines:["今日のおすすめを見つけたよ。気になる展示があったら、のんびり見ていってね。","展示を見てまわるのも楽しいね。うちのおすすめ、あとで紹介するね。"]},
 {id:"nemu",name:"ねむボン",job:"夜間日誌・静かな展示紹介",icon:"icon_round_nemu.png",color:"#7956a5",lines:["夜の館内は静かだね……。今日のことを、ゆっくり日誌に書いておくよ。","静かな展示を見てきたよ……。落ち着いて眺めるのも、いいものだね。"]},
 {id:"tere",name:"てれボン",job:"来館者の感想・おたより整理",icon:"icon_round_tere.png",color:"#d56d91",lines:["届いた感想を大切に整理しました。読んでくださった方の気持ちが伝わるといいですね。","おたよりを読み返していました。ひとつひとつ、ありがたく受け取っています。"]}
@@ -145,7 +145,7 @@ drawEventHistory();
 
 var img=document.getElementById("guideImg"),line=document.getElementById("guideLine");
 img.src="icon_round_"+guide+".png";img.alt=names[guide];
-var greet={oko:"「日誌を読むの？ いいわよ、ちゃんと見ていきなさい！」",niko:"「日誌を見に来てくれたの？ いっしょに読もうね！」",hyoe:"「ボンの にっし……みるの？ えへへ、ちょっと はずかしいな……」",mogu:"「日誌を読んでいってね。ゆっくり見ていってな。」",nemu:"「日誌かぁ……。僕と一緒に、ゆっくり読もう……。」",tere:"「日誌を読んでくださるのですね。ありがとうございます。」",niji:"「うむ、日誌を開いたな。副館長の我輩が案内しよう。」"};
+var greet={oko:"「日誌を読むの？ いいわよ、ちゃんと見ていきなさい！」",niko:"「日誌を見に来てくれたの？ いっしょに読もうね！」",hyoe:"「ボンの日誌を見に来てくれたんだね。えへへ、少し照れるけど、読んでもらえるとうれしいよ」",mogu:"「日誌を読んでいってね。ゆっくり見ていってな。」",nemu:"「日誌かぁ……。僕と一緒に、ゆっくり読もう……。」",tere:"「日誌を読んでくださるのですね。ありがとうございます。」",niji:"「うむ、日誌を開いたな。副館長の我輩が案内しよう。」"};
 line.innerHTML="<b>"+names[guide]+"</b><br>"+greet[guide];
 document.getElementById("dateLine").textContent=day.getFullYear()+"年"+(day.getMonth()+1)+"月"+day.getDate()+"日";
 var list=document.getElementById("diaryList");
