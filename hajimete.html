@@ -432,5 +432,48 @@ var el=document.getElementById(h);if(el){var p=el.closest(".hubpanel");if(p){sho
 T.forEach(function(b){b.addEventListener("click",function(){var k=b.getAttribute("data-hub");try{history.replaceState(null,"",k===T[0].getAttribute("data-hub")?location.pathname+location.search:"#"+k)}catch(e){}show(k)})});
 window.addEventListener("hashchange",function(){route(true)});route(false)})();</script>
 <style>.wimg{display:inline-block;margin-left:8px;padding:1px 8px;border:2px solid var(--khaki,#55602A);border-radius:999px;font-size:12px;font-weight:700;vertical-align:middle;white-space:nowrap;background:var(--card,#FFF8EA)}details[open]>summary .wimg{display:none}</style><script>(function(){try{[].forEach.call(document.querySelectorAll("details"),function(d){var sm=d.querySelector(":scope>summary");if(!sm||sm.querySelector(".wimg"))return;var has=false;[].forEach.call(d.querySelectorAll("img,figure"),function(i){if(!sm.contains(i))has=true});if(!has)return;var h=sm.querySelector("h3,h4");var t=document.createElement("span");t.className="wimg";t.textContent="画像あり";(h||sm).appendChild(t)})}catch(e){}})();</script><script src="hajimete-tuto.js"></script>
+<style id="bmFaqBonStyle">
+/* 推しボンFAQ：選択中の案内役を反映し、スマホでも回答文を横書きで広く表示 */
+#hubp-faq .fq .ans{display:flex!important;flex-direction:row!important;align-items:flex-start!important;width:100%!important;min-width:0!important;writing-mode:horizontal-tb!important}
+#hubp-faq .fq .ans p{display:block!important;flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important;height:auto!important;writing-mode:horizontal-tb!important;text-orientation:mixed!important;white-space:normal!important;word-break:normal!important;overflow-wrap:anywhere!important}
+#hubp-faq .fq .ans::before{content:""!important;flex:0 0 38px!important;width:38px!important;height:38px!important;background-image:var(--faq-bon-face,url("icon_round_niji.png"))!important;background-size:cover!important;background-position:center!important;border-color:var(--faq-bon-color,#55602A)!important}
+#hubp-faq .fq summary{font-family:var(--faq-bon-font,var(--hand))!important;color:var(--faq-bon-color,var(--ink))!important}
+#hubp-faq .fq .ans p{border-color:var(--faq-bon-color,#B07A3C)!important}
+#hubp-faq .fq .ans::before{border-color:var(--faq-bon-color,#55602A)!important}
+#hubp-faq .faq-bon-guide{display:flex;align-items:center;gap:10px;margin:10px 0 16px;padding:9px 12px;border:2px solid var(--faq-bon-color,#55602A);border-radius:12px;background:var(--card);color:var(--faq-bon-color,#55602A);font-family:var(--faq-bon-font,var(--font));line-height:1.7}
+#hubp-faq .faq-bon-guide img{width:48px;height:48px;flex:none;object-fit:contain;border-radius:50%;border:2px solid var(--faq-bon-color,#55602A);background:#fff}
+#hubp-faq .faq-bon-guide p{margin:0}
+</style>
+<script id="bmFaqBonScript">
+(function(){
+"use strict";
+var BON={
+ niji:{name:"にじボン",face:"icon_round_niji.png",color:"#7D7D7D",font:'"Zen Kurenaido",sans-serif',say:"うむ、FAQへようこそ。分からぬことがあれば、質問を選ぶがよい。我輩が案内しよう。"},
+ oko:{name:"おこボン",face:"icon_round_oko.png",color:"#C8402F",font:'"Yomogi",sans-serif',say:"アタシが案内するわ。知りたいことがあるなら、質問を押して確認しなさいよね！"},
+ hyoe:{name:"ひょえボン",face:"icon_round_hyoe.png",color:"#2F3B7C",font:'"Yomogi",sans-serif',say:"ひょえっ！ FAQだよ。気になる質問を押してみてね。ボンが案内するよ。"},
+ niko:{name:"にこボン",face:"icon_round_niko.png",color:"#9A6A0C",font:'"Yomogi",sans-serif',say:"こんにちは！ わたしが案内するね。気になる質問を押して、答えを見ていってね！"},
+ mogu:{name:"もぐボン",face:"icon_round_mogu.png",color:"#3F7B4C",font:'"Yomogi",sans-serif',say:"うちが案内するよ。気になる質問があったら、押して読んでみてな。"},
+ nemu:{name:"ねむボン",face:"icon_round_nemu.png",color:"#7A4DB0",font:'"Yomogi",sans-serif',say:"僕が案内するよ……。気になる質問を、ゆっくり開いてみてね……。"},
+ tere:{name:"てれボン",face:"icon_round_tere.png",color:"#D4527F",font:'"Yomogi",sans-serif',say:"私がご案内しますね。気になる質問を選んで、ゆっくりご覧ください。"}
+};
+function selected(){try{var a=JSON.parse(localStorage.getItem("bm-oshis")||"[]");var id=a&&a[0]||localStorage.getItem("bm-oshi")||localStorage.getItem("bp-favorite-bon")||"niji";return BON[id]?id:"niji"}catch(e){return "niji"}}
+function apply(){
+ var id=selected(),b=BON[id],faq=document.getElementById("hubp-faq");if(!faq)return;
+ faq.setAttribute("data-bm-faq-bon",id);
+ faq.style.setProperty("--faq-bon-color",b.color);
+ faq.style.setProperty("--faq-bon-face",'url("'+b.face+'")');
+ faq.style.setProperty("--faq-bon-font",b.font);
+ var guide=faq.querySelector(".faq-bon-guide");
+ if(!guide){guide=document.createElement("div");guide.className="faq-bon-guide";guide.setAttribute("aria-live","polite");var lead=faq.querySelector(":scope > .lead");if(lead)lead.insertAdjacentElement("afterend",guide);else faq.insertBefore(guide,faq.firstChild)}
+ guide.innerHTML='<img alt=""><p></p>';
+ guide.querySelector("img").src=b.face;guide.querySelector("img").alt=b.name;
+ guide.querySelector("p").textContent=b.name+"「"+b.say+"」";
+ guide.style.borderColor=b.color;guide.style.color=b.color;guide.style.fontFamily=b.font;
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",apply);else apply();
+window.addEventListener("storage",function(e){if(!e.key||["bm-oshis","bm-oshi","bp-favorite-bon"].indexOf(e.key)>=0)apply()});
+window.addEventListener("bm:oshi-change",apply);
+})();
+</script>
 </body>
 </html>
