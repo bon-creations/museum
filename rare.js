@@ -80,7 +80,7 @@ var label=document.createElement("span");label.textContent=" "+item.name;
 var small=document.createElement("small");
 if(item.id==="hyoe-writing"){
 small.textContent="ひょえだよ。にじさんのまねっこして、ぼんぺでぃあをかいてみたんだ。";
-var portrait=document.createElement("img");portrait.className="bm-rare-doodle";portrait.src="images/hyoe-doodle.jpg";portrait.alt="ひょえボンがクレヨンで描いた自画像";
+var portrait=document.createElement("img");portrait.className="bm-rare-doodle";portrait.src="49091B6C-B82E-43E5-86A7-145E4D827210.png?v=20261212-1553";portrait.decoding="async";portrait.loading="eager";portrait.alt="ひょえボンがクレヨンで描いた自画像";
 d.appendChild(mark);d.appendChild(label);d.appendChild(portrait);d.appendChild(small);
 }else{
 small.textContent=isNew?"ひみつを発見！ 発見帳に記録したよ。":"また会えたね。";
