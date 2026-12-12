@@ -361,3 +361,16 @@ update();window.addEventListener("bm:oshi-change",update);window.addEventListene
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
+
+
+/* 推しボンがひょえボンなら、博物館全体の文字をクレヨン風にする */
+(function(){
+ function firstOshi(){try{var a=JSON.parse(localStorage.getItem("bm-oshis")||"[]");return (a&&a[0])||localStorage.getItem("bm-oshi")||""}catch(e){return ""}}
+ function apply(){var on=firstOshi()==="hyoe";document.documentElement.classList.toggle("bm-hyoe-crayon",on);if(!on)return;
+  if(!document.getElementById("bmHyoeCrayonFont")){var l=document.createElement("link");l.id="bmHyoeCrayonFont";l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Yomogi&display=swap";document.head.appendChild(l)}
+  if(!document.getElementById("bmHyoeCrayonStyle")){var st=document.createElement("style");st.id="bmHyoeCrayonStyle";st.textContent='html.bm-hyoe-crayon body,html.bm-hyoe-crayon h1,html.bm-hyoe-crayon h2,html.bm-hyoe-crayon h3,html.bm-hyoe-crayon h4,html.bm-hyoe-crayon p,html.bm-hyoe-crayon li,html.bm-hyoe-crayon dd,html.bm-hyoe-crayon dt,html.bm-hyoe-crayon summary,html.bm-hyoe-crayon a,html.bm-hyoe-crayon label,html.bm-hyoe-crayon blockquote,html.bm-hyoe-crayon figcaption,html.bm-hyoe-crayon .sheet,html.bm-hyoe-crayon .card,html.bm-hyoe-crayon .lead,html.bm-hyoe-crayon .fine,html.bm-hyoe-crayon footer{font-family:"Yomogi",sans-serif!important;color:#263B87!important;text-shadow:.45px .35px 0 #8BA8DC,-.35px .2px 0 #A8B9E6,.25px -.35px 0 #6D86C7!important}';document.head.appendChild(st)}
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",apply,{once:true});else apply();
+ window.addEventListener("storage",function(e){if(e.key==="bm-oshis"||e.key==="bm-oshi")apply()});
+ window.addEventListener("bm:oshi-change",apply);
+})();
