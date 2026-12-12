@@ -71,13 +71,13 @@
 <script>window.bmNijiNoCard=true;window.bmNijiNoPanel=true;</script>
 <script src="theme.js"></script><script src="koneta.js"></script><script src="stamp.js"></script><script src="museum.js"></script><script src="bp_app.js"></script><script src="bgm.js"></script><script src="nijibgm.js"></script><script src="a11y.js"></script>
 <script src="bp_index.js"></script><script src="bp_recent.js"></script><script>(function(){var date=document.getElementById("bp-last-updated");if(date&&window.BP_LAST_UPDATED)date.textContent=window.BP_LAST_UPDATED;var list=document.getElementById("bp-home-recent-list");var items=window.BP_RECENT;if(!list||!Array.isArray(items)||!items.length)return;list.textContent="";items.forEach(function(item){var li=document.createElement("li");var a=document.createElement("a");a.href=item.path;a.textContent=item.title;var span=document.createElement("span");span.textContent=item.summary;li.appendChild(a);li.appendChild(span);list.appendChild(li)})})();</script><script src="bonpedia_pg.js"></script>
-<script src="bp_ids.js"></script><script>(function(){var h=decodeURIComponent((location.hash||"").slice(1));if(!h||h==="toc"||h==="top")return;if(window.BP_IDS&&BP_IDS[h]){location.replace(BP_IDS[h]);return}})();</script><script src="bonpedia_clean.js?v=1511"></script>
+<script src="bp_ids.js"></script><script>(function(){var h=decodeURIComponent((location.hash||"").slice(1));if(!h||h==="toc"||h==="top")return;if(window.BP_IDS&&BP_IDS[h]){location.replace(BP_IDS[h]);return}})();</script><script src="bonpedia_clean.js?v=1512"></script>
 <script src="autoupdate.js"></script>
 <script>
 // Bonpedia PWA registration
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () {
-    navigator.serviceWorker.register("./bp_sw.js?v=1511", { scope: "./", updateViaCache: "none" }).then(function (registration) { return registration.update(); }).catch(function (error) {
+    navigator.serviceWorker.register("./bp_sw.js?v=1512", { scope: "./", updateViaCache: "none" }).then(function (registration) { return registration.update(); }).catch(function (error) {
       console.error("Bonpedia service worker registration failed:", error);
     });
   });
