@@ -2,7 +2,7 @@
 "use strict";
 if(window.BM_AU||window.BM_NO_AUTOUPDATE||!window.fetch||location.protocol==="file:")return;
 window.BM_AU=1;
-var VK="bm-ver",RK="bm-auto-reload-version",busy=false,last=0,pending=0,INTERVAL=120000;
+var VK="bm-ver",RK="bm-auto-reload-version",busy=false,last=0,pending=0,INTERVAL=120000,SCRIPT_URL=document.currentScript&&document.currentScript.src||location.href;
 function num(v){var a=String(v||"").trim().split("-");return Number(a[a.length-1])||0}
 function get(){try{return Number(localStorage.getItem(VK))||0}catch(e){return 0}}
 function put(n){try{localStorage.setItem(VK,String(n))}catch(e){}}
@@ -17,8 +17,7 @@ function reload(n){
  o.id="bm-auto-update";o.setAttribute("role","status");o.setAttribute("aria-live","polite");
  o.style.cssText="position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;background:#F1E4CC;color:#2E241C;font:700 17px/1.7 sans-serif;text-align:center";
  var im=document.createElement("img");im.alt="にじの更新中";im.decoding="async";
- var script=document.currentScript;
- im.src=script&&script.src?new URL("bp_updating.webp",script.src).href:"bp_updating.webp";
+ im.src=new URL("bp_updating.webp",SCRIPT_URL).href;
  im.style.cssText="display:block;width:min(360px,82vw);max-height:58vh;object-fit:contain;border-radius:12px";
  im.onerror=function(){im.style.display="none"};
  var msg=document.createElement("p");msg.textContent="新しい版が届いたぞ。ボンたちが資料を整えておる。少し待つのだ。";
