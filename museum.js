@@ -294,6 +294,8 @@ var ids=["oko","niko","hyoe","mogu","nemu","tere"];
 function selected(){try{return window.bmOshiKey?window.bmOshiKey():"oko"}catch(e){return "oko"}}
 function topicFor(){var file=(location.pathname.split("/").pop()||"index.html").toLowerCase();if(topics[file])return topics[file];var h=document.querySelector("main h1,header h1,h1");var title=h?(h.textContent||"").replace(/\s+/g," ").trim():"このページ";return "ここは「"+title+"」のページだよ。気になるところから、ゆっくり見ていってね。"}
 function paint(){
+var file=(location.pathname.split("/").pop()||"index.html").toLowerCase();
+if(/^bp_|^bonpedia\.html$/.test(file))return;
 var id=selected(),cards=document.querySelectorAll(".njg:not(.njg2)");
 cards.forEach(function(card){
 var img=card.querySelector("img"),p=card.querySelector("p");
