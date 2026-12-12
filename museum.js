@@ -259,6 +259,69 @@ if(localStorage.getItem("bm-hidenew")==="1"){var n=document.getElementById("newb
 
 /* --- すきに かえる (visitor prefs) --- */
 window.bmOshiKey=function(){var ok=["oko","niko","hyoe","mogu","nemu","tere","niji"];try{var a=JSON.parse(localStorage.getItem("bm-oshis")||"[]")||[];for(var i=0;i<a.length;i++)if(ok.indexOf(a[i])>=0)return a[i];var o=localStorage.getItem("bm-oshi");if(ok.indexOf(o)>=0)return o}catch(e){}return "oko"};
+
+/* ページ共通の案内カード(.njg)を推しボンの口調・顔・色へ切り替える */
+(function(){
+"use strict";
+var people={
+oko:{name:"おこボン",color:"#C8402F",say:function(t){return "アタシが案内するわ！ "+t+" 気になるところから見ていきなさいよね！"}},
+niko:{name:"にこボン",color:"#E0A21F",say:function(t){return t+" いっしょに見ていこうね！"}},
+hyoe:{name:"ひょえボン",color:"#2F3B7C",say:function(t){return "ひょえっ、"+t+" ボンと一緒に、ゆっくり見ていこうね……！"}},
+mogu:{name:"もぐボン",color:"#3F7B4C",say:function(t){return "うちと一緒に見ていこうね。"+t+" のんびり楽しんでね〜。"}},
+nemu:{name:"ねむボン",color:"#7A4DB0",say:function(t){return "僕と一緒に、ゆっくり見ていこう……。"+t+" あわてなくて大丈夫だよ……。"}},
+tere:{name:"てれボン",color:"#D4527F",say:function(t){return "私がご案内しますね。"+t+" どうぞ、ごゆっくりご覧ください。"}}
+};
+var topics={
+"index.html":"博物館の入口だよ。展示やゲーム、音楽など、好きなところから訪ねてみてね。",
+"hajimete.html":"はじめて来た人への案内と、よくある質問をまとめているよ。分からないことがあったら、ここを見てみてね。",
+"tenji.html":"展示の一覧だよ。気になる部屋を選んで、好きな順に見ていってね。",
+"gallery.html":"写真とイラストの展示室だよ。お気に入りの作品を探してみてね。",
+"music.html":"音楽のページだよ。気になる曲を選んで、ゆっくり聴いてみてね。",
+"games.html":"ゲームのページだよ。遊んでみたい作品を選んでね。",
+"zukan.html":"ボンたちの図鑑だよ。気になるボンのプロフィールを読んでみてね。",
+"world.html":"ボン界の世界観を紹介するページだよ。歴史や暮らしをのぞいてみてね。",
+"creators.html":"BON CREATIONSの紹介ページだよ。作品や制作のことを見ていってね。",
+"oheya.html":"ボンたちのお部屋だよ。好きなボンを選んで、ゆっくり過ごしてね。",
+"talk.html":"ボンたちとおしゃべりできるページだよ。話してみたいボンを選んでね。",
+"events.html":"季節の行事を紹介するページだよ。行事や日付を確かめてみてね。",
+"letter.html":"ボンへのお手紙を受け付けているよ。案内に沿って書いてみてね。",
+"news.html":"新しい作品やページのお知らせだよ。気になる更新を見ていってね。",
+"tour.html":"館内をめぐるための案内だよ。行きたい場所を見つけてね。",
+"search.html":"館内のページを探せるよ。気になる言葉を入力してみてね。",
+"novels.html":"ボンたちの物語を集めた書庫だよ。読みたいお話を選んでね。"
+};
+var ids=["oko","niko","hyoe","mogu","nemu","tere"];
+function selected(){try{return window.bmOshiKey?window.bmOshiKey():"oko"}catch(e){return "oko"}}
+function topicFor(){var file=(location.pathname.split("/").pop()||"index.html").toLowerCase();if(topics[file])return topics[file];var h=document.querySelector("main h1,header h1,h1");var title=h?(h.textContent||"").replace(/\s+/g," ").trim():"このページ";return "ここは「"+title+"」のページだよ。気になるところから、ゆっくり見ていってね。"}
+function paint(){
+var id=selected(),cards=document.querySelectorAll(".njg:not(.njg2)");
+cards.forEach(function(card){
+var img=card.querySelector("img"),p=card.querySelector("p");
+if(!img||!p)return;
+if(!card.hasAttribute("data-bm-guide-original-html")){
+card.setAttribute("data-bm-guide-original-html",p.innerHTML);
+card.setAttribute("data-bm-guide-original-src",img.getAttribute("src")||"");
+card.setAttribute("data-bm-guide-original-alt",img.getAttribute("alt")||"");
+card.setAttribute("data-bm-guide-original-border",card.style.borderColor||"");
+}
+if(id==="niji"||!people[id]){
+p.innerHTML=card.getAttribute("data-bm-guide-original-html")||p.innerHTML;
+img.src=card.getAttribute("data-bm-guide-original-src")||"icon_round_niji.png";
+img.alt=card.getAttribute("data-bm-guide-original-alt")||"にじボン";
+card.style.borderColor=card.getAttribute("data-bm-guide-original-border")||"";
+return;
+}
+var b=people[id],strong=document.createElement("b");
+strong.textContent=b.name;p.textContent="";
+p.appendChild(strong);p.appendChild(document.createTextNode("「"+b.say(topicFor())+"」"));
+img.src="icon_round_"+id+".png";img.alt=b.name;card.style.borderColor=b.color;
+});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",paint);else paint();
+window.addEventListener("bm:oshi-change",paint);
+window.addEventListener("storage",function(e){if(!e||["bm-oshis","bm-oshi"].indexOf(e.key)>=0)paint()});
+})();
+
 (function(){try{var r=document.documentElement,g=function(k){return localStorage.getItem(k)};
 var ACC={sakusha:"#66752F",wine:"#7A2434",oko:"#C8402F",niko:"#9A6A0C",hyoe:"#2F3B7C",mogu:"#3F7B4C",nemu:"#7A4DB0",tere:"#D4527F",niji:"#7D7D7D"};var acc=null;if(window.bmAccent)bmAccent.apply();
 if(acc){r.style.setProperty("--vermilion",acc[0]);r.style.setProperty("--khaki",acc[1])}
