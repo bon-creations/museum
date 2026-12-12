@@ -119,8 +119,7 @@ var eventStaff=[
 {key:"tere",name:"てれボン",job:"来館者の感想・おたより整理",task:"展示を見て、心に残った作品をひとつ選んでみよう。感想は心の中にしまっておいても大丈夫。"}
 ];
 function weekStamp(d){var x=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));x.setUTCDate(x.getUTCDate()+4-(x.getUTCDay()||7));var y=new Date(Date.UTC(x.getUTCFullYear(),0,1));var w=Math.ceil((((x-y)/86400000)+1)/7);return x.getUTCFullYear()+"-"+String(w).padStart(2,"0")}
-var thisEvent="week-"+weekStamp(day),eventLog=get("bm-baito-events",[]),eventIndex=(day.getFullYear()*53+Math.floor((day-day.getFullYear()*0)/604800000))%eventStaff.length;
-eventIndex=Math.floor(day.getTime()/604800000)%eventStaff.length;
+var thisEvent="week-"+weekStamp(day),eventLog=get("bm-baito-events",[]),eventIndex=Math.floor(day.getTime()/604800000)%eventStaff.length;
 var eventWorker=eventStaff[eventIndex];
 document.getElementById("eventFace").src="icon_round_"+eventWorker.key+".png";
 document.getElementById("eventFace").alt=eventWorker.name;
