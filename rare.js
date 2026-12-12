@@ -61,7 +61,7 @@ b.setAttribute("aria-pressed","false");
 b.style.cssText="min-height:44px;padding:8px 16px;border:2px dashed #557bc5;border-radius:999px;background:#f5faff;color:#315b9d;font:700 14px/1.4 'Yomogi',sans-serif;cursor:pointer";
 b.addEventListener("click",function(){
 var on=b.getAttribute("aria-pressed")!=="true";
-setHyoeCrayon(h,on);b.setAttribute("aria-pressed",on?"true":"false");
+setHyoeCrayon(h,on);try{localStorage.setItem("bm-hyoe-crayon-mode",on?"1":"0")}catch(e){}b.setAttribute("aria-pressed",on?"true":"false");
 b.textContent=on?"ふつうの文字に戻す":"ひょえのクレヨン文字にする"
 });
 wrap.appendChild(b);h.parentNode.insertBefore(wrap,h.nextSibling)
@@ -69,7 +69,7 @@ wrap.appendChild(b);h.parentNode.insertBefore(wrap,h.nextSibling)
 function applyHyoeWriting(){
 var h=titleTarget();if(!h)return;
 style();setHyoeCrayon(h,true);ensureHyoeToggle(h);
-var b=document.getElementById("bmHyoeCrayonToggle");if(b){b.setAttribute("aria-pressed","true");b.textContent="ふつうの文字に戻す"}
+try{localStorage.setItem("bm-hyoe-crayon-mode","1")}catch(e){}var b=document.getElementById("bmHyoeCrayonToggle");if(b){b.setAttribute("aria-pressed","true");b.textContent="ふつうの文字に戻す"}
 }
 function announce(item,isNew){
 style();
