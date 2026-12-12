@@ -316,6 +316,15 @@ strong.textContent=b.name;p.textContent="";
 p.appendChild(strong);p.appendChild(document.createTextNode("「"+b.say(topicFor())+"」"));
 img.src="icon_round_"+id+".png";img.alt=b.name;card.style.borderColor=b.color;
 });
+/* 案内文のうち、副館長の一人称で固定されたページ固有の導入文も切り替える */
+var intros=document.querySelectorAll(".lead,.zintro");
+intros.forEach(function(el){
+if(el.closest(".njg")||el.closest(".njg2"))return;
+if(!/(我輩|にじボン|副館長)/.test(el.textContent||""))return;
+if(!el.hasAttribute("data-bm-intro-original"))el.setAttribute("data-bm-intro-original",el.innerHTML);
+if(id==="niji"||!people[id]){el.innerHTML=el.getAttribute("data-bm-intro-original")||el.innerHTML;return;}
+var b=people[id];el.textContent=b.say(topicFor());
+});
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",paint);else paint();
 window.addEventListener("bm:oshi-change",paint);
