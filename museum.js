@@ -326,5 +326,4 @@ document.body.appendChild(d)}catch(e){}})();
 /* Bonpediaの各記事でも、ホーム画面アプリ用の表示制御を読み込む */
 (function(){try{if(/^(bonpedia|bp_).*\.html$/.test(location.pathname.split("/").pop()||"")&&!window.__BPAppLoader){window.__BPAppLoader=1;var s=document.createElement("script");s.src="bp_app.js";document.head.appendChild(s)}}catch(e){}})();
 
-/* 博物館とBonpediaの共通レア演出を読み込む */
-(function(){try{if(window.__bmRareLoader)return;window.__bmRareLoader=1;var s=document.createElement("script");s.src="rare.js";s.async=true;document.head.appendChild(s)}catch(e){}})();
+/* 共通レア演出は停止 */
