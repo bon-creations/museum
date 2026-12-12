@@ -339,7 +339,7 @@ var TOPIC={
 function first(){try{var a=JSON.parse(localStorage.getItem("bm-oshis")||"[]");return (a&&a[0])||localStorage.getItem("bm-oshi")||localStorage.getItem("bp-favorite-bon")||"niji"}catch(e){return "niji"}}
 function init(){
 var path=location.pathname.split("/").pop()||"index.html",topic=TOPIC[path]||(document.querySelector("h1")&&document.querySelector("h1").textContent.trim())||document.title||"このページ";
-var boxes=document.querySelectorAll(".njg");if(!boxes.length)return;
+var boxes=null;
 function paint(box,key){
 var b=BON[key]||BON.niji,im=box.querySelector("img"),reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches,seq=(box._bmGuideSeq||0)+1;box._bmGuideSeq=seq;
 box.style.transition=reduced?"none":"opacity .28s ease,transform .28s ease";
@@ -356,8 +356,9 @@ text.textContent="";text.appendChild(main);text.appendChild(role);
 box.dataset.bmGuide=key;box.style.opacity="1";box.style.transform="translateY(0)";
 },reduced?0:140);
 }
-function update(){var key=first();if(!BON[key])key="niji";boxes.forEach(function(box){if(box.dataset.bmGuide===key)return;paint(box,key)})}
-update();window.addEventListener("bm:oshi-change",update);window.addEventListener("storage",function(e){if(e.key==="bm-oshis"||e.key==="bm-oshi")update()});
+function update(){var key=first();if(!BON[key])key="niji";boxes=document.querySelectorAll(".njg");boxes.forEach(function(box){if(box.dataset.bmGuide===key)return;paint(box,key)})}
+update();window.addEventListener("bm:oshi-change",update);window.addEventListener("storage",function(e){if(!e||e.key==="bm-oshis"||e.key==="bm-oshi"||e.key==="bp-favorite-bon")update()});
+var mo=new MutationObserver(function(records){var added=false;records.forEach(function(r){[].forEach.call(r.addedNodes,function(n){if(n.nodeType!==1)return;if((n.matches&&n.matches(".njg"))||(n.querySelector&&n.querySelector(".njg")))added=true})});if(added)update()});mo.observe(document.body,{childList:true,subtree:true});
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
