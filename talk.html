@@ -1575,7 +1575,7 @@ body{font-size:16px;padding-block:26px 44px}@media (min-width:640px){.wall{colum
   $("scrand").addEventListener("click", function () { playScene(Math.floor(Math.random() * SCENES.length)); });
   $("scstop").addEventListener("click", function () { clearTimeout(stageT); });
 
-  var PB = { oko: "ふんっ！", niko: "やっほー！", hyoe: "あわわ…", mogu: "もぐもぐ", nemu: "ふわぁ…", tere: "きゃっ", rain: "うむ！" };
+  var PB = { oko: "ふんっ！", niko: "やっほー！", hyoe: "ひょえっ！", mogu: "もぐもぐ", nemu: "ふわぁ…", tere: "きゃっ", rain: "うむ！" };
   var pr = $("parade");
   ORDER.forEach(function (k) {
     var b = el("button", ""); b.type = "button"; b.setAttribute("aria-label", CH[k].dn + "をタッチする");
