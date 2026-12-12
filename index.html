@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="site-version" content="20261213-1609">
+<meta name="site-version" content="20261213-1610">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -362,12 +362,26 @@ header>*{position:relative}
 <svg class="corner c2" aria-hidden="true"><use href="#corner"/></svg>
 <svg class="corner c3" aria-hidden="true"><use href="#corner"/></svg>
 <svg class="corner c4" aria-hidden="true"><use href="#corner"/></svg>
+<style>
+#oshiSettingsTab{position:fixed;left:0;top:46%;z-index:9500;writing-mode:vertical-rl;border:0;border-radius:0 12px 12px 0;background:#B7C77A;color:#2E241C;padding:18px 10px;min-height:148px;font:700 15px/1.5 inherit;box-shadow:2px 2px 8px #0003;cursor:pointer}
+#oshiSettingsPanel{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:9499;max-width:560px;max-height:calc(100dvh - 28px);overflow:auto;margin:0 auto;padding:14px;background:#211d15;color:#FFF8EA;border:2px solid #55602A;border-radius:16px;box-shadow:0 8px 28px #0008}
+#oshiSettingsPanel[hidden]{display:none!important}
+#oshiSettingsPanel #trialGuidePicker{margin:8px 0 0;color:#FFF8EA}
+#oshiSettingsPanel #trialGuidePicker .trial-guide-heading{color:#FFF8EA}
+#oshiSettingsPanel #trialGuidePicker button{color:#FFF8EA}
+#oshiSettingsClose{display:block;margin:0 0 8px auto;min-height:40px;padding:4px 14px;border:1px solid #FFF8EA;border-radius:999px;background:transparent;color:#FFF8EA;font:inherit}
+@media(min-width:700px){#oshiSettingsTab{left:auto;right:0;border-radius:12px 0 0 12px}}
+</style>
+<button type="button" id="oshiSettingsTab" aria-controls="oshiSettingsPanel" aria-expanded="false">推しボン設定</button>
+<section id="oshiSettingsPanel" hidden aria-label="推しボン設定">
+<button type="button" id="oshiSettingsClose">とじる ×</button>
+<div id="trialGuidePicker" aria-label="推しボン・案内担当を選ぶ"><span class="trial-guide-heading">推しボン・案内担当を選ぶ（にじボンは副館長、ほかの6人はおためしバイト）</span><button type="button" data-trial-guide="oko" aria-label="おこボンを案内担当に選ぶ"><span class="trial-guide-dot" aria-hidden="true"></span><span>おこ</span></button><button type="button" data-trial-guide="niko" aria-label="にこボンを案内担当に選ぶ"><span class="trial-guide-dot" aria-hidden="true"></span><span>にこ</span></button><button type="button" data-trial-guide="hyoe" aria-label="ひょえボンを案内担当に選ぶ"><span class="trial-guide-dot" aria-hidden="true"></span><span>ひょえ</span></button><button type="button" data-trial-guide="mogu" aria-label="もぐボンを案内担当に選ぶ"><span class="trial-guide-dot" aria-hidden="true"></span><span>もぐ</span></button><button type="button" data-trial-guide="nemu" aria-label="ねむボンを案内担当に選ぶ"><span class="trial-guide-dot" aria-hidden="true"></span><span>ねむ</span></button><button type="button" data-trial-guide="tere" aria-label="てれボンを案内担当に選ぶ"><span class="trial-guide-dot" aria-hidden="true"></span><span>てれ</span></button><button type="button" data-trial-guide="niji" aria-label="にじボンを案内担当に選ぶ"><span class="trial-guide-dot" aria-hidden="true"></span><span>にじ</span></button></div>
+</section>
 <main>
 <div class="band" aria-hidden="true"></div>
-<div id="trialGuidePicker" aria-label="推しボン・案内担当を選ぶ"><span class="trial-guide-heading">推しボン・案内担当を選ぶ（にじボンは副館長、ほかの6人はおためしバイト）</span><button type="button" data-trial-guide="oko" aria-label="おこボンを案内担当に選ぶ"><span class="trial-guide-dot" aria-hidden="true"></span><span>おこ</span></button><button type="button" data-trial-guide="niko" aria-label="にこボンを案内担当に選ぶ"><span class="trial-guide-dot" aria-hidden="true"></span><span>にこ</span></button><button type="button" data-trial-guide="hyoe" aria-label="ひょえボンを案内担当に選ぶ"><span class="trial-guide-dot" aria-hidden="true"></span><span>ひょえ</span></button><button type="button" data-trial-guide="mogu" aria-label="もぐボンを案内担当に選ぶ"><span class="trial-guide-dot" aria-hidden="true"></span><span>もぐ</span></button><button type="button" data-trial-guide="nemu" aria-label="ねむボンを案内担当に選ぶ"><span class="trial-guide-dot" aria-hidden="true"></span><span>ねむ</span></button><button type="button" data-trial-guide="tere" aria-label="てれボンを案内担当に選ぶ"><span class="trial-guide-dot" aria-hidden="true"></span><span>てれ</span></button><button type="button" data-trial-guide="niji" aria-label="にじボンを案内担当に選ぶ"><span class="trial-guide-dot" aria-hidden="true"></span><span>にじ</span></button></div>
 
-<div id="oshiTop" hidden style="margin:0 0 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:700"><span>あなたの 好きな ボン:</span><span id="oshiTopL" style="display:flex;gap:6px;flex-wrap:wrap"></span><a href="mine.html#kaeru" style="font-size:14px">かえる</a></div>
-<script>(function(){try{var a=JSON.parse(localStorage.getItem("bm-oshis")||"[]");if(!a||!a.length)return;var N={oko:"おこボン",niko:"にこボン",hyoe:"ひょえボン",mogu:"もぐボン",nemu:"ねむボン",tere:"てれボン",niji:"にじボン"},L=document.getElementById("oshiTopL");a.forEach(function(k){if(N[k]){var s=document.createElement("span");s.textContent=N[k];s.style.cssText="background:var(--card);border:2px solid var(--khaki);border-radius:999px;padding:2px 10px";L.appendChild(s)}});document.getElementById("oshiTop").hidden=false}catch(e){}})();</script>
+
+
 <style>#topTabs ul{justify-content:flex-start}#topTabs li:first-child{margin-left:auto}#topTabs li:last-child{margin-right:auto}@media(max-width:600px){#topTabs ul{gap:2px}#topTabs a{font-size:16px;padding:0 12px}#topTabs .hint{display:block}}</style>
 <style>#topTabs ul{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 2px;overflow:visible!important;padding:0 4px;mask-image:none!important;-webkit-mask-image:none!important}#topTabs li{flex:none;min-width:0}#topTabs .hint{display:none!important}.bm-ticket,.bm-ex,section[aria-labelledby="sd3"],header>p:not(.lead):not(.kicker){display:none!important}#topTabs a{white-space:normal!important;overflow-wrap:anywhere;text-align:center;line-height:1.25;font-size:clamp(9.5px,2.6vw,15px)!important;padding:2px 1px!important;min-height:46px;margin-bottom:0;border-bottom:4px solid transparent}#topTabs a[aria-current="page"]{border-bottom-color:#7A2434;color:#7A2434}@media(min-width:760px){#topTabs a{font-size:17px;padding:0 6px}}</style>
 <nav id="topTabs" aria-label="メインメニュー"><ul>
@@ -779,5 +793,5 @@ paint();
 window.addEventListener("bm:oshi-change",paint);
 window.addEventListener("storage",function(e){if(!e||["bm-oshis","bm-oshi","bp-favorite-bon"].indexOf(e.key)>=0)paint()});
 })();</script>\n<script>(function(){var p=document.getElementById("trialGuidePicker");if(!p)return;var saved="niji";try{var oa=JSON.parse(localStorage.getItem("bm-oshis")||"[]");saved=(oa&&oa[0])||localStorage.getItem("bm-oshi")||localStorage.getItem("bp-favorite-bon")||localStorage.getItem("bm-trial-guide-once")||"niji"}catch(e){}if(!/^(oko|niko|hyoe|mogu|nemu|tere|niji)$/.test(saved))saved="niji";p.querySelectorAll("[data-trial-guide]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-trial-guide")===saved?"true":"false")});p.addEventListener("click",function(e){var b=e.target.closest("[data-trial-guide]");if(!b)return;var id=b.getAttribute("data-trial-guide");try{var oa=JSON.parse(localStorage.getItem("bm-oshis")||"[]");oa=Array.isArray(oa)?oa.filter(function(x){return x!==id}):[];oa.unshift(id);localStorage.setItem("bm-oshis",JSON.stringify(oa));localStorage.setItem("bm-oshi",id);localStorage.setItem("bp-favorite-bon",id);localStorage.removeItem("bm-trial-guide-once");window.dispatchEvent(new Event("bm:oshi-change"))}catch(e){}location.reload()})})();</script><script src="oshi-diagnosis.js?v=1578"></script>
-</body>
+<script>(function(){var b=document.getElementById("oshiSettingsTab"),p=document.getElementById("oshiSettingsPanel"),c=document.getElementById("oshiSettingsClose");if(!b||!p||!c)return;function set(o){p.hidden=!o;b.setAttribute("aria-expanded",o?"true":"false")}b.addEventListener("click",function(){set(p.hidden)});c.addEventListener("click",function(){set(false)});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!p.hidden)set(false)})})();</script></body>
 </html>
