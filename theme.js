@@ -246,9 +246,8 @@ if(!seen){function show(){if(document.getElementById("bmNotice"))return;var n=el
 (function(){try{if(sessionStorage.getItem("bm-greet"))return;sessionStorage.setItem("bm-greet","1")}catch(e){return}
 var p=location.pathname;if(/shinjitsu|age|gate/i.test(p))return;
 var now=new Date(),h=now.getHours(),last=0;try{last=+localStorage.getItem("bm-lastvisit")||0;localStorage.setItem("bm-lastvisit",String(now.getTime()))}catch(e){}
-var t=h>=5&&h<10?"出勤だぞ！ おはよう、来館者よ。ゆっくり 見ていくのだ":h>=10&&h<17?"ようこそ、小さな博物館へ。副館長の にじボンが 見守っているぞ":h>=17&&h<22?"夕方の 来館とは 感心である。ゆっくり していってくれ":"夜の 展示室へ ようこそ。しずかに 見ていってくれ";
-if(last&&now.getTime()-last>3*3600000)t="また 来てくれたのか。待っていたぞ";
-function go(){var o=document.createElement("div");o.id="bmgreet";o.setAttribute("role","status");o.textContent="にじボン：「"+t+"」";
+var gid="niji";try{var ga=JSON.parse(localStorage.getItem("bm-oshis")||"[]");gid=(ga&&ga[0])||localStorage.getItem("bm-oshi")||localStorage.getItem("bp-favorite-bon")||"niji"}catch(e){}var GN={oko:["おこボン","来館ね！ アタシが案内してあげるわ！"],niko:["にこボン","来てくれてありがとう！ いっしょに見ていこうね！"],hyoe:["ひょえボン","き、来てくれたんだね……！ ゆっくり見ていってね……"],mogu:["もぐボン","来てくれたんだね〜。うちといっしょに見ていこうね〜"],nemu:["ねむボン","来てくれたんだ……。僕とゆっくり見ていこう……"],tere:["てれボン","いらっしゃいませ。私がご案内しますね。"],niji:["にじボン","ようこそ、小さな博物館へ。我輩が案内しよう！"]};if(!GN[gid])gid="niji";var gn=GN[gid];var t=gn[1];if(last&&now.getTime()-last>3*3600000)t=gid==="niji"?"また来てくれたのか。待っていたぞ。":"また来てくれたんだね。待っていたよ。";
+function go(){var o=document.createElement("div");o.id="bmgreet";o.setAttribute("role","status");o.textContent=gn[0]+"：「"+t+"」";
 o.style.cssText="position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);max-width:88vw;z-index:10000;padding:10px 18px;border-radius:999px;border:2px solid var(--ink,#2E241C);background:var(--card,#FFF8EA);color:var(--ink,#2E241C);font:700 14px/1.6 sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.3);text-align:center;pointer-events:none;opacity:0;transition:opacity .4s";
 document.body.appendChild(o);setTimeout(function(){o.style.opacity="1"},50);setTimeout(function(){o.style.opacity="0";setTimeout(function(){if(o.parentNode)o.remove()},500)},4200)}
 setTimeout(go,900)})();
@@ -410,4 +409,13 @@ function apply(){
 apply();
 window.addEventListener("bm:oshi-change",apply);
 window.addEventListener("storage",function(e){if(!e||e.key==="bm-oshis"||e.key==="bm-oshi"||e.key==="bp-favorite-bon")apply()});
+})();
+
+/* 推しボンの案内文を、本文の案内枠にも反映 */
+(function(){
+var N={oko:["おこボン","ここは"+(document.querySelector("h1")&&document.querySelector("h1").textContent||"このページ")+"ね。アタシが案内するわよ！"],niko:["にこボン","ここは"+(document.querySelector("h1")&&document.querySelector("h1").textContent||"このページ")+"だよ！ いっしょに見ていこうね♪"],hyoe:["ひょえボン","ここは"+(document.querySelector("h1")&&document.querySelector("h1").textContent||"このページ")+"……ボンといっしょに見ていこうね……"],mogu:["もぐボン","ここは"+(document.querySelector("h1")&&document.querySelector("h1").textContent||"このページ")+"だよ〜。ゆっくり見ていこうね〜"],nemu:["ねむボン","ここは"+(document.querySelector("h1")&&document.querySelector("h1").textContent||"このページ") +"……僕といっしょに見ていこう……"],tere:["てれボン","ここは"+(document.querySelector("h1")&&document.querySelector("h1").textContent||"このページ")+"です。私がご案内しますね。"],niji:["にじボン","ここは"+(document.querySelector("h1")&&document.querySelector("h1").textContent||"このページ")+"だ。我輩が案内しよう！"]};
+function paint(){var id="niji";try{var a=JSON.parse(localStorage.getItem("bm-oshis")||"[]");id=(a&&a[0])||localStorage.getItem("bm-oshi")||localStorage.getItem("bp-favorite-bon")||"niji"}catch(e){}if(!N[id])id="niji";var n=N[id];[].forEach.call(document.querySelectorAll(".njg2"),function(el){if(el.dataset.bmOshiVoice===id)return;el.textContent=n[0]+"「"+n[1]+"」";el.dataset.bmOshiVoice=id})}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",paint,{once:true});else paint();
+window.addEventListener("bm:oshi-change",paint);
+window.addEventListener("storage",function(e){if(!e||e.key==="bm-oshis"||e.key==="bm-oshi"||e.key==="bp-favorite-bon")paint()});
 })();
