@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="site-version" content="20261213-1611">
+<meta name="site-version" content="20261213-1612">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -399,7 +399,7 @@ header>*{position:relative}
 <div id="bmFirst" hidden style="margin:10px 12px;padding:14px;border:3px solid #55602A;border-radius:14px;background:#FFF8EA;text-align:center"><p style="margin:0 0 8px;font-size:16px;line-height:1.7;color:#2E241C"><b>はじめて きてくれたのかな？</b><br>ボンって なにか、30秒で わかるぞ。</p><a href="hajimete.html#h00" style="display:inline-block;padding:12px 22px;min-height:44px;border-radius:999px;background:#55602A;color:#fff;font-size:16px;font-weight:700;text-decoration:none">ボンとは？ →</a></div><script>(function(){try{var f=document.getElementById("bmFirst");if(!localStorage.getItem("bm-seen-top")){f.hidden=false;document.addEventListener("DOMContentLoaded",function(){var q=document.getElementById("bmGuideBtn");if(q)q.hidden=true});localStorage.setItem("bm-seen-top","1")}}catch(e){}})()</script><div id="b1500" data-until="2099-12-31" role="note" style="margin:10px 12px;padding:3px;border-radius:14px;background:linear-gradient(90deg,#c8344e,#d97a1e,#e3c21a,#3f8f3f,#2a74c0,#6a46b8)"><div style="position:relative;padding:10px 40px 10px 14px;border-radius:11px;background:#FFF8EA;text-align:center;line-height:1.7"><b style="font-size:18px;letter-spacing:.08em;background:linear-gradient(90deg,#c8344e,#d97a1e,#b89a12,#3f8f3f,#2a74c0,#6a46b8);-webkit-background-clip:text;background-clip:text;color:transparent">祝 更新 1500回！</b><br><span style="font-size:14px;color:#2E241C">いつも あそびに きてくれて ありがとう。これからも ボンたちを よろしくね。</span><button type="button" id="b1500x" aria-label="とじる" style="position:absolute;top:2px;right:2px;width:44px;height:44px;border:0;background:transparent;font-size:20px;color:#7A2434;cursor:pointer">×</button></div></div>
 <script>(function(){var b=document.getElementById("b1500");if(!b)return;var u=new Date(b.getAttribute("data-until")+"T23:59:59");var h=new Date()>u;try{if(sessionStorage.getItem("b1500x")==="1")h=true}catch(e){}if(h){b.style.display="none";return}document.getElementById("b1500x").addEventListener("click",function(){b.style.display="none";try{sessionStorage.setItem("b1500x","1")}catch(e){}})})();</script>
 <header>
-<img class="museum-top-banner" src="museum-default-logo.webp" alt="ボンちゃんの小さな博物館 ロゴ" fetchpriority="high" decoding="async" style="display:block;width:min(92%,680px);height:auto;max-height:300px;object-fit:contain;margin:8px auto 14px">
+<img class="museum-top-banner" id="museumTopLogo" src="museum-default-logo.webp" alt="ボンちゃんの小さな博物館 ロゴ" fetchpriority="high" decoding="async" style="display:block;width:min(92%,680px);height:auto;max-height:300px;object-fit:contain;margin:8px auto 14px">
 
 <div class="band thin" aria-hidden="true"></div>
 
@@ -787,6 +787,7 @@ function selected(){try{var a=JSON.parse(localStorage.getItem("bm-oshis")||"[]")
 function paint(){
  var id=selected(),t=T[id],x=document.getElementById("museumLead"),b=document.getElementById("museumSocialNote");
  if(x)x.textContent=t[0];if(b)b.textContent=t[1];
+ var logo=document.getElementById("museumTopLogo");if(logo){logo.src="bon-logo-"+id+".webp";logo.alt=t[0].indexOf("ひょえ")>=0?"ひょえボンの博物館ロゴ":({oko:"おこボン",niko:"にこボン",mogu:"もぐボン",nemu:"ねむボン",tere:"てれボン",niji:"にじボン"}[id]||"ボンちゃんの小さな博物館")+"の博物館ロゴ";}
  var p=document.getElementById("trialGuidePicker");if(p)p.querySelectorAll("[data-trial-guide]").forEach(function(btn){btn.setAttribute("aria-pressed",btn.getAttribute("data-trial-guide")===id?"true":"false")});
 }
 paint();
