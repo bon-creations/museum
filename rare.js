@@ -32,13 +32,11 @@ document.head.appendChild(s);
 if(!document.getElementById("bmRareCrayon")){var svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.id="bmRareCrayon";svg.setAttribute("aria-hidden","true");svg.setAttribute("width","0");svg.setAttribute("height","0");svg.style.position="absolute";svg.innerHTML='<filter id="bmRareCrayon"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.15"/></filter>';document.body.appendChild(svg)}
 }
 function titleTarget(){return document.querySelector("header .top h1,header h1,main h1,h1")}
-function applyHyoeWriting(){
-var h=titleTarget();if(!h)return;
-style();
-var original=h.innerHTML,oldLabel=h.getAttribute("aria-label"),plain=h.textContent||"";
-if(!plain.trim())return;
-h.dataset.bmRareOriginal=original;
-h.setAttribute("aria-label",plain);
+function setHyoeCrayon(h,on){
+var original=h.dataset.bmRareOriginal;
+if(original===undefined){original=h.innerHTML;h.dataset.bmRareOriginal=original;h.dataset.bmRarePlain=h.textContent||"";h.dataset.bmRareAria=h.getAttribute("aria-label")||""}
+if(on){
+var plain=h.dataset.bmRarePlain||h.textContent||"";
 h.textContent="";
 Array.from(plain).forEach(function(ch){
 var span=document.createElement("span");span.className="bm-rare-char";span.textContent=ch;
@@ -47,7 +45,31 @@ span.style.setProperty("--bm-y",(Math.random()*3-1.5).toFixed(1)+"px");
 h.appendChild(span)
 });
 h.classList.add("bm-rare-title");
-setTimeout(function(){if(h.dataset.bmRareOriginal!==undefined){h.innerHTML=h.dataset.bmRareOriginal;h.classList.remove("bm-rare-title");delete h.dataset.bmRareOriginal;if(oldLabel===null)h.removeAttribute("aria-label");else h.setAttribute("aria-label",oldLabel)}},5200)
+h.setAttribute("aria-label",plain)
+}else{
+h.innerHTML=original;
+h.classList.remove("bm-rare-title");
+if(h.dataset.bmRareAria)h.setAttribute("aria-label",h.dataset.bmRareAria);else h.removeAttribute("aria-label")
+}
+}
+function ensureHyoeToggle(h){
+if(!h||document.getElementById("bmHyoeCrayonToggle"))return;
+style();
+var wrap=document.createElement("div");wrap.id="bmHyoeCrayonControl";wrap.style.cssText="display:flex;justify-content:center;margin:8px auto 12px";
+var b=document.createElement("button");b.type="button";b.id="bmHyoeCrayonToggle";b.textContent="ひょえのクレヨン文字にする";
+b.setAttribute("aria-pressed","false");
+b.style.cssText="min-height:44px;padding:8px 16px;border:2px dashed #557bc5;border-radius:999px;background:#f5faff;color:#315b9d;font:700 14px/1.4 'Yomogi',sans-serif;cursor:pointer";
+b.addEventListener("click",function(){
+var on=b.getAttribute("aria-pressed")!=="true";
+setHyoeCrayon(h,on);b.setAttribute("aria-pressed",on?"true":"false");
+b.textContent=on?"ふつうの文字に戻す":"ひょえのクレヨン文字にする"
+});
+wrap.appendChild(b);h.parentNode.insertBefore(wrap,h.nextSibling)
+}
+function applyHyoeWriting(){
+var h=titleTarget();if(!h)return;
+style();setHyoeCrayon(h,true);ensureHyoeToggle(h);
+var b=document.getElementById("bmHyoeCrayonToggle");if(b){b.setAttribute("aria-pressed","true");b.textContent="ふつうの文字に戻す"}
 }
 function announce(item,isNew){
 style();
@@ -65,7 +87,7 @@ small.textContent=isNew?"ひみつを発見！ 発見帳に記録したよ。":"
 d.appendChild(mark);d.appendChild(label);d.appendChild(small);
 }
 document.body.appendChild(d);
-setTimeout(function(){d.style.transition="opacity .5s";d.style.opacity="0";setTimeout(function(){d.remove()},550)},3800)
+setTimeout(function(){d.style.transition="opacity .5s";d.style.opacity="0";setTimeout(function(){d.remove()},550)},8500)
 }
 function draw(pool){
 var streaks=loadStreaks(),weights=pool.map(function(x){return {item:x,weight:Math.min(1,x.chance*multiplier(Number(streaks[x.id])||0))}});
@@ -82,10 +104,13 @@ if(localStorage.getItem("bm-nofx")==="1"||localStorage.getItem("bm-still")==="1"
 var page=(location.pathname.split("/").pop()||"").toLowerCase();
 if(page==="rare.html")return;
 var item=draw(LIST);
-if(!item)return;
+if(item){
 if(item.id==="hyoe-writing")applyHyoeWriting();
 var isNew=discover(item.id);
 announce(item,isNew)
+}else if(found("hyoe-writing")){
+var h=titleTarget();if(h)ensureHyoeToggle(h)
+}
 }catch(e){}
 }
 window.bmRare={list:LIST,all:load,streaks:loadStreaks,has:found,count:function(){var o=load(),n=0;LIST.forEach(function(x){if(o[x.id])n++});return n},render:function(root){
