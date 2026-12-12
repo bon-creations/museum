@@ -264,6 +264,18 @@ h2{font-size:20px;margin-bottom:12px}
 @media(prefers-reduced-motion:no-preference){html:has(.znav-portraits){scroll-behavior:smooth}.znav-portraits li a:hover{transform:translateY(-3px);box-shadow:3px 6px 0 rgba(46,36,28,.16)}}
 @media(max-width:360px){.znav-portraits ul{gap:8px!important}.znav-portraits li a{padding:6px 4px 8px!important}}
 </style>
+
+<style id="zukan-mobile-stack-fix">
+@media(max-width:600px){
+  main{width:100%;max-width:100%;}
+  article.zk{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important;padding:14px 12px!important;}
+  article.zk .zslot,article.zk .zpair{display:block!important;order:0!important;align-self:stretch!important;width:100%!important;max-width:100%!important;flex:0 0 auto!important;margin:0 auto 8px!important;}
+  article.zk .zimg{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;max-height:220px!important;object-fit:contain!important;margin:0 auto!important;}
+  article.zk .zbody{display:block!important;order:1!important;align-self:stretch!important;width:100%!important;max-width:100%!important;min-width:0!important;font-size:15px!important;line-height:1.65!important;}
+  article.zk .zbody p,article.zk .zbody dd{overflow-wrap:anywhere;}
+  article.zk .zbody .say2{font-size:14px!important;line-height:1.65!important;margin-top:10px!important;padding:10px 12px!important;}
+}
+</style>
 </head>
 <body>
 
