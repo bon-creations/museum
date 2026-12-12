@@ -20,9 +20,13 @@ main>section[id^="h"]>.sheet::after{content:"▼ NEXT";position:absolute;right:1
 #hubp-faq .fq summary::after{width:22px;height:22px;font-size:16px;border-color:#1B2A10;color:#1B2A10;margin-left:6px}
 #hubp-faq .fq[open] summary::after{background:#1B2A10;color:#8DE055}
 #hubp-faq .fq .ans{padding:0;gap:8px;align-items:flex-end}
-#hubp-faq .fq .ans::before{content:"";width:38px;height:38px;border-radius:50%;border:2px solid #55602A;background:#fff url(icon_round_niji.png) center/cover}
+#hubp-faq .fq .ans::before{content:"";flex:0 0 38px;width:38px;height:38px;border-radius:50%;border:2px solid var(--faq-bon-color,#55602A);background-color:#fff;background-image:var(--faq-bon-face,url(icon_round_niji.png));background-position:center;background-size:cover;background-repeat:no-repeat}
 #hubp-faq .fq .ans p{max-width:84%;background:#fff;color:#2E241C;border:2px solid #B07A3C;border-radius:18px 18px 18px 4px;padding:10px 14px}
 #hubp-faq .fq .ans a{color:#7A2434}
 #hubp-faq .fq[open]{background:transparent;border-left:0;padding-left:0;border-radius:0}
 #hubp-faq .fq .ans p{flex:1;min-width:0;max-width:none;margin-right:0}
 #hubp-faq .fq .ans{padding-right:22px}
+
+/* FAQ回答は選択中の推しボン色で表示 */
+#hubp-faq .fq .ans p{border-color:var(--faq-bon-color,#B07A3C)}
+#hubp-faq .faq-guide-name{font-weight:700}
