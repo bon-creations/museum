@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="site-version" content="20261213-1612">
+<meta name="site-version" content="20261213-1613">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -787,7 +787,7 @@ function selected(){try{var a=JSON.parse(localStorage.getItem("bm-oshis")||"[]")
 function paint(){
  var id=selected(),t=T[id],x=document.getElementById("museumLead"),b=document.getElementById("museumSocialNote");
  if(x)x.textContent=t[0];if(b)b.textContent=t[1];
- var logo=document.getElementById("museumTopLogo");if(logo){logo.src="bon-logo-"+id+".webp";logo.alt=t[0].indexOf("ひょえ")>=0?"ひょえボンの博物館ロゴ":({oko:"おこボン",niko:"にこボン",mogu:"もぐボン",nemu:"ねむボン",tere:"てれボン",niji:"にじボン"}[id]||"ボンちゃんの小さな博物館")+"の博物館ロゴ";}
+ var logo=document.getElementById("museumTopLogo");if(logo){var logoFiles={oko:"おこボン_博物館ロゴ_透過.png",niko:"にこボン_博物館ロゴ_透過.png",hyoe:"ひょえボン_博物館ロゴ_透過.png",mogu:"もぐボン_博物館ロゴ_透過.png",nemu:"ねむボン_博物館ロゴ_透過.png",tere:"てれボン_博物館ロゴ_透過.png",niji:"にじボン_博物館ロゴ_透過.png"};var names={oko:"おこボン",niko:"にこボン",hyoe:"ひょえボン",mogu:"もぐボン",nemu:"ねむボン",tere:"てれボン",niji:"にじボン"};logo.src=logoFiles[id]||"museum-default-logo.webp";logo.alt=(names[id]||"ボンちゃんの小さな博物館")+"の博物館ロゴ";logo.onerror=function(){this.onerror=null;this.src="museum-default-logo.webp";};}
  var p=document.getElementById("trialGuidePicker");if(p)p.querySelectorAll("[data-trial-guide]").forEach(function(btn){btn.setAttribute("aria-pressed",btn.getAttribute("data-trial-guide")===id?"true":"false")});
 }
 paint();
