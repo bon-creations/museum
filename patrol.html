@@ -37,8 +37,10 @@ ul{padding-left:1.3em}footer{text-align:center;font-size:14px;margin-top:20px}
 <section class="panel">
 <h2>点検する場所</h2>
 <p>トップページ、展示、音楽、ゲーム、図鑑、お部屋、バイト日誌など、主要ページを巡回するよ。各ページ内の同じ博物館のリンクと画像を調べるよ。</p>
-<p class="status">点検はこのブラウザから実行する。外部サイトは対象外。結果はこのページを開いている間だけ表示され、サイトのファイルは変更しない。</p>
+<p class="status">点検はこのブラウザから実行する。外部サイトは対象外。結果は保存ボタンを押すと、このブラウザの報告帳に記録される。サイトのファイルは変更しない。</p>
 <button id="run" type="button">館内巡回を開始する</button>
+<button id="saveReport" type="button" disabled>この巡回結果を報告帳に保存</button>
+<p id="saveStatus" class="status" role="status" aria-live="polite">点検が終わると、報告帳へ保存できるよ。</p>
 <div id="progress" aria-hidden="true"><div id="bar"></div></div>
 <p id="summary" class="status" role="status" aria-live="polite">まだ点検していないよ。</p>
 </section>
@@ -61,13 +63,14 @@ ul{padding-left:1.3em}footer{text-align:center;font-size:14px;margin-top:20px}
 (function(){
 "use strict";
 var pages=["index.html","tenji.html","gallery.html","music.html","games.html","zukan.html","world.html","creators.html","novels.html","oheya.html","baito.html"];
-var run=document.getElementById("run"),results=document.getElementById("results"),summary=document.getElementById("summary"),bar=document.getElementById("bar");
-function add(label,kind,detail){var d=document.createElement("div");d.className="result";var b=document.createElement("b");b.className=kind;b.textContent=kind==="ok"?"確認":kind==="bad"?"要確認":"対象外";var t=document.createElement("div");t.textContent=label;var s=document.createElement("small");s.className="status";s.textContent=detail;d.appendChild(b);d.appendChild(t);d.appendChild(s);results.appendChild(d)}
+var run=document.getElementById("run"),results=document.getElementById("results"),summary=document.getElementById("summary"),bar=document.getElementById("bar"),saveReport=document.getElementById("saveReport"),saveStatus=document.getElementById("saveStatus");
+var reportItems=[],lastReport=null;
+function add(label,kind,detail){reportItems.push({label:label,kind:kind,detail:detail});var d=document.createElement("div");d.className="result";var b=document.createElement("b");b.className=kind;b.textContent=kind==="ok"?"確認":kind==="bad"?"要確認":"対象外";var t=document.createElement("div");t.textContent=label;var s=document.createElement("small");s.className="status";s.textContent=detail;d.appendChild(b);d.appendChild(t);d.appendChild(s);results.appendChild(d)}
 function unique(a){return Array.from(new Set(a))}
 async function check(url){try{var r=await fetch(url,{method:"HEAD",cache:"no-store",credentials:"same-origin"});if(r.status===405||r.status===501)r=await fetch(url,{method:"GET",cache:"no-store",credentials:"same-origin"});return {ok:r.ok,status:r.status}}catch(e){return {ok:false,status:"通信エラー"}}}
 async function pool(items,fn,limit){var at=0,done=0;async function worker(){while(true){var n=at++;if(n>=items.length)return;await fn(items[n]);done++;bar.style.width=Math.round(done/items.length*100)+"%";summary.textContent="点検中… "+done+" / "+items.length}}await Promise.all(Array.from({length:Math.min(limit,items.length)},worker))}
 run.addEventListener("click",async function(){
-run.disabled=true;results.textContent="";bar.style.width="0%";summary.textContent="ページを読み込んでいるよ…";
+run.disabled=true;saveReport.disabled=true;saveStatus.textContent="巡回結果をまとめているよ…";lastReport=null;reportItems=[];results.textContent="";bar.style.width="0%";summary.textContent="ページを読み込んでいるよ…";
 var refs=[],pageErrors=[],checkedPages=0;
 for(var i=0;i<pages.length;i++){
 var p=pages[i],url=new URL(p,location.href);
@@ -93,8 +96,11 @@ pageErrors.forEach(function(x){failures++;add("ページ："+x.url,"bad","ペー
 if(!list.length&& !pageErrors.length)add("確認対象が見つからなかった","skip","ページ構造を確認してね");
 summary.textContent="巡回終了：ページ "+checkedPages+" 件、リンク・画像 "+list.length+" 件を確認。要確認 "+failures+" 件。";
 if(failures===0)summary.textContent+=" 今回の巡回では問題候補は見つからなかったよ。";
+lastReport={date:new Date().toISOString(),pages:checkedPages,checked:list.length,failures:failures,items:reportItems.slice(0,60)};
+saveReport.disabled=false;saveStatus.textContent="巡回が終わったよ。報告帳に残す場合は、下の保存ボタンを押してね。";
 run.disabled=false;
 });
+saveReport.addEventListener("click",function(){if(!lastReport)return;var key="bm-patrol-reports",history=[];try{history=JSON.parse(localStorage.getItem(key)||"[]");if(!Array.isArray(history))history=[]}catch(e){history=[]}history.push(lastReport);history=history.slice(-20);try{localStorage.setItem(key,JSON.stringify(history));saveStatus.textContent="副館長への報告帳に保存したよ。バイト日誌から確認できるよ。";saveReport.disabled=true}catch(e){saveStatus.textContent="保存できなかったよ。ブラウザの保存容量や設定を確認してね。"}});
 })();
 </script>
 </body>
