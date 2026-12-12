@@ -10,7 +10,6 @@
 <article class="card"><h3>ボンハウス</h3><span class="status wait" id="house-status">確認中</span><p id="house-meta" class="meta">今日の出来事を読み込んでいるぞ。</p><p id="house-title"></p><p id="house-action"></p><p id="house-line"></p><p><a href="oheya.html?m=r">ボンハウスへ →</a></p></article>
 <article class="card"><h3>Bonpedia</h3><span class="status wait" id="pedia-status">確認中</span><p id="pedia-meta" class="meta">記事の更新記録を確認しているぞ。</p><ul id="pedia-list" class="feed"></ul><p><a href="https://bon-creations.github.io/bonpedia/">Bonpediaをひらく →</a></p></article>
 <article class="card"><h3>小説アーカイブ</h3><span class="status wait" id="novel-status">確認中</span><p id="novel-meta" class="meta">作品の更新状況を読み込んでいるぞ。</p><ul id="novel-list" class="feed"></ul><p><a href="novels.html">小説目録をひらく →</a></p></article>
-<article class="card"><h3>更新記録アーカイブ</h3><span class="status wait" id="archive-status">確認中</span><p id="archive-meta" class="meta">記録の件数を読み込んでいるぞ。</p><p><a href="koushin.html">更新記録を検索する →</a></p></article>
 </div></section>
 <footer><p>ここに表示する「確認済み」は、公開データを読み込めたことを示すものだ。GitHub Actionsの実行履歴そのものを保証する表示ではないぞ。</p><p>副館長 にじボンより</p></footer></main>
 <script>(function(){"use strict";function el(id){return document.getElementById(id)}function status(id,kind,label,meta){var n=el(id);n.className="status "+kind;n.textContent=label;if(meta)el(id.replace("-status","-meta")).textContent=meta}function todayJST(){return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}function addLi(parent,text,href){var li=document.createElement("li");if(href){var a=document.createElement("a");a.href=href;a.textContent=text;li.appendChild(a)}else li.textContent=text;parent.appendChild(li)}
@@ -18,9 +17,8 @@ fetch("daily-news.json?v=1539",{cache:"no-store"}).then(function(r){if(!r.ok)thr
 fetch("bonhouse-day.json?v=1539",{cache:"no-store"}).then(function(r){if(!r.ok)throw Error("ボンハウスのデータを取得できません");return r.json()}).then(function(d){status("house-status",d.date===todayJST()?"ok":"wait",d.date===todayJST()?"今日の出来事":"前回のデータ","データ日："+d.date);el("house-title").textContent=d.title||"今日の出来事";el("house-action").textContent=d.action||"";el("house-line").textContent=d.line||""}).catch(function(e){status("house-status","err","読み込み失敗",e.message)});
 var recent=window.BP_RECENT;if(Array.isArray(recent)){status("pedia-status","ok","記録を読み込み済み","最終更新日："+(window.BP_LAST_UPDATED||"不明"));recent.forEach(function(x){addLi(el("pedia-list"),x.title+"： "+x.summary,x.path)})}else status("pedia-status","err","読み込み失敗","Bonpediaの更新データを確認できません");
 fetch("bon-central-data.json?v=1539",{cache:"no-store"}).then(function(r){if(!r.ok)throw Error("中央集計データを取得できません");return r.json()}).then(function(d){
-var n=d.novels||{},a=d.archive||{};
+var n=d.novels||{};
 status("novel-status","ok","集計済み",(n.count||0)+"ページ / 最終更新："+(n.latest&&n.latest.updated_at?n.latest.updated_at.slice(0,10):"記録なし"));
 (n.recent||[]).slice(0,5).forEach(function(x){addLi(el("novel-list"),x.title,x.path)});
-status("archive-status","ok","集計済み","v"+(a.latest_version||"?")+" / "+(a.version_entries||0)+"件の版記録 / 最新記録："+(a.latest_record_date||"不明"));
-}).catch(function(e){status("novel-status","err","集計データなし",e.message);status("archive-status","err","集計データなし",e.message)});
+}).catch(function(e){status("novel-status","err","集計データなし",e.message)});
 })();</script></body></html>
