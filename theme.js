@@ -308,7 +308,7 @@ var tries=0;(function add(){var row=document.getElementById("bmcopylink");if(!ro
 
 /* おためしバイト: 推しボンの一番目がおこボンなら、館内の案内見出しを赤いマーカー手書き風にする */
 (function(){
-function firstOshi(){try{var a=JSON.parse(localStorage.getItem("bm-oshis")||"[]");return (a&&a[0])||localStorage.getItem("bm-oshi")||""}catch(e){return ""}}
+function firstOshi(){try{var a=JSON.parse(localStorage.getItem("bm-oshis")||"[]");return (a&&a[0])||localStorage.getItem("bm-oshi")||localStorage.getItem("bp-favorite-bon")||""}catch(e){return ""}}
 function apply(){var on=firstOshi()==="oko";document.documentElement.classList.toggle("bm-oko-baito",on);if(!on)return;
 if(!document.getElementById("bmOkoMarkerFont")){var l=document.createElement("link");l.id="bmOkoMarkerFont";l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Yomogi&display=swap";document.head.appendChild(l)}
 if(!document.getElementById("bmOkoMarkerStyle")){var st=document.createElement("style");st.id="bmOkoMarkerStyle";st.textContent='html.bm-oko-baito h1,html.bm-oko-baito h2,html.bm-oko-baito h3,html.bm-oko-baito .top-title,html.bm-oko-baito .section-title{font-family:"Yomogi",sans-serif!important;font-weight:900!important;color:#c92d27!important;letter-spacing:.015em;text-shadow:1px 0 0 #a91f1b,-.7px .5px 0 #ed6b45,1.5px 1.5px 0 rgba(177,37,31,.22);-webkit-text-stroke:.25px #a91f1b}html.bm-oko-baito h1,html.bm-oko-baito h2{transform:rotate(-.35deg);transform-origin:left center}html.bm-oko-baito #museumLead,html.bm-oko-baito #museumSocialNote{font-family:"Yomogi",sans-serif!important;font-weight:700;color:#9f2925}html.bm-oko-baito .tdtrial-note{border-left-color:#d52d26!important;background:rgba(213,45,38,.10)!important}';document.head.appendChild(st)}
@@ -337,7 +337,7 @@ var TOPIC={
  "talk.html":"ボンたちと 話せる 部屋","wallpaper.html":"壁紙と アイコンの 部屋",
  "events.html":"季節の 行事と 暦","koushin.html":"博物館の 更新記録"
 };
-function first(){try{var a=JSON.parse(localStorage.getItem("bm-oshis")||"[]");return (a&&a[0])||localStorage.getItem("bm-oshi")||"niji"}catch(e){return "niji"}}
+function first(){try{var a=JSON.parse(localStorage.getItem("bm-oshis")||"[]");return (a&&a[0])||localStorage.getItem("bm-oshi")||localStorage.getItem("bp-favorite-bon")||"niji"}catch(e){return "niji"}}
 function init(){
 var path=location.pathname.split("/").pop()||"index.html",topic=TOPIC[path];if(!topic)return;
 var boxes=document.querySelectorAll(".njg");if(!boxes.length)return;
