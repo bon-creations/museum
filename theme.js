@@ -334,7 +334,8 @@ var TOPIC={
  "games.html":"ゲームの 部屋","hajimete.html":"はじめての人のための 案内",
  "news.html":"新しい 展示のお知らせ","novels.html":"小説の 書庫",
  "oheya.html":"ボンたちの 暮らしを のぞく 部屋","search.html":"館内の 探しもの",
- "talk.html":"ボンたちと 話せる 部屋","wallpaper.html":"壁紙と アイコンの 部屋"
+ "talk.html":"ボンたちと 話せる 部屋","wallpaper.html":"壁紙と アイコンの 部屋",
+ "events.html":"季節の 行事と 暦","koushin.html":"博物館の 更新記録"
 };
 function first(){try{var a=JSON.parse(localStorage.getItem("bm-oshis")||"[]");return (a&&a[0])||localStorage.getItem("bm-oshi")||"niji"}catch(e){return "niji"}}
 function init(){
