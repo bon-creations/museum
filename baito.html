@@ -61,6 +61,29 @@ footer{text-align:center;margin-top:22px;font-size:14px}
 <p style="text-align:center"><button type="button" id="readAll">今日の日誌を読んだ！</button></p>
 <p id="saveNote" class="role" role="status">読んだ記録は、この端末のブラウザに保存される。</p>
 </section>
+<section class="note" id="workEvent">
+<h2>今週のお仕事イベント</h2>
+<p id="eventIntro">今週のスタッフのお仕事を、ひとつ手伝ってみよう。</p>
+<article class="diary" style="border-color:#b47a25">
+<div class="diary-head"><img id="eventFace" src="icon_round_niko.png" alt="担当スタッフ"><div><h3 id="eventName">にこボンのお仕事</h3><small id="eventRole">お仕事イベントの案内</small></div></div>
+<p id="eventTask">イベントの案内を読んで、参加記録をつけよう。</p>
+<p style="text-align:center;margin:12px 0 0"><button type="button" id="joinEvent">このお仕事に参加する</button></p>
+<p id="eventStatus" class="role" role="status" aria-live="polite"></p>
+</article>
+<h3>これまでの参加記録</h3><ul id="eventHistory"><li>まだ参加記録はないよ。</li></ul>
+</section>
+<section class="note" id="recommendations">
+<h2>もぐボンの 展示おすすめ</h2>
+<p>「うちのおすすめを紹介するね。気になるところから、のんびり見ていってね。」</p>
+<div class="staff">
+<article class="worker"><h3>全展示</h3><p>博物館の展示をまとめて見てまわれるよ。</p><a href="tenji.html">展示を見にいく →</a></article>
+<article class="worker"><h3>ギャラリー</h3><p>ボンたちの絵や作品を眺めてみよう。</p><a href="gallery.html">作品を見る →</a></article>
+<article class="worker"><h3>音楽の部屋</h3><p>ボンたちの音楽を聴いて、ひと休み。</p><a href="music.html">音楽を聴く →</a></article>
+<article class="worker"><h3>ゲームの部屋</h3><p>気になるゲームを見つけて遊んでみよう。</p><a href="games.html">ゲームで遊ぶ →</a></article>
+<article class="worker"><h3>ボン図鑑</h3><p>ボンたちのプロフィールや特徴を調べられるよ。</p><a href="zukan.html">図鑑を開く →</a></article>
+<article class="worker"><h3>小説の部屋</h3><p>ボンたちの物語をゆっくり読んでみよう。</p><a href="novels.html">小説を読む →</a></article>
+</div>
+</section>
 <section class="note">
 <h2>バイトの称号・実績</h2>
 <p>日誌を読んだり、スタッフ全員の日誌を見たりすると記録が増えるぞ。</p>
@@ -87,6 +110,31 @@ var days=get(keys.diary,[]),all=get(keys.all,[]),earned=get(keys.ach,[]);
 var names={oko:"おこボン",niko:"にこボン",hyoe:"ひょえボン",mogu:"もぐボン",nemu:"ねむボン",tere:"てれボン",niji:"にじボン"};
 var oshi=get("bm-oshis",[]);if(!Array.isArray(oshi)||!oshi.length){var one="";try{one=localStorage.getItem("bm-oshi")||""}catch(e){}oshi=one?[one]:[]}
 var guide=names[oshi[0]]?oshi[0]:"niji";
+var eventStaff=[
+{key:"niko",name:"にこボン",job:"お仕事イベントの案内",task:"今週のお仕事イベントを確認して、参加ボタンを押してみよう。案内を読んだら、イベント参加の記録が残るよ。"},
+{key:"oko",name:"おこボン",job:"館内巡回・点検報告",task:"展示ページをひとつ開いて、表示やリンクに気になるところがないか見てみよう。問題を見つけたら、館長どのに知らせてね。"},
+{key:"hyoe",name:"ひょえボン",job:"発見日誌・落書き日誌",task:"今日見つけたお気に入りの展示をひとつ選んで、日誌に残そう。心に残ったところを覚えておいてね。"},
+{key:"mogu",name:"もぐボン",job:"展示・おすすめ紹介",task:"おすすめの展示をひとつ見てみよう。気に入ったら、また来てね。"},
+{key:"nemu",name:"ねむボン",job:"夜間日誌・静かな展示紹介",task:"音楽か小説のページで、静かな時間を過ごしてみよう。"},
+{key:"tere",name:"てれボン",job:"来館者の感想・おたより整理",task:"展示を見て、心に残った作品をひとつ選んでみよう。感想は心の中にしまっておいても大丈夫。"}
+];
+function weekStamp(d){var x=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));x.setUTCDate(x.getUTCDate()+4-(x.getUTCDay()||7));var y=new Date(Date.UTC(x.getUTCFullYear(),0,1));var w=Math.ceil((((x-y)/86400000)+1)/7);return x.getUTCFullYear()+"-"+String(w).padStart(2,"0")}
+var thisEvent="week-"+weekStamp(day),eventLog=get("bm-baito-events",[]),eventIndex=(day.getFullYear()*53+Math.floor((day-day.getFullYear()*0)/604800000))%eventStaff.length;
+eventIndex=Math.floor(day.getTime()/604800000)%eventStaff.length;
+var eventWorker=eventStaff[eventIndex];
+document.getElementById("eventFace").src="icon_round_"+eventWorker.key+".png";
+document.getElementById("eventFace").alt=eventWorker.name;
+document.getElementById("eventName").textContent=eventWorker.name+"のお仕事";
+document.getElementById("eventRole").textContent=eventWorker.job;
+document.getElementById("eventTask").textContent=eventWorker.task;
+var joined=eventLog.indexOf(thisEvent)>=0;
+document.getElementById("joinEvent").disabled=joined;
+document.getElementById("joinEvent").textContent=joined?"参加済み":"このお仕事に参加する";
+document.getElementById("eventStatus").textContent=joined?"今週のお仕事に参加した記録があるよ。":"参加すると、この端末に記録されるよ。";
+function drawEventHistory(){var ul=document.getElementById("eventHistory");ul.textContent="";if(!eventLog.length){var li=document.createElement("li");li.textContent="まだ参加記録はないよ。";ul.appendChild(li);return}eventLog.slice().reverse().slice(0,8).forEach(function(id){var li=document.createElement("li");li.textContent=id.replace("week-","第")+"週のお仕事に参加";ul.appendChild(li)})}
+document.getElementById("joinEvent").addEventListener("click",function(){if(eventLog.indexOf(thisEvent)>=0)return;eventLog.push(thisEvent);put("bm-baito-events",eventLog);unlock("event1");if(eventLog.length>=3)unlock("event3");this.disabled=true;this.textContent="参加済み";document.getElementById("eventStatus").textContent="参加記録を保存したよ。お仕事おつかれさま！";drawEventHistory();refresh()});
+drawEventHistory();
+
 var img=document.getElementById("guideImg"),line=document.getElementById("guideLine");
 img.src="icon_round_"+guide+".png";img.alt=names[guide];
 var greet={oko:"「日誌を読むの？ いいわよ、ちゃんと見ていきなさい！」",niko:"「日誌を見に来てくれたの？ いっしょに読もうね！」",hyoe:"「ボンの にっし……みるの？ えへへ、ちょっと はずかしいな……」",mogu:"「日誌を読んでいってね。ゆっくり見ていってな。」",nemu:"「日誌かぁ……。僕と一緒に、ゆっくり読もう……。」",tere:"「日誌を読んでくださるのですね。ありがとうございます。」",niji:"「うむ、日誌を開いたな。副館長の我輩が案内しよう。」"};
@@ -106,7 +154,9 @@ function refresh(){
 var defs=[
 {id:"first",title:"日誌の読者",desc:"はじめて日誌を読んだ",ok:days.length>=1},
 {id:"six",title:"スタッフ見守り隊",desc:"6人全員の日誌を読んだ",ok:all.length>=1},
-{id:"week",title:"日誌の常連",desc:"7日分の日誌を読んだ",ok:days.length>=7}
+{id:"week",title:"日誌の常連",desc:"7日分の日誌を読んだ",ok:days.length>=7},
+{id:"event1",title:"はじめてのお仕事",desc:"お仕事イベントに参加した",ok:eventLog.length>=1},
+{id:"event3",title:"イベントの常連",desc:"3回のお仕事イベントに参加した",ok:eventLog.length>=3}
 ];
 defs.forEach(function(a){if(a.ok)unlock(a.id)});
 var box=document.getElementById("achievements");box.textContent="";
