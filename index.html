@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="site-version" content="20261212-1543">
+<meta name="site-version" content="20261212-1544">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -524,7 +524,7 @@ var wk=Math.floor((Math.floor(new Date(d.getFullYear(),d.getMonth(),d.getDate())
 var seed=wk*2654435761>>>0;function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
 var ord=[0,1,2,3,4,5,6];for(var q=6;q>0;q--){var w=Math.floor(rnd()*(q+1));var t=ord[q];ord[q]=ord[w];ord[w]=t}
 var dow=(d.getDay()+6)%7;
-var r=B[ord[dow]];try{var os={"oko":"おこボン","niko":"にこボン","hyoe":"ひょえボン","mogu":"もぐボン","nemu":"ねむボン","tere":"てれボン","niji":"にじボン"}[localStorage.getItem("bm-oshi")];if(os){for(var bi=0;bi<B.length;bi++)if(B[bi][0]===os){r=B[bi];break}}}catch(e){}
+var r=B[ord[dow]];try{if(localStorage.getItem("bm-hyoe-crayon-mode")==="1"){for(var hi=0;hi<B.length;hi++)if(B[hi][0]==="ひょえボン"){r=B[hi];break}}}catch(e){}try{var os={"oko":"おこボン","niko":"にこボン","hyoe":"ひょえボン","mogu":"もぐボン","nemu":"ねむボン","tere":"てれボン","niji":"にじボン"}[localStorage.getItem("bm-oshi")];if(os){for(var bi=0;bi<B.length;bi++)if(B[bi][0]===os){r=B[bi];break}}}catch(e){}try{if(localStorage.getItem("bm-hyoe-crayon-mode")==="1"){for(var hj=0;hj<B.length;hj++)if(B[hj][0]==="ひょえボン"){r=B[hj];break}}}catch(e){}
 var m=d.getMonth()+1,si=m>=3&&m<=5?0:m>=6&&m<=8?1:m>=9&&m<=11?2:3;var pool=r[1].concat(S[r[0]][si]);var sk=m+"/"+d.getDate();if(SPD[sk]&&SPD[sk][r[0]])pool=SPD[sk][r[0]].slice();
 var KEYN={"おこボン":"oko","にこボン":"niko","ひょえボン":"hyoe","もぐボン":"mogu","ねむボン":"nemu","てれボン":"tere","にじボン":"niji"};
 var SUF={oko:"",nemu:"",niji:"ボン",hyoe:"さん",tere:"さん",niko:"ちゃん",mogu:"しゃん"};
