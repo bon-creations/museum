@@ -262,7 +262,7 @@ h2{font-size:20px;margin-bottom:12px}
 <p class="kicker">MY RECORD</p>
 <h1>じぶんの きろく</h1>
 <div class="band thin" aria-hidden="true"></div>
-</header><div class="njg" style="display:flex;gap:10px;align-items:center;margin:10px auto 14px;max-width:760px;padding:8px 12px;border:2px solid #55602A;border-radius:12px;background:#FFF8EA;color:#2E241C;font-size:14px;line-height:1.7"><img src="icon_round_niji.png" alt="にじボン" width="48" height="48" style="flex:none;width:48px;height:48px;border-radius:50%;border:2px solid #55602A;background:#fff"><p style="margin:0"><b>にじボン</b>「お主の きろくを、副館長の 我輩が 預かって おるぞ。……ブラウザの 中だけ ゆえ、安心して 見るがよい。」</p></div>
+</header><div class="njg" id="mineGuide" data-guide="niji" style="display:flex;gap:10px;align-items:center;margin:10px auto 14px;max-width:760px;padding:8px 12px;border:2px solid #55602A;border-radius:12px;background:#FFF8EA;color:#2E241C;font-size:14px;line-height:1.7;opacity:1;transform:translateY(0);transition:opacity .3s ease,transform .3s ease"><img id="mineGuideImg" src="icon_round_niji.png" alt="にじボン" width="48" height="48" style="flex:none;width:48px;height:48px;border-radius:50%;border:2px solid #55602A;background:#fff"><div style="margin:0"><p id="mineGuideLine" style="margin:0"><b>にじボン</b>「お主の きろくを 見ていくがよい。」</p><p id="mineGuideRole" style="margin:3px 0 0;font-size:12px;opacity:.8">記録の保管と管理は、副館長のにじボンが担当しておるぞ。</p></div></div>
 <p style="margin:10px 0 0"><a href="card.html" style="display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);font-weight:700;text-decoration:none"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true" style="vertical-align:-.2em;margin-right:.2em;flex:none"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 6h26v36H11z"/><path d="M24 14l2.5 7h7l-5.5 4 2 7-6-4-6 4 2-7-5.5-4h7z"/></g></svg>マイ来館カードを つくる</a></p>
 <p id="mnSum" style="margin:8px 0 0;font-size:15px"></p>
 <p style="margin:10px 0 0"><a href="rare.html" style="display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);font-weight:700;text-decoration:none">✧ ボンの ひみつ発見帳</a></p>
@@ -473,11 +473,40 @@ function msg(t){M.textContent=t}
 var OS=[["oko","おこボン"],["niko","にこボン"],["hyoe","ひょえボン"],["mogu","もぐボン"],["nemu","ねむボン"],["tere","てれボン"],["niji","にじボン"]];
 var O=document.getElementById("krOshi"),OM=document.getElementById("krOshiMsg");var oshis=[];try{oshis=JSON.parse(g("bm-oshis")||"[]")||[]}catch(e){oshis=[]}
 function saveOshi(){try{if(window.bmAccent)setTimeout(bmAccent.apply,0)}catch(e){}if(oshis.length){set("bm-oshis",JSON.stringify(oshis));set("bm-oshi",oshis[0])}else{set("bm-oshis",null);set("bm-oshi",null)}}
-function paintO(){O.textContent="";OS.forEach(function(x){var on=oshis.indexOf(x[0])>=0;var b=document.createElement("button");b.type="button";b.className="go";b.textContent=(on?"✓ ":"")+x[1];b.setAttribute("aria-pressed",on?"true":"false");b.style.cssText="font:inherit;cursor:pointer;border:"+(on?"0":"2px solid #55602A")+";background:"+(on?"#7A2434":"#FFF8EA")+";color:"+(on?"#fff":"#2E241C");b.addEventListener("click",function(){var i=oshis.indexOf(x[0]);if(i>=0)oshis.splice(i,1);else oshis.push(x[0]);saveOshi();OM.textContent=oshis.length?"えらんだ ボン: "+oshis.map(function(k){return OS.filter(function(y){return y[0]===k})[0][1]}).join("、"):"おしの ボンを やめたよ。";paintO()});O.appendChild(b)})}
+function paintO(){O.textContent="";OS.forEach(function(x){var on=oshis.indexOf(x[0])>=0;var b=document.createElement("button");b.type="button";b.className="go";b.textContent=(on?"✓ ":"")+x[1];b.setAttribute("aria-pressed",on?"true":"false");b.style.cssText="font:inherit;cursor:pointer;border:"+(on?"0":"2px solid #55602A")+";background:"+(on?"#7A2434":"#FFF8EA")+";color:"+(on?"#fff":"#2E241C");b.addEventListener("click",function(){var i=oshis.indexOf(x[0]);if(i>=0)oshis.splice(i,1);else oshis.push(x[0]);saveOshi();window.dispatchEvent(new Event("bm:oshi-change"));OM.textContent=oshis.length?"えらんだ ボン: "+oshis.map(function(k){return OS.filter(function(y){return y[0]===k})[0][1]}).join("、"):"おしの ボンを やめたよ。";paintO()});O.appendChild(b)})}
 paintO();
 /* 表示のオンオフ */
 var T=[["krBgm","bm-nobgm"],["krStill","bm-still"],["krFx","bm-nofx"],["krNew","bm-hidenew"]];
 T.forEach(function(p){var el=document.getElementById(p[0]);if(!el)return;el.checked=g(p[1])==="1";el.addEventListener("change",function(){set(p[1],el.checked?"1":null);msg("表示を かえたよ。ページを開きなおすと きいてくるよ。")})});
 })();</script>
+<script>
+/* 推しボン案内: 案内役と役職を分け、副館長のにじボンの管理責任を保つ */
+(function(){
+var N={
+ oko:{name:"おこボン",line:"「記録を 確認するわよ。ちゃんと 見なさいよね！」"},
+ niko:{name:"にこボン",line:"「わたしと いっしょに、きろくを 見ていこうね♪」"},
+ hyoe:{name:"ひょえボン",line:"「ボンの きろく……いっしょに みよう……あわわ」"},
+ mogu:{name:"もぐボン",line:"「きろくを いっしょに 見ようね〜。ゆっくりで いいよ〜」"},
+ nemu:{name:"ねむボン",line:"「僕と いっしょに、ゆっくり 見ていこう……ふわぁ」"},
+ tere:{name:"てれボン",line:"「私と一緒に、思い出を 振り返ってみましょう。」"},
+ niji:{name:"にじボン",line:"「お主の きろくを 見ていくがよい。我輩が 案内しよう。」"}
+};
+var box=document.getElementById("mineGuide"),img=document.getElementById("mineGuideImg"),line=document.getElementById("mineGuideLine");
+if(!box||!img||!line)return;
+var current="";
+function selected(){try{var a=JSON.parse(localStorage.getItem("bm-oshis")||"[]");return (a&&a[0])||localStorage.getItem("bm-oshi")||"niji"}catch(e){return "niji"}}
+function render(){
+var key=selected();if(!N[key])key="niji";if(key===current)return;current=key;
+var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+box.style.opacity="0";box.style.transform="translateY(5px)";
+setTimeout(function(){
+var c=N[key];img.src="icon_round_"+key+".png";img.alt=c.name;line.innerHTML="<b>"+c.name+"</b>"+c.line;
+box.dataset.guide=key;box.style.borderColor=key==="niji"?"#55602A":"var(--khaki,#55602A)";
+box.style.opacity="1";box.style.transform="translateY(0)";
+},reduced?0:160);
+}
+render();window.addEventListener("bm:oshi-change",render);window.addEventListener("storage",function(e){if(e.key==="bm-oshis"||e.key==="bm-oshi")render()});
+})();
+</script>
 </body>
 </html>
