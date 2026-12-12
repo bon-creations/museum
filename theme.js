@@ -341,10 +341,12 @@ function init(){
 var path=location.pathname.split("/").pop()||"index.html",topic=TOPIC[path];if(!topic)return;
 var boxes=document.querySelectorAll(".njg");if(!boxes.length)return;
 function paint(box,key){
-var b=BON[key]||BON.niji,im=box.querySelector("img"),reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var b=BON[key]||BON.niji,im=box.querySelector("img"),reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches,seq=(box._bmGuideSeq||0)+1;box._bmGuideSeq=seq;
 box.style.transition=reduced?"none":"opacity .28s ease,transform .28s ease";
 box.style.opacity="0";box.style.transform="translateY(5px)";
 setTimeout(function(){
+if(box._bmGuideSeq!==seq)return;
+[].slice.call(box.children).forEach(function(el){if(el.tagName==="P")el.remove()});
 if(im){im.src="icon_round_"+key+".png";im.alt=b.name;im.style.transition=reduced?"none":"opacity .22s ease";im.style.opacity="1"}
 var main=document.createElement("p");main.style.cssText="margin:0";var strong=document.createElement("b");strong.textContent=b.name;main.appendChild(strong);main.appendChild(document.createTextNode(b.say(topic)));
 var role=document.createElement("p");role.style.cssText="margin:3px 0 0;font-size:12px;opacity:.8";
