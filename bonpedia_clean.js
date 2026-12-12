@@ -26,6 +26,17 @@ var guideLead={
  tere:"私がご案内しますね。ボン界の基本から文化や歴史まで、気になる記事を上の検索欄から探してみてください……！"
 };
 if(lead)lead.textContent=guideLead[guide]||guideLead.niji;
+var lead=document.querySelector(".wp-lead");
+var guideLead={
+ niji:"ボン界のことなら我輩に任せるがよい。基本から文化・社会・歴史まで、資料を順に案内してやろう。気になる記事は上の検索欄から探すのだ。",
+ hyoe:"ひょえっ、ここにボン界のことがいっぱいあるよ。気になる記事をさがしてみてね。わからないことがあったら、そっと教えてね……！",
+ oko:"アタシが案内してあげる！ ボン界の基本から文化や歴史まで、知りたい記事は上の検索欄で探しなさいよね！",
+ niko:"わたしが案内するね！ ボン界のこと、文化や歴史のことも、気になる記事を上の検索欄から探してみてね♪",
+ mogu:"うちが案内するで。ボン界のことがいろいろ載っとるから、気になる記事を上の検索欄で探してみてな。",
+ nemu:"僕が案内するよ……。ボン界のことが、いろいろまとまっているんだ。気になる記事を、上の検索欄から探してみてね……。",
+ tere:"私がご案内しますね。ボン界の基本から文化や歴史まで、気になる記事を上の検索欄から探してみてください……！"
+};
+if(lead)lead.textContent=guideLead[guide]||guideLead.niji;
 var fav=document.createElement("section");fav.className="bp-favorite";fav.setAttribute("aria-label","推しボン選択");
 fav.innerHTML='<div class="bp-favorite-head"><b>推しボン</b><span>案内担当を選ぶ</span></div><div class="bp-favorite-options" role="group" aria-label="推しボンを選択">'+[["niji","にじ"],["oko","おこ"],["hyoe","ひょえ"],["niko","にこ"],["mogu","もぐ"],["nemu","ねむ"],["tere","てれ"]].map(function(x){return '<button type="button" data-bp-fav="'+x[0]+'" aria-pressed="'+(guide===x[0]?'true':'false')+'"><i aria-hidden="true"></i><span>'+x[1]+'</span></button>'}).join("")+'</div><p class="bp-favorite-note" aria-live="polite">現在の案内担当：'+favNames[guide]+'。にじボンは副館長、ほかの6人はおためしバイトなのだ。</p>';
 var favHeader=document.querySelector(".bpw-main header#top");if(favHeader)favHeader.insertAdjacentElement("afterend",fav);
