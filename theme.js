@@ -316,3 +316,46 @@ if(!document.getElementById("bmOkoMarkerStyle")){var st=document.createElement("
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",apply,{once:true});else apply();
 window.addEventListener("storage",function(e){if(e.key==="bm-oshis"||e.key==="bm-oshi")apply()});
 })();
+
+
+/* 推しボンの館内案内: 案内担当と職員の役職を分けて表示する */
+(function(){
+var BON={
+ oko:{name:"おこボン",say:function(t){return "「ここは"+t+"ね。アタシが案内するわよ！」"}},
+ niko:{name:"にこボン",say:function(t){return "「ここは"+t+"だよ！ いっしょに見ていこうね♪」"}},
+ hyoe:{name:"ひょえボン",say:function(t){return "「ここは"+t+"……ボンが いっしょに あんないするね……あわわ」"}},
+ mogu:{name:"もぐボン",say:function(t){return "「ここは"+t+"だよ〜。ゆっくり見ていこうね〜」"}},
+ nemu:{name:"ねむボン",say:function(t){return "「ここは"+t+"……僕と いっしょに 見ていこう……」"}},
+ tere:{name:"てれボン",say:function(t){return "「ここは"+t+"です。私が ご案内しますね。」"}},
+ niji:{name:"にじボン",say:function(t){return "「ここは"+t+"だ。我輩が 案内しよう！」"}}
+};
+var TOPIC={
+ "creators.html":"つくった ひとの 部屋","gallery.html":"写真と イラストの 展示室",
+ "games.html":"ゲームの 部屋","hajimete.html":"はじめての人のための 案内",
+ "news.html":"新しい 展示のお知らせ","novels.html":"小説の 書庫",
+ "oheya.html":"ボンたちの 暮らしを のぞく 部屋","search.html":"館内の 探しもの",
+ "talk.html":"ボンたちと 話せる 部屋","wallpaper.html":"壁紙と アイコンの 部屋"
+};
+function first(){try{var a=JSON.parse(localStorage.getItem("bm-oshis")||"[]");return (a&&a[0])||localStorage.getItem("bm-oshi")||"niji"}catch(e){return "niji"}}
+function init(){
+var path=location.pathname.split("/").pop()||"index.html",topic=TOPIC[path];if(!topic)return;
+var boxes=document.querySelectorAll(".njg");if(!boxes.length)return;
+function paint(box,key){
+var b=BON[key]||BON.niji,im=box.querySelector("img"),reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+box.style.transition=reduced?"none":"opacity .28s ease,transform .28s ease";
+box.style.opacity="0";box.style.transform="translateY(5px)";
+setTimeout(function(){
+if(im){im.src="icon_round_"+key+".png";im.alt=b.name;im.style.transition=reduced?"none":"opacity .22s ease";im.style.opacity="1"}
+var main=document.createElement("p");main.style.cssText="margin:0";var strong=document.createElement("b");strong.textContent=b.name;main.appendChild(strong);main.appendChild(document.createTextNode(b.say(topic)));
+var role=document.createElement("p");role.style.cssText="margin:3px 0 0;font-size:12px;opacity:.8";
+role.textContent=key==="niji"?"副館長として館内をご案内しておるぞ。":"案内担当：おためしバイト ／ 館内の管理・運営：副館長 にじボン";
+var text=box.querySelector("[data-bm-guide-copy]");if(!text){text=document.createElement("div");text.setAttribute("data-bm-guide-copy","1");if(im)im.insertAdjacentElement("afterend",text);else box.appendChild(text)}
+text.textContent="";text.appendChild(main);text.appendChild(role);
+box.dataset.bmGuide=key;box.style.opacity="1";box.style.transform="translateY(0)";
+},reduced?0:140);
+}
+function update(){var key=first();if(!BON[key])key="niji";boxes.forEach(function(box){if(box.dataset.bmGuide===key)return;paint(box,key)})}
+update();window.addEventListener("bm:oshi-change",update);window.addEventListener("storage",function(e){if(e.key==="bm-oshis"||e.key==="bm-oshi")update()});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+})();
