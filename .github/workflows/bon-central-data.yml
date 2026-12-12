@@ -1,0 +1,41 @@
+name: BON CENTRAL data refresh
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'novel*.html'
+      - 'novels.html'
+      - 'koushin.html'
+      - 'version.txt'
+      - 'tools/build_bon_central.py'
+      - '.github/workflows/bon-central-data.yml'
+  schedule:
+    - cron: '50 14 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: bon-central-data
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: 小説と更新記録の状況を集計
+        run: python3 tools/build_bon_central.py
+      - name: 集計データを保存
+        run: |
+          if [ -n "$(git status --porcelain -- bon-central-data.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add bon-central-data.json
+            git commit -m "chore: refresh BON CENTRAL data"
+            git pull --rebase origin main
+            git push
+          fi
