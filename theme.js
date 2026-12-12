@@ -421,3 +421,22 @@ window.addEventListener("storage",function(e){if(!e||e.key==="bm-oshis"||e.key==
 })();
 /* ダークテーマでは各ボンの色を明るくして読みやすさを保つ */
 (function(){var C={oko:"#F08C7E",niko:"#F3CB68",hyoe:"#AFC4FF",mogu:"#9AD8A4",nemu:"#CBB0F3",tere:"#F3A5C1",niji:"#D7CBB5"};var st=document.createElement("style");st.id="bmOshiDarkContrast";st.textContent=Object.keys(C).map(function(k){return 'html[data-bm-theme="dark"].bm-oshi-'+k+' body :is(h1,h2,h3,h4,h5,p,li,dd,dt,summary,label,blockquote,figcaption,td,th,small,strong,em,.wp-leadp,.wp-article,.wd-body,.hc-voice,.njg,.njg2){color:'+C[k]+'!important}'}).join("");document.head.appendChild(st)})();
+
+
+/* トップページの自己紹介とSNS案内も、選択中の推しボン本人の口調にする */
+(function(){
+var L={
+ oko:["アタシはおためしバイトのおこボンよ！ ここにはゲームも音楽もイラストも、BON CREATIONSの作品がいっぱいあるわ。気になるものから見ていきなさいよね！","新しい作品やお知らせは公式SNSでも紹介しているわ。見逃さないようにチェックしなさいよ！"],
+ niko:["わたしはおためしバイトのにこボンだよ！ ここにはゲームも音楽もイラストも、たのしい作品がいっぱいあるの。好きなところから、ゆっくり見ていってね！","新しい作品やお知らせは公式SNSでも紹介しているよ。よかったら、のぞいてみてね♪"],
+ hyoe:["ひょえっ、来てくれたんだね！ ボンはおためしバイトのひょえボンだよ。ここにはゲームも音楽もおえかきもあるんだ。ゆっくり見ていってね……！","あたらしい作品やおしらせは、こうしきSNSにも のってるよ。よかったら のぞいてみてね……。"],
+ mogu:["うちはおためしバイトのもぐボンだよ〜。ここにはゲームも音楽もイラストも、いろんな作品がいっぱいあるんだ。気になるものから、のんびり楽しんでいってね〜。","新しい作品やお知らせは公式SNSにも載っているよ〜。よかったら見てみてね〜。"],
+ nemu:["僕はおためしバイトのねむボン……。ここにはゲームや音楽やイラストがあるよ。ふわぁ……あせらず、ゆっくり見ていってね……。","新しい作品やお知らせは公式SNSにも載っているよ……。気が向いたら、のぞいてみてね。"],
+ tere:["私はおためしバイトのてれボンです。ここにはゲームや音楽、イラストなど、さまざまな作品があります。どうぞ、ゆっくりご覧くださいね。","新しい作品やお知らせは公式SNSでも紹介しています。よろしければ、のぞいてみてくださいね。"],
+ niji:["うむ、我輩は副館長のにじボンである。ここにはゲーム、音楽、イラスト、デザインなど、ボンたちの創作が集まっておる。気になるものから巡っていくがよい！","新しい作品や制作のようす、お知らせは公式SNSでも紹介しておるぞ。気になる場所をのぞいてみるがよい。"]
+};
+function selected(){try{var a=JSON.parse(localStorage.getItem("bm-oshis")||"[]"),id=(a&&a[0])||localStorage.getItem("bm-oshi")||localStorage.getItem("bp-favorite-bon")||"niji";return L[id]?id:"niji"}catch(e){return "niji"}}
+function paint(){var id=selected(),a=document.getElementById("museumLead"),b=document.getElementById("museumSocialNote");if(a)a.textContent=L[id][0];if(b)b.textContent=L[id][1]}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",paint,{once:true});else paint();
+window.addEventListener("bm:oshi-change",paint);
+window.addEventListener("storage",function(e){if(!e||["bm-oshis","bm-oshi","bp-favorite-bon"].indexOf(e.key)>=0)paint()});
+})();
