@@ -86,10 +86,10 @@ footer{text-align:center;margin-top:22px;font-size:14px}
 </div>
 </section>
 <section class="note" id="deputyReports">
-<h2>副館長への報告帳</h2>
+<h2>にじボンへの報告帳</h2>
 <p>おこボンが巡回ページで保存した点検記録を、にじボンが確認する場所である。報告は保存したブラウザの中にのみ残るぞ。</p>
 <p><a href="patrol.html">おこボンの館内巡回へ →</a></p>
-<div id="patrolReports" aria-live="polite"><p class="role">まだ巡回報告は届いておらぬ。</p></div>
+<div id="patrolReports" aria-live="polite"><p class="role">まだ巡回報告は届いておらぬ。おこボンの報告を待つのだ。</p></div>
 <button type="button" id="clearPatrolReports" class="clear">このブラウザの報告記録を消去</button>
 <p id="reportStatus" class="role" role="status">報告記録はこの端末のブラウザ内に保存される。</p>
 </section>
@@ -121,7 +121,7 @@ var oshi=get("bm-oshis",[]);if(!Array.isArray(oshi)||!oshi.length){var one="";tr
 var guide=names[oshi[0]]?oshi[0]:"niji";
 var eventStaff=[
 {key:"niko",name:"にこボン",job:"お仕事イベントの案内",task:"今週のお仕事イベントを確認して、参加ボタンを押してみよう。案内を読んだら、イベント参加の記録が残るよ。"},
-{key:"oko",name:"おこボン",job:"館内巡回・点検報告",task:"展示ページをひとつ開いて、表示やリンクに気になるところがないか見てみよう。問題を見つけたら、館長どのに知らせてね。"},
+{key:"oko",name:"おこボン",job:"館内巡回・点検報告",task:"展示ページをひとつ開いて、表示やリンクに気になるところがないか見てみよう。気になるところがあったら、アタシに教えて！ アタシから副館長のにじボンに報告するわ！"},
 {key:"hyoe",name:"ひょえボン",job:"発見日誌・落書き日誌",task:"今日見つけたお気に入りの展示をひとつ選んで、日誌に残そう。心に残ったところを覚えておいてね。"},
 {key:"mogu",name:"もぐボン",job:"展示・おすすめ紹介",task:"おすすめの展示をひとつ見てみよう。気に入ったら、また来てね。"},
 {key:"nemu",name:"ねむボン",job:"夜間日誌・静かな展示紹介",task:"音楽か小説のページで、静かな時間を過ごしてみよう。"},
