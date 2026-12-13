@@ -73,3 +73,64 @@ body.bpw-on .bpw .bp-logo-top img.bp-logo-display[data-bon-color="nemu"]{border-
 body.bpw-on .bpw .bp-logo-top img.bp-logo-display[data-bon-color="tere"]{border-color:#D4527F!important;box-shadow:inset 0 0 0 4px #F6EFD6,0 0 0 5px rgba(212,82,127,.38)!important}
 body.bpw-on .bpw .bp-logo-top img.bp-logo-display[data-bon-color="niji"]{border-color:#8A8A8A!important;box-shadow:inset 0 0 0 4px #F6EFD6,0 0 0 5px rgba(138,138,138,.38)!important}
 @media(max-width:640px){.bpw-main .bp-logo-top{margin-bottom:9px}body.bpw-on .bpw .bp-logo-top img.bp-logo-display{padding:5px!important;border-width:2px!important;box-shadow:inset 0 0 0 3px #F6EFD6,0 0 0 4px rgba(47,59,124,.35)!important}body.bpw-on .bpw .bp-logo-top img.bp-logo-display[data-bon-color="oko"]{box-shadow:inset 0 0 0 3px #F6EFD6,0 0 0 4px rgba(200,64,47,.38)!important}body.bpw-on .bpw .bp-logo-top img.bp-logo-display[data-bon-color="niko"]{box-shadow:inset 0 0 0 3px #F6EFD6,0 0 0 4px rgba(224,162,31,.38)!important}body.bpw-on .bpw .bp-logo-top img.bp-logo-display[data-bon-color="mogu"]{box-shadow:inset 0 0 0 3px #F6EFD6,0 0 0 4px rgba(63,123,76,.38)!important}body.bpw-on .bpw .bp-logo-top img.bp-logo-display[data-bon-color="nemu"]{box-shadow:inset 0 0 0 3px #F6EFD6,0 0 0 4px rgba(122,77,176,.38)!important}body.bpw-on .bpw .bp-logo-top img.bp-logo-display[data-bon-color="tere"]{box-shadow:inset 0 0 0 3px #F6EFD6,0 0 0 4px rgba(212,82,127,.38)!important}body.bpw-on .bpw .bp-logo-top img.bp-logo-display[data-bon-color="niji"]{box-shadow:inset 0 0 0 3px #F6EFD6,0 0 0 4px rgba(138,138,138,.38)!important}}
+
+
+/* v1682: ロゴとバージョンを同じ行に配置。DOM階層に合うセレクターへ修正 */
+body.bpw-on .bp-logo-top{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:10px!important;
+  width:100%!important;
+  max-width:100%!important;
+  margin:0 auto 12px!important;
+  padding:0 8px!important;
+  text-align:center!important;
+}
+body.bpw-on .bp-logo-top .bp-logo-heading{
+  display:block!important;
+  flex:0 1 auto!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:480px!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  line-height:0!important;
+}
+body.bpw-on .bp-logo-top .bp-logo-heading::after{display:none!important}
+body.bpw-on .bp-logo-top img.bp-logo-display{
+  display:block!important;
+  width:100%!important;
+  max-width:480px!important;
+  height:auto!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:7px!important;
+  border:3px double #2F3B7C!important;
+  border-radius:0!important;
+  background:#FFF8EA!important;
+  object-fit:contain!important;
+}
+body.bpw-on .bp-logo-top .bp-home-version{
+  display:inline-flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  justify-content:center!important;
+  margin:0!important;
+  padding:4px 9px!important;
+  border:1.5px solid #B07A3C!important;
+  border-radius:999px!important;
+  background:#FFF1D5!important;
+  color:#7A2434!important;
+  font:800 12px/1.4 sans-serif!important;
+  white-space:nowrap!important;
+  letter-spacing:.03em!important;
+}
+@media(max-width:640px){
+  body.bpw-on .bp-logo-top{gap:7px!important;padding:0 5px!important;margin-bottom:9px!important}
+  body.bpw-on .bp-logo-top .bp-logo-heading{flex:1 1 auto!important;max-width:none!important}
+  body.bpw-on .bp-logo-top img.bp-logo-display{max-width:100%!important;padding:5px!important;border-width:2px!important}
+  body.bpw-on .bp-logo-top .bp-home-version{padding:3px 7px!important;font-size:10px!important}
+}
+html[data-bm-oyasumi] body.bpw-on .bp-logo-top .bp-home-version{background:#332B20!important;color:#F0D8A8!important;border-color:#8D744C!important}
