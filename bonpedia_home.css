@@ -60,8 +60,15 @@ html[data-bm-oyasumi] .bpw-main .bp-home-cat-desc,html[data-bm-oyasumi] .bpw-mai
 .bpw-bar .logo .bp-home-version{display:inline-flex;align-items:center;vertical-align:middle;margin-left:7px;padding:2px 7px;border:1px solid #B07A3C;border-radius:999px;background:#FFF1D5;color:#7A2434;font-size:11px;font-weight:800;letter-spacing:.04em;line-height:1.5}
 html[data-bm-oyasumi] .bpw-bar .logo .bp-home-version{background:#332B20;color:#F0D8A8;border-color:#8D744C}
 
-/* Bonpedia ロゴ: 横長の看板 + ボン本人のテーマカラーの二重枠 */
+/* Bonpedia ロゴ: 横長の看板 + ロゴに描かれたボン本人のテーマカラーの二重枠 */
 .bpw-main header#top .bp-logo-heading{margin:0 auto 8px;padding:0;border:0;line-height:0}
 .bpw-main header#top .bp-logo-heading::after{display:none}
-.bpw-main header#top img.bp-logo-display{display:block;width:100%;max-width:660px;height:auto;max-height:none;margin:0 auto;padding:8px;border:3px double #2F3B7C!important;border-radius:0!important;background:#FFF8EA;object-fit:contain;box-shadow:inset 0 0 0 4px #F6EFD6,0 0 0 5px rgba(47,59,124,.35)!important}
-@media(max-width:640px){.bpw-main header#top img.bp-logo-display{padding:5px;border-width:2px!important;box-shadow:inset 0 0 0 3px #F6EFD6,0 0 0 4px rgba(47,59,124,.35)!important}}
+.bpw-main header#top img.bp-logo-display{--bp-logo-frame:#2F3B7C;--bp-logo-frame-soft:rgba(47,59,124,.35);display:block;width:100%;max-width:660px;height:auto;max-height:none;margin:0 auto;padding:8px;border:3px double var(--bp-logo-frame)!important;border-radius:0!important;background:#FFF8EA;object-fit:contain;box-shadow:inset 0 0 0 4px #F6EFD6,0 0 0 5px var(--bp-logo-frame-soft)!important}
+.bpw-main header#top img.bp-logo-display[data-bon-color="oko"]{--bp-logo-frame:#C8402F;--bp-logo-frame-soft:rgba(200,64,47,.35)}
+.bpw-main header#top img.bp-logo-display[data-bon-color="hyoe"]{--bp-logo-frame:#2F3B7C;--bp-logo-frame-soft:rgba(47,59,124,.35)}
+.bpw-main header#top img.bp-logo-display[data-bon-color="niko"]{--bp-logo-frame:#E0A21F;--bp-logo-frame-soft:rgba(224,162,31,.35)}
+.bpw-main header#top img.bp-logo-display[data-bon-color="mogu"]{--bp-logo-frame:#3F7B4C;--bp-logo-frame-soft:rgba(63,123,76,.35)}
+.bpw-main header#top img.bp-logo-display[data-bon-color="nemu"]{--bp-logo-frame:#7A4DB0;--bp-logo-frame-soft:rgba(122,77,176,.35)}
+.bpw-main header#top img.bp-logo-display[data-bon-color="tere"]{--bp-logo-frame:#D4527F;--bp-logo-frame-soft:rgba(212,82,127,.35)}
+.bpw-main header#top img.bp-logo-display[data-bon-color="niji"]{--bp-logo-frame:#8A8A8A;--bp-logo-frame-soft:rgba(138,138,138,.35)}
+@media(max-width:640px){.bpw-main header#top img.bp-logo-display{padding:5px;border-width:2px!important;box-shadow:inset 0 0 0 3px #F6EFD6,0 0 0 4px var(--bp-logo-frame-soft)!important}}
