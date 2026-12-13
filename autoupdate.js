@@ -62,19 +62,24 @@ function reload(n){
  var o=document.createElement("div");
  o.id="bm-auto-update";o.setAttribute("role","status");o.setAttribute("aria-live","polite");
  o.style.cssText="position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;background:#F1E4CC;color:#2E241C;font:700 17px/1.7 sans-serif;text-align:center";
- var im=document.createElement("img");im.alt="にじの更新中";im.decoding="async";
- im.src=new URL("bp_updating.webp",SCRIPT_URL).href;
+ var im=document.createElement("img");im.alt="にじの更新中";im.decoding="async";im.loading="eager";im.fetchPriority="high";
  im.style.cssText="display:block;width:min(360px,82vw);max-height:58vh;object-fit:contain;border-radius:12px";
- im.onerror=function(){im.style.display="none"};
  var msg=document.createElement("p");msg.textContent="新しい版が届いたぞ。ボンたちが資料を整えておる。少し待つのだ。";
  msg.style.cssText="max-width:32em;margin:0;padding:0;font:700 16px/1.8 sans-serif;color:#2E241C";
  o.appendChild(im);o.appendChild(msg);document.body.appendChild(o);
+ var imageReady=new Promise(function(resolve){
+  var done=false,timer=setTimeout(finish,4500);
+  function finish(){if(done)return;done=true;clearTimeout(timer);resolve()}
+  im.onload=finish;
+  im.onerror=function(){im.alt="にじの更新中";im.style.minHeight="100px";im.style.background="#FFF8EA";finish()};
+  var u=new URL("./bp_updating.webp",location.href);u.searchParams.set("v",String(n));im.src=u.href;
+ });
  put(RK,n);
- workers().then(function(){
+ Promise.all([workers(),imageReady]).then(function(){
   var u=new URL(location.href);
   u.searchParams.set("__bon_update",String(n));
   u.searchParams.set("__bon_time",String(Date.now()));
-  setTimeout(function(){location.replace(u.href)},350);
+  setTimeout(function(){location.replace(u.href)},700);
  }).catch(function(){busy=false;o.remove()});
 }
 function check(force){
