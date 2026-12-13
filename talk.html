@@ -1123,7 +1123,7 @@ body{font-size:16px;padding-block:26px 44px}@media (min-width:640px){.wall{colum
       var E = window.BM_STAMP_EMO;
       /* つらい・かなしいときは、どの絵も出さない */
       if (E && E[0][0] === "sad" && E[0][1].test(txt)) return { none: true };
-      /* 水彩の表情(react_data.js): 感情が合うときは高めの確率で出す */
+      /* 現行の水彩リアクション画像から、感情に合うものを選ぶ */
       var RS = window.BM_REACT, RE = window.BM_REACT_EMO;
       if (RS && RE) {
         for (var j = 0; j < RE.length; j++) {
@@ -1131,18 +1131,11 @@ body{font-size:16px;padding-block:26px 44px}@media (min-width:640px){.wall{colum
           var rm = RS.filter(function (x) { return x.bon === k && x.emo === RE[j][0]; });
           if (rm.length) return { file: rm[Math.floor(Math.random() * rm.length)].file, p: 0.85 };
         }
+        /* 感情にぴったりの絵がない場合も、同じボンの登録済み画像だけを使う */
+        var mine = RS.filter(function (x) { return x.bon === k; });
+        if (mine.length) return { file: mine[Math.floor(Math.random() * mine.length)].file, p: 0.25 };
       }
-      var set = window.BM_STAMP_SET;
-      if (!set || !E) return {};
-      var mine = set.filter(function (x) { return x.bon.indexOf(k) >= 0; });
-      if (!mine.length) return {};
-      var emo = null;
-      for (var i = 0; i < E.length; i++) if (E[i][1].test(txt)) { emo = E[i][0]; break; }
-      if (emo === "sad") return { none: true };
-      var m = mine.filter(function (x) { return x.emo === emo; });
-      if (m.length) return { file: m[Math.floor(Math.random() * m.length)].file, p: 0.7 };
-      var m2 = mine.filter(function (x) { return x.bon.length === 1; });
-      return { file: (m2.length ? m2 : mine)[Math.floor(Math.random() * (m2.length ? m2.length : mine.length))].file, p: 0.25 };
+      return {};
     } catch (e) { return {}; }
   }
   function send(text) {
