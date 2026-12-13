@@ -1,12 +1,7 @@
 {
   "schema_version": 1,
-  "page_count": 337,
+  "page_count": 336,
   "pages": [
-    {
-      "path": "404.html",
-      "url": "https://bon-creations.github.io/museum/404.html",
-      "category": "museum"
-    },
     {
       "path": "aisatsu.html",
       "url": "https://bon-creations.github.io/museum/aisatsu.html",
