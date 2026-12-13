@@ -12,6 +12,21 @@ var busy=false,last=0,pending=0,INTERVAL=120000;
 var SCRIPT_URL=document.currentScript&&document.currentScript.src||location.href;
 
 function num(v){var a=String(v||"").trim().split("-");return Number(a[a.length-1])||0}
+function pageVersion(){
+ var m=document.querySelector('meta[name="site-version"]');
+ return m?num(m.getAttribute("content")):0;
+}
+function probePublishedVersion(){
+ var u=new URL(location.href);
+ u.searchParams.set("__bm_probe",String(Date.now()));
+ return fetch(u.href,{cache:"no-store",credentials:"same-origin"})
+  .then(function(r){if(!r.ok)throw Error("page probe failed");return r.text()})
+  .then(function(html){
+   var m=html.match(/<meta\\s+name=["']site-version["']\\s+content=["']([^"']+)["']/i);
+   if(!m)m=html.match(/<meta\\s+content=["']([^"']+)["']\\s+name=["']site-version["']/i);
+   return m?num(m[1]):0;
+  });
+}
 function get(k){try{return Number(localStorage.getItem(k))||0}catch(e){return 0}}
 function put(k,n){try{localStorage.setItem(k,String(n))}catch(e){}}
 function active(){
@@ -71,11 +86,32 @@ function check(force){
   .then(function(r){if(!r.ok)throw Error("version check failed");return r.text()})
   .then(function(t){
    var n=num(t);if(!n)return;
-   var old=get(VK),tried=get(RK);
-   if(n>old){
-    if(tried!==n){reload(n);return}
-    put(VK,n);
-   }else if(n<old){put(VK,n)}
+   var current=pageVersion();
+   if(current){
+    if(current>=n){
+     put(VK,n);
+     try{localStorage.removeItem(RK)}catch(e){}
+     var clean=new URL(location.href);
+     if(clean.searchParams.has("__bon_update")||clean.searchParams.has("__bon_time")){
+      clean.searchParams.delete("__bon_update");clean.searchParams.delete("__bon_time");
+      history.replaceState(null,"",clean.href);
+     }
+    }else{
+     probePublishedVersion().then(function(published){
+      if(published>=n){
+       var marker=new URL(location.href).searchParams.get("__bon_update");
+       if(marker!==String(n)){reload(n);return}
+      }
+     }).catch(function(){});
+     return;
+    }
+   }else{
+    var old=get(VK),tried=get(RK);
+    if(n>old){
+     if(tried!==n){reload(n);return}
+     put(VK,n);
+    }else if(n<old){put(VK,n)}
+   }
    if(pending&&!active()){var p=pending;pending=0;reload(p)}
   }).catch(function(){});
 }
