@@ -1,0 +1,53 @@
+name: Automatic page registry
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - 'tools/build_page_registry.py'
+      - '.github/workflows/page-registry.yml'
+  schedule:
+    - cron: '20 14 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: page-registry
+  cancel-in-progress: false
+
+jobs:
+  register:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Discover and register HTML pages
+        shell: bash
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            python3 tools/build_page_registry.py
+            if [ -z "$(git status --porcelain -- page-registry.json)" ]; then
+              echo "Page registry is already up to date."
+              exit 0
+            fi
+            git add page-registry.json
+            git commit -m "chore: refresh automatic page registry"
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push raced with another update. Retrying from latest main (attempt $attempt)."
+          done
+          echo "Could not publish page registry after 3 attempts."
+          exit 1
