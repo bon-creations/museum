@@ -16,6 +16,21 @@ function pageVersion(){
  var m=document.querySelector('meta[name="site-version"]');
  return m?num(m.getAttribute("content")):0;
 }
+function pageBuild(){
+ var m=document.querySelector('meta[name="site-build"]');
+ return m?String(m.getAttribute("content")||""):"";
+}
+function probePublishedBuild(){
+ var u=new URL(location.href);
+ u.searchParams.set("__bm_build_probe",String(Date.now()));
+ return fetch(u.href,{cache:"no-store",credentials:"same-origin"})
+  .then(function(r){if(!r.ok)throw Error("build probe failed");return r.text()})
+  .then(function(html){
+   var m=html.match(/<meta\\s+name=["']site-build["']\\s+content=["']([^"']+)["']/i);
+   if(!m)m=html.match(/<meta\\s+content=["']([^"']+)["']\\s+name=["']site-build["']/i);
+   return m?m[1]:"";
+  });
+}
 function probePublishedVersion(){
  var u=new URL(location.href);
  u.searchParams.set("__bm_probe",String(Date.now()));
@@ -94,6 +109,15 @@ function check(force){
    var current=pageVersion();
    if(current){
     if(current>=n){
+     var localBuild=pageBuild();
+     if(localBuild){
+      probePublishedBuild().then(function(publishedBuild){
+       if(publishedBuild&&publishedBuild!==localBuild){
+        var marker=new URL(location.href).searchParams.get("__bon_update");
+        if(marker!==String(n)){reload(n);return}
+       }
+      }).catch(function(){});
+     }
      put(VK,n);
      try{localStorage.removeItem(RK)}catch(e){}
      var clean=new URL(location.href);
