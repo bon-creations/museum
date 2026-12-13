@@ -23,5 +23,3 @@ document.addEventListener("play",function(e){if(e.target&&e.target.id!=="bm-bgm-
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#tdMore"))add("today");var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var m=/bon-creations\.github\.io\/([^\/]+)\//.exec(a.getAttribute("href")||"");if(m&&m[1]!=="museum")add("p-"+m[1])},true);
 })();
 
-/* レア演出・ひみつ発見帳 */
-(function(){try{if(!window.bmRare){var s=document.createElement("script");s.src="rare.js?v=1516";document.head.appendChild(s)}}catch(e){}})();
