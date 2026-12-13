@@ -322,7 +322,7 @@ window.addEventListener("storage",function(e){if(e.key==="bm-oshis"||e.key==="bm
 var BON={
  oko:{name:"おこボン",say:function(t){return "「ここは"+t+"ね。アタシが案内するわよ！」"}},
  niko:{name:"にこボン",say:function(t){return "「ここは"+t+"だよ！ いっしょに見ていこうね♪」"}},
- hyoe:{name:"ひょえボン",say:function(t){return "「ここは"+t+"……ボンが いっしょに あんないするね……あわわ」"}},
+ hyoe:{name:"ひょえボン",say:function(t){return "「ここは"+t+"。ボンも いっしょに 見ていくね……」"}},
  mogu:{name:"もぐボン",say:function(t){return "「ここは"+t+"だよ〜。ゆっくり見ていこうね〜」"}},
  nemu:{name:"ねむボン",say:function(t){return "「ここは"+t+"……僕と いっしょに 見ていこう……」"}},
  tere:{name:"てれボン",say:function(t){return "「ここは"+t+"です。私が ご案内しますね。」"}},
