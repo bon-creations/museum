@@ -151,7 +151,12 @@ function autonomousAct(){
 function scheduleAutonomous(){
  if(autoTimer)clearTimeout(autoTimer);
  autoTimer=window.setTimeout(function(){
-  autonomousAct();
+  var sel=$("ohSel");
+  if(!document.hidden&&sel&&!sel.hidden&&current==="kitchen"&&Math.random()<.55&&collabKitchen()){
+   /* 台所の共同調理イベントを優先 */
+  }else{
+   autonomousAct();
+  }
   scheduleAutonomous();
  },26000+Math.random()*17000);
 }
