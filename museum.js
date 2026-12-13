@@ -266,7 +266,7 @@ window.bmOshiKey=function(){var ok=["oko","niko","hyoe","mogu","nemu","tere","ni
 var people={
 oko:{name:"おこボン",color:"#C8402F",say:function(t){return "アタシが案内するわ！ "+t+" 気になるところから見ていきなさいよね！"}},
 niko:{name:"にこボン",color:"#E0A21F",say:function(t){return t+" いっしょに見ていこうね！"}},
-hyoe:{name:"ひょえボン",color:"#2F3B7C",say:function(t){return "ひょえっ、"+t+" ボンと一緒に、ゆっくり見ていこうね……！"}},
+hyoe:{name:"ひょえボン",color:"#2F3B7C",say:function(t){return t+"。ボンも いっしょに見ていくね……"}},
 mogu:{name:"もぐボン",color:"#3F7B4C",say:function(t){return "うちと一緒に見ていこうね。"+t+" のんびり楽しんでね〜。"}},
 nemu:{name:"ねむボン",color:"#7A4DB0",say:function(t){return "僕と一緒に、ゆっくり見ていこう……。"+t+" あわてなくて大丈夫だよ……。"}},
 tere:{name:"てれボン",color:"#D4527F",say:function(t){return "私がご案内しますね。"+t+" どうぞ、ごゆっくりご覧ください。"}}
