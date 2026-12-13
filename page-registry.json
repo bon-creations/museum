@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "page_count": 337,
+  "page_count": 338,
   "pages": [
     {
       "path": "aisatsu.html",
@@ -105,6 +105,11 @@
     {
       "path": "bp_g10-tv.html",
       "url": "https://bon-creations.github.io/museum/bp_g10-tv.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g11-editorial.html",
+      "url": "https://bon-creations.github.io/museum/bp_g11-editorial.html",
       "category": "bonpedia"
     },
     {
