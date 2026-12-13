@@ -1,11 +1,11 @@
 (function(){function R(f){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",f);else f()}
 R(function(){setTimeout(function(){try{var vm=document.querySelector('meta[name="site-version"]'),vs=vm&&vm.content.match(/-(\d+)$/),vd=document.querySelector(".bp-home-version");if(vs&&vd)vd.textContent="v"+vs[1];
 var k=document.querySelector(".bpw-kifu");if(k)k.remove();
-var seen=false;try{seen=sessionStorage.getItem("bp-kifu-s-v1662")==="1"}catch(e){}/* アプリを開いた最初の一度だけ表示 */
+var seen=false;try{seen=sessionStorage.getItem("bp-kifu-s-v1666")==="1"}catch(e){}/* アプリを開いた最初の一度だけ表示 */
 if(!seen){var o=document.createElement("div");o.className="bpk-ov";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-labelledby","bpk-t");
  o.innerHTML='<div class="bpk-card"><button type="button" class="bpk-x" aria-label="とじる">×</button><p class="bpk-k">BONPEDIA</p><h2 id="bpk-t">ひょえっ！ ボンペディアだ！</h2><p>ボンね、ここには、ボン界のことが、たくさん集まっているんだ。知らないことを見つけると、なんだか、わくわくするよ。いっしょに、のぞいてみよう……！</p><p>目次から、気になるところを選べるよ。ことばを探したいときは、上の検索も使えるんだって。ボンも、迷子にならないように、ゆっくり見ていくね。</p><p>ここは、無料で読める資料室なんだ。広告もないから、安心してね。……えっ、お金を払うの？ いらないんだよ。ひょえっ！</p><p>「ここ、ちがうかも」とか「これも知りたいな」って思ったら、教えてね。ボンだけじゃ直せないこともあるから、館長にちゃんと伝えるよ。</p><p>来てくれて、ありがとう。また、いっしょに読もうね。気になることが見つかったら、ボンにも教えて……！</p><p class="bpk-lk"><a href="https://x.com/BON_CREATIONS" target="_blank" rel="noopener">X(旧Twitter)で おくる</a><a href="https://www.instagram.com/bon__creations/" target="_blank" rel="noopener">Instagramで おくる</a><a href="https://lin.ee/yPpzqLO" target="_blank" rel="noopener">公式LINEで おくる</a></p><button type="button" class="bpk-c">あとで 読む(とじる)</button></div>';
- document.body.appendChild(o);try{sessionStorage.setItem("bp-kifu-s-v1662","1")}catch(e){}var pv=document.body.style.overflow;document.body.style.overflow="hidden";
- function cl(){try{sessionStorage.setItem("bp-kifu-s-v1662","1")}catch(e){}document.body.style.overflow=pv;o.remove();document.removeEventListener("keydown",kd)}
+ document.body.appendChild(o);try{sessionStorage.setItem("bp-kifu-s-v1666","1")}catch(e){}var pv=document.body.style.overflow;document.body.style.overflow="hidden";
+ function cl(){try{sessionStorage.setItem("bp-kifu-s-v1666","1")}catch(e){}document.body.style.overflow=pv;o.remove();document.removeEventListener("keydown",kd)}
  function kd(e){if(e.key==="Escape")cl()}
  document.addEventListener("keydown",kd);o.querySelector(".bpk-x").addEventListener("click",cl);o.querySelector(".bpk-c").addEventListener("click",cl);
  o.addEventListener("click",function(e){if(e.target===o)cl()});o.querySelector(".bpk-x").focus()}
