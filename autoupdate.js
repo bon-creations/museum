@@ -144,39 +144,7 @@ function check(force){
   }).catch(function(){});
 }
 window.BM_CHECK_UPDATE=function(){check(true)};
-/* 手動更新ボタンは、版数が同じでも必ず公開版を再読込する */
-document.addEventListener("click",function(e){
- var target=e.target;
- var b=target&&target.closest?target.closest("#bp-refresh-page"):null;
- if(!b)return;
- e.preventDefault();
- e.stopImmediatePropagation();
- if(b.dataset.manualRefreshing==="1")return;
- b.dataset.manualRefreshing="1";
- b.setAttribute("aria-busy","true");
- b.disabled=true;
- var overlay=document.createElement("div");
- overlay.id="bp-manual-refresh-status";
- overlay.setAttribute("role","status");
- overlay.setAttribute("aria-live","polite");
- overlay.style.cssText="position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(241,228,204,.96);color:#2E241C;font:700 17px/1.8 sans-serif;text-align:center";
- overlay.textContent="最新のBonpediaを確認中……少し待つのだ。";
- document.body.appendChild(overlay);
- var version="";
- fetch("./version.txt?manual_refresh="+Date.now(),{cache:"no-store",credentials:"same-origin"})
-  .then(function(r){if(!r.ok)throw Error("version check failed");return r.text()})
-  .then(function(t){version=String(num(t)||pageVersion())})
-  .catch(function(){version=String(pageVersion())})
-  .then(function(){return workers()})
-  .catch(function(){})
-  .then(function(){
-   var u=new URL(location.href);
-   if(version)u.searchParams.set("v",version);
-   u.searchParams.set("force_update",String(Date.now()));
-   u.searchParams.set("__manual_refresh",String(Date.now()));
-   location.replace(u.href);
-  });
-},true);
+/* 手動更新はボタン自身のonclickからアプリ外枠を再読込する */
 window.addEventListener("load",function(){check(true)});
 window.addEventListener("pageshow",function(){check(true)});
 window.addEventListener("focus",function(){check(true)});
