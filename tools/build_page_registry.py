@@ -73,14 +73,14 @@ def main() -> None:
     labels = {"bonpedia": "Bonpedia", "game": "ゲーム", "museum": "博物館"}
     for path in ROOT.rglob("*.html"):
         relative = path.relative_to(ROOT)
-        if any(part in EXCLUDED_DIRS for part in relative.parts):
+        if any(part in EXCLUDED_DIRS for part in relative.parts) or relative.as_posix() == "404.html":
             continue
         rel = relative.as_posix()
         url = BASE_URL + quote(rel, safe="/")
         category = classify(relative)
         pages.append({"path": rel, "url": url, "category": category})
         extracted = extract_page(path)
-        if extracted:
+        if extracted and len(extracted["text"]) >= 20:
             fulltext.append({
                 "p": rel, "pn": labels[category], "h": extracted["title"],
                 "a": "", "x": extracted["text"],
