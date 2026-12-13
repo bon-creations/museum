@@ -1255,7 +1255,7 @@
     {
       "path": "games.html",
       "url": "https://bon-creations.github.io/museum/games.html",
-      "category": "museum"
+      "category": "game"
     },
     {
       "path": "haifu.html",
@@ -1325,7 +1325,7 @@
     {
       "path": "mini.html",
       "url": "https://bon-creations.github.io/museum/mini.html",
-      "category": "museum"
+      "category": "game"
     },
     {
       "path": "music.html",
@@ -1335,7 +1335,7 @@
     {
       "path": "nadenade.html",
       "url": "https://bon-creations.github.io/museum/nadenade.html",
-      "category": "museum"
+      "category": "game"
     },
     {
       "path": "nenpyou.html",
@@ -1585,12 +1585,12 @@
     {
       "path": "puni_mini.html",
       "url": "https://bon-creations.github.io/museum/puni_mini.html",
-      "category": "museum"
+      "category": "game"
     },
     {
       "path": "punicare.html",
       "url": "https://bon-creations.github.io/museum/punicare.html",
-      "category": "museum"
+      "category": "game"
     },
     {
       "path": "quiz.html",
@@ -1605,7 +1605,7 @@
     {
       "path": "shindan.html",
       "url": "https://bon-creations.github.io/museum/shindan.html",
-      "category": "museum"
+      "category": "game"
     },
     {
       "path": "shinjitsu.html",
@@ -1615,7 +1615,7 @@
     {
       "path": "shiritori.html",
       "url": "https://bon-creations.github.io/museum/shiritori.html",
-      "category": "museum"
+      "category": "game"
     },
     {
       "path": "sleep.html",
