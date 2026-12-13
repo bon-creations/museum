@@ -263,7 +263,7 @@ h2{font-size:20px;margin-bottom:12px}
 <div id="sr" style="display:flex;flex-direction:column;gap:12px;margin-top:14px" aria-live="polite"></div></section>
 <script>
 (function(){var I=window.BM_INDEX||[],q=document.getElementById("sq"),r=document.getElementById("sr"),n=document.getElementById("sn");
-function ensureIndex(){if(window.BM_INDEX){I=window.BM_INDEX;return}if(window.__bmIndexLoading)return;window.__bmIndexLoading=1;var s=document.createElement("script");s.src="search_index.js";s.onload=function(){I=window.BM_INDEX||[];window.__bmIndexLoading=0;run();showSg()};s.onerror=function(){window.__bmIndexLoading=0;n.textContent="検索データを読み込めなかったぞ。通信を確かめて、もう一度入力してみるがよい。"};document.head.appendChild(s)}
+function combinedIndex(){return (window.BM_INDEX||[]).concat(window.BM_FULLTEXT||[])}\nfunction ensureIndex(){if(window.BM_FULLTEXT){I=combinedIndex();return}if(window.__bmFulltextLoading)return;window.__bmFulltextLoading=1;function done(){I=combinedIndex();window.__bmFulltextLoading=0;run();showSg()}var s=document.createElement("script");s.src="search_index.js";s.onload=function(){var f=document.createElement("script");f.src="search_fulltext.js";f.onload=done;f.onerror=function(){window.__bmFulltextLoading=0;n.textContent="本文検索データを読み込めなかったぞ。少し時間をおいて再読み込みしてみるのだ。"};document.head.appendChild(f)};s.onerror=function(){window.__bmFulltextLoading=0;n.textContent="検索データを読み込めなかったぞ。通信を確かめて、もう一度入力してみるがよい。"};document.head.appendChild(s)}
 function kata(t){return t.replace(/[\u30a1-\u30f6]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-96)})}
 function nm(t){return kata(String(t).normalize("NFKC").toLowerCase())}
 var CATS=[["すべて",null],["小説",/^novel/],["ゲーム",/^(games|mini|shindan|nadenade|punicare|puni_mini|shiritori)/],["ボンペディア",/^bonpedia/],["音楽",/^music/],["イラスト",/^(gallery|wallpaper|haifu|calendar)/],["図鑑・設定",/^(zukan|world|chara|sukimono|creators|hajimete|events|job|map)/],["その他","other"]],cat=0,SORT="rel";
@@ -271,7 +271,7 @@ var NEW=["novel_niji","novel16","novel_sakusha2","novel_sakusha1","novel15","nov
 var UPD=["novel8","novel9","novel4","novel7","novel1b","novel5","novel6","novel","novels"].concat(NEW);
 function pg(e){return e.p.replace(/[#?].*$/,"").replace(/\.html$/,"")}
 function rank(L,e){var i=L.indexOf(pg(e));return i<0?999:i}
-function inCat(e){var c=CATS[cat][1];if(!c)return true;if(c==="other"){for(var i=1;i<CATS.length-1;i++)if(CATS[i][1].test(e.p))return false;return true}return c.test(e.p)}
+function inCat(e){var c=CATS[cat][1];if(!c)return true;if(cat===3&&e.pn==="Bonpedia")return true;if(cat===2&&e.pn==="ゲーム")return true;if(c==="other"){for(var i=1;i<CATS.length-1;i++)if(CATS[i][1].test(e.p))return false;return e.pn!=="Bonpedia"&&e.pn!=="ゲーム"}return c.test(e.p)}
 (function(){var box=document.getElementById("sf2");CATS.forEach(function(c,i){var b=document.createElement("button");b.type="button";b.textContent=c[0];function st(){var on=cat===i;b.setAttribute("aria-pressed",on?"true":"false");b.style.cssText="font:inherit;font-size:15px;min-height:40px;padding:4px 14px;border-radius:999px;border:2px solid #5E7A1E;font-weight:700;cursor:pointer;background:"+(on?"#5E7A1E":"transparent")+";color:"+(on?"#fff":"#5E7A1E")}st();b.addEventListener("click",function(){cat=i;[].forEach.call(box.children,function(x,j){x.setAttribute("aria-pressed",j===i?"true":"false");x.style.background=j===i?"#5E7A1E":"transparent";x.style.color=j===i?"#fff":"#5E7A1E"});run()});box.appendChild(b)})})();
 function esc(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML}
 var RK="bm_recent_q";
@@ -288,11 +288,11 @@ sec("ためしに さがしてみる ことば",["おにぎり","戦国","ごは
 r.appendChild(w)}
 var SG=document.getElementById("ssg");
 function hideSg(){SG.style.display="none";SG.innerHTML=""}
-function showSg(){if(!window.BM_INDEX){hideSg();return}I=window.BM_INDEX;var raw=q.value.trim();if(!raw){hideSg();return}var t=nm(raw);if(t.indexOf(" ")>=0&&/\s$/.test(raw)){hideSg();return}var seen={},st=[],ct=[];
+function showSg(){if(!window.BM_INDEX&&!window.BM_FULLTEXT){hideSg();return}I=combinedIndex();var raw=q.value.trim();if(!raw){hideSg();return}var t=nm(raw);if(t.indexOf(" ")>=0&&/\s$/.test(raw)){hideSg();return}var seen={},st=[],ct=[];
 I.forEach(function(e){var h=nm(e.h);if(seen[e.h])return;var k=h.indexOf(t);if(k<0)return;seen[e.h]=1;(k===0?st:ct).push(e.h)});
 var L=st.concat(ct).slice(0,6);SG.innerHTML="";if(!L.length){hideSg();return}
 L.forEach(function(h){var b=document.createElement("button");b.type="button";b.setAttribute("role","option");b.textContent=h;b.style.cssText="display:block;width:100%;text-align:left;font:inherit;font-size:16px;min-height:44px;padding:6px 14px;border:0;border-bottom:1px solid var(--khaki);background:transparent;color:inherit;cursor:pointer";b.addEventListener("click",function(){go(h);q.blur()});SG.appendChild(b)});SG.style.display="block"}
-function run(){if(!window.BM_INDEX){ensureIndex();return}I=window.BM_INDEX;var raw=q.value.trim();r.innerHTML="";if(!raw){n.textContent="ことばを入れると、博物館のページから探すよ。スペースで区切ると、ぜんぶ含むものだけ出るよ。";guide();return}
+function run(){if(!window.BM_INDEX&&!window.BM_FULLTEXT){ensureIndex();return}I=combinedIndex();var raw=q.value.trim();r.innerHTML="";if(!raw){n.textContent="ことばを入れると、博物館のページから探すよ。スペースで区切ると、ぜんぶ含むものだけ出るよ。";guide();return}
 var ts=nm(raw).split(/\s+/).filter(Boolean),out=[];
 I.forEach(function(e){if(!inCat(e))return;var h=nm(e.h),x=nm(e.x),sc=0,ok=true;ts.forEach(function(t){var a=h.indexOf(t)>=0,b=x.indexOf(t)>=0;if(!a&&!b)ok=false;sc+=(a?5:0)+(b?1:0)});if(ok)out.push([sc,e])});
 out.sort(function(a,b){if(SORT==="new"){var d=rank(NEW,a[1])-rank(NEW,b[1]);if(d)return d}else if(SORT==="upd"){var d2=rank(UPD,a[1])-rank(UPD,b[1]);if(d2)return d2}return b[0]-a[0]});
