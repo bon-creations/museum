@@ -12,18 +12,35 @@
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#FFFBF0}
 iframe{display:block;width:100%;height:100%;border:0;background:#FFFBF0}
+#boot{position:fixed;inset:0;display:grid;place-items:center;background:#FFFBF0;color:#2E241C;font:700 16px/1.8 sans-serif;text-align:center;padding:24px;z-index:2}
 </style>
 </head>
 <body>
-<iframe src="../bonpedia.html?v=1680&app=1" title="Bonpedia"></iframe>
+<div id="boot">Bonpediaの最新資料を確認中…</div>
+<iframe id="bonpedia-frame" title="Bonpedia" hidden></iframe>
 <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function () {
-    navigator.serviceWorker.register("./sw.js", {scope:"./"}).catch(function(error) {
-      console.error("Bonpedia app service worker registration failed:", error);
-    });
-  });
-}
+(async function(){
+  const frame=document.getElementById("bonpedia-frame");
+  const boot=document.getElementById("boot");
+  let version="1681";
+  try{
+    const response=await fetch("../version.txt?force_update="+Date.now(),{cache:"no-store",credentials:"same-origin"});
+    if(response.ok){
+      const found=(await response.text()).trim().match(/\d+/);
+      if(found)version=found[0];
+    }
+  }catch(error){console.warn("Bonpedia version check failed:",error)}
+  const target=new URL("../bonpedia.html",location.href);
+  target.searchParams.set("v",version);
+  target.searchParams.set("app","1");
+  target.searchParams.set("force_update",String(Date.now()));
+  frame.onload=function(){boot.remove();frame.hidden=false};
+  frame.src=target.href;
+  if("serviceWorker" in navigator){
+    navigator.serviceWorker.register("./sw.js?v=1681",{scope:"./",updateViaCache:"none"})
+      .then(registration=>registration.update()).catch(error=>console.warn("Bonpedia app worker update failed:",error));
+  }
+})();
 </script>
 </body>
 </html>
