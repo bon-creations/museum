@@ -508,7 +508,7 @@ slow:[{transform:"scale(1,1)"},{transform:"scale(1.02,.97) translateY(2px)"},{tr
 wiggle:[{transform:"rotate(0)"},{transform:"rotate(-4deg)"},{transform:"rotate(4deg)"},{transform:"rotate(-3deg)"},{transform:"rotate(0)"}],
 spark:[{transform:"scale(1)"},{transform:"scale(1.03)"},{transform:"scale(1)"}]};
 var sadT=null,sadT2=null,baby=false,babyN=0,clkT=0,clkL=0,afterG=false,egT=0,egL=0,egP="";
-var hyoeFaceTimer=null;
+var hyoeFaceTimer=null,okoFaceTimer=null;
 function hyoeFace(name,duration){
  if(!cur||cur.id!=="hyoe")return;
  clearTimeout(hyoeFaceTimer);
@@ -520,6 +520,18 @@ function hyoeFace(name,duration){
 function hyoeFaceForAction(a){
  var m={nade:"happy",tsun:"surprised",hug:"shy",gyu:"happy",hand:"happy",solo:"puzzled",play:"excited",sleep:"sleepy",feed:"munching"};
  hyoeFace(m[a]||"basic",a==="sleep"?0:2200);
+}
+function okoFace(name,duration){
+ if(!cur||cur.id!=="oko")return;
+ clearTimeout(okoFaceTimer);
+ var files={normal:"01_normal",happy:"02_happy",angry:"03_angry",pout:"04_pout",shy:"05_shy",smug:"06_smug",furious:"07_furious",frustrated:"08_frustrated",worried:"09_worried",determined:"10_determined",thinking:"11_thinking",confused:"12_confused",sleepy:"13_sleepy",wink:"14_wink"};
+ var file=files[name]||files.normal,img=$("ohImg");
+ img.src="oko_"+file+".png";img.alt="おこボン";
+ if(duration>0)okoFaceTimer=setTimeout(function(){if(cur&&cur.id==="oko")$("ohImg").src="oko_"+files.normal+".png"},duration);
+}
+function okoFaceForAction(a){
+ var m={nade:"shy",tsun:"angry",hug:"pout",gyu:"pout",hand:"shy",solo:"thinking",play:"happy",sleep:"sleepy",feed:"happy",homeru:"smug"};
+ okoFace(m[a]||"normal",a==="sleep"?0:2200);
 }
 function goBaby(m){clearWish();clearTimeout(sadT);clearTimeout(sadT2);diaryAdd("ほやほやの ころの きおくを たどっていた");baby=true;babyN=0;BonBaby.start();BonBaby.save(true);hyoeFace("basic",0);say(m||"（あのころの きおくが ひらいた）　……ボン");fx(["…","♡"],3,20);anim($("ohImg"),IDLE.squish,{duration:1400,easing:"ease-in-out"})}
 function diaryAdd(x,w){try{x=BonReno.fix(x)}catch(e){}if(cur)BonDiary.add(cur.id,x,w);diaryDraw()}
@@ -609,7 +621,7 @@ $("ohBon").setAttribute("aria-label",r.nm+"を なでなでする");$("ohName").
 $("ohSay").textContent=mode==="f"?r.nm+"と ふれあおう。ボタンを おしてみてね":r.nm+"の おへやに ついたよ。ボタンを おしてみてね";var gk=BonShare.todKind();if(gk&&Math.random()<.6)$("ohSay").textContent=BonShare.greet(r.id,gk);
 var mb=$("ohMode");mb.textContent=mode==="f"?r.nm+"の おへやへ →":r.nm+"と ふれあう →";mb.onclick=function(){go(id,mode==="f"?"r":"f")};
 $("ohBack").textContent=mode==="f"?"← ボンを えらびなおす":"← ほかの おへや";
-todayShown="";setTimeout(function(){if(cur===byId(id))showToday()},3500);asleep=false;baby=(id==="hyoe"&&BonBaby.saved());babyN=0;if(baby)BonBaby.start();if(id==="hyoe")hyoeFace("basic",0);clearWish();wishNext=Date.now()+60000;applyTime();pickerDraw();stat();diaryDraw();$("ohSel").hidden=true;$("ohRoom").hidden=false;window.scrollTo(0,0);busy=false;idle();(function(i2){var wt=BonLife.welcome(i2),ab=null;try{ab=BonLives.absent(i2,BonLife.away(i2))}catch(e){}BonLife.beat(i2);if(ab)setTimeout(function(){if(cur&&cur.id===i2&&!asleep&&!busy&&!baby){say("（るすの あいだの こと：「"+ab+"」。にっきに かいてあるよ）");diaryDraw()}},5200);if(wt)setTimeout(function(){if(cur&&cur.id===i2&&!asleep&&!busy&&!baby){say(wt);fx(["♪"],2,20)}},700)})(id);try{BonReno.onShow(id)}catch(e){}try{BonHome.onShow(id,mode)}catch(e){}}
+todayShown="";setTimeout(function(){if(cur===byId(id))showToday()},3500);asleep=false;baby=(id==="hyoe"&&BonBaby.saved());babyN=0;if(baby)BonBaby.start();if(id==="hyoe")hyoeFace("basic",0);if(id==="oko")okoFace("normal",0);clearWish();wishNext=Date.now()+60000;applyTime();pickerDraw();stat();diaryDraw();$("ohSel").hidden=true;$("ohRoom").hidden=false;window.scrollTo(0,0);busy=false;idle();(function(i2){var wt=BonLife.welcome(i2),ab=null;try{ab=BonLives.absent(i2,BonLife.away(i2))}catch(e){}BonLife.beat(i2);if(ab)setTimeout(function(){if(cur&&cur.id===i2&&!asleep&&!busy&&!baby){say("（るすの あいだの こと：「"+ab+"」。にっきに かいてあるよ）");diaryDraw()}},5200);if(wt)setTimeout(function(){if(cur&&cur.id===i2&&!asleep&&!busy&&!baby){say(wt);fx(["♪"],2,20)}},700)})(id);try{BonReno.onShow(id)}catch(e){}try{BonHome.onShow(id,mode)}catch(e){}}
 function home(){cur=null;baby=false;clearWish();relDraw();clearTimeout(idleT);clearTimeout(sadT);clearTimeout(sadT2);$("ohRoom").hidden=true;$("ohSel").hidden=false;window.scrollTo(0,0);try{BonHome.afterHome()}catch(e){}}
 function parse(){var m=location.hash.replace("#","").match(/^(\w+?)(:f)?$/);return m?[m[1],m[2]?"f":"r"]:null}
 window.addEventListener("hashchange",function(){var p=parse();p?show(p[0],p[1]):home()});
@@ -619,7 +631,7 @@ document.querySelectorAll(".ohprop").forEach(function(b){b.addEventListener("cli
 $("ohCall").addEventListener("click",function(){if(!cur||busy)return;if(asleep){say("（すやすや…そっと しておいてあげよう）");return}var v=BonShare.visit(cur.id,"call");showGuest(v.id,6000);say("（"+v.act+"）　"+v.text);if(cur.id==="hyoe")hyoeFace("happy",2200);anim($("ohImg"),BonShare.KF.hop,{duration:900,easing:"ease-in-out"});fx(["♥","♪"],4,22);idle()});
 $("ohName").addEventListener("click",function(){if(!cur||busy||asleep)return;var f=BonShare.inst("furi",cur.id);if(!f)return;say("（なまえを よばれて "+f.act+"）　"+f.text);anim($("ohImg"),BonShare.KF[f.anim],{duration:1000,easing:"ease-in-out"})});
 $("ohBack").addEventListener("click",function(){if(location.hash)history.back();else home()});
-function wake(){try{$("ohImg").getAnimations().forEach(function(x){x.cancel()})}catch(e){}asleep=false;if(cur&&cur.id==="hyoe")hyoeFace("surprised",1500);applyTime();var r=cur;if(!r)return;BS.setSel(r.id);var t=BonShare.todKind()==="morning"?BonShare.greet(r.id,"morning"):BonShare.pick(r.wake);if(baby&&r.id==="hyoe"){t=BonBaby.lineR("wake");BonBaby.touched("wake")}say(t);fx(["☀","♪"],4,22);anim($("ohImg"),[{transform:"scale(1,.95)"},{transform:"scale(1.04,1.04)"},{transform:"scale(1,1)"}],{duration:700});se("up")}
+function wake(){try{$("ohImg").getAnimations().forEach(function(x){x.cancel()})}catch(e){}asleep=false;if(cur&&cur.id==="hyoe")hyoeFace("surprised",1500);if(cur&&cur.id==="oko")okoFace("determined",1500);applyTime();var r=cur;if(!r)return;BS.setSel(r.id);var t=BonShare.todKind()==="morning"?BonShare.greet(r.id,"morning"):BonShare.pick(r.wake);if(baby&&r.id==="hyoe"){t=BonBaby.lineR("wake");BonBaby.touched("wake")}say(t);fx(["☀","♪"],4,22);anim($("ohImg"),[{transform:"scale(1,.95)"},{transform:"scale(1.04,1.04)"},{transform:"scale(1,1)"}],{duration:700});se("up")}
 /* actions */
 function lock(ms){busy=true;var bs=document.querySelectorAll(".ohbtns .ohbtn");for(var i=0;i<bs.length;i++)bs[i].setAttribute("aria-disabled","true");setTimeout(function(){busy=false;for(var i=0;i<bs.length;i++)bs[i].removeAttribute("aria-disabled");idle()},ms)}
 function say(t){lastSay=Date.now();try{t=BonReno.fix(t)}catch(e){}$("ohSay").textContent=t}
@@ -627,7 +639,7 @@ function sprite(el,from,to,ms,rot){if(NOFX)return;el.style.opacity=0;anim(el,[{t
 function act(a,food){if(!cur||busy)return;try{if(BonReno.away(cur.id)){say(BonReno.awayText(cur.id));return}}catch(e){}lifeTok++;if(px!==50)setX(50);if(a==="sleep"&&asleep){wake();return}var r=cur,im=$("ohImg"),st=$("ohStage"),w=st.clientWidth,h=st.clientHeight,ms=900;
 if(asleep&&a!=="sleep"){say("（すやすや…そっと しておいてあげよう。「おはよう」で おこせるよ）");return}
 var res=BS.touch(r.id,a,["feed","solo","play","sleep"].indexOf(a)<0?"fure":"room",food);if(!res)return;try{wishCheck("a",a);if(a==="feed"&&FOODS[food])BonLives.mem.rec(r.id,"fed",FOODS[food][0]);if(a==="homeru")BonLives.mem.rec(r.id,"praised");diaryAdd(BonReno.you(r.id)+"に「"+BS.ACT[a]+"」してもらった")}catch(e){}var t=res.text,up=!!res.up;
-if(baby&&r.id==="hyoe"&&BS.kindOf(a)){t=BonBaby.line(a,BS.kindOf(a));BonBaby.touched(a);babyN++}else if(baby&&r.id==="hyoe"&&BonBaby.lineR(a)){t=BonBaby.lineR(a);BonBaby.touched(a);babyN++}if(r.id==="hyoe")hyoeFaceForAction(a);
+if(baby&&r.id==="hyoe"&&BS.kindOf(a)){t=BonBaby.line(a,BS.kindOf(a));BonBaby.touched(a);babyN++}else if(baby&&r.id==="hyoe"&&BonBaby.lineR(a)){t=BonBaby.lineR(a);BonBaby.touched(a);babyN++}if(r.id==="hyoe")hyoeFaceForAction(a);if(r.id==="oko")okoFaceForAction(a);
 if(a==="nade"){$("ohHandImg").src="oh_hand.webp";sprite($("ohHand"),[w*.5-28,h*.1],[w*.5-28,h*.17],700,0);
 anim($("ohHand"),[{marginLeft:"-26px"},{marginLeft:"26px"},{marginLeft:"-26px"},{marginLeft:"26px"}],{duration:700});
 anim(im,[{transform:"scale(1,1)"},{transform:"scale(1.03,.94)"},{transform:"scale(.99,1.02) rotate(-2deg)"},{transform:"scale(1,1)"}],{duration:700,easing:"ease-in-out"});
