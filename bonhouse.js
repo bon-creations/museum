@@ -1,4 +1,4 @@
-/* bonhouse.js v1683: 部屋ごとの家具・生活道具と、GitHub Actionsで毎日更新する家の出来事 */
+/* bonhouse.js v1684: 部屋ごとの家具・生活道具と、GitHub Actionsで毎日更新する家の出来事 */
 (function(){
 "use strict";
 var BS=window.BonShare;if(!BS||!BS.R||!window.BonHome)return;
@@ -110,6 +110,35 @@ function collabKitchen(){
  });
  return true;
 }
+function animateHouseBon(id,b){
+ if(!b||!b.animate)return;
+ if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ var frames,duration=1450;
+ if(id==="hyoe"){
+  frames=[
+   {transform:"translate(-2px,0) rotate(0deg) scale(1,1)"},
+   {transform:"translate(-13px,-8px) rotate(-90deg) scale(1.04,.96)"},
+   {transform:"translate(10px,0) rotate(-180deg) scale(.96,1.04)"},
+   {transform:"translate(-8px,-7px) rotate(-270deg) scale(1.04,.96)"},
+   {transform:"translate(2px,0) rotate(-360deg) scale(1,1)"}
+  ];duration=1750;
+ }else if(id==="oko"){
+  frames=[{transform:"translateY(0) rotate(0) scale(1,1)"},{transform:"translate(-5px,-5px) rotate(-9deg) scale(1.03,.98)"},{transform:"translate(5px,0) rotate(7deg) scale(.98,1.03)"},{transform:"translateY(0) rotate(0) scale(1,1)"}];
+ }else if(id==="niko"){
+  frames=[{transform:"translateY(0) rotate(0) scale(1,1)"},{transform:"translateY(-12px) rotate(-5deg) scale(1.04,.97)"},{transform:"translateY(-3px) rotate(5deg) scale(.98,1.03)"},{transform:"translateY(0) rotate(0) scale(1,1)"}];
+ }else if(id==="mogu"){
+  frames=[{transform:"translateY(0) scale(1,1)"},{transform:"translateY(-7px) scale(1.08,.9)"},{transform:"translateY(0) scale(.94,1.08)"},{transform:"translateY(-3px) scale(1.03,.98)"},{transform:"translateY(0) scale(1,1)"}];
+ }else if(id==="nemu"){
+  frames=[{transform:"translateY(0) rotate(0) scale(1,1)"},{transform:"translateY(3px) rotate(-7deg) scale(1,.98)"},{transform:"translateY(-5px) rotate(5deg) scale(1.02,1)"},{transform:"translateY(0) rotate(0) scale(1,1)"}];duration=1900;
+ }else if(id==="tere"){
+  frames=[{transform:"translateX(0) rotate(0) scale(1,1)"},{transform:"translateX(-8px) rotate(-5deg) scale(.98,1.02)"},{transform:"translateX(7px) rotate(5deg) scale(1.03,.98)"},{transform:"translateX(0) rotate(0) scale(1,1)"}];
+ }else{
+  frames=[{transform:"translateY(0) rotate(0) scale(1,1)"},{transform:"translateY(-8px) rotate(3deg) scale(1.03,.98)"},{transform:"translateY(-2px) rotate(-3deg) scale(.98,1.02)"},{transform:"translateY(0) rotate(0) scale(1,1)"}];
+ }
+ try{b.getAnimations().forEach(function(a){a.cancel()})}catch(e){}
+ b.style.transformOrigin="50% 88%";
+ b.animate(frames,{duration:duration,easing:"cubic-bezier(.34,1.56,.64,1)",iterations:1});
+}
 function autonomousAct(){
  var sel=$("ohSel");
  if(document.hidden||!sel||sel.hidden||!members.length||autoBusy)return;
@@ -144,7 +173,7 @@ function autonomousAct(){
  var pick=choices[Math.floor(Math.random()*choices.length)],b=$("hmb-"+actor),bd=b&&b.querySelector(".bd"),old=bd?bd.textContent:"";
  var activity=pick[0]==="bed"?"おひるね":pick[0]==="desk"?"おえかき":pick[0]==="counter"||pick[0]==="stove"?"お料理中":pick[0]==="cupboard"||pick[0]==="basket"?"お手伝い中":pick[0]==="sofa"||pick[0]==="rug"?"くつろぎ中":pick[0]==="table"?"おしゃべり中":"あそび中";var personalActivity={oko_pout:"ぷんぷん中",oko_tidy:"おかたづけ中",oko_peek:"窓辺で観察中",niko_praise:"自分をほめほめ中",niko_flower:"お花のおせわ中",niko_wave:"ごあいさつ中",hyoe_plush:"ぬいぐるみをぎゅっ",hyoe_hide:"かくれんぼ中",hyoe_draw:"おえかき中",mogu_snack:"おやつをもぐもぐ",mogu_stock:"おやつを物色中",mogu_rest:"食後のひとやすみ",nemu_nap:"すやすや中",nemu_yawn:"ねむねむ中",nemu_pillow:"まくらと休憩中",tere_peek:"そっと様子見中",tere_letter:"お手紙中",tere_flower:"お花のおせわ中",niji_read:"読書中",niji_rainbow:"小石を観察中",niji_note:"資料をまとめ中"};if(personalActivity[pick[0]])activity=personalActivity[pick[0]];setActivity(actor,activity);
  autoBusy=true;
- if(b){b.style.left=pick[2][0]+"%";b.style.top=pick[2][1]+"%";if(bd){var marks={oko_pout:"💢",oko_tidy:"✦",oko_peek:"!",niko_praise:"♥",niko_flower:"✿",niko_wave:"♥",hyoe_plush:"♡",hyoe_hide:"!",hyoe_draw:"✎",mogu_snack:"🍪",mogu_stock:"🍡",mogu_rest:"♪",nemu_nap:"Z",nemu_yawn:"Z",nemu_pillow:"♡",tere_peek:"…",tere_letter:"✉",tere_flower:"✿",niji_read:"📖",niji_rainbow:"🌈",niji_note:"✎"};bd.textContent=marks[pick[0]]||"♪";bd.style.display=""}}
+ if(b){b.style.left=pick[2][0]+"%";b.style.top=pick[2][1]+"%";animateHouseBon(actor,b);if(bd){var marks={oko_pout:"💢",oko_tidy:"✦",oko_peek:"!",niko_praise:"♥",niko_flower:"✿",niko_wave:"♥",hyoe_plush:"♡",hyoe_hide:"!",hyoe_draw:"✎",mogu_snack:"🍪",mogu_stock:"🍡",mogu_rest:"♪",nemu_nap:"Z",nemu_yawn:"Z",nemu_pillow:"♡",tere_peek:"…",tere_letter:"✉",tere_flower:"✿",niji_read:"📖",niji_rainbow:"🌈",niji_note:"✎"};bd.textContent=marks[pick[0]]||"♪";bd.style.display=""}}
  var note=$("bhRoomNote");if(note)note.textContent=label(actor)+"が "+pick[1]+"よ。";
  var log=$("hmLog");if(log){var entry=el("div","",label(actor)+"が "+pick[1]);log.appendChild(entry);while(log.children.length>3)log.removeChild(log.firstChild)}
  if(Date.now()-lastAutoDiary>4*60000){
