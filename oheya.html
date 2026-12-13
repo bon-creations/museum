@@ -458,7 +458,7 @@ document.getElementById("bgCount").textContent="バッジ　"+n+" / "+L.length;
 </main>
 
 <script src="bonshare.js?v=1624"></script><script src="bonkawaii.js"></script>
-<script src="bonfure.js?v=1621"></script><script src="bonlife.js?v=1522"></script><script src="bonseason.js?v=1629"></script><script src="bonbaby.js"></script><script src="bonwish.js?v=1628"></script><script src="bonmina.js"></script><script src="bondiary.js"></script><script src="bonhyoe.js?v=1512"></script><script src="bonlives.js?v=1"></script><script src="bonextra.js?v=1621"></script><script src="bonreno.js"></script><script src="bonhome.js"></script><script src="bonhouse.js?v=1629"></script>
+<script src="bonfure.js?v=1621"></script><script src="bonlife.js?v=1522"></script><script src="bonseason.js?v=1629"></script><script src="bonbaby.js?v=1631"></script><script src="bonwish.js?v=1628"></script><script src="bonmina.js"></script><script src="bondiary.js"></script><script src="bonhyoe.js?v=1512"></script><script src="bonlives.js?v=1"></script><script src="bonextra.js?v=1621"></script><script src="bonreno.js"></script><script src="bonhome.js"></script><script src="bonhouse.js?v=1629"></script>
 <script>
 (function(){
 var K="bm-nade",KO="bm-oheya",TH=[0,3,10,25,50,100],LV=["はじめまして","ちょっと なかよし","なかよし","とっても なかよし","しんゆう","ずっと いっしょ"];
@@ -508,7 +508,7 @@ slow:[{transform:"scale(1,1)"},{transform:"scale(1.02,.97) translateY(2px)"},{tr
 wiggle:[{transform:"rotate(0)"},{transform:"rotate(-4deg)"},{transform:"rotate(4deg)"},{transform:"rotate(-3deg)"},{transform:"rotate(0)"}],
 spark:[{transform:"scale(1)"},{transform:"scale(1.03)"},{transform:"scale(1)"}]};
 var sadT=null,sadT2=null,baby=false,babyN=0,clkT=0,clkL=0,afterG=false,egT=0,egL=0,egP="";
-function goBaby(m){clearWish();diaryAdd("ほやほやボンの ころに もどっていた");baby=true;babyN=0;BonBaby.start();BonBaby.save(true);say(m||"ボン……ボン……（さびしくて、ほやほやボンの ころみたいに なっちゃった。だっこ、ほしそう）");fx(["…","♡"],3,20);anim($("ohImg"),IDLE.squish,{duration:1400,easing:"ease-in-out"})}
+function goBaby(m){clearWish();diaryAdd("ほやほやボンの ころに もどっていた");baby=true;babyN=0;BonBaby.start();BonBaby.save(true);say(m||"（ほっぺが ぷうっと ふくらみ、のばした てを ひっこめた）　……ボン");fx(["…","♡"],3,20);anim($("ohImg"),IDLE.squish,{duration:1400,easing:"ease-in-out"})}
 function diaryAdd(x,w){try{x=BonReno.fix(x)}catch(e){}if(cur)BonDiary.add(cur.id,x,w);diaryDraw()}
 function diaryDraw(){if(!cur)return;$("ohDiaryS").textContent=cur.nm+"の にっき（"+BonDiary.count(cur.id)+"こ）";$("ohDiary").style.setProperty("--c",cur.c);var l=BonDiary.list(cur.id,40),h="";if(!l.length)h="<li>まだ なにも かいていないよ。のんびり すごしていると、できごとが たまっていくよ</li>";l.forEach(function(e){var d=new Date(e.t);h+="<li><small>"+(d.getMonth()+1)+"/"+d.getDate()+"</small>"+e.x+"</li>"});$("ohDiaryL").innerHTML=h}
 function relDraw(){var d=BonExtra.relAll(),W=320,C=160,Rr=112,pos={},h='<svg viewBox="0 0 320 320" role="img" aria-label="ボンたちの なかよし そうかんず">',ps=[];R.forEach(function(r,i){var a=-Math.PI/2+i*2*Math.PI/R.length;pos[r.id]=[C+Rr*Math.cos(a),C+Rr*Math.sin(a)]});
