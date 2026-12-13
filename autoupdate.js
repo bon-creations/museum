@@ -22,8 +22,8 @@ function probePublishedVersion(){
  return fetch(u.href,{cache:"no-store",credentials:"same-origin"})
   .then(function(r){if(!r.ok)throw Error("page probe failed");return r.text()})
   .then(function(html){
-   var m=html.match(/<meta\\s+name=["']site-version["']\\s+content=["']([^"']+)["']/i);
-   if(!m)m=html.match(/<meta\\s+content=["']([^"']+)["']\\s+name=["']site-version["']/i);
+   var m=html.match(/<meta\s+name=["']site-version["']\s+content=["']([^"']+)["']/i);
+   if(!m)m=html.match(/<meta\s+content=["']([^"']+)["']\s+name=["']site-version["']/i);
    return m?num(m[1]):0;
   });
 }
