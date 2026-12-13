@@ -162,18 +162,18 @@ function scheduleAutonomous(){
 }
 function renderDay(){
  var box=$("bhDay");if(!box)return;box.innerHTML="";
- if(!dayEvent){box.appendChild(el("b","","きょうの ボンハウス"));box.appendChild(el("p","","きょうの 出来事を じゅんびしているよ。"));return}
- box.appendChild(el("b","","きょうの ボンハウス・"+dayEvent.title));
+ if(!dayEvent){box.appendChild(el("b","","きょうの ボンたちのおうち"));box.appendChild(el("p","","きょうの 出来事を じゅんびしているよ。"));return}
+ box.appendChild(el("b","","きょうの ボンたちのおうち・"+dayEvent.title));
  box.appendChild(el("p","bh-day-desc",dayEvent.action));
  if(dayEvent.line)box.appendChild(el("p","bh-day-line","「"+dayEvent.line+"」"));
  var who=(dayEvent.participants||[]).map(function(id){return N[id]||id}).join("・");
  if(who)box.appendChild(el("small","",who+" ／ "+dayEvent.room_name));
- try{var k=dayEvent.date+"|"+dayEvent.title;if(eventLogged!==k){eventLogged=k;if(localStorage.getItem("bm-house-day-log")!==k){localStorage.setItem("bm-house-day-log",k);if(window.BonDiary&&dayEvent.participants&&dayEvent.participants[0])BonDiary.add(dayEvent.participants[0],"ボンハウスの きょうの出来事："+dayEvent.title+"。"+dayEvent.action,dayEvent.room_name)}}}catch(e){}
+ try{var k=dayEvent.date+"|"+dayEvent.title;if(eventLogged!==k){eventLogged=k;if(localStorage.getItem("bm-house-day-log")!==k){localStorage.setItem("bm-house-day-log",k);if(window.BonDiary&&dayEvent.participants&&dayEvent.participants[0])BonDiary.add(dayEvent.participants[0],"ボンたちのおうちの きょうの出来事："+dayEvent.title+"。"+dayEvent.action,dayEvent.room_name)}}}catch(e){}
 }
 function loadDay(){fetch("bonhouse-day.json?v=1642",{cache:"no-store"}).then(function(r){if(!r.ok)throw Error("daily file");return r.json()}).then(function(x){var today=new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Tokyo"});if(x.date!==today)throw Error("date mismatch");dayEvent=x;renderDay()}).catch(function(){var today=new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Tokyo"});dayEvent={date:today,title:"いつもの くらし",room_name:"みんなの居間",participants:["mogu"],action:"もぐボンが 台所を ととのえ、みんなの ごはんの じゅんびを しているよ。",line:"みんなで たべると おいしいよ〜"};renderDay()})}
 function enhance(){
  var box=$("hmBox"),stage=$("hmSt");if(!box||!stage||$("bhRooms"))return;
- var panel=el("section","bh-house"),head=el("div","bh-head");head.appendChild(el("h3","","ボンハウス"));head.appendChild(el("p","","ひとつ屋根の下で、7人が それぞれの時間を すごしているよ。"));panel.appendChild(head);
+ var panel=el("section","bh-house"),head=el("div","bh-head");head.appendChild(el("h3","","ボンたちのおうち"));head.appendChild(el("p","","ひとつ屋根の下で、7人が それぞれの時間を すごしているよ。"));panel.appendChild(head);
  var faces=el("div","bh-faces");faces.id="bhFaces";faces.setAttribute("aria-label","ボンたちの顔。押すと個室へ移動するよ");
  R.forEach(function(r){var b=el("button","bh-face");b.type="button";b.dataset.bon=r.id;b.setAttribute("aria-label",r.nm+"の部屋へ");var src=$("hmb-"+r.id),face=src&&src.cloneNode(true);
   if(face){face.removeAttribute("id");face.querySelectorAll("[id]").forEach(function(n){n.removeAttribute("id")});face.classList.add("bh-avatar-face");face.setAttribute("aria-hidden","true");face.style.cssText+=";position:relative!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;width:42px!important;height:42px!important;display:block!important;margin:0 auto!important;transform:none!important;pointer-events:none!important";}
