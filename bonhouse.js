@@ -1,4 +1,4 @@
-/* bonhouse.js v1533: 部屋ごとの家具・生活道具と、GitHub Actionsで毎日更新する家の出来事 */
+/* bonhouse.js v1683: 部屋ごとの家具・生活道具と、GitHub Actionsで毎日更新する家の出来事 */
 (function(){
 "use strict";
 var BS=window.BonShare;if(!BS||!BS.R||!window.BonHome)return;
@@ -116,7 +116,16 @@ function autonomousAct(){
  if(Math.random()>.72)return;
  var actor=members[Math.floor(Math.random()*members.length)];
  if(away(actor)&&called.indexOf(actor)<0)return;
- var choices=current==="living"?[
+ var personal=current===actor?({
+  oko:[["oko_pout","ほっぺを ふくらませて、腕を くんでいる",[50,72]],["oko_tidy","つくえの上を きちんと ととのえている",[76,72]],["oko_peek","窓の外を ちらりと のぞいている",[25,54]]],
+  niko:[["niko_praise","鏡にむかって にっこり。自分にも「よくできたね！」",[50,70]],["niko_flower","お花を かざって おへやを はなやかにした",[76,72]],["niko_wave","ぬいぐるみに 手をふっている",[25,56]]],
+  hyoe:[["hyoe_plush","お気に入りの ぬいぐるみを ぎゅっと だきしめている",[50,72]],["hyoe_hide","クッションの うしろから そっと のぞいている",[76,72]],["hyoe_draw","クレヨンで 小さな絵を かいている",[25,56]]],
+  mogu:[["mogu_snack","おやつを ひとくち。ほっぺが もぐもぐしている",[50,72]],["mogu_stock","おやつの たなを うれしそうに ながめている",[76,72]],["mogu_rest","おなかを ぽんぽんして ひとやすみ",[25,56]]],
+  nemu:[["nemu_nap","ベッドで すやすや。夢の中を さんぽしている",[50,74]],["nemu_yawn","大きな あくびを ひとつ",[76,72]],["nemu_pillow","まくらを ぎゅっと だいている",[25,56]]],
+  tere:[["tere_peek","カーテンの かげから そっと のぞいている",[50,72]],["tere_letter","小さな お手紙を かいている",[76,72]],["tere_flower","お花に お水を あげている",[25,56]]],
+  niji:[["niji_read","本を ひらいて、静かに 読書している",[50,72]],["niji_rainbow","窓辺で 虹色の小石を ながめている",[76,72]],["niji_note","資料集に 何かを 書きこんでいる",[25,56]]]
+})[actor]:null;
+ var choices=personal||current==="living"?[
   ["sofa","ソファに すわって ひとやすみした",[18,68]],
   ["rug","ラグの上で ごろりと くつろいだ",[50,78]],
   ["table","テーブルの そばで のんびり おしゃべりした",[80,70]],
@@ -133,9 +142,9 @@ function autonomousAct(){
   ["shelf","たなから お気に入りを とりだした",[85,40]]
  ];
  var pick=choices[Math.floor(Math.random()*choices.length)],b=$("hmb-"+actor),bd=b&&b.querySelector(".bd"),old=bd?bd.textContent:"";
- var activity=pick[0]==="bed"?"おひるね":pick[0]==="desk"?"おえかき":pick[0]==="counter"||pick[0]==="stove"?"お料理中":pick[0]==="cupboard"||pick[0]==="basket"?"お手伝い中":pick[0]==="sofa"||pick[0]==="rug"?"くつろぎ中":pick[0]==="table"?"おしゃべり中":"あそび中";setActivity(actor,activity);
+ var activity=pick[0]==="bed"?"おひるね":pick[0]==="desk"?"おえかき":pick[0]==="counter"||pick[0]==="stove"?"お料理中":pick[0]==="cupboard"||pick[0]==="basket"?"お手伝い中":pick[0]==="sofa"||pick[0]==="rug"?"くつろぎ中":pick[0]==="table"?"おしゃべり中":"あそび中";var personalActivity={oko_pout:"ぷんぷん中",oko_tidy:"おかたづけ中",oko_peek:"窓辺で観察中",niko_praise:"自分をほめほめ中",niko_flower:"お花のおせわ中",niko_wave:"ごあいさつ中",hyoe_plush:"ぬいぐるみをぎゅっ",hyoe_hide:"かくれんぼ中",hyoe_draw:"おえかき中",mogu_snack:"おやつをもぐもぐ",mogu_stock:"おやつを物色中",mogu_rest:"食後のひとやすみ",nemu_nap:"すやすや中",nemu_yawn:"ねむねむ中",nemu_pillow:"まくらと休憩中",tere_peek:"そっと様子見中",tere_letter:"お手紙中",tere_flower:"お花のおせわ中",niji_read:"読書中",niji_rainbow:"小石を観察中",niji_note:"資料をまとめ中"};if(personalActivity[pick[0]])activity=personalActivity[pick[0]];setActivity(actor,activity);
  autoBusy=true;
- if(b){b.style.left=pick[2][0]+"%";b.style.top=pick[2][1]+"%";if(bd){bd.textContent="♪";bd.style.display=""}}
+ if(b){b.style.left=pick[2][0]+"%";b.style.top=pick[2][1]+"%";if(bd){var marks={oko_pout:"💢",oko_tidy:"✦",oko_peek:"!",niko_praise:"♥",niko_flower:"✿",niko_wave:"♥",hyoe_plush:"♡",hyoe_hide:"!",hyoe_draw:"✎",mogu_snack:"🍪",mogu_stock:"🍡",mogu_rest:"♪",nemu_nap:"Z",nemu_yawn:"Z",nemu_pillow:"♡",tere_peek:"…",tere_letter:"✉",tere_flower:"✿",niji_read:"📖",niji_rainbow:"🌈",niji_note:"✎"};bd.textContent=marks[pick[0]]||"♪";bd.style.display=""}}
  var note=$("bhRoomNote");if(note)note.textContent=label(actor)+"が "+pick[1]+"よ。";
  var log=$("hmLog");if(log){var entry=el("div","",label(actor)+"が "+pick[1]);log.appendChild(entry);while(log.children.length>3)log.removeChild(log.firstChild)}
  if(Date.now()-lastAutoDiary>4*60000){
