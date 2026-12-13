@@ -1,5 +1,5 @@
 /* 戦略のメガリス: オフライン用 Service Worker */
-const VER='tact-v5';
+const VER='tact-v6';
 const CORE=['./','index.html','manifest-oko.webmanifest'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VER).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VER).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
@@ -18,7 +18,7 @@ self.addEventListener('fetch',e=>{
   e.respondWith((async()=>{
     const cache=await caches.open(VER);
     if(isDoc){ /* ページはネット優先(更新が届く)、だめならキャッシュ */
-      try{const r=await fetch(req);if(r&&r.ok)cache.put(req,r.clone());return r}catch(_){return (await cache.match(req,{ignoreSearch:true}))||(await cache.match('index.html'))}
+      try{const r=await fetch(req,{cache:'no-store'});if(r&&r.ok)cache.put(req,r.clone());return r}catch(_){return (await cache.match(req,{ignoreSearch:true}))||(await cache.match('index.html'))}
     }
     const hit=await cache.match(req.url,{ignoreSearch:true});
     if(hit)return rangeResp(req,hit);
