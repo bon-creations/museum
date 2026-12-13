@@ -1,5 +1,5 @@
 /* Bonpedia app shell worker: always prefer the newest network response. */
-const CACHE = "bonpedia-app-shell-v1689";
+const CACHE = "bonpedia-app-shell-v1691";
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);

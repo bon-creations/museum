@@ -14,7 +14,7 @@ var guide="niji";try{guide=localStorage.getItem("bp-favorite-bon")||"niji"}catch
 if(!/^(oko|niko|hyoe|mogu|nemu|tere|niji)$/.test(guide))guide="niji";
 var favNames={oko:"おこボン",hyoe:"ひょえボン",niko:"にこボン",mogu:"もぐボン",nemu:"ねむボン",tere:"てれボン",niji:"にじボン"};
 function applyGuide(id){["oko","niko","hyoe","mogu","nemu","tere","niji"].forEach(function(x){document.body.classList.remove("bpk-font-"+x)});document.body.classList.add("bpk-font-"+id)}
-function applyLogoGuide(id){var logo=document.querySelector(".bp-logo-display");if(logo)logo.setAttribute("data-bon-color",id)}
+function applyLogoGuide(id){var logo=document.querySelector(".bp-logo-display");if(!logo)return;var colors={oko:"#C8402F",hyoe:"#2F3B7C",niko:"#E0A21F",mogu:"#3F7B4C",nemu:"#7A4DB0",tere:"#D4527F"};logo.setAttribute("data-bon-color",id);logo.style.setProperty("border-image","none","important");if(id==="niji"){logo.style.setProperty("border-color","transparent","important");logo.style.setProperty("border-image","linear-gradient(90deg,#E94B4B,#E99B36,#E6CF43,#55A86B,#428BCB,#8662B8) 1","important");logo.style.setProperty("box-shadow","inset 0 0 0 4px #F6EFD6,0 0 0 5px rgba(125,105,170,.38)","important")}else{var c=colors[id]||colors.hyoe;logo.style.setProperty("border-color",c,"important");logo.style.setProperty("box-shadow","inset 0 0 0 4px #F6EFD6,0 0 0 5px "+c+"66","important")}}
 applyGuide(guide);applyLogoGuide(guide);
 var lead=document.querySelector(".wp-lead");
 var guideLead={
