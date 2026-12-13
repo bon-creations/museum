@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "page_count": 338,
+  "page_count": 339,
   "pages": [
     {
       "path": "aisatsu.html",
@@ -65,6 +65,11 @@
     {
       "path": "bp_about.html",
       "url": "https://bon-creations.github.io/museum/bp_about.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_ads.html",
+      "url": "https://bon-creations.github.io/museum/bp_ads.html",
       "category": "bonpedia"
     },
     {
