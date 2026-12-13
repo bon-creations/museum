@@ -1,5 +1,5 @@
-/* Bonpedia standalone app scope */
-const CACHE = "bonpedia-app-shell-v1680";
+/* Bonpedia app shell worker: always prefer the newest network response. */
+const CACHE = "bonpedia-app-shell-v1681";
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
@@ -17,5 +17,5 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   const request = event.request;
   if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
-  event.respondWith(fetch(request).catch(() => caches.match(request)));
+  event.respondWith(fetch(request, {cache:"no-store"}).catch(() => caches.match(request)));
 });
