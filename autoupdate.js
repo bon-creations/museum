@@ -26,8 +26,8 @@ function probePublishedBuild(){
  return fetch(u.href,{cache:"no-store",credentials:"same-origin"})
   .then(function(r){if(!r.ok)throw Error("build probe failed");return r.text()})
   .then(function(html){
-   var m=html.match(/<meta\\s+name=["']site-build["']\\s+content=["']([^"']+)["']/i);
-   if(!m)m=html.match(/<meta\\s+content=["']([^"']+)["']\\s+name=["']site-build["']/i);
+   var m=html.match(/<meta\s+name=["']site-build["']\s+content=["']([^"']+)["']/i);
+   if(!m)m=html.match(/<meta\s+content=["']([^"']+)["']\s+name=["']site-build["']/i);
    return m?m[1]:"";
   });
 }
