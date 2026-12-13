@@ -3,11 +3,8 @@
 if(window.BM_AU||window.BM_NO_AUTOUPDATE||!window.fetch||location.protocol==="file:")return;
 window.BM_AU=1;
 
-/* Web版とホーム画面アプリ版は、同じ version.txt を見ながら別々に更新状態を管理する */
-var standalone=(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||
-  window.navigator.standalone===true||/[?&]app=1(?:&|$)/.test(location.search);
-var surface=standalone?"app":"web";
-var VK="bm-ver-"+surface,RK="bm-auto-reload-version-"+surface;
+/* ブラウザ版・ホーム画面アプリ版は、同じ version.txt と共通の更新記録を使う */
+var VK="bm-ver",RK="bm-auto-reload-version";
 var busy=false,last=0,pending=0,INTERVAL=120000;
 var SCRIPT_URL=document.currentScript&&document.currentScript.src||location.href;
 
@@ -130,6 +127,8 @@ function check(force){
       if(published>=n){
        var marker=new URL(location.href).searchParams.get("__bon_update");
        if(marker!==String(n)){reload(n);return}
+        var retry=new URL(location.href);retry.searchParams.delete("__bon_update");retry.searchParams.delete("__bon_time");history.replaceState(null,"",retry.href);
+       }
       }
      }).catch(function(){});
      return;
