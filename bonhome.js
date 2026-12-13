@@ -49,7 +49,7 @@ var CSS=[
 ".hmb.hop img{animation:hmhop 1.4s ease-in-out infinite}.hmb.slow img{animation:hmslow 5.5s ease-in-out infinite}",
 "@media (prefers-reduced-motion:reduce){.hmb img{animation:none!important}.hmb{transition:none}}",
 ".hmlog{margin:8px 0 0;padding:8px 12px;border:2px solid var(--ink,#2E241C);border-radius:12px;background:var(--card,#FFF8EA);font-size:14px;line-height:1.7;min-height:5.4em}",
-".hmlog div{opacity:.62}.hmlog div:last-child{opacity:1}",
+".hmlog div{opacity:.62;white-space:pre-line}.hmlog div:last-child{opacity:1}",
 ".hmhint{font-size:12px;color:var(--mute,#6b5a49);margin:6px 2px 0}",
 ".hmc{border:2.5px solid var(--c,#2E241C);border-radius:14px;background:var(--card,#FFF8EA);padding:10px 12px;margin:0 0 10px}",
 ".hmc .row{display:flex;gap:10px;align-items:center}.hmc img.th{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none;background:var(--bg,#F1E4CC)}",
