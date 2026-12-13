@@ -125,6 +125,19 @@ window.BonLives={
  absent:function(id,away){
   if(away==null||away<60*60000||!window.BonShare||!window.BonDiary)return null;
   var BS=window.BonShare,me=BS.byId(id);if(!me)return null;
+  function diaryVoice(author,phrase){
+   phrase=String(phrase||"").replace(/[。！!？?]+$/,"");
+   switch(author){
+    case "oko":return "アタシ、"+phrase+"のよ。……べ、別に気にしてないけど！";
+    case "niko":return "わたし、"+phrase+"んだよ〜！ えへへ♪";
+    case "hyoe":return "ボンね……"+phrase+"んだ……。あわわ……";
+    case "mogu":return "うち、"+phrase+"んだよ〜。もぐもぐ〜。";
+    case "nemu":return "…僕、"+phrase+"んだ……ふぁ……。";
+    case "tere":return "あの……私、"+phrase+"んです……。";
+    case "niji":return "ふむ、我輩は"+phrase+"のである。";
+    default:return phrase;
+   }
+  }
   var span=Math.min(away,12*3600000),n=away<3*3600000?1:away<8*3600000?2:3,ts=[],i;
   for(i=0;i<n;i++)ts.push(Date.now()-Math.random()*span);
   ts.sort();
@@ -145,14 +158,14 @@ window.BonLives={
     var g2=guest([g.id]);
     if(g2&&score(g.id)>=4&&score(g2.id)>=4&&r<.055){
      var both=g.nm+"と "+g2.nm;
-     window.BonDiary.add(id,both+"が いっしょに あそびに きてくれた（るすちゅう）",both,t);
-     window.BonDiary.add(g.id,me.nm+"の おへやに "+g2.nm+"と いっしょに あそびに いった（るすちゅう）",me.nm,t);
-     window.BonDiary.add(g2.id,me.nm+"の おへやに "+g.nm+"と いっしょに あそびに いった（るすちゅう）",me.nm,t);
+     window.BonDiary.add(id,diaryVoice(id,both+"が いっしょに あそびに きてくれた（るすちゅう）"),both,t);
+     window.BonDiary.add(g.id,diaryVoice(g.id,me.nm+"の おへやに "+g2.nm+"と いっしょに あそびに いった（るすちゅう）"),me.nm,t);
+     window.BonDiary.add(g2.id,diaryVoice(g2.id,me.nm+"の おへやに "+g.nm+"と いっしょに あそびに いった（るすちゅう）"),me.nm,t);
      if(window.BonExtra){BonExtra.rel(g.id,id,"るすちゅうに "+g2.nm+"と いっしょに あそびに きた");BonExtra.rel(g2.id,id,"るすちゅうに "+g.nm+"と いっしょに あそびに きた")}
      out.push(g.nm+"と "+g2.nm+"が いっしょに あそびに きた");
     }else{
-     window.BonDiary.add(id,g.nm+"が あそびに きてくれた（るすちゅう）",g.nm,t);
-     window.BonDiary.add(g.id,me.nm+"の おへやに あそびに いった（るすちゅう）",me.nm,t);
+     window.BonDiary.add(id,diaryVoice(id,g.nm+"が あそびに きてくれた（るすちゅう）"),g.nm,t);
+     window.BonDiary.add(g.id,diaryVoice(g.id,me.nm+"の おへやに あそびに いった（るすちゅう）"),me.nm,t);
      if(window.BonExtra)BonExtra.rel(g.id,id,"るすちゅうに あそびに きた");
      out.push(g.nm+"が あそびに きた");
     }
@@ -160,8 +173,8 @@ window.BonLives={
     var act=null;try{act=window.BonLives.slotPick(id,slot)}catch(e){}
     if(!act){try{act=window.BonLives.pick(id,away,BS.tod4())}catch(e){}}
     var desc=act&&(act.d||act.a);
-    if(desc){window.BonDiary.add(id,desc+"（るすちゅう）","",t);out.push(desc)}
-    else{window.BonDiary.add(id,"ひとりで ゆっくり すごしていた（るすちゅう）","",t);out.push("ひとりで ゆっくり すごした")}
+    if(desc){window.BonDiary.add(id,diaryVoice(id,desc+"（るすちゅう）"),"",t);out.push(desc)}
+    else{window.BonDiary.add(id,diaryVoice(id,"ひとりで ゆっくり すごしていた（るすちゅう）"),"",t);out.push("ひとりで ゆっくり すごした")}
    }
   });
   return out.length?out.join("、"):null
