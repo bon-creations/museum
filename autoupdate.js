@@ -2,13 +2,44 @@
 "use strict";
 if(window.BM_AU||window.BM_NO_AUTOUPDATE||!window.fetch||location.protocol==="file:")return;
 window.BM_AU=1;
-var VK="bm-ver",RK="bm-auto-reload-version",busy=false,last=0,pending=0,INTERVAL=120000,SCRIPT_URL=document.currentScript&&document.currentScript.src||location.href;
+
+/* Web版とホーム画面アプリ版は、同じ version.txt を見ながら別々に更新状態を管理する */
+var standalone=(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||
+  window.navigator.standalone===true||/[?&]app=1(?:&|$)/.test(location.search);
+var surface=standalone?"app":"web";
+var VK="bm-ver-"+surface,RK="bm-auto-reload-version-"+surface;
+var busy=false,last=0,pending=0,INTERVAL=120000;
+var SCRIPT_URL=document.currentScript&&document.currentScript.src||location.href;
+
 function num(v){var a=String(v||"").trim().split("-");return Number(a[a.length-1])||0}
-function get(){try{return Number(localStorage.getItem(VK))||0}catch(e){return 0}}
-function put(n){try{localStorage.setItem(VK,String(n))}catch(e){}}
-function active(){var e=document.activeElement;return !!(e&&(/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName)||e.isContentEditable))||window.BM_GAME_ACTIVE===true}
-function clear(){return window.caches&&caches.keys?caches.keys().then(function(a){return Promise.all(a.map(function(k){return caches.delete(k)}))}).catch(function(){}):Promise.resolve()}
-function workers(){return navigator.serviceWorker&&navigator.serviceWorker.getRegistrations?navigator.serviceWorker.getRegistrations().then(function(a){return Promise.all(a.map(function(r){return r.update().catch(function(){})}))}).catch(function(){}):Promise.resolve()}
+function get(k){try{return Number(localStorage.getItem(k))||0}catch(e){return 0}}
+function put(k,n){try{localStorage.setItem(k,String(n))}catch(e){}}
+function active(){
+ var e=document.activeElement;
+ return !!(e&&(/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName)||e.isContentEditable))||window.BM_GAME_ACTIVE===true;
+}
+
+/* キャッシュ全消去は行わない。各Service Worker自身に旧キャッシュの整理を任せる */
+function waitForWorker(worker){
+ if(!worker||worker.state==="activated"||worker.state==="redundant")return Promise.resolve();
+ return new Promise(function(resolve){
+  var done=false,timer=setTimeout(finish,5000);
+  function finish(){if(done)return;done=true;clearTimeout(timer);resolve()}
+  worker.addEventListener("statechange",function(){
+   if(worker.state==="activated"||worker.state==="redundant")finish();
+  });
+ });
+}
+function workers(){
+ if(!navigator.serviceWorker||!navigator.serviceWorker.getRegistrations)return Promise.resolve();
+ return navigator.serviceWorker.getRegistrations().then(function(regs){
+  return Promise.all(regs.map(function(reg){
+   return reg.update().catch(function(){}).then(function(){
+    return waitForWorker(reg.installing||reg.waiting);
+   });
+  }));
+ }).catch(function(){});
+}
 function reload(n){
  if(busy)return;
  if(active()){pending=n;return}
@@ -23,10 +54,31 @@ function reload(n){
  var msg=document.createElement("p");msg.textContent="新しい版が届いたぞ。ボンたちが資料を整えておる。少し待つのだ。";
  msg.style.cssText="max-width:32em;margin:0;padding:0;font:700 16px/1.8 sans-serif;color:#2E241C";
  o.appendChild(im);o.appendChild(msg);document.body.appendChild(o);
- try{sessionStorage.setItem(RK,String(n))}catch(e){}
- Promise.all([clear(),workers()]).then(function(){put(n);var u=new URL(location.href);u.searchParams.set("__bon_update",String(n));u.searchParams.set("__bon_time",String(Date.now()));setTimeout(function(){location.replace(u.href)},500)}).catch(function(){busy=false;o.remove()});
+ put(RK,n);
+ workers().then(function(){
+  var u=new URL(location.href);
+  u.searchParams.set("__bon_update",String(n));
+  u.searchParams.set("__bon_time",String(Date.now()));
+  setTimeout(function(){location.replace(u.href)},350);
+ }).catch(function(){busy=false;o.remove()});
 }
-function check(force){if(busy||document.hidden)return;var now=Date.now();if(!force&&now-last<15000)return;last=now;fetch("./version.txt?auto_update="+now,{cache:"no-store"}).then(function(r){if(!r.ok)throw Error("version check failed");return r.text()}).then(function(t){var n=num(t);if(!n)return;var old=get();if(!old||n>old){var tried="";try{tried=sessionStorage.getItem(RK)||""}catch(e){}if(tried!==String(n)){reload(n);return}put(n)}else if(n<old)put(n);if(pending&&!active()){var p=pending;pending=0;reload(p)}}).catch(function(){})}
+function check(force){
+ if(busy||document.hidden)return;
+ var now=Date.now();
+ if(!force&&now-last<15000)return;
+ last=now;
+ fetch("./version.txt?auto_update="+now,{cache:"no-store",credentials:"same-origin"})
+  .then(function(r){if(!r.ok)throw Error("version check failed");return r.text()})
+  .then(function(t){
+   var n=num(t);if(!n)return;
+   var old=get(VK),tried=get(RK);
+   if(n>old){
+    if(tried!==n){reload(n);return}
+    put(VK,n);
+   }else if(n<old){put(VK,n)}
+   if(pending&&!active()){var p=pending;pending=0;reload(p)}
+  }).catch(function(){});
+}
 window.BM_CHECK_UPDATE=function(){check(true)};
 window.addEventListener("load",function(){check(true)});
 window.addEventListener("pageshow",function(){check(true)});
