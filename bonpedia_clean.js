@@ -17,67 +17,67 @@ function applyGuide(id){["oko","niko","hyoe","mogu","nemu","tere","niji"].forEac
 applyGuide(guide);
 var lead=document.querySelector(".wp-lead");
 var guideLead={
- niji:"うむ、ボン界の資料なら我輩に任せるがよい。暮らしや文化、歴史まで、気になる記事を探してみるのだ。",
- hyoe:"ここには、ボン界のことがいろいろ載っているよ。気になる記事を見てみてね。ボンも、いっしょに見ていくね……。",
- oko:"ボン界のことなら、アタシが案内してあげるわ。気になる記事を探して、ちゃんと読んでいきなさいよね！",
- niko:"ボン界のことが、たくさん集まっているよ！ 気になる記事を見つけたら、わたしにも教えてね！",
- mogu:"ボン界のことが、いろいろ載っているよ〜。気になる記事から、ゆっくり見ていってね〜。",
- nemu:"ボン界のことが、ここにまとまっているよ……。気になる記事を、ゆっくり読んでみてね……。",
- tere:"ボン界のことが、いろいろとまとめられています。気になる記事から、ご覧になってくださいね……。"
-};
+  niji:"うむ、ボン界の記録庫へようこそ。暮らしや文化、歴史まで、気になる資料をめぐってみるがよい。",
+  hyoe:"ここには、ボン界のことが、いろいろ載っているよ。気になるところを、ゆっくり見てみてね。ボンも、いっしょに見るよ……。",
+  oko:"ボン界のことなら、アタシに聞きなさいよ。目次や検索で気になるものを探して、見ていけばいいわ。",
+  niko:"ボン界のことが、たくさん集まっているよ！ 気になるものを見つけたら、いっしょに読もうね！",
+  mogu:"ボン界のことが、いろいろ載っているよ〜。気になるところから、のんびり見ていってね〜。",
+  nemu:"ボン界のことが、ここにまとまっているよ……。急がなくていいから、気になるところを読んでみてね……。",
+  tere:"ボン界のことが、いろいろとまとめられています。どうぞ、気になるところから、ご覧になってくださいね……。"
+ };
  if(lead)lead.textContent=guideLead[guide]||guideLead.niji;
 /* はじめの手紙も、選ばれたボン本人の口調に切り替える */
 var welcomeCopy={
- niji:{title:"Bonpediaへ ようこそ",p:[
- "うむ、よく来たな。副館長のにじボンである。ここには、ボン界の暮らしや文化、歴史を記した資料が集まっておる。",
- "目次から分野を選ぶもよし、検索欄で気になる言葉を探すもよし。まずは興味のあるところから見ていくがよい。",
- "もし資料に誤りを見つけたり、「これも載せてほしい」と思ったりしたら、知らせてくれると助かる。読んだ感想も歓迎であるぞ。",
- "感想や修正案は、XやInstagramのDM、または公式LINEから送ってくれ。我輩から館長どのへ、きちんと届けるゆえな。",
- "では、ゆるりと資料をめぐるがよい。思いがけぬ発見があるかもしれぬぞ。うむ！"
- ]},
- hyoe:{title:"ボンペディアに 来てくれて ありがとう",p:[
- "来てくれてありがとう。ボンは、ひょえボンだよ。ここには、ボン界のことがいろいろ載っているんだ。",
- "気になる記事を、ゆっくり探してみてね。目次から選んでもいいし、検索欄で言葉を探してもいいよ。",
- "もし「ここ、ちがうよ」とか「これも載せてほしいな」って思ったら、教えてね。読んだ感想も聞けたらうれしいな……。",
- "感想や修正案は、XやInstagramのDM、または公式LINEから送ってね。ボンから館長どのに伝えるよ。",
- "読んでくれてありがとう。わからないところがあったら、また聞いてね。ボンも、いっしょに見ていくね……。"
- ]},
- oko:{title:"ちょっと！ Bonpediaに来たなら",p:[
- "アタシは、おこボンよ。来てくれたなら、ボン界のことを見ていきなさい。せっかく資料がそろっているんだからね！",
- "目次から気になる分野を選ぶか、検索欄で記事を探せばいいわ。迷ったら、まずは知りたい言葉を入れてみなさいよ。",
- "「ここが違う」「これも載せて」って意見があったら、遠慮せずに教えなさい。ちゃんと確認するんだから。",
- "感想や修正案は、XやInstagramのDM、または公式LINEから送って。アタシが館長どのに伝えておくわ。",
- "読んでくれてありがと。……最後まで見ていきなさいよね。べ、別に引き止めてるわけじゃないわ！"
- ]},
- niko:{title:"Bonpediaへ ようこそ！",p:[
- "来てくれてありがとう！ わたしは、にこボンだよ。ここには、ボン界のことがたくさん集まっているの。",
- "目次から好きな分野を見てもいいし、検索欄で気になる言葉を探してもいいよ。いろんな記事を見てみてね！",
- "「ここ、まちがってるよ」とか「これも載せてほしいな」とか、気づいたことがあったら教えてね。わたし、みんなの声を聞くのが好きなんだ！",
- "感想や修正案は、XやInstagramのDM、または公式LINEから送ってね。わたしから館長どのに届けるよ！",
- "読んでくれてありがとう！ まだまだ資料は増えていくよ。また、いっしょに見ようね！"
- ]},
- mogu:{title:"Bonpediaへ ようこそ〜",p:[
- "来てくれてありがとう〜。うちは、もぐボンだよ〜。ここには、ボン界のことが、たくさん載っているんだ〜。",
- "目次から気になるところを見てもいいし、検索欄で言葉を探してもいいよ〜。あわてず、のんびり見ていってね〜。",
- "「ここが違うよ〜」とか「これも載せてほしいな〜」ってことがあったら、教えてね〜。みんなの声が、資料室の力になるんだよ〜。",
- "感想や修正案は、XやInstagramのDM、または公式LINEから送ってね〜。うちから館長どのに伝えておくよ〜。",
- "読んでくれてありがとう〜。おなかがすいたら、ひと休みしてからまた見に来てね〜。"
- ]},
- nemu:{title:"Bonpediaへ……ようこそ",p:[
- "僕は、ねむボン……。来てくれて、ありがとう。ここには、ボン界のことが、いろいろまとまっているんだ。",
- "目次から見たい分野を選んでもいいし、検索欄で言葉を探してもいいよ……。急がなくて大丈夫。",
- "もし、気づいたことや載せてほしいことがあったら、教えてくれるとうれしいな……。感想も、ちゃんと届くよ。",
- "感想や修正案は、XやInstagramのDM、または公式LINEから送ってね。僕から館長どのに伝えておくよ……。",
- "読んでくれてありがとう……。また、ゆっくり見に来てね。"
- ]},
- tere:{title:"Bonpediaへ ようこそ",p:[
- "来てくださって、ありがとうございます。私は、てれボンです。ここには、ボン界のことが、たくさんまとめられています。",
- "目次から分野を選んだり、検索欄で言葉を探したりできます。どうぞ、ご自分のペースでご覧くださいね。",
- "もし、間違いや気になるところを見つけたら、教えていただけるとうれしいです。「これも載せてほしい」というご希望も、お待ちしています。",
- "感想や修正案は、XやInstagramのDM、または公式LINEから送ってください。私から館長どのにお伝えしますね。",
- "読んでくださって、ありがとうございます。また来ていただけたら、うれしいです……。"
- ]}
-};
+  niji:{title:"Bonpediaへ ようこそ",p:[
+  "うむ、よく来たな。副館長のにじボンである。ここには、ボン界の暮らしや文化、歴史を記した資料が集まっておる。",
+  "目次から分野を選ぶもよし、検索欄で気になる言葉を探すもよし。まずは興味のあるところから見ていくがよい。",
+  "もし資料に誤りを見つけたり、「これも載せてほしい」と思ったりしたら、知らせてくれると助かる。読んだ感想も歓迎であるぞ。",
+  "感想や修正案は、XやInstagramのDM、または公式LINEから送ってくれ。我輩から館長どのへ、きちんと届けるゆえな。",
+  "では、ゆるりと資料をめぐるがよい。思いがけぬ発見があるかもしれぬぞ。うむ！"
+  ]},
+  hyoe:{title:"ボンペディアに 来てくれて ありがとう",p:[
+  "来てくれてありがとう。ボンは、ひょえボンだよ。ここには、ボン界のことが、いろいろ載っているんだ。",
+  "目次から見たいところを選んでもいいし、検索欄で言葉を探してもいいよ。ゆっくり見ていってね……。",
+  "もし「ここ、ちがうよ」とか「これも載せてほしいな」って思ったら、教えてね。読んだ感想も聞けたらうれしいな……。",
+  "感想や修正案は、XやInstagramのDM、または公式LINEから送ってね。ボンからにじボンに伝えるよ。",
+  "読んでくれてありがとう。わからないところがあったら、また聞いてね。ボンも、いっしょに見るよ……。"
+  ]},
+  oko:{title:"ちょっと！ Bonpediaに来たなら",p:[
+  "アタシは、おこボンよ。来てくれたなら、ボン界のことを見ていきなさい。せっかく資料がそろっているんだからね！",
+  "目次から気になる分野を選ぶか、検索欄で記事を探せばいいわ。迷ったら、まずは知りたい言葉を入れてみなさいよ。",
+  "「ここが違う」「これも載せて」って意見があったら、遠慮せずに教えなさい。ちゃんと確認するんだから。",
+  "感想や修正案は、XやInstagramのDM、または公式LINEから送って。アタシがにじボンに伝えておくわ。",
+  "読んでくれてありがと。……最後まで見ていきなさいよね。べ、別に引き止めてるわけじゃないわ！"
+  ]},
+  niko:{title:"Bonpediaへ ようこそ！",p:[
+  "来てくれてありがとう！ わたしは、にこボンだよ。ここには、ボン界のことがたくさん集まっているの。",
+  "目次から好きな分野を見てもいいし、検索欄で気になる言葉を探してもいいよ。いろんな記事を見てみてね！",
+  "「ここ、まちがってるよ」とか「これも載せてほしいな」とか、気づいたことがあったら教えてね。わたし、みんなの声を聞くのが好きなんだ！",
+  "感想や修正案は、XやInstagramのDM、または公式LINEから送ってね。わたしからにじボンに届けるよ！",
+  "読んでくれてありがとう！ まだまだ資料は増えていくよ。また、いっしょに見ようね！"
+  ]},
+  mogu:{title:"Bonpediaへ ようこそ〜",p:[
+  "来てくれてありがとう〜。うちは、もぐボンだよ〜。ここには、ボン界のことが、たくさん載っているんだ〜。",
+  "目次から気になるところを見てもいいし、検索欄で言葉を探してもいいよ〜。あわてず、のんびり見ていってね〜。",
+  "「ここが違うよ〜」とか「これも載せてほしいな〜」ってことがあったら、教えてね〜。みんなの声が、資料室の力になるんだよ〜。",
+  "感想や修正案は、XやInstagramのDM、または公式LINEから送ってね〜。うちからにじボンに伝えておくよ〜。",
+  "読んでくれてありがとう〜。おなかがすいたら、ひと休みしてからまた見に来てね〜。"
+  ]},
+  nemu:{title:"Bonpediaへ……ようこそ",p:[
+  "僕は、ねむボン……。来てくれて、ありがとう。ここには、ボン界のことが、いろいろまとまっているんだ。",
+  "目次から見たい分野を選んでもいいし、検索欄で言葉を探してもいいよ……。急がなくて大丈夫。",
+  "もし、気づいたことや載せてほしいことがあったら、教えてくれるとうれしいな……。感想も、ちゃんと届くよ。",
+  "感想や修正案は、XやInstagramのDM、または公式LINEから送ってね。僕からにじボンに伝えておくよ……。",
+  "読んでくれてありがとう……。また、ゆっくり見に来てね。"
+  ]},
+  tere:{title:"Bonpediaへ ようこそ",p:[
+  "来てくださって、ありがとうございます。私は、てれボンです。ここには、ボン界のことが、たくさんまとめられています。",
+  "目次から分野を選んだり、検索欄で言葉を探したりできます。どうぞ、ご自分のペースでご覧くださいね。",
+  "もし、間違いや気になるところを見つけたら、教えていただけるとうれしいです。「これも載せてほしい」というご希望も、お待ちしています。",
+  "感想や修正案は、XやInstagramのDM、または公式LINEから送ってください。私からにじボンにお伝えしますね。",
+  "読んでくださって、ありがとうございます。また来ていただけたら、うれしいです……。"
+  ]}
+ };
  if(typeof o!=="undefined"&&o){
  var wc=welcomeCopy[guide]||welcomeCopy.niji,card=o.querySelector(".bpk-card");
  if(card){var wt=card.querySelector("#bpk-t");if(wt)wt.textContent=wc.title;
@@ -85,10 +85,10 @@ var welcomeCopy={
  wc.p.forEach(function(t,i){if(wp[i])wp[i].textContent=t})}
 }
 var fav=document.createElement("section");fav.className="bp-favorite";fav.setAttribute("aria-label","推しボン選択");
-fav.innerHTML='<div class="bp-favorite-head"><b>推しボン</b><span>案内担当を選ぶ</span></div><div class="bp-favorite-options" role="group" aria-label="推しボンを選択">'+[["niji","にじ"],["oko","おこ"],["hyoe","ひょえ"],["niko","にこ"],["mogu","もぐ"],["nemu","ねむ"],["tere","てれ"]].map(function(x){return '<button type="button" data-bp-fav="'+x[0]+'" aria-pressed="'+(guide===x[0]?'true':'false')+'"><i aria-hidden="true"></i><span>'+x[1]+'</span></button>'}).join("")+'</div><p class="bp-favorite-note" aria-live="polite">現在の案内担当：'+favNames[guide]+'。にじボンは副館長、ほかの6人はおためしバイトなのだ。</p>';
+fav.innerHTML='<div class="bp-favorite-head"><b>推しボン</b><span>案内担当を選ぶ</span></div><div class="bp-favorite-options" role="group" aria-label="推しボンを選択">'+[["niji","にじ"],["oko","おこ"],["hyoe","ひょえ"],["niko","にこ"],["mogu","もぐ"],["nemu","ねむ"],["tere","てれ"]].map(function(x){return '<button type="button" data-bp-fav="'+x[0]+'" aria-pressed="'+(guide===x[0]?'true':'false')+'"><i aria-hidden="true"></i><span>'+x[1]+'</span></button>'}).join("")+'</div><p class="bp-favorite-note" aria-live="polite">現在の案内担当：'+favNames[guide]+'。にじボンは副館長。案内担当は、選んだボンに切り替わるのだ。</p>';
 var favHeader=document.querySelector(".bpw-main header#top");if(favHeader)favHeader.insertAdjacentElement("afterend",fav);
 var modalFav=null;if(typeof o!=="undefined"&&o){modalFav=fav.cloneNode(true);modalFav.classList.add("bp-favorite-modal");var modalCard=o.querySelector(".bpk-card");if(modalCard)modalCard.appendChild(modalFav)}
-function updateFav(root,id){if(!root)return;root.querySelectorAll("[data-bp-fav]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-bp-fav")===id?"true":"false")});var note=root.querySelector(".bp-favorite-note");if(note)note.textContent="現在の案内担当："+favNames[id]+"。にじボンは副館長、ほかの6人はおためしバイトなのだ。"}
+function updateFav(root,id){if(!root)return;root.querySelectorAll("[data-bp-fav]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-bp-fav")===id?"true":"false")});var note=root.querySelector(".bp-favorite-note");if(note)note.textContent="現在の案内担当："+favNames[id]+"。にじボンは副館長。案内担当は、選んだボンに切り替わるのだ。"}
 function setFavorite(id){if(!favNames[id])return;guide=id;try{localStorage.setItem("bp-favorite-bon",id)}catch(e){}applyGuide(id);updateFav(fav,id);updateFav(modalFav,id)}
 [fav,modalFav].forEach(function(root){if(root)root.querySelectorAll("[data-bp-fav]").forEach(function(b){b.addEventListener("click",function(){setFavorite(b.getAttribute("data-bp-fav"))})})});
 var mn=document.querySelector(".bpw-main"),hd=mn&&mn.querySelector("header#top");if(mn&&!mn.querySelector(".bpa-box")){var w=document.createElement("div");w.className="bpa-wrap";w.innerHTML='<div class="bpa-box"><span class="bpa-i" aria-hidden="true">✎</span><div><b>この項目は、書きかけです。</b> ボン界の設定は、館長が少しずつ書き足しています。内容は今後、変わることがあります。</div></div><div class="bpa-box bpa-s"><span class="bpa-i" aria-hidden="true">☑</span><div><b>出典：</b> この項目の出典は、館長の公式設定です。</div></div>';if(hd&&hd.nextSibling)hd.parentNode.insertBefore(w,hd.nextSibling);else mn.insertBefore(w,mn.firstChild)}
