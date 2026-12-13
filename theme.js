@@ -381,7 +381,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 (function(){
 var IDS=["oko","niko","hyoe","mogu","nemu","tere","niji"];
 var CFG={
- oko:{font:"'Dela Gothic One','Yomogi',sans-serif",color:"#C8402F",shadow:""},
+ oko:{font:"'Mochiy Pop One','Yomogi',sans-serif",color:"#C8402F",shadow:""},
  niko:{font:"'M PLUS Rounded 1c','Yomogi',sans-serif",color:"#B98516",shadow:""},
  hyoe:{font:"'Yomogi',sans-serif",color:"#263B87",shadow:"text-shadow:.45px .35px 0 #8BA8DC,-.35px .2px 0 #A8B9E6,.25px -.35px 0 #6D86C7"},
  mogu:{font:"'Kiwi Maru','Yomogi',sans-serif",color:"#3F7B4C",shadow:""},
@@ -394,7 +394,7 @@ function selected(){
  try{var v=localStorage.getItem("bm-oshi")||localStorage.getItem("bp-favorite-bon");if(IDS.indexOf(v)>=0)return v}catch(e){}
  return "niji";
 }
-var font=document.createElement("link");font.rel="stylesheet";font.href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Klee+One&family=Kiwi+Maru&family=M+PLUS+Rounded+1c:wght@500;700&family=Shippori+Mincho:wght@500;600;700&family=Yomogi&family=Zen+Kurenaido&display=swap";font.id="bmOshiFonts";if(!document.getElementById(font.id))document.head.appendChild(font);
+var font=document.createElement("link");font.rel="stylesheet";font.href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Klee+One&family=Kiwi+Maru&family=M+PLUS+Rounded+1c:wght@500;700&family=Shippori+Mincho:wght@500;600;700&family=Yomogi&family=Zen+Kurenaido&display=swap";font.id="bmOshiFonts";if(!document.getElementById(font.id))document.head.appendChild(font);
 var st=document.createElement("style");st.id="bmOshiAllStyle";
 st.textContent=IDS.map(function(id){
  var c=CFG[id];
