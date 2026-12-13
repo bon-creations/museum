@@ -24,7 +24,6 @@
     ad.innerHTML='<span class="bp-random-ad-label">広告</span><a target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt=""></a>';
     var a=ad.querySelector("a"),img=ad.querySelector("img");
     a.href=chosen[0];img.src=chosen[0];img.alt=chosen[1];
-    var cap=document.createElement("span");cap.className="bp-random-ad-caption";cap.textContent=chosen[1];ad.appendChild(cap);
     var slot=2+Math.floor(Math.random()*Math.max(1,cards.length-2));
     grid.insertBefore(ad,cards[Math.min(slot,cards.length-1)]);
   }
