@@ -1,11 +1,11 @@
 (function(){function R(f){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",f);else f()}
 R(function(){setTimeout(function(){try{
 var k=document.querySelector(".bpw-kifu");if(k)k.remove();
-var seen=false;try{seen=sessionStorage.getItem("bp-kifu-s")==="1"}catch(e){}/* アプリを開いた最初の一度だけ表示 */
+var seen=false;try{seen=sessionStorage.getItem("bp-kifu-s-v1653")==="1"}catch(e){}/* アプリを開いた最初の一度だけ表示 */
 if(!seen){var o=document.createElement("div");o.className="bpk-ov";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-labelledby","bpk-t");
- o.innerHTML='<div class="bpk-card"><button type="button" class="bpk-x" aria-label="とじる">×</button><p class="bpk-k">BONPEDIA</p><h2 id="bpk-t">Bonpediaへ ようこそ</h2><p>うむ、よく来たな。副館長のにじボンである。ここには、ボン界の暮らしや文化、歴史を記した資料が集まっておる。</p><p>目次から分野を選ぶもよし、検索欄で気になる言葉を探すもよし。まずは興味のあるところから見ていくがよい。</p><p>もし資料に誤りを見つけたり、「これも載せてほしい」と思ったりしたら、知らせてくれると助かる。読んだ感想も歓迎であるぞ。</p><p>感想や修正案は、XやInstagramのDM、または公式LINEから送ってくれ。我輩から館長どのへ、きちんと届けるゆえな。</p><p>では、ゆるりと資料をめぐるがよい。思いがけぬ発見があるかもしれぬぞ。うむ！</p><p class="bpk-lk"><a href="https://x.com/BON_CREATIONS" target="_blank" rel="noopener">X(旧Twitter)で おくる</a><a href="https://www.instagram.com/bon__creations/" target="_blank" rel="noopener">Instagramで おくる</a><a href="https://lin.ee/yPpzqLO" target="_blank" rel="noopener">公式LINEで おくる</a></p><button type="button" class="bpk-c">あとで 読む(とじる)</button></div>';
- document.body.appendChild(o);try{sessionStorage.setItem("bp-kifu-s","1")}catch(e){}var pv=document.body.style.overflow;document.body.style.overflow="hidden";
- function cl(){try{sessionStorage.setItem("bp-kifu-s","1")}catch(e){}document.body.style.overflow=pv;o.remove();document.removeEventListener("keydown",kd)}
+ o.innerHTML='<div class="bpk-card"><button type="button" class="bpk-x" aria-label="とじる">×</button><p class="bpk-k">BONPEDIA</p><h2 id="bpk-t">ぼんぺでぃあに きてくれて ありがとう！</h2><p>ひょえっ！ ボンペディアに きてくれたの？ ボンは ひょえボンだよ。ここには ボン界のことが いっぱい あるんだ。さいごまで 見てくれたら うれしいな。</p><p>ここは ボン界の ことを まとめた しりょうしつなんだって。お金を ちょうだいって いうところじゃないよ。こうこくも ないんだ。だから あんしんしてね……！</p><p>もし「ここ ちがうよ」とか「これも のせて！」って 思ったら、教えてほしいな。それから「この ボンが すき！」っていうのも 聞きたいよ。ボン、そういう おはなし だいすきなんだ。</p><p>かんそうや おねがいは、Xや Instagramの DM、または 公式LINEで おくってね。ボンだけじゃ なおせないことも あるから、にじボンに ちゃんと つたえるよ。</p><p>ここに きてくれて ありがとう！ また あそびに きてね。ひょえっ、さいごまで よんでくれたの？ えへへ……うれしいな。</p><p class="bpk-lk"><a href="https://x.com/BON_CREATIONS" target="_blank" rel="noopener">X(旧Twitter)で おくる</a><a href="https://www.instagram.com/bon__creations/" target="_blank" rel="noopener">Instagramで おくる</a><a href="https://lin.ee/yPpzqLO" target="_blank" rel="noopener">公式LINEで おくる</a></p><button type="button" class="bpk-c">あとで 読む(とじる)</button></div>';
+ document.body.appendChild(o);try{sessionStorage.setItem("bp-kifu-s-v1653","1")}catch(e){}var pv=document.body.style.overflow;document.body.style.overflow="hidden";
+ function cl(){try{sessionStorage.setItem("bp-kifu-s-v1653","1")}catch(e){}document.body.style.overflow=pv;o.remove();document.removeEventListener("keydown",kd)}
  function kd(e){if(e.key==="Escape")cl()}
  document.addEventListener("keydown",kd);o.querySelector(".bpk-x").addEventListener("click",cl);o.querySelector(".bpk-c").addEventListener("click",cl);
  o.addEventListener("click",function(e){if(e.target===o)cl()});o.querySelector(".bpk-x").focus()}
@@ -35,12 +35,12 @@ var welcomeCopy={
   "感想や修正案は、XやInstagramのDM、または公式LINEから送ってくれ。我輩から館長どのへ、きちんと届けるゆえな。",
   "では、ゆるりと資料をめぐるがよい。思いがけぬ発見があるかもしれぬぞ。うむ！"
   ]},
-  hyoe:{title:"ボンペディアに 来てくれて ありがとう",p:[
-  "来てくれてありがとう。ボンは、ひょえボンだよ。ここには、ボン界のことが、いろいろ載っているんだ。",
-  "目次から見たいところを選んでもいいし、検索欄で言葉を探してもいいよ。ゆっくり見ていってね……。",
-  "もし「ここ、ちがうよ」とか「これも載せてほしいな」って思ったら、教えてね。読んだ感想も聞けたらうれしいな……。",
-  "感想や修正案は、XやInstagramのDM、または公式LINEから送ってね。ボンからにじボンに伝えるよ。",
-  "読んでくれてありがとう。わからないところがあったら、また聞いてね。ボンも、いっしょに見るよ……。"
+  hyoe:{title:"ぼんぺでぃあに きてくれて ありがとう！",p:[
+  "ひょえっ！ ボンペディアに きてくれたの？ ボンは ひょえボンだよ。ここには ボン界のことが いっぱい あるんだ。さいごまで 見てくれたら うれしいな。",
+  "ここは ボン界の ことを まとめた しりょうしつなんだって。お金を ちょうだいって いうところじゃないよ。こうこくも ないんだ。だから あんしんしてね……！",
+  "もし「ここ ちがうよ」とか「これも のせて！」って 思ったら、教えてほしいな。それから「この ボンが すき！」っていうのも 聞きたいよ。ボン、そういう おはなし だいすきなんだ。",
+  "かんそうや おねがいは、Xや Instagramの DM、または 公式LINEで おくってね。ボンだけじゃ なおせないことも あるから、にじボンに ちゃんと つたえるよ。",
+  "ここに きてくれて ありがとう！ また あそびに きてね。ひょえっ、さいごまで よんでくれたの？ えへへ……うれしいな。"
   ]},
   oko:{title:"ちょっと！ Bonpediaに来たなら",p:[
   "アタシは、おこボンよ。来てくれたなら、ボン界のことを見ていきなさい。せっかく資料がそろっているんだからね！",
