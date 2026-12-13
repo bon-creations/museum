@@ -1,3 +1,3 @@
 /* tools/build_recent.py が Git の更新履歴から生成 */
-window.BP_RECENT=[{"path":"bp_g10-games.html","title":"ゲーム(ボン界)","summary":"ボン界で遊ばれているゲームをまとめた記事。"},{"path":"bp_g10-tv.html","title":"テレビ番組(ボン界)","summary":"ボン界で放送されているテレビ番組をまとめた記事。"},{"path":"bp_g7-oku.html","title":"ボン奥記（ボン界）","summary":"梵本の大奥を舞台に、新人のおそうじボン・こはるボンが一年を過ごす、理不尽な難しさで知られる大奥ゲーム。"}];
+window.BP_RECENT=[{"path":"bp_g2-life.html","title":"一生のじゅんばん","summary":"ボンの一生を、生まれたときから成長のお祝いまで、じゅんばんにならべたもくじだぞ。"},{"path":"bp_w14.html","title":"ボンの成長","summary":"ボンは成長しても見た目や体つきは変わらず、八つの成長段階を進んでいく。第八段階は隠居ボン期。おおむね300年生きたボンが入れる集落と、独自の社会や文化を紹介する。"},{"path":"bp_w14-p08.html","title":"おだやかボン期（老年期）","summary":"Create dedicated Bonpedia article: おだやかボン期（老年期）"}];
 window.BP_LAST_UPDATED="2026年12月13日";
