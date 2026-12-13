@@ -1,0 +1,54 @@
+name: Cross-page asset and JavaScript audit
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**/*.html'
+      - '**/*.htm'
+      - '**/*.js'
+      - '**/*.mjs'
+      - '**/*.css'
+      - '**/*.png'
+      - '**/*.jpg'
+      - '**/*.jpeg'
+      - '**/*.webp'
+      - '**/*.gif'
+      - '**/*.svg'
+      - '**/*.mp3'
+      - '**/*.wav'
+      - '**/*.ogg'
+      - '**/*.m4a'
+      - '**/*.mp4'
+      - '**/*.webm'
+      - 'tools/audit_assets.py'
+      - '.github/workflows/asset-audit.yml'
+  schedule:
+    - cron: '30 14 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cross-page-asset-audit
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Check local image, audio, video, CSS and script references
+        run: python3 tools/audit_assets.py
+      - name: Upload machine-readable audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cross-page-asset-audit-report
+          path: asset-audit-report.json
+          if-no-files-found: ignore
+          retention-days: 14
