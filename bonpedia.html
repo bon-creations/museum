@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <title>Bonpedia｜ボン界の百科事典</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Klee+One:wght@400;600&family=Kiwi+Maru:wght@400;500;700&family=M+PLUS+Rounded+1c:wght@400;500;700&family=Shippori+Mincho:wght@500;600;700&family=Yomogi&family=Zen+Kurenaido&display=swap">
-<link rel="stylesheet" href="bp_base.css"><link rel="stylesheet" href="rooms.css"><link rel="stylesheet" href="bonpedia.css"><link rel="stylesheet" href="bonpedia_wiki.css"><link rel="stylesheet" href="bonpedia_clean.css?v=1653"><link rel="stylesheet" href="bonpedia_wp.css"><link rel="stylesheet" href="bonpedia_home.css">
+<link rel="stylesheet" href="bp_base.css"><link rel="stylesheet" href="rooms.css"><link rel="stylesheet" href="bonpedia.css"><link rel="stylesheet" href="bonpedia_wiki.css"><link rel="stylesheet" href="bonpedia_clean.css?v=1654"><link rel="stylesheet" href="bonpedia_wp.css"><link rel="stylesheet" href="bonpedia_home.css">
 </head>
 <body class="bpw-on bpw-page">
 
@@ -84,7 +84,7 @@
 // Bonpedia PWA registration
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () {
-    navigator.serviceWorker.register("./bp_sw.js?v=1512", { scope: "./", updateViaCache: "none" }).then(function (registration) { return registration.update(); }).catch(function (error) {
+    navigator.serviceWorker.register("./bp_sw.js?v=1654", { scope: "./", updateViaCache: "none" }).then(function (registration) { return registration.update(); }).catch(function (error) {
       console.error("Bonpedia service worker registration failed:", error);
     });
   });
