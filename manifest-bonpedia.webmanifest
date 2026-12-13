@@ -1,10 +1,10 @@
 {
- "id": "./bonpedia.html",
+ "id": "./bonpedia-app/",
  "name": "Bonpedia（ボン界の百科事典）",
  "short_name": "Bonpedia",
  "description": "ボン界の百科事典",
  "lang": "ja",
- "start_url": "./bonpedia.html?app=1",
+ "start_url": "./bonpedia-app/",
  "scope": "./",
  "display": "standalone",
  "background_color": "#FFFBF0",
