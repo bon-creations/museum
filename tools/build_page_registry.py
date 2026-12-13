@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a deterministic page registry and searchable text index for the museum."""
+"""Build a deterministic page registry and a full-text extension for the museum search."""
 from __future__ import annotations
 
 import json
@@ -10,7 +10,7 @@ from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY_OUTPUT = ROOT / "page-registry.json"
-SEARCH_OUTPUT = ROOT / "search-index.json"
+SEARCH_OUTPUT = ROOT / "search_fulltext.js"
 BASE_URL = "https://bon-creations.github.io/museum/"
 EXCLUDED_DIRS = {".git", ".github", "node_modules", ".venv", "venv", "dist", "build"}
 SKIP_TAGS = {"script", "style", "noscript", "svg", "nav", "footer", "template"}
@@ -21,7 +21,7 @@ def classify(path: Path) -> str:
     name = path.name.lower()
     if "bonpedia-app" in parts or name.startswith("bp_") or name == "bonpedia.html":
         return "bonpedia"
-    if "game" in parts or "games" in parts:
+    if name.startswith(("game", "mini", "shindan", "nadenade", "punicare", "puni_mini", "shiritori")) or "game" in parts or "games" in parts:
         return "game"
     return "museum"
 
@@ -64,12 +64,13 @@ def extract_page(path: Path) -> dict:
         return {}
     title = " ".join(parser.title_parts).strip() or path.stem
     body = re.sub(r"\s+", " ", " ".join(parser.text_parts)).strip()
-    return {"title": title[:240], "text": body[:12000]}
+    return {"title": title[:240], "text": body[:16000]}
 
 
 def main() -> None:
     pages = []
-    search_pages = []
+    fulltext = []
+    labels = {"bonpedia": "Bonpedia", "game": "ゲーム", "museum": "博物館"}
     for path in ROOT.rglob("*.html"):
         relative = path.relative_to(ROOT)
         if any(part in EXCLUDED_DIRS for part in relative.parts):
@@ -80,23 +81,20 @@ def main() -> None:
         pages.append({"path": rel, "url": url, "category": category})
         extracted = extract_page(path)
         if extracted:
-            search_pages.append({
-                "path": rel, "url": url, "category": category,
-                "title": extracted["title"], "text": extracted["text"],
+            fulltext.append({
+                "p": rel, "pn": labels[category], "h": extracted["title"],
+                "a": "", "x": extracted["text"],
             })
 
     pages.sort(key=lambda item: item["path"].casefold())
-    search_pages.sort(key=lambda item: item["path"].casefold())
+    fulltext.sort(key=lambda item: item["p"].casefold())
     registry = {"schema_version": 1, "page_count": len(pages), "pages": pages}
-    search_index = {
-        "schema_version": 1,
-        "page_count": len(search_pages),
-        "generated_from": "local HTML pages",
-        "pages": search_pages,
-    }
     REGISTRY_OUTPUT.write_text(json.dumps(registry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    SEARCH_OUTPUT.write_text(json.dumps(search_index, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-    print(f"Registered {len(pages)} HTML pages; indexed {len(search_pages)} searchable pages.")
+    SEARCH_OUTPUT.write_text(
+        "window.BM_FULLTEXT=" + json.dumps(fulltext, ensure_ascii=False, separators=(",", ":")) + ";\n",
+        encoding="utf-8",
+    )
+    print(f"Registered {len(pages)} HTML pages; generated {len(fulltext)} full-text search records.")
 
 
 if __name__ == "__main__":
