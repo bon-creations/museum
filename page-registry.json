@@ -1,0 +1,1691 @@
+{
+  "schema_version": 1,
+  "page_count": 337,
+  "pages": [
+    {
+      "path": "404.html",
+      "url": "https://bon-creations.github.io/museum/404.html",
+      "category": "museum"
+    },
+    {
+      "path": "aisatsu.html",
+      "url": "https://bon-creations.github.io/museum/aisatsu.html",
+      "category": "museum"
+    },
+    {
+      "path": "badge.html",
+      "url": "https://bon-creations.github.io/museum/badge.html",
+      "category": "museum"
+    },
+    {
+      "path": "baito.html",
+      "url": "https://bon-creations.github.io/museum/baito.html",
+      "category": "museum"
+    },
+    {
+      "path": "bon-central.html",
+      "url": "https://bon-creations.github.io/museum/bon-central.html",
+      "category": "museum"
+    },
+    {
+      "path": "bon.html",
+      "url": "https://bon-creations.github.io/museum/bon.html",
+      "category": "museum"
+    },
+    {
+      "path": "bonpedia-app/index.html",
+      "url": "https://bon-creations.github.io/museum/bonpedia-app/index.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bonpedia.html",
+      "url": "https://bon-creations.github.io/museum/bonpedia.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_a0-p01.html",
+      "url": "https://bon-creations.github.io/museum/bp_a0-p01.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_a0-p02.html",
+      "url": "https://bon-creations.github.io/museum/bp_a0-p02.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_a0.html",
+      "url": "https://bon-creations.github.io/museum/bp_a0.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_a1.html",
+      "url": "https://bon-creations.github.io/museum/bp_a1.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_a2.html",
+      "url": "https://bon-creations.github.io/museum/bp_a2.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_about.html",
+      "url": "https://bon-creations.github.io/museum/bp_about.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g1-rekishi.html",
+      "url": "https://bon-creations.github.io/museum/bp_g1-rekishi.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g1-sengoku.html",
+      "url": "https://bon-creations.github.io/museum/bp_g1-sengoku.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g10-bonbon.html",
+      "url": "https://bon-creations.github.io/museum/bp_g10-bonbon.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g10-bontopia.html",
+      "url": "https://bon-creations.github.io/museum/bp_g10-bontopia.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g10-games.html",
+      "url": "https://bon-creations.github.io/museum/bp_g10-games.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g10-nonfiction.html",
+      "url": "https://bon-creations.github.io/museum/bp_g10-nonfiction.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g10-omiai.html",
+      "url": "https://bon-creations.github.io/museum/bp_g10-omiai.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g10-tv.html",
+      "url": "https://bon-creations.github.io/museum/bp_g10-tv.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g15-new.html",
+      "url": "https://bon-creations.github.io/museum/bp_g15-new.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g2-kazoku.html",
+      "url": "https://bon-creations.github.io/museum/bp_g2-kazoku.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g2-life.html",
+      "url": "https://bon-creations.github.io/museum/bp_g2-life.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g2-shigoto.html",
+      "url": "https://bon-creations.github.io/museum/bp_g2-shigoto.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g20-machi.html",
+      "url": "https://bon-creations.github.io/museum/bp_g20-machi.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g20-sensei.html",
+      "url": "https://bon-creations.github.io/museum/bp_g20-sensei.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g20-tomo.html",
+      "url": "https://bon-creations.github.io/museum/bp_g20-tomo.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g22-bojiputo.html",
+      "url": "https://bon-creations.github.io/museum/bp_g22-bojiputo.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g22-bolu.html",
+      "url": "https://bon-creations.github.io/museum/bp_g22-bolu.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g22-bomeriko.html",
+      "url": "https://bon-creations.github.io/museum/bp_g22-bomeriko.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g22-bondo.html",
+      "url": "https://bon-creations.github.io/museum/bp_g22-bondo.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g22-bondoneshia.html",
+      "url": "https://bon-creations.github.io/museum/bp_g22-bondoneshia.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g22-bonia.html",
+      "url": "https://bon-creations.github.io/museum/bp_g22-bonia.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g22-bonjiru.html",
+      "url": "https://bon-creations.github.io/museum/bp_g22-bonjiru.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g22-bonjuru.html",
+      "url": "https://bon-creations.github.io/museum/bp_g22-bonjuru.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g22-bonka.html",
+      "url": "https://bon-creations.github.io/museum/bp_g22-bonka.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g22-bonkan.html",
+      "url": "https://bon-creations.github.io/museum/bp_g22-bonkan.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g22-bonnan.html",
+      "url": "https://bon-creations.github.io/museum/bp_g22-bonnan.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g22-bonstoraria.html",
+      "url": "https://bon-creations.github.io/museum/bp_g22-bonstoraria.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g22-bontai.html",
+      "url": "https://bon-creations.github.io/museum/bp_g22-bontai.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g22-bontaria.html",
+      "url": "https://bon-creations.github.io/museum/bp_g22-bontaria.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g22-bontsu.html",
+      "url": "https://bon-creations.github.io/museum/bp_g22-bontsu.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g22-bonwe.html",
+      "url": "https://bon-creations.github.io/museum/bp_g22-bonwe.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g22-bonzirando.html",
+      "url": "https://bon-creations.github.io/museum/bp_g22-bonzirando.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g22-bopein.html",
+      "url": "https://bon-creations.github.io/museum/bp_g22-bopein.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g22-borokko.html",
+      "url": "https://bon-creations.github.io/museum/bp_g22-borokko.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g22-borukko.html",
+      "url": "https://bon-creations.github.io/museum/bp_g22-borukko.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g22-gyoji.html",
+      "url": "https://bon-creations.github.io/museum/bp_g22-gyoji.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g3-bon.html",
+      "url": "https://bon-creations.github.io/museum/bp_g3-bon.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g3-bonword.html",
+      "url": "https://bon-creations.github.io/museum/bp_g3-bonword.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g3-bunka.html",
+      "url": "https://bon-creations.github.io/museum/bp_g3-bunka.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g3-dosa.html",
+      "url": "https://bon-creations.github.io/museum/bp_g3-dosa.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g3-gokan.html",
+      "url": "https://bon-creations.github.io/museum/bp_g3-gokan.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g3-goma.html",
+      "url": "https://bon-creations.github.io/museum/bp_g3-goma.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g3-gyosei.html",
+      "url": "https://bon-creations.github.io/museum/bp_g3-gyosei.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g3-gyudon.html",
+      "url": "https://bon-creations.github.io/museum/bp_g3-gyudon.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g3-hoppe.html",
+      "url": "https://bon-creations.github.io/museum/bp_g3-hoppe.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g3-iryo.html",
+      "url": "https://bon-creations.github.io/museum/bp_g3-iryo.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g3-kagaku.html",
+      "url": "https://bon-creations.github.io/museum/bp_g3-kagaku.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g3-kankyo.html",
+      "url": "https://bon-creations.github.io/museum/bp_g3-kankyo.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g3-kimochi.html",
+      "url": "https://bon-creations.github.io/museum/bp_g3-kimochi.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g3-kome.html",
+      "url": "https://bon-creations.github.io/museum/bp_g3-kome.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g3-moji.html",
+      "url": "https://bon-creations.github.io/museum/bp_g3-moji.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g3-onigiri.html",
+      "url": "https://bon-creations.github.io/museum/bp_g3-onigiri.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g3-ramen.html",
+      "url": "https://bon-creations.github.io/museum/bp_g3-ramen.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g3-taberu.html",
+      "url": "https://bon-creations.github.io/museum/bp_g3-taberu.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g3-zosui.html",
+      "url": "https://bon-creations.github.io/museum/bp_g3-zosui.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g4-hanno.html",
+      "url": "https://bon-creations.github.io/museum/bp_g4-hanno.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g4-himitsu.html",
+      "url": "https://bon-creations.github.io/museum/bp_g4-himitsu.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g4-kando.html",
+      "url": "https://bon-creations.github.io/museum/bp_g4-kando.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g4-karada.html",
+      "url": "https://bon-creations.github.io/museum/bp_g4-karada.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g4-kokoro.html",
+      "url": "https://bon-creations.github.io/museum/bp_g4-kokoro.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g4-yume.html",
+      "url": "https://bon-creations.github.io/museum/bp_g4-yume.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g5-honnou.html",
+      "url": "https://bon-creations.github.io/museum/bp_g5-honnou.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g5-honnou4.html",
+      "url": "https://bon-creations.github.io/museum/bp_g5-honnou4.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g5-karada.html",
+      "url": "https://bon-creations.github.io/museum/bp_g5-karada.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g5-koe.html",
+      "url": "https://bon-creations.github.io/museum/bp_g5-koe.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g5-kurashi.html",
+      "url": "https://bon-creations.github.io/museum/bp_g5-kurashi.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g5-nananin.html",
+      "url": "https://bon-creations.github.io/museum/bp_g5-nananin.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g5-seichou.html",
+      "url": "https://bon-creations.github.io/museum/bp_g5-seichou.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g7-hyoe.html",
+      "url": "https://bon-creations.github.io/museum/bp_g7-hyoe.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g7-koibito.html",
+      "url": "https://bon-creations.github.io/museum/bp_g7-koibito.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g7-konomi.html",
+      "url": "https://bon-creations.github.io/museum/bp_g7-konomi.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g7-niji.html",
+      "url": "https://bon-creations.github.io/museum/bp_g7-niji.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g7-niko.html",
+      "url": "https://bon-creations.github.io/museum/bp_g7-niko.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g7-oko.html",
+      "url": "https://bon-creations.github.io/museum/bp_g7-oko.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g7-oku.html",
+      "url": "https://bon-creations.github.io/museum/bp_g7-oku.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g7-salon.html",
+      "url": "https://bon-creations.github.io/museum/bp_g7-salon.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g7-shinai.html",
+      "url": "https://bon-creations.github.io/museum/bp_g7-shinai.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g7-teire.html",
+      "url": "https://bon-creations.github.io/museum/bp_g7-teire.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g7-uwaki.html",
+      "url": "https://bon-creations.github.io/museum/bp_g7-uwaki.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_koushin.html",
+      "url": "https://bon-creations.github.io/museum/bp_koushin.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_m1.html",
+      "url": "https://bon-creations.github.io/museum/bp_m1.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_m2.html",
+      "url": "https://bon-creations.github.io/museum/bp_m2.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_m3-p01.html",
+      "url": "https://bon-creations.github.io/museum/bp_m3-p01.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_m3-p02.html",
+      "url": "https://bon-creations.github.io/museum/bp_m3-p02.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_m3.html",
+      "url": "https://bon-creations.github.io/museum/bp_m3.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_ourland.html",
+      "url": "https://bon-creations.github.io/museum/bp_ourland.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w1.html",
+      "url": "https://bon-creations.github.io/museum/bp_w1.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w10-p01.html",
+      "url": "https://bon-creations.github.io/museum/bp_w10-p01.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w10-p02.html",
+      "url": "https://bon-creations.github.io/museum/bp_w10-p02.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w10-p03.html",
+      "url": "https://bon-creations.github.io/museum/bp_w10-p03.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w10-p04.html",
+      "url": "https://bon-creations.github.io/museum/bp_w10-p04.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w10.html",
+      "url": "https://bon-creations.github.io/museum/bp_w10.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w12-p28.html",
+      "url": "https://bon-creations.github.io/museum/bp_w12-p28.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w12-p29.html",
+      "url": "https://bon-creations.github.io/museum/bp_w12-p29.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w12.html",
+      "url": "https://bon-creations.github.io/museum/bp_w12.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w13-p01.html",
+      "url": "https://bon-creations.github.io/museum/bp_w13-p01.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w13-p02.html",
+      "url": "https://bon-creations.github.io/museum/bp_w13-p02.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w13-p03.html",
+      "url": "https://bon-creations.github.io/museum/bp_w13-p03.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w13-p04.html",
+      "url": "https://bon-creations.github.io/museum/bp_w13-p04.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w13-p05.html",
+      "url": "https://bon-creations.github.io/museum/bp_w13-p05.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w13-p06.html",
+      "url": "https://bon-creations.github.io/museum/bp_w13-p06.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w13-p07.html",
+      "url": "https://bon-creations.github.io/museum/bp_w13-p07.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w13-p08.html",
+      "url": "https://bon-creations.github.io/museum/bp_w13-p08.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w13.html",
+      "url": "https://bon-creations.github.io/museum/bp_w13.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w14-p01.html",
+      "url": "https://bon-creations.github.io/museum/bp_w14-p01.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w14-p02.html",
+      "url": "https://bon-creations.github.io/museum/bp_w14-p02.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w14-p03.html",
+      "url": "https://bon-creations.github.io/museum/bp_w14-p03.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w14-p04.html",
+      "url": "https://bon-creations.github.io/museum/bp_w14-p04.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w14-p05.html",
+      "url": "https://bon-creations.github.io/museum/bp_w14-p05.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w14-p06.html",
+      "url": "https://bon-creations.github.io/museum/bp_w14-p06.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w14-p07.html",
+      "url": "https://bon-creations.github.io/museum/bp_w14-p07.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w14-p08.html",
+      "url": "https://bon-creations.github.io/museum/bp_w14-p08.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w14-p09.html",
+      "url": "https://bon-creations.github.io/museum/bp_w14-p09.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w14.html",
+      "url": "https://bon-creations.github.io/museum/bp_w14.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w14b.html",
+      "url": "https://bon-creations.github.io/museum/bp_w14b.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w15-p01.html",
+      "url": "https://bon-creations.github.io/museum/bp_w15-p01.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w15-p02.html",
+      "url": "https://bon-creations.github.io/museum/bp_w15-p02.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w15-p03.html",
+      "url": "https://bon-creations.github.io/museum/bp_w15-p03.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w15-p04.html",
+      "url": "https://bon-creations.github.io/museum/bp_w15-p04.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w15-p05.html",
+      "url": "https://bon-creations.github.io/museum/bp_w15-p05.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w15-p06.html",
+      "url": "https://bon-creations.github.io/museum/bp_w15-p06.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w15-p07.html",
+      "url": "https://bon-creations.github.io/museum/bp_w15-p07.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w15-p08.html",
+      "url": "https://bon-creations.github.io/museum/bp_w15-p08.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w15-p09.html",
+      "url": "https://bon-creations.github.io/museum/bp_w15-p09.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w15-p10.html",
+      "url": "https://bon-creations.github.io/museum/bp_w15-p10.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w15-p11.html",
+      "url": "https://bon-creations.github.io/museum/bp_w15-p11.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w15-p12.html",
+      "url": "https://bon-creations.github.io/museum/bp_w15-p12.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w15-p14.html",
+      "url": "https://bon-creations.github.io/museum/bp_w15-p14.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w15-p15.html",
+      "url": "https://bon-creations.github.io/museum/bp_w15-p15.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w15-p16.html",
+      "url": "https://bon-creations.github.io/museum/bp_w15-p16.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w15-p17.html",
+      "url": "https://bon-creations.github.io/museum/bp_w15-p17.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w15-p18.html",
+      "url": "https://bon-creations.github.io/museum/bp_w15-p18.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w15-p19.html",
+      "url": "https://bon-creations.github.io/museum/bp_w15-p19.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w15-p20.html",
+      "url": "https://bon-creations.github.io/museum/bp_w15-p20.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w15-p21.html",
+      "url": "https://bon-creations.github.io/museum/bp_w15-p21.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w15-p22.html",
+      "url": "https://bon-creations.github.io/museum/bp_w15-p22.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w15-p23.html",
+      "url": "https://bon-creations.github.io/museum/bp_w15-p23.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w15-p24.html",
+      "url": "https://bon-creations.github.io/museum/bp_w15-p24.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w15-p25.html",
+      "url": "https://bon-creations.github.io/museum/bp_w15-p25.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w15-p26.html",
+      "url": "https://bon-creations.github.io/museum/bp_w15-p26.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w15-p27.html",
+      "url": "https://bon-creations.github.io/museum/bp_w15-p27.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w15-p28.html",
+      "url": "https://bon-creations.github.io/museum/bp_w15-p28.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w15-p29.html",
+      "url": "https://bon-creations.github.io/museum/bp_w15-p29.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w15-p30.html",
+      "url": "https://bon-creations.github.io/museum/bp_w15-p30.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w15-p31.html",
+      "url": "https://bon-creations.github.io/museum/bp_w15-p31.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w15.html",
+      "url": "https://bon-creations.github.io/museum/bp_w15.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w16-p01.html",
+      "url": "https://bon-creations.github.io/museum/bp_w16-p01.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w16-p02.html",
+      "url": "https://bon-creations.github.io/museum/bp_w16-p02.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w16-p03.html",
+      "url": "https://bon-creations.github.io/museum/bp_w16-p03.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w16-p04.html",
+      "url": "https://bon-creations.github.io/museum/bp_w16-p04.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w16-p05.html",
+      "url": "https://bon-creations.github.io/museum/bp_w16-p05.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w16-p06.html",
+      "url": "https://bon-creations.github.io/museum/bp_w16-p06.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w16-p07.html",
+      "url": "https://bon-creations.github.io/museum/bp_w16-p07.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w16-p08.html",
+      "url": "https://bon-creations.github.io/museum/bp_w16-p08.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w16-p09.html",
+      "url": "https://bon-creations.github.io/museum/bp_w16-p09.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w16-p10.html",
+      "url": "https://bon-creations.github.io/museum/bp_w16-p10.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w16-p11.html",
+      "url": "https://bon-creations.github.io/museum/bp_w16-p11.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w16-p19.html",
+      "url": "https://bon-creations.github.io/museum/bp_w16-p19.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w16-p61.html",
+      "url": "https://bon-creations.github.io/museum/bp_w16-p61.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w16-p62.html",
+      "url": "https://bon-creations.github.io/museum/bp_w16-p62.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w16-p63.html",
+      "url": "https://bon-creations.github.io/museum/bp_w16-p63.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w16-p64.html",
+      "url": "https://bon-creations.github.io/museum/bp_w16-p64.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w16-p65.html",
+      "url": "https://bon-creations.github.io/museum/bp_w16-p65.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w16-p66.html",
+      "url": "https://bon-creations.github.io/museum/bp_w16-p66.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w16.html",
+      "url": "https://bon-creations.github.io/museum/bp_w16.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w17.html",
+      "url": "https://bon-creations.github.io/museum/bp_w17.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w18.html",
+      "url": "https://bon-creations.github.io/museum/bp_w18.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w19.html",
+      "url": "https://bon-creations.github.io/museum/bp_w19.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w2-p01.html",
+      "url": "https://bon-creations.github.io/museum/bp_w2-p01.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w2-p02.html",
+      "url": "https://bon-creations.github.io/museum/bp_w2-p02.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w2-p03.html",
+      "url": "https://bon-creations.github.io/museum/bp_w2-p03.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w2.html",
+      "url": "https://bon-creations.github.io/museum/bp_w2.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w20.html",
+      "url": "https://bon-creations.github.io/museum/bp_w20.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w22.html",
+      "url": "https://bon-creations.github.io/museum/bp_w22.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w23.html",
+      "url": "https://bon-creations.github.io/museum/bp_w23.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w3-p01.html",
+      "url": "https://bon-creations.github.io/museum/bp_w3-p01.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w3-p02.html",
+      "url": "https://bon-creations.github.io/museum/bp_w3-p02.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w3-p03.html",
+      "url": "https://bon-creations.github.io/museum/bp_w3-p03.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w3-p04.html",
+      "url": "https://bon-creations.github.io/museum/bp_w3-p04.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w3-p05.html",
+      "url": "https://bon-creations.github.io/museum/bp_w3-p05.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w3-p06.html",
+      "url": "https://bon-creations.github.io/museum/bp_w3-p06.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w3-p07.html",
+      "url": "https://bon-creations.github.io/museum/bp_w3-p07.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w3-p12.html",
+      "url": "https://bon-creations.github.io/museum/bp_w3-p12.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w3-p13.html",
+      "url": "https://bon-creations.github.io/museum/bp_w3-p13.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w3-p14.html",
+      "url": "https://bon-creations.github.io/museum/bp_w3-p14.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w3-p15.html",
+      "url": "https://bon-creations.github.io/museum/bp_w3-p15.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w3-p16.html",
+      "url": "https://bon-creations.github.io/museum/bp_w3-p16.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w3-p17.html",
+      "url": "https://bon-creations.github.io/museum/bp_w3-p17.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w3-p18.html",
+      "url": "https://bon-creations.github.io/museum/bp_w3-p18.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w3.html",
+      "url": "https://bon-creations.github.io/museum/bp_w3.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w4-p01.html",
+      "url": "https://bon-creations.github.io/museum/bp_w4-p01.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w4-p02.html",
+      "url": "https://bon-creations.github.io/museum/bp_w4-p02.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w4-p04.html",
+      "url": "https://bon-creations.github.io/museum/bp_w4-p04.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w4.html",
+      "url": "https://bon-creations.github.io/museum/bp_w4.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w5-p01.html",
+      "url": "https://bon-creations.github.io/museum/bp_w5-p01.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w5-p02.html",
+      "url": "https://bon-creations.github.io/museum/bp_w5-p02.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w5-p04.html",
+      "url": "https://bon-creations.github.io/museum/bp_w5-p04.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w5-p05.html",
+      "url": "https://bon-creations.github.io/museum/bp_w5-p05.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w5-p06.html",
+      "url": "https://bon-creations.github.io/museum/bp_w5-p06.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w5-p09.html",
+      "url": "https://bon-creations.github.io/museum/bp_w5-p09.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w5-p10.html",
+      "url": "https://bon-creations.github.io/museum/bp_w5-p10.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w5-p11.html",
+      "url": "https://bon-creations.github.io/museum/bp_w5-p11.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w5-p12.html",
+      "url": "https://bon-creations.github.io/museum/bp_w5-p12.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w5.html",
+      "url": "https://bon-creations.github.io/museum/bp_w5.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w6-p11.html",
+      "url": "https://bon-creations.github.io/museum/bp_w6-p11.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w6-p12.html",
+      "url": "https://bon-creations.github.io/museum/bp_w6-p12.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w6-p13.html",
+      "url": "https://bon-creations.github.io/museum/bp_w6-p13.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w6-p14.html",
+      "url": "https://bon-creations.github.io/museum/bp_w6-p14.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w6-p15.html",
+      "url": "https://bon-creations.github.io/museum/bp_w6-p15.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w6-p16.html",
+      "url": "https://bon-creations.github.io/museum/bp_w6-p16.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w6.html",
+      "url": "https://bon-creations.github.io/museum/bp_w6.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w7.html",
+      "url": "https://bon-creations.github.io/museum/bp_w7.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w8-p03.html",
+      "url": "https://bon-creations.github.io/museum/bp_w8-p03.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w8-p04.html",
+      "url": "https://bon-creations.github.io/museum/bp_w8-p04.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w8.html",
+      "url": "https://bon-creations.github.io/museum/bp_w8.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w9-p03.html",
+      "url": "https://bon-creations.github.io/museum/bp_w9-p03.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w9-p04.html",
+      "url": "https://bon-creations.github.io/museum/bp_w9-p04.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w9-p08.html",
+      "url": "https://bon-creations.github.io/museum/bp_w9-p08.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w9-p10.html",
+      "url": "https://bon-creations.github.io/museum/bp_w9-p10.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w9-p11.html",
+      "url": "https://bon-creations.github.io/museum/bp_w9-p11.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w9-p12.html",
+      "url": "https://bon-creations.github.io/museum/bp_w9-p12.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w9-p13.html",
+      "url": "https://bon-creations.github.io/museum/bp_w9-p13.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w9-p14.html",
+      "url": "https://bon-creations.github.io/museum/bp_w9-p14.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w9-p15.html",
+      "url": "https://bon-creations.github.io/museum/bp_w9-p15.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w9-p16.html",
+      "url": "https://bon-creations.github.io/museum/bp_w9-p16.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w9-p18.html",
+      "url": "https://bon-creations.github.io/museum/bp_w9-p18.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w9-p20.html",
+      "url": "https://bon-creations.github.io/museum/bp_w9-p20.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_w9.html",
+      "url": "https://bon-creations.github.io/museum/bp_w9.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "calendar.html",
+      "url": "https://bon-creations.github.io/museum/calendar.html",
+      "category": "museum"
+    },
+    {
+      "path": "card.html",
+      "url": "https://bon-creations.github.io/museum/card.html",
+      "category": "museum"
+    },
+    {
+      "path": "chara.html",
+      "url": "https://bon-creations.github.io/museum/chara.html",
+      "category": "museum"
+    },
+    {
+      "path": "creators.html",
+      "url": "https://bon-creations.github.io/museum/creators.html",
+      "category": "museum"
+    },
+    {
+      "path": "events.html",
+      "url": "https://bon-creations.github.io/museum/events.html",
+      "category": "museum"
+    },
+    {
+      "path": "faq.html",
+      "url": "https://bon-creations.github.io/museum/faq.html",
+      "category": "museum"
+    },
+    {
+      "path": "fav.html",
+      "url": "https://bon-creations.github.io/museum/fav.html",
+      "category": "museum"
+    },
+    {
+      "path": "gallery.html",
+      "url": "https://bon-creations.github.io/museum/gallery.html",
+      "category": "museum"
+    },
+    {
+      "path": "games.html",
+      "url": "https://bon-creations.github.io/museum/games.html",
+      "category": "museum"
+    },
+    {
+      "path": "haifu.html",
+      "url": "https://bon-creations.github.io/museum/haifu.html",
+      "category": "museum"
+    },
+    {
+      "path": "hajimete.html",
+      "url": "https://bon-creations.github.io/museum/hajimete.html",
+      "category": "museum"
+    },
+    {
+      "path": "hitokoto.html",
+      "url": "https://bon-creations.github.io/museum/hitokoto.html",
+      "category": "museum"
+    },
+    {
+      "path": "house.html",
+      "url": "https://bon-creations.github.io/museum/house.html",
+      "category": "museum"
+    },
+    {
+      "path": "index.html",
+      "url": "https://bon-creations.github.io/museum/index.html",
+      "category": "museum"
+    },
+    {
+      "path": "instinct.html",
+      "url": "https://bon-creations.github.io/museum/instinct.html",
+      "category": "museum"
+    },
+    {
+      "path": "jisho.html",
+      "url": "https://bon-creations.github.io/museum/jisho.html",
+      "category": "museum"
+    },
+    {
+      "path": "job.html",
+      "url": "https://bon-creations.github.io/museum/job.html",
+      "category": "museum"
+    },
+    {
+      "path": "kinen400.html",
+      "url": "https://bon-creations.github.io/museum/kinen400.html",
+      "category": "museum"
+    },
+    {
+      "path": "koushin.html",
+      "url": "https://bon-creations.github.io/museum/koushin.html",
+      "category": "museum"
+    },
+    {
+      "path": "letter.html",
+      "url": "https://bon-creations.github.io/museum/letter.html",
+      "category": "museum"
+    },
+    {
+      "path": "map.html",
+      "url": "https://bon-creations.github.io/museum/map.html",
+      "category": "museum"
+    },
+    {
+      "path": "mine.html",
+      "url": "https://bon-creations.github.io/museum/mine.html",
+      "category": "museum"
+    },
+    {
+      "path": "mini.html",
+      "url": "https://bon-creations.github.io/museum/mini.html",
+      "category": "museum"
+    },
+    {
+      "path": "music.html",
+      "url": "https://bon-creations.github.io/museum/music.html",
+      "category": "museum"
+    },
+    {
+      "path": "nadenade.html",
+      "url": "https://bon-creations.github.io/museum/nadenade.html",
+      "category": "museum"
+    },
+    {
+      "path": "nenpyou.html",
+      "url": "https://bon-creations.github.io/museum/nenpyou.html",
+      "category": "museum"
+    },
+    {
+      "path": "news.html",
+      "url": "https://bon-creations.github.io/museum/news.html",
+      "category": "museum"
+    },
+    {
+      "path": "nijibon-stamps.html",
+      "url": "https://bon-creations.github.io/museum/nijibon-stamps.html",
+      "category": "museum"
+    },
+    {
+      "path": "nikki.html",
+      "url": "https://bon-creations.github.io/museum/nikki.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel.html",
+      "url": "https://bon-creations.github.io/museum/novel.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel10.html",
+      "url": "https://bon-creations.github.io/museum/novel10.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel11.html",
+      "url": "https://bon-creations.github.io/museum/novel11.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel12.html",
+      "url": "https://bon-creations.github.io/museum/novel12.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel13.html",
+      "url": "https://bon-creations.github.io/museum/novel13.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel14.html",
+      "url": "https://bon-creations.github.io/museum/novel14.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel15.html",
+      "url": "https://bon-creations.github.io/museum/novel15.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel16.html",
+      "url": "https://bon-creations.github.io/museum/novel16.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel17.html",
+      "url": "https://bon-creations.github.io/museum/novel17.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel18.html",
+      "url": "https://bon-creations.github.io/museum/novel18.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel19.html",
+      "url": "https://bon-creations.github.io/museum/novel19.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel1b.html",
+      "url": "https://bon-creations.github.io/museum/novel1b.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel2.html",
+      "url": "https://bon-creations.github.io/museum/novel2.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel20.html",
+      "url": "https://bon-creations.github.io/museum/novel20.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel21.html",
+      "url": "https://bon-creations.github.io/museum/novel21.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel3.html",
+      "url": "https://bon-creations.github.io/museum/novel3.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel4.html",
+      "url": "https://bon-creations.github.io/museum/novel4.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel5.html",
+      "url": "https://bon-creations.github.io/museum/novel5.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel6.html",
+      "url": "https://bon-creations.github.io/museum/novel6.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel7.html",
+      "url": "https://bon-creations.github.io/museum/novel7.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel8.html",
+      "url": "https://bon-creations.github.io/museum/novel8.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel9.html",
+      "url": "https://bon-creations.github.io/museum/novel9.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel_aisatsu.html",
+      "url": "https://bon-creations.github.io/museum/novel_aisatsu.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel_bondail.html",
+      "url": "https://bon-creations.github.io/museum/novel_bondail.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel_farm.html",
+      "url": "https://bon-creations.github.io/museum/novel_farm.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel_iitai.html",
+      "url": "https://bon-creations.github.io/museum/novel_iitai.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel_moshimo1.html",
+      "url": "https://bon-creations.github.io/museum/novel_moshimo1.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel_moshimo2.html",
+      "url": "https://bon-creations.github.io/museum/novel_moshimo2.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel_nakayoshi.html",
+      "url": "https://bon-creations.github.io/museum/novel_nakayoshi.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel_niji.html",
+      "url": "https://bon-creations.github.io/museum/novel_niji.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel_nyanko.html",
+      "url": "https://bon-creations.github.io/museum/novel_nyanko.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel_okome.html",
+      "url": "https://bon-creations.github.io/museum/novel_okome.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel_order.html",
+      "url": "https://bon-creations.github.io/museum/novel_order.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel_puni.html",
+      "url": "https://bon-creations.github.io/museum/novel_puni.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel_puzzle.html",
+      "url": "https://bon-creations.github.io/museum/novel_puzzle.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel_sakusha0.html",
+      "url": "https://bon-creations.github.io/museum/novel_sakusha0.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel_sakusha1.html",
+      "url": "https://bon-creations.github.io/museum/novel_sakusha1.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel_sakusha2.html",
+      "url": "https://bon-creations.github.io/museum/novel_sakusha2.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel_sakusha3.html",
+      "url": "https://bon-creations.github.io/museum/novel_sakusha3.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel_sakusha4.html",
+      "url": "https://bon-creations.github.io/museum/novel_sakusha4.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel_tekuteku.html",
+      "url": "https://bon-creations.github.io/museum/novel_tekuteku.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel_zosui.html",
+      "url": "https://bon-creations.github.io/museum/novel_zosui.html",
+      "category": "museum"
+    },
+    {
+      "path": "novels.html",
+      "url": "https://bon-creations.github.io/museum/novels.html",
+      "category": "museum"
+    },
+    {
+      "path": "oheya.html",
+      "url": "https://bon-creations.github.io/museum/oheya.html",
+      "category": "museum"
+    },
+    {
+      "path": "patrol.html",
+      "url": "https://bon-creations.github.io/museum/patrol.html",
+      "category": "museum"
+    },
+    {
+      "path": "puni_mini.html",
+      "url": "https://bon-creations.github.io/museum/puni_mini.html",
+      "category": "museum"
+    },
+    {
+      "path": "punicare.html",
+      "url": "https://bon-creations.github.io/museum/punicare.html",
+      "category": "museum"
+    },
+    {
+      "path": "quiz.html",
+      "url": "https://bon-creations.github.io/museum/quiz.html",
+      "category": "museum"
+    },
+    {
+      "path": "search.html",
+      "url": "https://bon-creations.github.io/museum/search.html",
+      "category": "museum"
+    },
+    {
+      "path": "shindan.html",
+      "url": "https://bon-creations.github.io/museum/shindan.html",
+      "category": "museum"
+    },
+    {
+      "path": "shinjitsu.html",
+      "url": "https://bon-creations.github.io/museum/shinjitsu.html",
+      "category": "museum"
+    },
+    {
+      "path": "shiritori.html",
+      "url": "https://bon-creations.github.io/museum/shiritori.html",
+      "category": "museum"
+    },
+    {
+      "path": "sleep.html",
+      "url": "https://bon-creations.github.io/museum/sleep.html",
+      "category": "museum"
+    },
+    {
+      "path": "special.html",
+      "url": "https://bon-creations.github.io/museum/special.html",
+      "category": "museum"
+    },
+    {
+      "path": "stamp.html",
+      "url": "https://bon-creations.github.io/museum/stamp.html",
+      "category": "museum"
+    },
+    {
+      "path": "sukimono.html",
+      "url": "https://bon-creations.github.io/museum/sukimono.html",
+      "category": "museum"
+    },
+    {
+      "path": "sukimono_ethnic.html",
+      "url": "https://bon-creations.github.io/museum/sukimono_ethnic.html",
+      "category": "museum"
+    },
+    {
+      "path": "sukimono_kenko.html",
+      "url": "https://bon-creations.github.io/museum/sukimono_kenko.html",
+      "category": "museum"
+    },
+    {
+      "path": "sukimono_sengoku.html",
+      "url": "https://bon-creations.github.io/museum/sukimono_sengoku.html",
+      "category": "museum"
+    },
+    {
+      "path": "sukimono_zatsu.html",
+      "url": "https://bon-creations.github.io/museum/sukimono_zatsu.html",
+      "category": "museum"
+    },
+    {
+      "path": "talk.html",
+      "url": "https://bon-creations.github.io/museum/talk.html",
+      "category": "museum"
+    },
+    {
+      "path": "tenji.html",
+      "url": "https://bon-creations.github.io/museum/tenji.html",
+      "category": "museum"
+    },
+    {
+      "path": "tour.html",
+      "url": "https://bon-creations.github.io/museum/tour.html",
+      "category": "museum"
+    },
+    {
+      "path": "wallpaper.html",
+      "url": "https://bon-creations.github.io/museum/wallpaper.html",
+      "category": "museum"
+    },
+    {
+      "path": "world.html",
+      "url": "https://bon-creations.github.io/museum/world.html",
+      "category": "museum"
+    },
+    {
+      "path": "zukan.html",
+      "url": "https://bon-creations.github.io/museum/zukan.html",
+      "category": "museum"
+    }
+  ]
+}
