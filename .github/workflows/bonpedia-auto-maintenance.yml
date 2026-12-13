@@ -56,6 +56,13 @@ jobs:
           html = re.sub(r'autoupdate\.js\?v=[^"\' ]+', f'autoupdate.js?v={version}-r1', html)
           html = re.sub(r'bp_sw\.js\?v=[^"\' ]+', f'bp_sw.js?v={version}-r1', html)
           path.write_text(html, encoding="utf-8")
+          index_path = Path("index.html")
+          index_html = index_path.read_text(encoding="utf-8")
+          index_html, i1 = re.subn(r'(<meta name="site-version" content=")[^"]+(")', rf'\\g<1>{date}-{version}\\2', index_html, count=1)
+          index_html, i2 = re.subn(r'(<meta name="site-build" content=")[^"]+(")', rf'\\g<1>v{version}\\2', index_html, count=1)
+          if i1 != 1 or i2 != 1:
+              raise SystemExit("Museum index version metadata was not found exactly once")
+          index_path.write_text(index_html, encoding="utf-8")
           PY
       - name: トップページの今日のニュースを生成
         run: python3 tools/sync_daily_news.py
