@@ -64,6 +64,8 @@ def resolve_ref(source: Path, raw: str) -> Path | None:
     raw = raw.strip().strip("'\"")
     if not raw or raw.startswith(SKIP_PREFIXES) or raw.startswith("#"):
         return None
+    if unquote(raw).startswith("#"):
+        return None
     parsed = urlsplit(raw)
     if parsed.scheme or parsed.netloc:
         return None
@@ -102,7 +104,12 @@ def main() -> int:
         if source.suffix.lower() == ".css":
             refs.extend(URL_RE.findall(text))
         if source.suffix.lower() in {".js", ".mjs"}:
-            refs.extend(JS_LITERAL_RE.findall(text)[i][0] for i in range(len(JS_LITERAL_RE.findall(text))))
+            for match in JS_LITERAL_RE.finditer(text):
+                raw = match.group(1)
+                # Generated download names and MIME accept strings are not local file paths.
+                if raw == "BON-MUSEUM-card.png" or raw.startswith("application/"):
+                    continue
+                refs.append(raw)
         refs_by_source[source.relative_to(ROOT).as_posix()] = refs
 
         for raw in refs:
