@@ -39,11 +39,11 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             python3 tools/build_page_registry.py
-            if [ -z "$(git status --porcelain -- page-registry.json search-index.json)" ]; then
+            if [ -z "$(git status --porcelain -- page-registry.json search_fulltext.js)" ]; then
               echo "Page registry is already up to date."
               exit 0
             fi
-            git add page-registry.json search-index.json
+            git add page-registry.json search_fulltext.js
             git commit -m "chore: refresh automatic page registry"
             if git push origin HEAD:main; then
               exit 0
