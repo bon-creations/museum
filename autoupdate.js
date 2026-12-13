@@ -145,6 +145,17 @@ function check(force){
   }).catch(function(){});
 }
 window.BM_CHECK_UPDATE=function(){check(true)};
+/* ヘッダーの更新ボタンからも、公開版の確認を即時実行する */
+document.addEventListener("click",function(e){
+ var b=e.target.closest&&e.target.closest("#bp-refresh-page");
+ if(!b)return;
+ e.preventDefault();
+ if(b.dataset.checking==="1")return;
+ b.dataset.checking="1";
+ b.setAttribute("aria-busy","true");
+ window.BM_CHECK_UPDATE();
+ setTimeout(function(){b.dataset.checking="";b.removeAttribute("aria-busy")},5000);
+},true);
 window.addEventListener("load",function(){check(true)});
 window.addEventListener("pageshow",function(){check(true)});
 window.addEventListener("focus",function(){check(true)});
