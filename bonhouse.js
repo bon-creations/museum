@@ -125,7 +125,7 @@ function autonomousAct(){
   tere:[["tere_peek","カーテンの かげから そっと のぞいている",[50,72]],["tere_letter","小さな お手紙を かいている",[76,72]],["tere_flower","お花に お水を あげている",[25,56]]],
   niji:[["niji_read","本を ひらいて、静かに 読書している",[50,72]],["niji_rainbow","窓辺で 虹色の小石を ながめている",[76,72]],["niji_note","資料集に 何かを 書きこんでいる",[25,56]]]
 })[actor]:null;
- var choices=personal||current==="living"?[
+ var choices=personal||(current==="living"?[
   ["sofa","ソファに すわって ひとやすみした",[18,68]],
   ["rug","ラグの上で ごろりと くつろいだ",[50,78]],
   ["table","テーブルの そばで のんびり おしゃべりした",[80,70]],
@@ -140,7 +140,7 @@ function autonomousAct(){
   ["desk","つくえで おえかきを はじめた",[80,72]],
   ["lamp","ランプの あかりの下で すごしている",[78,40]],
   ["shelf","たなから お気に入りを とりだした",[85,40]]
- ];
+ ]);
  var pick=choices[Math.floor(Math.random()*choices.length)],b=$("hmb-"+actor),bd=b&&b.querySelector(".bd"),old=bd?bd.textContent:"";
  var activity=pick[0]==="bed"?"おひるね":pick[0]==="desk"?"おえかき":pick[0]==="counter"||pick[0]==="stove"?"お料理中":pick[0]==="cupboard"||pick[0]==="basket"?"お手伝い中":pick[0]==="sofa"||pick[0]==="rug"?"くつろぎ中":pick[0]==="table"?"おしゃべり中":"あそび中";var personalActivity={oko_pout:"ぷんぷん中",oko_tidy:"おかたづけ中",oko_peek:"窓辺で観察中",niko_praise:"自分をほめほめ中",niko_flower:"お花のおせわ中",niko_wave:"ごあいさつ中",hyoe_plush:"ぬいぐるみをぎゅっ",hyoe_hide:"かくれんぼ中",hyoe_draw:"おえかき中",mogu_snack:"おやつをもぐもぐ",mogu_stock:"おやつを物色中",mogu_rest:"食後のひとやすみ",nemu_nap:"すやすや中",nemu_yawn:"ねむねむ中",nemu_pillow:"まくらと休憩中",tere_peek:"そっと様子見中",tere_letter:"お手紙中",tere_flower:"お花のおせわ中",niji_read:"読書中",niji_rainbow:"小石を観察中",niji_note:"資料をまとめ中"};if(personalActivity[pick[0]])activity=personalActivity[pick[0]];setActivity(actor,activity);
  autoBusy=true;
