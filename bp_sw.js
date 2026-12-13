@@ -1,6 +1,6 @@
 /* Bonpedia PWA Service Worker
-   v1668-r1: ネット接続時は常に公開中のファイルを取得し、古いHTMLを残さない */
-const CACHE_NAME = "bonpedia-pwa-v1669-r1";
+   v1670-r1: ネット接続時は常に公開中のファイルを取得し、古いHTMLを残さない */
+const CACHE_NAME = "bonpedia-pwa-v1670-r1";
 
 self.addEventListener("install", event => {
   event.waitUntil(self.skipWaiting());
