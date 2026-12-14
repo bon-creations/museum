@@ -1162,7 +1162,7 @@ body{font-size:16px;padding-block:26px 44px}@media (min-width:640px){.wall{colum
       try {
         var INT = {oko:["おこ","ちょっと！ アタシも混ぜなさいよ！"],niko:["にこ","わたしも お話したーい♪"],hyoe:["ひょえ","ひょえっ、ボンもいるよ。何の話をしているの？"],mogu:["もぐ","もぐもぐ……あっ、おはなし してたの？ もぐも まぜてぇ〜"],nemu:["ねむ","……ふぁ。僕も ここに いる……"],tere:["てれ","あ、あの……わたしも……ちょっとだけ……"],rain:["にじ","うむ、我輩も話に加わろう！"]};
         var ks = Object.keys(INT).filter(function (x) { return x !== k; });
-        if (!r.crisis && !r.meta && !game[k] && !r.chips && Math.random() < 0.12) { var o = ks[Math.floor(Math.random() * ks.length)]; setTimeout(function () { push(k, { t: "【" + INT[o][0] + "ボンが乱入！】" + INT[o][1] }); }, 900); }
+        if (!r.crisis && !r.meta && !game[k] && !r.chips && false /* 乱入は廃止(個人トーク風) */) { var o = ks[Math.floor(Math.random() * ks.length)]; setTimeout(function () { push(k, { t: "【" + INT[o][0] + "ボンが乱入！】" + INT[o][1] }); }, 900); }
       } catch (e) {}
       if (k === cur) renderChips();
       if (queue.length) { var nx = queue.shift(); setTimeout(function () { send(nx); }, 250); }
@@ -1902,5 +1902,5 @@ n.textContent=hit||wh.length?("みつかったよ:ことばの せつめい "+hi
 function cnt(id,t,sel){var e=document.getElementById(id),p=document.getElementById(t);if(!e||!p)return;function u(){var n=p.querySelectorAll(sel).length;e.textContent="("+n+"件)"}u();new MutationObserver(u).observe(p,{childList:true})}
 cnt("htCnt","htPast",".nkc");cnt("nkCnt","nkPast",".nkc");
 }catch(e){}})();</script><script>(function(){var t=document.getElementById("tabs");if(!t)return;t.addEventListener("click",function(){setTimeout(function(){var on=t.querySelector('[aria-pressed="true"]');if(on&&on.scrollIntoView)try{on.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})}catch(e){}},80)})})();</script>
-<script src="bontalk_line.js?v=1789" defer></script><script src="bontalk_line2.js?v=1788" defer></script><script src="ouchi-fab.js?v=1785" defer></script></body>
+<script src="bontalk_line.js?v=1790" defer></script><script src="bontalk_line2.js?v=1788" defer></script><script src="ouchi-fab.js?v=1785" defer></script></body>
 </html>
