@@ -383,7 +383,7 @@ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&
 (function(){try{
 var app=window.__BPAPP||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true;
 var p=location.pathname.split("/").pop()||"index.html";
-if((!app&&p!=="koushin.html")||window.__bpHist||window.__mnav||!document.body)return;
+if((!app&&p!=="koushin.html"&&p!=="bon-central.html")||window.__bpHist||window.__mnav||!document.body)return;
 if(/^bp_|^bonpedia|^shinjitsu/.test(p))return;
 window.__mnav=1;
 var st=document.createElement("style");st.textContent="#m-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;gap:6px;padding:6px;background:#FFF8EA;border:2px solid #B07A3C;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25)}#m-nav button,#m-nav a{min-width:56px;min-height:44px;padding:0 12px;border:0;border-radius:999px;background:#EAD9B2;color:#2E241C;font:700 20px/1 inherit;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}#m-nav button:active,#m-nav a:active{background:#B07A3C;color:#fff}body{padding-bottom:70px}";document.head.appendChild(st);
