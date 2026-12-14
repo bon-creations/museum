@@ -283,12 +283,12 @@ function tabs(id,mode){
  var T=window.OhTabs;if(!T)return;
  var hy=id==="hyoe",want=null;
  T.tabs().forEach(function(t){var n=t.getAttribute("data-t"),show;
-  if(n==="fure")show=mode==="f";else if(n==="puni")show=hy;else show=mode==="r";
+  if(n==="puni")show=hy;else show=true;
   t.hidden=!show});
  var pt=$("hpTab");if(pt)pt.textContent=mode==="f"?"ぷにと":"ぷにごっこ";
  if(hy)hpBuild(mode);
- var d=mode==="f"?"fure":"sugo";
- if(pend){var pp=pend;pend=null;if(pp==="gohan"&&mode==="r")d="gohan";else if(pp==="puni"&&hy)d="puni"}
+ var d="fure";
+ if(pend){var pp=pend;pend=null;if(pp==="gohan")d="gohan";else if(pp==="puni"&&hy)d="puni"}
  else if(!booted&&/[?&]tab=puni/.test(location.search)&&hy)d="puni";
  booted=true;T.sel(d,false)}
 
