@@ -1,14 +1,24 @@
 {
-  "generated_at": "2026-12-14T11:42:33.111679+09:00",
-  "site_version": "1717",
+  "generated_at": "2026-12-14T13:05:41.226547+09:00",
+  "site_version": "1719",
   "novels": {
-    "count": 40,
+    "count": 41,
     "latest": {
-      "path": "novel5.html",
-      "title": "ひょえボンの はじめての おふろ｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-13T21:50:01+09:00"
+      "path": "novels.html",
+      "title": "ボンの しょうせつ",
+      "updated_at": "2026-12-14T13:05:00+09:00"
     },
     "recent": [
+      {
+        "path": "novels.html",
+        "title": "ボンの しょうせつ",
+        "updated_at": "2026-12-14T13:05:00+09:00"
+      },
+      {
+        "path": "novel_hijoushoku.html",
+        "title": "もぐボンと みんなの 非常食｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-14T13:04:57+09:00"
+      },
       {
         "path": "novel5.html",
         "title": "ひょえボンの はじめての おふろ｜ボンちゃんの小さな博物館",
@@ -23,22 +33,12 @@
         "path": "novel7.html",
         "title": "ひょえボンの ちいさな日々｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-13T21:49:16+09:00"
-      },
-      {
-        "path": "novel4.html",
-        "title": "ひょえボンの はじめての ひとりでできた｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-13T21:49:10+09:00"
-      },
-      {
-        "path": "novel3.html",
-        "title": "ひょえが来た 夜と なまえの日｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-13T21:49:07+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1104,
-    "latest_version": 1709,
+    "version_entries": 1105,
+    "latest_version": 1718,
     "latest_record_date": "2026-12-14"
   }
 }
