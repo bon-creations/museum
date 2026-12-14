@@ -306,7 +306,7 @@ body:has(#ohRoom:not([hidden])) .ohg .ohbtn{min-height:44px;font-size:15px}
 @keyframes ohup{0%{opacity:0;transform:translate(0,0) scale(.5)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx,0),var(--dy,-80px)) scale(1.3) rotate(var(--r,0deg))}}
 .ohhand,.ohfinger{position:absolute;z-index:5;pointer-events:none;opacity:0;left:0;top:0}
 .ohflash{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle,rgba(255,170,200,.65),transparent 70%);opacity:0}
-.ohsay{min-height:4.2em;margin:12px auto 0;max-width:440px;padding:10px 14px;background:var(--card);border:2.5px solid var(--c,var(--khaki));border-radius:14px;font-size:17px;line-height:1.7;position:relative}
+.ohsay{white-space:pre-line;min-height:4.2em;margin:12px auto 0;max-width:440px;padding:10px 14px;background:var(--card);border:2.5px solid var(--c,var(--khaki));border-radius:14px;font-size:17px;line-height:1.7;position:relative}
 .ohbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:440px;margin:12px auto 0}
 .ohbtns .ohbtn:first-child{grid-column:1/-1}
 @media (prefers-reduced-motion:reduce){.ohp{animation-duration:.01s}}
@@ -457,7 +457,7 @@ document.getElementById("bgCount").textContent="バッジ　"+n+" / "+L.length;
 </main>
 
 <script src="bonshare.js?v=1624"></script><script src="bonkawaii.js"></script>
-<script src="bonfure.js?v=1621"></script><script src="bonlife.js?v=1522"></script><script src="bonseason.js?v=1629"></script><script src="bonbaby.js?v=1747"></script><script src="bonwish.js?v=1628"></script><script src="bonmina.js"></script><script src="bondiary.js"></script><script src="bonhyoe.js?v=1512"></script><script src="bonlives.js?v=2"></script><script src="bonextra.js?v=1621"></script><script src="bonreno.js"></script><script src="bonhome.js?v=1745"></script><script src="bonhouse.js?v=1703"></script><script src="bonroom_real.js?v=1745"></script>
+<script src="bonfure.js?v=1621"></script><script src="bonlife.js?v=1522"></script><script src="bonseason.js?v=1629"></script><script src="bonbaby.js?v=1750"></script><script src="bonwish.js?v=1628"></script><script src="bonmina.js"></script><script src="bondiary.js"></script><script src="bonhyoe.js?v=1512"></script><script src="bonlives.js?v=2"></script><script src="bonextra.js?v=1621"></script><script src="bonreno.js"></script><script src="bonhome.js?v=1745"></script><script src="bonhouse.js?v=1703"></script><script src="bonroom_real.js?v=1745"></script><script src="bongesture.js?v=1749"></script>
 <script>
 (function(){
 var K="bm-nade",KO="bm-oheya",TH=[0,3,10,25,50,100],LV=["はじめまして","ちょっと なかよし","なかよし","とっても なかよし","しんゆう","ずっと いっしょ"];
@@ -557,7 +557,7 @@ var PX={clock:12,plant:12,teddy:27,books:88,piano:80,sofa:46,orgel:72,candy:30,m
 function setX(x){px=Math.max(24,Math.min(76,x));var e=$("ohBon");if(NOFX)e.style.transition="none";e.style.left=px+"%"}
 function walkTo(x){setX(x);anim($("ohImg"),KW,{duration:1800,easing:"linear"})}
 function later(tok,ms,f){setTimeout(function(){if(tok===lifeTok&&cur&&!asleep&&!busy&&mode==="r")f()},ms)}
-function busyFor(ms){lifeUntil=Date.now()+ms*.6}
+function busyFor(ms){lifeUntil=Date.now()+ms*.85}
 function lvNow(){return BS.lv(BS.nade(cur.id))}
 function pnote(f,t){if(o.se===0||NOFX)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume();var x=ac.currentTime+t,os=ac.createOscillator(),g=ac.createGain();os.type="triangle";os.frequency.value=f;g.gain.setValueAtTime(0,x);g.gain.linearRampToValueAtTime(.05,x+.02);g.gain.exponentialRampToValueAtTime(.0008,x+.9);os.connect(g);g.connect(ac.destination);os.start(x);os.stop(x+1)}catch(e){}}
 function pianoPlay(tok,soft){var seq=[[523,0],[659,.45],[784,.9],[659,1.4]];if(soft)seq=seq.slice(0,2);seq.forEach(function(n){pnote(n[0],n[1])})}
@@ -595,7 +595,7 @@ function showToday(){if(!cur||mode!=="r"||asleep||busy||todayShown===cur.id)retu
 var lastSay=0,lastK="";
 function pickIdle(){var k=pick(cur.idle);if(k===lastK&&cur.idle.length>1)k=pick(cur.idle);lastK=k;return k}
 function igo(k){var x=BS.IDLEX&&BS.IDLEX[k],kf=IDLE[k]||(x&&x.kf);if(!kf)return;anim($("ohImg"),kf,{duration:x?x.dur:(k==="slow"?2400:k==="hop"?900:1300),easing:"ease-in-out"});if(k==="spark")fx(["✦","★"],4,22);if(x){if(x.fx)fx(x.fx,x.n||2,20);if(Date.now()-lastSay>25000){var rr=Math.random(),hh=new Date().getHours();if(hh<4&&BS.NIGHTTALK&&BS.NIGHTTALK[cur.id]&&rr<.45)say(pick(BS.NIGHTTALK[cur.id]));else if(x.cap&&rr<.4)say("（"+cur.nm+"は "+x.cap+"）");else if(rr<.7&&BS.IDLETALK&&BS.IDLETALK[cur.id])say(pick(BS.IDLETALK[cur.id]))}}}
-function idle(keep){if(!keep)sad();clearTimeout(idleT);if(!cur||NOFX)return;idleT=setTimeout(function(){if(cur&&!busy&&!asleep&&!document.hidden&&!(window.BonReno&&BonReno.away(cur.id))){wishTick();if(baby&&cur.id==="hyoe")babyIdle();else if(mode==="r"){if(Date.now()>lifeUntil)lifeAct()}else{igo(pickIdle())}}idle(true)},2000+Math.random()*3500)}
+function idle(keep){if(!keep)sad();clearTimeout(idleT);if(!cur||NOFX)return;idleT=setTimeout(function(){if(cur&&!busy&&!asleep&&!document.hidden&&!(window.BonReno&&BonReno.away(cur.id))){wishTick();if(baby&&cur.id==="hyoe")babyIdle();else if(mode==="r"){if(Date.now()>lifeUntil)lifeAct()}else{igo(pickIdle())}}idle(true)},3500+Math.random()*5000)}
 var bbLast=false;setInterval(function(){var on=!!(baby&&cur&&cur.id==="hyoe");if(on!==bbLast){bbLast=on;if(cur)pickerDraw()}var c=document.querySelector('.ohcat[data-c="baby"]'),st=$("ohStage");if(st)st.classList.toggle("baby",on);if(c&&c.hidden===on){c.hidden=!on;if(!on&&c.classList.contains("on")){var sk=document.querySelector('.ohcat[data-c="skin"]');if(sk)sk.click()}}},600);
 (function(){var b=$("ohBgm");if(!b)return;function u(){var m=window.bmBgm;if(!m){b.hidden=true;return}b.hidden=false;var on=m.on(),daily=m.current&&m.current()==="daily";b.setAttribute("aria-pressed",on&&daily?"true":"false");b.textContent=on&&daily?"■ ボンの日常":"♪ ボンの日常"}b.addEventListener("click",function(){var m=window.bmBgm;if(!m)return;if(m.on()&&m.current&&m.current()==="daily")m.stop();else m.playTrack("daily");setTimeout(u,150)});setInterval(u,800);u()})();
 /* room */
@@ -634,7 +634,7 @@ $("ohBack").addEventListener("click",function(){if(location.hash)history.back();
 function wake(){try{$("ohImg").getAnimations().forEach(function(x){x.cancel()})}catch(e){}asleep=false;if(cur&&cur.id==="hyoe")hyoeFace("surprised",1500);if(cur&&cur.id==="oko")okoFace("determined",1500);applyTime();var r=cur;if(!r)return;BS.setSel(r.id);var t=BonShare.todKind()==="morning"?BonShare.greet(r.id,"morning"):BonShare.pick(r.wake);if(baby&&r.id==="hyoe"){t=BonBaby.lineR("wake");BonBaby.touched("wake")}say(t);fx(["☀","♪"],4,22);anim($("ohImg"),[{transform:"scale(1,.95)"},{transform:"scale(1.04,1.04)"},{transform:"scale(1,1)"}],{duration:700});se("up")}
 /* actions */
 function lock(ms){busy=true;var bs=document.querySelectorAll(".ohbtns .ohbtn");for(var i=0;i<bs.length;i++)bs[i].setAttribute("aria-disabled","true");setTimeout(function(){busy=false;for(var i=0;i<bs.length;i++)bs[i].removeAttribute("aria-disabled");idle()},ms)}
-function say(t){lastSay=Date.now();try{t=BonReno.fix(t)}catch(e){}$("ohSay").textContent=t}
+function say(t){lastSay=Date.now();try{t=BonReno.fix(t)}catch(e){}var t0=t;try{t=BonGesture.fmt(t)}catch(e){}$("ohSay").textContent=t;try{if(cur&&cur.id==="hyoe"&&!asleep&&window.BonBaby&&BonBaby.face){var fc=BonBaby.face(t0,null);if(fc)hyoeFace(fc,4000)}}catch(e){}}
 function sprite(el,from,to,ms,rot){if(NOFX)return;el.style.opacity=0;anim(el,[{transform:"translate("+from[0]+"px,"+from[1]+"px) rotate("+(rot||0)+"deg)",opacity:0},{transform:"translate("+to[0]+"px,"+to[1]+"px) rotate("+(rot||0)+"deg)",opacity:1,offset:.35},{transform:"translate("+to[0]+"px,"+to[1]+"px) rotate("+(rot||0)+"deg)",opacity:1,offset:.75},{transform:"translate("+from[0]+"px,"+from[1]+"px) rotate("+(rot||0)+"deg)",opacity:0}],{duration:ms,easing:"ease-in-out"})}
 function act(a,food){if(!cur||busy)return;try{if(BonReno.away(cur.id)){say(BonReno.awayText(cur.id));return}}catch(e){}lifeTok++;if(px!==50)setX(50);if(a==="sleep"&&asleep){wake();return}var r=cur,im=$("ohImg"),st=$("ohStage"),w=st.clientWidth,h=st.clientHeight,ms=900;
 if(asleep&&a!=="sleep"){say("（すやすや…そっと しておいてあげよう。「おはよう」で おこせるよ）");return}
