@@ -1,0 +1,32 @@
+{
+ "id": "house.html",
+ "name": "ボンたちのおうち",
+ "short_name": "おうち",
+ "description": "ボンたちと いっしょに くらす おうち",
+ "lang": "ja",
+ "start_url": "house.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#ffffff",
+ "icons": [
+  {
+   "src": "icons/house-hyoe-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/house-hyoe-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/house-hyoe-m512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
