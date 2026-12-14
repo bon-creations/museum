@@ -146,3 +146,29 @@ body.bpw-on .bp-logo-top img.bp-logo-display[data-bon-color="nemu"]{--bp-logo-fr
 body.bpw-on .bp-logo-top img.bp-logo-display[data-bon-color="tere"]{--bp-logo-frame:#D4527F;--bp-logo-glow:rgba(212,82,127,.38)}
 body.bpw-on .bp-logo-top img.bp-logo-display[data-bon-color="niji"]{border-image:linear-gradient(90deg,#E94B4B,#E99B36,#E6CF43,#55A86B,#428BCB,#8662B8) 1!important;--bp-logo-glow:rgba(125,105,170,.38)}
 @media(max-width:640px){body.bpw-on .bp-logo-top img.bp-logo-display{box-shadow:inset 0 0 0 3px #F6EFD6,0 0 0 4px var(--bp-logo-glow,rgba(47,59,124,.38))!important}}
+
+
+/* v1714: 推しボンに合わせてロゴの外側の背景色も切り替える */
+body.bpw-on .bp-logo-top[data-bon-color]{
+  box-sizing:border-box!important;
+  padding:9px 10px!important;
+  border-radius:12px!important;
+  background:var(--bp-logo-surround,#F1E8D7)!important;
+  transition:background-color .2s ease,background-image .2s ease;
+}
+body.bpw-on .bp-logo-top[data-bon-color="oko"]{--bp-logo-surround:#F8E2DE}
+body.bpw-on .bp-logo-top[data-bon-color="hyoe"]{--bp-logo-surround:#E3EBFA}
+body.bpw-on .bp-logo-top[data-bon-color="niko"]{--bp-logo-surround:#FFF2CC}
+body.bpw-on .bp-logo-top[data-bon-color="mogu"]{--bp-logo-surround:#E5F0E3}
+body.bpw-on .bp-logo-top[data-bon-color="nemu"]{--bp-logo-surround:#EEE5F8}
+body.bpw-on .bp-logo-top[data-bon-color="tere"]{--bp-logo-surround:#F8E3EC}
+body.bpw-on .bp-logo-top[data-bon-color="niji"]{
+  --bp-logo-surround:#EEE9F5;
+  background:linear-gradient(110deg,#F8E4E4 0%,#F8EBDD 20%,#F5F2D9 40%,#E5F1E5 60%,#E3ECF8 80%,#EEE5F8 100%)!important;
+}
+@media(max-width:640px){
+  body.bpw-on .bp-logo-top[data-bon-color]{padding:6px!important;border-radius:9px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  body.bpw-on .bp-logo-top[data-bon-color]{transition:none}
+}
