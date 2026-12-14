@@ -1,14 +1,24 @@
 {
-  "generated_at": "2026-12-14T23:19:55.242660+09:00",
-  "site_version": "1802",
+  "generated_at": "2026-12-14T23:26:50.455013+09:00",
+  "site_version": "1803",
   "novels": {
-    "count": 43,
+    "count": 44,
     "latest": {
-      "path": "novel_hensyu.html",
-      "title": "我輩は副編集長である｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-14T23:19:23+09:00"
+      "path": "novel_nechigai.html",
+      "title": "ねむボンと ひだまりの はり｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-14T23:26:18+09:00"
     },
     "recent": [
+      {
+        "path": "novel_nechigai.html",
+        "title": "ねむボンと ひだまりの はり｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-14T23:26:18+09:00"
+      },
+      {
+        "path": "novels.html",
+        "title": "ボンの しょうせつ",
+        "updated_at": "2026-12-14T23:26:18+09:00"
+      },
       {
         "path": "novel_hensyu.html",
         "title": "我輩は副編集長である｜ボンちゃんの小さな博物館",
@@ -20,25 +30,15 @@
         "updated_at": "2026-12-14T23:19:23+09:00"
       },
       {
-        "path": "novels.html",
-        "title": "ボンの しょうせつ",
-        "updated_at": "2026-12-14T23:19:23+09:00"
-      },
-      {
         "path": "novel_funya.html",
         "title": "ふにゃ ふにゃ の いちにち｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-14T23:09:46+09:00"
-      },
-      {
-        "path": "novel20.html",
-        "title": "ひょえボンの はじめての おつかい｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-14T22:39:40+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1177,
-    "latest_version": 1802,
+    "version_entries": 1178,
+    "latest_version": 1803,
     "latest_record_date": "2026-12-14"
   }
 }
