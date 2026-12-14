@@ -2,7 +2,13 @@
    せなか(かべ・ゆか・ラグ)と、まど まわり(カーテン・まどだい)を SVG で 重ねる。 */
 (function(){
 var P={
- hyoe:{w1:"#dfeafb",w2:"#c6daf4",stripe:"#ffffff",rail:"#f3f7fd",rail2:"#d3e0f3",fl1:"#cfa073",fl2:"#b5835a",rug:"#f7f2e6",rugb:"#7f9fd6",cur:"#9db9e8",cur2:"#7d9ddb",glow:"#ffe9a8"}
+ hyoe:{w1:"#dfeafb",w2:"#c6daf4",stripe:"#ffffff",rail:"#f3f7fd",rail2:"#d3e0f3",fl1:"#cfa073",fl2:"#b5835a",rug:"#f7f2e6",rugb:"#7f9fd6",cur:"#9db9e8",cur2:"#7d9ddb",glow:"#ffe9a8"},
+ oko:{w1:"#ffe6e0",w2:"#ffcdc4",stripe:"#ffffff",rail:"#fff6f3",rail2:"#f0cfc9",fl1:"#c99870",fl2:"#a9744e",rug:"#fff4ee",rugb:"#e0463c",cur:"#ee7d70",cur2:"#d9483c",glow:"#ffe0a0"},
+ niko:{w1:"#fff6d2",w2:"#ffe8a6",stripe:"#ffffff",rail:"#fffbe9",rail2:"#ecd9a0",fl1:"#d3a574",fl2:"#b98852",rug:"#fffaea",rugb:"#f2b92c",cur:"#f8d062",cur2:"#eab21e",glow:"#fff0b0"},
+ nemu:{w1:"#efe6fb",w2:"#d9caf1",stripe:"#ffffff",rail:"#f8f3fd",rail2:"#d9ccec",fl1:"#b99a82",fl2:"#98765c",rug:"#f7f1fc",rugb:"#8b5cc4",cur:"#a98ad8",cur2:"#8b5cc4",glow:"#ffe4a8"},
+ mogu:{w1:"#e3f5e8",w2:"#c8e7d1",stripe:"#ffffff",rail:"#f5fbf6",rail2:"#c9e0d0",fl1:"#cfa56f",fl2:"#b08650",rug:"#f6fbf2",rugb:"#3fa764",cur:"#74c58e",cur2:"#3fa764",glow:"#fff0b0"},
+ tere:{w1:"#ffe6f0",w2:"#ffcfe1",stripe:"#ffffff",rail:"#fff6fa",rail2:"#f0cddb",fl1:"#cc9c78",fl2:"#ad7a58",rug:"#fff5f9",rugb:"#ee7fa8",cur:"#f6a4c4",cur2:"#ee7fa8",glow:"#ffe6b0"},
+ niji:{w1:"#f4ecff",w2:"#e3dcfa",stripe:"#ffffff",rail:"#fbf8ff",rail2:"#dcd3f0",fl1:"#c9a88a",fl2:"#a98768",rug:"#fdf9ff",rugb:"#8e6bd8",cur:"#b79cea",cur2:"#8e6bd8",glow:"#ffeab0"}
 };
 function wall(c){
  var o='<defs><linearGradient id="pw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c.w1+'"/><stop offset="1" stop-color="'+c.w2+'"/></linearGradient>'
@@ -44,15 +50,19 @@ function front(c){
  /* ほし(まどの よる) */
  o+='<g class="pstars"><circle cx="43" cy="14" r=".5" fill="#fff"/><circle cx="55" cy="12" r=".4" fill="#fff"/><circle cx="58" cy="19" r=".5" fill="#fff"/><circle cx="45" cy="23" r=".35" fill="#fff"/></g>';
  return o}
-var CSS="#ohStage #ohSeasonIco{width:11%!important;height:auto!important;aspect-ratio:1/1;top:3%!important;right:3%!important}#ohStage #ohSeasonIco svg{width:100%;height:100%}.ohstage .bhp,.ohstage .bhpf{display:none}.ohstage.rm-hyoe .bhp,.ohstage.rm-hyoe .bhpf{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}"
-+".ohstage.rm-hyoe .bhp{z-index:0}.ohstage.rm-hyoe .bhpf{z-index:1}.ohstage.rm-hyoe .ohfloor{display:none}"
+var CSS="#ohStage #ohSeasonIco{width:11%!important;height:auto!important;aspect-ratio:1/1;top:3%!important;right:3%!important}#ohStage #ohSeasonIco svg{width:100%;height:100%}.ohstage .bhp,.ohstage .bhpf{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}"
++".ohstage .bhp{z-index:0}.ohstage .bhpf{z-index:1}.ohstage .ohfloor{display:none}.ohprop.p-orgel,.ohprop.p-candy{left:65%!important}"
 +".bhp .pd-e,.bhp .pd-n,.bhp .pbeam,.bhpf .pstars{opacity:0;transition:opacity 1s}.ohstage.t-evening .bhp .pd-e{opacity:.12}.ohstage.t-night .bhp .pd-n{opacity:.34}.ohstage.asleep .bhp .pd-n{opacity:.4}"
 +".ohstage.t-morning .bhp .pbeam,.ohstage.t-day .bhp .pbeam{opacity:.2}.ohstage.t-night .bhpf .pstars{opacity:.95}"
 +".bhp .pbg{opacity:0;transition:opacity 1s}.ohstage.t-evening .bhp .pbg{opacity:.5}.ohstage.t-night .bhp .pbg{opacity:1}"
 +"@media(prefers-reduced-motion:no-preference){.bhpf .pcur{transform-origin:50% 0;animation:pcs 9s ease-in-out infinite}@keyframes pcs{0%,100%{transform:skewX(0)}50%{transform:skewX(.5deg)}}}";
 function mk(cls,inner){var s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("class",cls);s.setAttribute("viewBox","0 0 100 100");s.setAttribute("preserveAspectRatio","none");s.setAttribute("aria-hidden","true");s.innerHTML=inner;return s}
-function build(){var st=document.getElementById("ohStage");if(!st)return false;if(st.querySelector(".bhp"))return true;
- var win=st.querySelector(".ohwin");if(!win)return false;
+var cur="";
+function rid(st){var m=(st.className||"").match(/rm-([a-z]+)/);return m?m[1]:""}
+function build(){var st=document.getElementById("ohStage");if(!st)return false;var win=st.querySelector(".ohwin");if(!win)return false;
+ var id=rid(st);if(!id||!P[id])return false;if(id===cur&&st.querySelector(".bhp"))return true;
  if(!document.getElementById("bhpCss")){var s=document.createElement("style");s.id="bhpCss";s.textContent=CSS;document.head.appendChild(s)}
- var c=P.hyoe;st.insertBefore(mk("bhp",wall(c)),win);win.parentNode.insertBefore(mk("bhpf",front(c)),win.nextSibling);return true}
-var n=0,t=setInterval(function(){if(build()||++n>80)clearInterval(t)},150)})();
+ st.querySelectorAll(".bhp,.bhpf").forEach(function(e){e.remove()});
+ var c=P[id];st.insertBefore(mk("bhp",wall(c)),win);win.parentNode.insertBefore(mk("bhpf",front(c)),win.nextSibling);cur=id;
+ try{window.dispatchEvent(new CustomEvent("bhproom",{detail:id}))}catch(e){}return true}
+var n=0,t=setInterval(function(){if(build()){clearInterval(t);var st=document.getElementById("ohStage");try{new MutationObserver(build).observe(st,{attributes:true,attributeFilter:["class"]})}catch(e){}}else if(++n>80)clearInterval(t)},150)})();
