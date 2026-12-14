@@ -30,10 +30,17 @@ css.textContent=
 "#tlHead .tlav>*{width:100%;height:100%;display:block}"+
 "#tlHead b{font-size:17px;color:#222;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"+
 "#tlHead small{font-size:11px;color:#06c755;font-weight:700;white-space:nowrap}"+
+"#log .stamp{width:min(46vw,176px)!important;max-height:210px!important;background:none!important;border:none!important;box-shadow:none!important;border-radius:0!important;filter:drop-shadow(0 2px 3px rgba(40,60,90,.25))}"+
+"#log .stamp.react{border-radius:14px!important}"+
+"#log #typing .bub{min-width:96px;display:flex;align-items:center;justify-content:flex-end;padding-right:12px!important}"+
+"#log #typing .bub::before{display:block}"+
+"#log #typing::after{content:'入力中…';font-size:10.5px;color:rgba(255,255,255,.92);align-self:flex-end;margin-bottom:1px}"+
+"#f .send{font-size:0!important;width:44px;height:44px;padding:0!important;display:flex;align-items:center;justify-content:center;flex:none}"+
+"#f .send::after{content:'➤';font-size:20px;line-height:1;color:#fff;transform:translateX(1px)}"+
 "#f{background:#f6f6f6;border-radius:14px;padding:8px 8px!important;gap:8px}"+
 "#f #t{border-radius:999px!important;border:1.5px solid #d6d6d6!important;background:#fff!important;padding:9px 16px!important}"+
 "#f .send{background:#06c755!important;border:none!important;color:#fff!important;border-radius:999px!important;font-weight:700;padding:9px 18px!important;box-shadow:none!important}";
-document.head.appendChild(css);
+document.head.appendChild(css);(function(){var sb=document.getElementById("sb");if(sb)sb.setAttribute("aria-label","送る")})();
 function hm(){var d=new Date();return ("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}
 function decorate(rows,stamp){
   rows.forEach(function(r){
