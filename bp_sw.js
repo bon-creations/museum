@@ -1,6 +1,6 @@
 /* Bonpedia PWA Service Worker
-   v1707-r1: ブラウザ版と同じ公開ファイルを常に取得する */
-const CACHE_NAME = "bonpedia-pwa-v1707-r1";
+   v1708-r1: ブラウザ版と同じ公開ファイルを常に取得する */
+const CACHE_NAME = "bonpedia-pwa-v1708-r1";
 
 self.addEventListener("install", event => {
   event.waitUntil(self.skipWaiting());
