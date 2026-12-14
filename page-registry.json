@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "page_count": 338,
+  "page_count": 339,
   "pages": [
     {
       "path": "aisatsu.html",
@@ -465,6 +465,11 @@
     {
       "path": "bp_g7-uwaki.html",
       "url": "https://bon-creations.github.io/museum/bp_g7-uwaki.html",
+      "category": "bonpedia"
+    },
+    {
+      "path": "bp_g9-bondail.html",
+      "url": "https://bon-creations.github.io/museum/bp_g9-bondail.html",
       "category": "bonpedia"
     },
     {
