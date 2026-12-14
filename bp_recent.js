@@ -1,3 +1,3 @@
 /* tools/build_recent.py が Git の更新履歴から生成 */
-window.BP_RECENT=[{"path":"bp_g9-bondail.html","title":"ボンダイル島","summary":"v1737 Bonpedia: ボンダイル島の記事を追加"},{"path":"bp_w9.html","title":"梵本の国","summary":"v1737 Bonpedia: ボンダイル島の記事を追加"},{"path":"bp_g2-shigoto.html","title":"ボンの仕事(選び方・やりがい・誇り)","summary":"v1736 孤立記事の入り口を残り5件に追加"}];
+window.BP_RECENT=[{"path":"bp_a0-p01.html","title":"ひょえボンが作ったノート","summary":"v1738 Bonpediaもくじにボンダイル島を追加"},{"path":"bp_a0-p02.html","title":"ひょえボンのひとこと","summary":"v1738 Bonpediaもくじにボンダイル島を追加"},{"path":"bp_a0.html","title":"ひょえボンの世界のノート","summary":"v1738 Bonpediaもくじにボンダイル島を追加"}];
 window.BP_LAST_UPDATED="2026年12月14日";
