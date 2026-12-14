@@ -1158,6 +1158,7 @@ body{font-size:16px;padding-block:26px 44px}@media (min-width:640px){.wall{colum
         else if (_hs.file) { if (Math.random() < _hs.p) push(k, { st: _hs.file }); }
         else if (STAMPS[k] && Math.random() < 0.25) push(k, { st: Array.isArray(STAMPS[k]) ? STAMPS[k][Math.floor(Math.random() * STAMPS[k].length)] : true });
       }
+      try { if (window.__tlAfter) window.__tlAfter(k, r, text); } catch (e) {}
       try {
         var INT = {oko:["おこ","ちょっと！ アタシも混ぜなさいよ！"],niko:["にこ","わたしも お話したーい♪"],hyoe:["ひょえ","ひょえっ、ボンもいるよ。何の話をしているの？"],mogu:["もぐ","もぐもぐ……あっ、おはなし してたの？ もぐも まぜてぇ〜"],nemu:["ねむ","……ふぁ。僕も ここに いる……"],tere:["てれ","あ、あの……わたしも……ちょっとだけ……"],rain:["にじ","うむ、我輩も話に加わろう！"]};
         var ks = Object.keys(INT).filter(function (x) { return x !== k; });
@@ -1166,7 +1167,7 @@ body{font-size:16px;padding-block:26px 44px}@media (min-width:640px){.wall{colum
       if (k === cur) renderChips();
       if (queue.length) { var nx = queue.shift(); setTimeout(function () { send(nx); }, 250); }
     };
-    pending = { fin: fin, timer: setTimeout(fin, 450 + Math.min(r.t.length * 12, 700)) };
+    pending = { fin: fin, timer: setTimeout(fin, window.__tlDelay ? window.__tlDelay(k, r.t) : 450 + Math.min(r.t.length * 12, 700)) };
   }
 
   function startKey() { try { var m = /[?&]with=([a-z]+)/.exec(location.search); if (m && CH[m[1]]) return m[1]; } catch (e) {} return window.bmOshiKey ? window.bmOshiKey() : "oko"; }
@@ -1195,6 +1196,7 @@ body{font-size:16px;padding-block:26px 44px}@media (min-width:640px){.wall{colum
     tabs.appendChild(b);
   });
 
+  window.__bonPush = push; window.__bonSelect = select;
   $("f").addEventListener("submit", function (e) { e.preventDefault(); var v = input.value; input.value = ""; send(v); input.focus(); });
   var nameIn = $("nmin");
   function cleanName(v) { return v.normalize("NFKC").replace(/\s/g, ""); }
@@ -1900,5 +1902,5 @@ n.textContent=hit||wh.length?("みつかったよ:ことばの せつめい "+hi
 function cnt(id,t,sel){var e=document.getElementById(id),p=document.getElementById(t);if(!e||!p)return;function u(){var n=p.querySelectorAll(sel).length;e.textContent="("+n+"件)"}u();new MutationObserver(u).observe(p,{childList:true})}
 cnt("htCnt","htPast",".nkc");cnt("nkCnt","nkPast",".nkc");
 }catch(e){}})();</script><script>(function(){var t=document.getElementById("tabs");if(!t)return;t.addEventListener("click",function(){setTimeout(function(){var on=t.querySelector('[aria-pressed="true"]');if(on&&on.scrollIntoView)try{on.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})}catch(e){}},80)})})();</script>
-<script src="bontalk_line.js?v=1787" defer></script><script src="ouchi-fab.js?v=1785" defer></script></body>
+<script src="bontalk_line.js?v=1788" defer></script><script src="bontalk_line2.js?v=1788" defer></script><script src="ouchi-fab.js?v=1785" defer></script></body>
 </html>

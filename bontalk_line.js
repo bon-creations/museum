@@ -77,10 +77,11 @@ function reads(){
   for(var j=rows.length-1;j>=0;j--){
     var r=rows[j];if(!r.classList.contains("me"))continue;
     var next=rows.slice(j+1).filter(function(x){return x.classList.contains("bot")&&x.id!=="typing"})[0];
-    var i=r.querySelector(".lt i");if(next&&i)i.textContent="既読";
+    var i=r.querySelector(".lt i");if(next&&i&&r.dataset.rd==="1")i.textContent="既読";
     break;
   }
 }
+window.__tlReads=reads;
 new MutationObserver(function(ms){
   var added=[];ms.forEach(function(m){for(var i=0;i<m.addedNodes.length;i++)added.push(m.addedNodes[i])});
   var batch=added.length>2;
