@@ -7,7 +7,7 @@
 - リダイレクト等への登録: 92
 - 題名重複候補: 0
 - 未登録記事の題名重複候補: 20
-- 孤立記事候補: 15
+- 孤立記事候補: 5
 - 古いIDリンクの不正な転送先: 0
 - ページ対応表の不正な転送先: 0
 - H1がない記事: 0
@@ -161,18 +161,8 @@
 - おこボンのプロフィール(詳しく) (bp_w8-p04.html) → bp_g7-oko.html
 
 ## 孤立記事候補
-- bp_a0.html
-- bp_g1-sengoku.html
-- bp_g10-games.html
-- bp_g10-tv.html
-- bp_g11-editorial.html
-- bp_g2-life.html
-- bp_g3-gyudon.html
-- bp_g3-ramen.html
-- bp_g3-zosui.html
 - bp_g5-kurashi.html
 - bp_g5-nananin.html
-- bp_w16-p62.html
 - bp_w3-p16.html
 - bp_w5-p11.html
 - bp_w6-p15.html
