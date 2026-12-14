@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-15T06:58:28.579733+09:00",
-  "site_version": "1812",
+  "generated_at": "2026-12-15T07:03:54.226408+09:00",
+  "site_version": "1813",
   "novels": {
     "count": 44,
     "latest": {
       "path": "novel_niji.html",
       "title": "番外編　我輩は副館長である｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-15T06:58:02+09:00"
+      "updated_at": "2026-12-15T07:03:22+09:00"
     },
     "recent": [
       {
         "path": "novel_niji.html",
         "title": "番外編　我輩は副館長である｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-15T06:58:02+09:00"
+        "updated_at": "2026-12-15T07:03:22+09:00"
       },
       {
         "path": "novel_hensyu.html",
@@ -37,8 +37,8 @@
     ]
   },
   "archive": {
-    "version_entries": 1187,
-    "latest_version": 1812,
+    "version_entries": 1188,
+    "latest_version": 1813,
     "latest_record_date": "2026-12-14"
   }
 }
