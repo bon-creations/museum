@@ -224,7 +224,8 @@ function build(st){
  if(old)old.remove();
  var svg=document.createElementNS(NS,"svg");
  svg.setAttribute("class","bhr");svg.setAttribute("viewBox","0 0 100 90");svg.setAttribute("preserveAspectRatio","none");svg.setAttribute("aria-hidden","true");svg.setAttribute("data-room",kind);
- svg.innerHTML=(kind==="living"?living():kitchen())+'<rect class="dm-e" x="0" y="0" width="100" height="90" fill="#f08c3c"/><rect class="dm-n" x="0" y="0" width="100" height="90" fill="#121850"/>';
+ var body=(kind==="living"?living():kitchen()),gl=body.match(/<ellipse class="glow"[^>]*\/>/g)||[];gl.forEach(function(x){body=body.replace(x,"")});
+ svg.innerHTML=body+'<rect class="dm-e" x="0" y="0" width="100" height="90" fill="#f08c3c"/><rect class="dm-n" x="0" y="0" width="100" height="90" fill="#121850"/>'+gl.join("");
  st.insertBefore(svg,st.firstChild);
 }
 function tickClock(st){var c=st.querySelector(".rclock");if(!c||!st.classList.contains("house-living"))return;var old=st.querySelector(":scope>.bhr");if(!old)return;old.removeAttribute("data-room");build(st)}
