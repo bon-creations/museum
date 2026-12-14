@@ -1,44 +1,44 @@
 {
-  "generated_at": "2026-12-14T21:20:37.879997+09:00",
-  "site_version": "",
+  "generated_at": "2026-12-14T22:42:41.209710+09:00",
+  "site_version": "20261214-1798",
   "novels": {
-    "count": 41,
+    "count": 42,
     "latest": {
-      "path": "novel.html",
-      "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-14T21:05:23+09:00"
+      "path": "novels.html",
+      "title": "ボンの しょうせつ",
+      "updated_at": "2026-12-14T22:40:29+09:00"
     },
     "recent": [
       {
-        "path": "novel.html",
-        "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-14T21:05:23+09:00"
+        "path": "novels.html",
+        "title": "ボンの しょうせつ",
+        "updated_at": "2026-12-14T22:40:29+09:00"
+      },
+      {
+        "path": "novel20.html",
+        "title": "ひょえボンの はじめての おつかい｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-14T22:39:40+09:00"
+      },
+      {
+        "path": "novel21.html",
+        "title": "ひょえボンと おけぼんざまの おしばい｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-14T22:39:40+09:00"
       },
       {
         "path": "novel7.html",
         "title": "ひょえボンの ちいさな日々｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-14T21:05:23+09:00"
+        "updated_at": "2026-12-14T22:39:40+09:00"
       },
       {
-        "path": "novel_zosui.html",
-        "title": "ほやほやな 日々｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-14T21:05:23+09:00"
-      },
-      {
-        "path": "novel10.html",
-        "title": "ひょえと みのボン｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-14T20:15:08+09:00"
-      },
-      {
-        "path": "novel11.html",
-        "title": "ひょえボンの はじめての ようちえん｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-14T20:15:08+09:00"
+        "path": "novel_funya.html",
+        "title": "ふにゃ ふにゃ の いちにち｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-14T22:39:40+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1157,
-    "latest_version": 1782,
+    "version_entries": 1173,
+    "latest_version": 1798,
     "latest_record_date": "2026-12-14"
   }
 }
