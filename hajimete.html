@@ -427,6 +427,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 window.addEventListener("storage",function(e){if(!e.key||["bm-oshis","bm-oshi","bp-favorite-bon"].indexOf(e.key)>=0)apply()});
 window.addEventListener("bm:oshi-change",apply);
 })();
+</script>
 <script>(function(){var q=document.getElementById("faqq");if(!q)return;var items=[].slice.call(document.querySelectorAll("#hubp-faq details.fq")),secs=[].slice.call(document.querySelectorAll("#hubp-faq section[aria-labelledby^=f]")),none=document.getElementById("faqnone"),cnt=document.getElementById("faqcount"),clr=document.getElementById("faqclear"),cats=[].slice.call(document.querySelectorAll("#hubp-faq .fcat")),cat="";
 function run(){var v=q.value.replace(/\s+/g,"").toLowerCase(),n=0,filt=!!(v||cat);items.forEach(function(d){var sec=d.closest("section"),t=d.textContent.replace(/\s+/g,"").toLowerCase(),ok=(!v||t.indexOf(v)>=0)&&(!cat||(sec&&sec.getAttribute("aria-labelledby")===cat));d.hidden=!ok;if(ok)n++});
 secs.forEach(function(sc){sc.hidden=!sc.querySelector("details.fq:not([hidden])")});
