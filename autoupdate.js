@@ -129,7 +129,6 @@ function check(force){
        if(marker!==String(n)){reload(n);return}
         var retry=new URL(location.href);retry.searchParams.delete("__bon_update");retry.searchParams.delete("__bon_time");history.replaceState(null,"",retry.href);
        }
-      }
      }).catch(function(){});
      return;
     }
