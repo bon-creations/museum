@@ -44,7 +44,7 @@ function front(c){
  /* ほし(まどの よる) */
  o+='<g class="pstars"><circle cx="43" cy="14" r=".5" fill="#fff"/><circle cx="55" cy="12" r=".4" fill="#fff"/><circle cx="58" cy="19" r=".5" fill="#fff"/><circle cx="45" cy="23" r=".35" fill="#fff"/></g>';
  return o}
-var CSS=".ohstage .bhp,.ohstage .bhpf{display:none}.ohstage.rm-hyoe .bhp,.ohstage.rm-hyoe .bhpf{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}"
+var CSS="#ohStage #ohSeasonIco{width:11%!important;height:auto!important;aspect-ratio:1/1;top:3%!important;right:3%!important}#ohStage #ohSeasonIco svg{width:100%;height:100%}.ohstage .bhp,.ohstage .bhpf{display:none}.ohstage.rm-hyoe .bhp,.ohstage.rm-hyoe .bhpf{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}"
 +".ohstage.rm-hyoe .bhp{z-index:0}.ohstage.rm-hyoe .bhpf{z-index:1}.ohstage.rm-hyoe .ohfloor{display:none}"
 +".bhp .pd-e,.bhp .pd-n,.bhp .pbeam,.bhpf .pstars{opacity:0;transition:opacity 1s}.ohstage.t-evening .bhp .pd-e{opacity:.12}.ohstage.t-night .bhp .pd-n{opacity:.34}.ohstage.asleep .bhp .pd-n{opacity:.4}"
 +".ohstage.t-morning .bhp .pbeam,.ohstage.t-day .bhp .pbeam{opacity:.2}.ohstage.t-night .bhpf .pstars{opacity:.95}"
