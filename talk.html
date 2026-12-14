@@ -228,7 +228,7 @@ body{font-size:16px;padding-block:26px 44px}@media (min-width:640px){.wall{colum
     <p class="you" id="you"></p>
     <div id="log" role="log" aria-live="polite" aria-label="会話のようす"></div>
     <div class="chips" id="chips" aria-label="話しかけのヒント"></div>
-    <div id="touch" hidden></div><p style="margin:6px 0 0;font-size:14px"><a href="oheya.html">なでなで・ふれあいは →「ボンの おへや」</a>（だっこ・ぎゅっ・手をつなぐ）</p>
+    <div id="touch" hidden></div>
     <form id="f" autocomplete="off">
       <input type="text" id="t" maxlength="60" placeholder="ひとことどうぞ" aria-label="ボンに話しかける" enterkeyhint="send">
       <button class="send" id="sb" type="submit">送る</button>
@@ -1902,5 +1902,5 @@ n.textContent=hit||wh.length?("みつかったよ:ことばの せつめい "+hi
 function cnt(id,t,sel){var e=document.getElementById(id),p=document.getElementById(t);if(!e||!p)return;function u(){var n=p.querySelectorAll(sel).length;e.textContent="("+n+"件)"}u();new MutationObserver(u).observe(p,{childList:true})}
 cnt("htCnt","htPast",".nkc");cnt("nkCnt","nkPast",".nkc");
 }catch(e){}})();</script><script>(function(){var t=document.getElementById("tabs");if(!t)return;t.addEventListener("click",function(){setTimeout(function(){var on=t.querySelector('[aria-pressed="true"]');if(on&&on.scrollIntoView)try{on.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})}catch(e){}},80)})})();</script>
-<script src="bontalk_line.js?v=1788" defer></script><script src="bontalk_line2.js?v=1788" defer></script><script src="ouchi-fab.js?v=1785" defer></script></body>
+<script src="bontalk_line.js?v=1789" defer></script><script src="bontalk_line2.js?v=1788" defer></script><script src="ouchi-fab.js?v=1785" defer></script></body>
 </html>

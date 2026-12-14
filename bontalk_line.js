@@ -37,6 +37,7 @@ css.textContent=
 "#log #typing::after{content:'入力中…';font-size:10.5px;color:rgba(255,255,255,.92);align-self:flex-end;margin-bottom:1px}"+
 "#f .send{font-size:0!important;width:44px;height:44px;padding:0!important;display:flex;align-items:center;justify-content:center;flex:none}"+
 "#f .send::after{content:'➤';font-size:20px;line-height:1;color:#fff;transform:translateX(1px)}"+
+"#chips{display:none!important}"+
 "#f{background:#f6f6f6;border-radius:14px;padding:8px 8px!important;gap:8px}"+
 "#f #t{border-radius:999px!important;border:1.5px solid #d6d6d6!important;background:#fff!important;padding:9px 16px!important}"+
 "#f .send{background:#06c755!important;border:none!important;color:#fff!important;border-radius:999px!important;font-weight:700;padding:9px 18px!important;box-shadow:none!important}";
