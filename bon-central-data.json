@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-14T23:36:08.465505+09:00",
-  "site_version": "1808",
+  "generated_at": "2026-12-14T23:37:13.053912+09:00",
+  "site_version": "1809",
   "novels": {
     "count": 44,
     "latest": {
       "path": "novel_hensyu.html",
       "title": "我輩は副編集長である｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-14T23:35:31+09:00"
+      "updated_at": "2026-12-14T23:36:35+09:00"
     },
     "recent": [
       {
         "path": "novel_hensyu.html",
         "title": "我輩は副編集長である｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-14T23:35:31+09:00"
+        "updated_at": "2026-12-14T23:36:35+09:00"
       },
       {
         "path": "novel_nechigai.html",
@@ -37,8 +37,8 @@
     ]
   },
   "archive": {
-    "version_entries": 1183,
-    "latest_version": 1808,
+    "version_entries": 1184,
+    "latest_version": 1809,
     "latest_record_date": "2026-12-14"
   }
 }
