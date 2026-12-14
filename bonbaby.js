@@ -12,6 +12,23 @@ var B=window.BonBaby={AUTO:1e15,t:0,lastE:"",lastB:-1,tE:0,tV:0,tNeed:0,hungryAt
  start:function(){var n=Date.now();B.t=n;B.lastE="";B.tE=0;B.tV=n;B.tNeed=n;B.hungryAt=n;B.sleepyAt=n;B.comfortAt=n},
  touched:function(a){var n=Date.now();B.t=n;B.tNeed=n;if(a==="feed")B.hungryAt=n;if(a==="sleep"||a==="wake")B.sleepyAt=n;if(["nade","hug","gyu","hand","yoshi","ponpon","hizadak","hiza","soine","mimamori","play","kusu"].indexOf(a)>=0)B.comfortAt=n},
  R:{feed:["ボン！（おくちを あーん って あけた）","ボン〜♡（もぐもぐ… ほっぺが ふくらんだ）","ボン……ボン！（もっと、って てを のばした）"],solo:["ボン……（ひとりで 毛布を ぎゅっ。でも ちらっと こっちを みた）","ボン？（きょろきょろ。だれか いる？）","ボン……（おへやの すみで ちいさく ゆれて いる）"],play:["ボン！ボン！（きゃっきゃっ って わらった）","ボン〜♡（てを ぱちぱち。もっと！）","ボンボン！（あしを ぱたぱた させて よろこんだ）"],sleep:["ボン……（めを こすって、うとうと…）","ボン〜……（ゆびを くわえて、すやすや…）","ボン……（ちいさな あくびを ひとつ。ねんね…）"],wake:["ボン…？（ねぼけまなこで きょろきょろ）","ボン〜！（おきた！ って てを あげた）","ボン……♡（ふにゃっと わらった）"]},
+ /* ひょえの 14さぶんの ひょうじょう(basic happy crying hyoe_face surprised dizzy sleepy puzzled munching excited panicked shy relaxed wink)を、しぐさの ことばと うごきの しゅるいから えらぶ */
+ FACE_RULES:[
+  ["crying",/なきだ|なみだ|ぐすん|べそ|うるうる|ないた/],
+  ["hyoe_face",/おしりから ころんだ|ひっくり|ずっこ|ぽかん/],
+  ["panicked",/ぷるぷる|あわて|おろおろ|じたばた|そっぽ/],
+  ["dizzy",/ふらふら|くるくる|ぐるぐる|くらくら|ねがえりの とちゅう/],
+  ["sleepy",/うとうと|あくび|ねむそう|めを こす|はなちょうちん|ねている|まるまった|すやすや/],
+  ["munching",/ちゅぱちゅぱ|もぐもぐ|ぱくっ|ミルク|おくちを あーん|ごはんの ほう|おなかを ちいさな|ぶくぶく/],
+  ["wink",/ばいばい|ウインク|ぱちっ|ひとりで 毛布と/],
+  ["surprised",/びくっ|くしゅん|くしゃみ|げっぷ|はっと|おおきな おと/],
+  ["puzzled",/きょとん|ふしぎ|かたむけ|きょろきょろ|たしかめ|ちらちら|しゃっくり/],
+  ["shy",/えへへ|ちょんと つまむ|ぴたっと|もじもじ|はずかし|てれ|ほっぺを じぶんの/],
+  ["excited",/ぱたぱた|きゃっきゃ|ぱちぱち|ぴょん|ぷうっと|とんとん|ぐーぱー/],
+  ["relaxed",/ほっと|ふうっ|のんびり|すりすり|だきしめ|あんしん|ほっぺを そっと|ねころがった|ぺたんと|くっついた/],
+  ["happy",/わらっ|にこ|♡|えがお/]],
+ FACE_KIND:{sway:["basic","relaxed"],squish:["happy","basic","puzzled"],lean:["shy","happy","relaxed","basic"],roll:["happy","dizzy","wink"],hop:["excited","happy","wink"],slow:["sleepy","relaxed"],tilt:["puzzled","surprised","basic"],gaze:["puzzled","basic","surprised"],relax:["relaxed","happy"],wiggle:["panicked","excited"],turn:["puzzled","basic"],spark:["happy","wink"]},
+ face:function(txt,kind){var R=B.FACE_RULES;txt=String(txt||"");for(var i=0;i<R.length;i++)if(R[i][1].test(txt))return R[i][0];var l=B.FACE_KIND[kind];return l?pk(l):null},
  lineR:function(a){var l=B.R[a];return l?pk(l):null},
  line:function(a,kind){var l=BABYA[a];return pk(l||BS.BABY[kind]||BS.BABY.soft)},
  /* 一つ ぶんの じぶんの うごき。env: say2 say walkTo showGuest later(ms,f) ok() lastSay() night() lv() mode() */

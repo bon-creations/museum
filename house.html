@@ -458,7 +458,7 @@ document.getElementById("bgCount").textContent="バッジ　"+n+" / "+L.length;
 </main>
 
 <script src="bonshare.js?v=1624"></script><script src="bonkawaii.js"></script>
-<script src="bonfure.js?v=1621"></script><script src="bonlife.js?v=1522"></script><script src="bonseason.js?v=1629"></script><script src="bonbaby.js?v=1740"></script><script src="bonwish.js?v=1628"></script><script src="bonmina.js"></script><script src="bondiary.js"></script><script src="bonhyoe.js?v=1512"></script><script src="bonlives.js?v=2"></script><script src="bonextra.js?v=1621"></script><script src="bonreno.js"></script><script src="bonhome.js"></script><script src="bonhouse.js?v=1703"></script>
+<script src="bonfure.js?v=1621"></script><script src="bonlife.js?v=1522"></script><script src="bonseason.js?v=1629"></script><script src="bonbaby.js?v=1744"></script><script src="bonwish.js?v=1628"></script><script src="bonmina.js"></script><script src="bondiary.js"></script><script src="bonhyoe.js?v=1512"></script><script src="bonlives.js?v=2"></script><script src="bonextra.js?v=1621"></script><script src="bonreno.js"></script><script src="bonhome.js"></script><script src="bonhouse.js?v=1703"></script>
 <script>
 (function(){
 var K="bm-nade",KO="bm-oheya",TH=[0,3,10,25,50,100],LV=["はじめまして","ちょっと なかよし","なかよし","とっても なかよし","しんゆう","ずっと いっしょ"];
@@ -517,7 +517,8 @@ function hyoeFace(name,duration){
  img.src=prefix+file+".png";img.alt="ひょえボン";
  if(duration>0)hyoeFaceTimer=setTimeout(function(){if(cur&&cur.id==="hyoe")$("ohImg").src=(baby?"hyoe_baby_":"hyoe_normal_")+files.basic+".png"},duration);
 }
-function hyoeFaceForAction(a){
+function hyoeFaceForAction(a,t){
+ if(baby&&t&&a!=="sleep"&&window.BonBaby&&BonBaby.face){var bf=BonBaby.face(t,BS.kindOf(a));if(bf){hyoeFace(bf,2600);return}}
  var m={nade:"happy",tsun:"surprised",hug:"shy",gyu:"happy",hand:"happy",solo:"puzzled",play:"excited",sleep:"sleepy",feed:"munching"};
  hyoeFace(m[a]||"basic",a==="sleep"?0:2200);
 }
@@ -561,7 +562,7 @@ function busyFor(ms){lifeUntil=Date.now()+ms}
 function lvNow(){return BS.lv(BS.nade(cur.id))}
 function pnote(f,t){if(o.se===0||NOFX)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume();var x=ac.currentTime+t,os=ac.createOscillator(),g=ac.createGain();os.type="triangle";os.frequency.value=f;g.gain.setValueAtTime(0,x);g.gain.linearRampToValueAtTime(.05,x+.02);g.gain.exponentialRampToValueAtTime(.0008,x+.9);os.connect(g);g.connect(ac.destination);os.start(x);os.stop(x+1)}catch(e){}}
 function pianoPlay(tok,soft){var seq=[[523,0],[659,.45],[784,.9],[659,1.4]];if(soft)seq=seq.slice(0,2);seq.forEach(function(n){pnote(n[0],n[1])})}
-function say2(t,a,ms){say(t);if(a)anim($("ohImg"),BonShare.KF[a]||IDLE[a],{duration:ms||1100,easing:"ease-in-out"})}
+function say2(t,a,ms){say(t);if(baby&&cur&&cur.id==="hyoe"&&!asleep&&window.BonBaby&&BonBaby.face){var fc=BonBaby.face(t,a);if(fc)hyoeFace(fc,2600)}if(a)anim($("ohImg"),BonShare.KF[a]||IDLE[a],{duration:ms||1100,easing:"ease-in-out"})}
 var W0={walk:3,look:2,gaze:2,approach:1,prop:2,rest:2,inst:3,none:3,spec:2};
 var WB={oko:{walk:4,gaze:1,spec:3,prop:1},niko:{walk:4,spec:3,approach:2},hyoe:{walk:2,spec:2,approach:3,prop:2},nemu:{walk:1,rest:4,spec:3,approach:2,none:4},mogu:{walk:2,spec:3,prop:1},tere:{walk:1,prop:3,spec:3,look:1},niji:{walk:1,look:4,spec:2,gaze:3}};
 function weights(){var w={},b=WB[cur.id]||{},t=BonShare.tod4();for(var k in W0)w[k]=b[k]!=null?b[k]:W0[k];w.approach+=lvNow()*.6;if(t==="night"){w.rest*=2;w.walk*=.5}if(t==="evening")w.walk*=.6;if(t==="morning")w.inst*=1.3;BonLife.bias(w,cur.id,t);if(lastLife)w[lastLife]=0;return w}
@@ -639,7 +640,7 @@ function sprite(el,from,to,ms,rot){if(NOFX)return;el.style.opacity=0;anim(el,[{t
 function act(a,food){if(!cur||busy)return;try{if(BonReno.away(cur.id)){say(BonReno.awayText(cur.id));return}}catch(e){}lifeTok++;if(px!==50)setX(50);if(a==="sleep"&&asleep){wake();return}var r=cur,im=$("ohImg"),st=$("ohStage"),w=st.clientWidth,h=st.clientHeight,ms=900;
 if(asleep&&a!=="sleep"){say("（すやすや…そっと しておいてあげよう。「おはよう」で おこせるよ）");return}
 var res=BS.touch(r.id,a,["feed","solo","play","sleep"].indexOf(a)<0?"fure":"room",food);if(!res)return;try{wishCheck("a",a);if(a==="feed"&&FOODS[food])BonLives.mem.rec(r.id,"fed",FOODS[food][0]);if(a==="homeru")BonLives.mem.rec(r.id,"praised");diaryAdd(BonReno.you(r.id)+"に「"+BS.ACT[a]+"」してもらった")}catch(e){}var t=res.text,up=!!res.up;
-if(baby&&r.id==="hyoe"&&BS.kindOf(a)){t=BonBaby.line(a,BS.kindOf(a));BonBaby.touched(a);babyN++}else if(baby&&r.id==="hyoe"&&BonBaby.lineR(a)){t=BonBaby.lineR(a);BonBaby.touched(a);babyN++}if(r.id==="hyoe")hyoeFaceForAction(a);if(r.id==="oko")okoFaceForAction(a);
+if(baby&&r.id==="hyoe"&&BS.kindOf(a)){t=BonBaby.line(a,BS.kindOf(a));BonBaby.touched(a);babyN++}else if(baby&&r.id==="hyoe"&&BonBaby.lineR(a)){t=BonBaby.lineR(a);BonBaby.touched(a);babyN++}if(r.id==="hyoe")hyoeFaceForAction(a,t);if(r.id==="oko")okoFaceForAction(a);
 if(a==="nade"){$("ohHandImg").src="oh_hand.webp";sprite($("ohHand"),[w*.5-28,h*.1],[w*.5-28,h*.17],700,0);
 anim($("ohHand"),[{marginLeft:"-26px"},{marginLeft:"26px"},{marginLeft:"-26px"},{marginLeft:"26px"}],{duration:700});
 anim(im,[{transform:"scale(1,1)"},{transform:"scale(1.03,.94)"},{transform:"scale(.99,1.02) rotate(-2deg)"},{transform:"scale(1,1)"}],{duration:700,easing:"ease-in-out"});
