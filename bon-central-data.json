@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-15T07:22:37.051491+09:00",
-  "site_version": "1814",
+  "generated_at": "2026-12-15T07:23:34.013312+09:00",
+  "site_version": "1815",
   "novels": {
     "count": 44,
     "latest": {
       "path": "novel_tekuteku.html",
       "title": "てくてくな 日々｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-15T07:22:00+09:00"
+      "updated_at": "2026-12-15T07:23:01+09:00"
     },
     "recent": [
       {
         "path": "novel_tekuteku.html",
         "title": "てくてくな 日々｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-15T07:22:00+09:00"
+        "updated_at": "2026-12-15T07:23:01+09:00"
       },
       {
         "path": "novel_niji.html",
@@ -37,8 +37,8 @@
     ]
   },
   "archive": {
-    "version_entries": 1189,
-    "latest_version": 1814,
+    "version_entries": 1190,
+    "latest_version": 1815,
     "latest_record_date": "2026-12-14"
   }
 }
