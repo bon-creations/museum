@@ -2,6 +2,11 @@
   "date": "2026-12-14",
   "entries": [
     {
+      "version": "v1733",
+      "text": "Bonpediaを 点検して、なくなった ページへの 古い リンク表(27件)と、医療の ページの かさなった IDを 直したぞ。うむ！ → Bonpedia",
+      "href": "bonpedia.html"
+    },
+    {
       "version": "v1732",
       "text": "非常食小説で、てれボンのセリフが 敬語に なっていなかった ところを 直したぞ。うむ！ → もぐボンと みんなの 非常食",
       "href": "novel_hijoushoku.html"
