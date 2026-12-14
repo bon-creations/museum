@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "page_count": 105,
+  "page_count": 106,
   "pages": [
     {
       "path": "aisatsu.html",
@@ -340,6 +340,11 @@
     {
       "path": "novel_nakayoshi.html",
       "url": "https://bon-creations.github.io/museum/novel_nakayoshi.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel_nechigai.html",
+      "url": "https://bon-creations.github.io/museum/novel_nechigai.html",
       "category": "museum"
     },
     {
