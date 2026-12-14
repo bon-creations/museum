@@ -557,7 +557,7 @@ var PX={clock:12,plant:12,teddy:27,books:88,piano:80,sofa:46,orgel:72,candy:30,m
 function setX(x){px=Math.max(24,Math.min(76,x));var e=$("ohBon");if(NOFX)e.style.transition="none";e.style.left=px+"%"}
 function walkTo(x){setX(x);anim($("ohImg"),KW,{duration:1800,easing:"linear"})}
 function later(tok,ms,f){setTimeout(function(){if(tok===lifeTok&&cur&&!asleep&&!busy&&mode==="r")f()},ms)}
-function busyFor(ms){lifeUntil=Date.now()+ms}
+function busyFor(ms){lifeUntil=Date.now()+ms*.6}
 function lvNow(){return BS.lv(BS.nade(cur.id))}
 function pnote(f,t){if(o.se===0||NOFX)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume();var x=ac.currentTime+t,os=ac.createOscillator(),g=ac.createGain();os.type="triangle";os.frequency.value=f;g.gain.setValueAtTime(0,x);g.gain.linearRampToValueAtTime(.05,x+.02);g.gain.exponentialRampToValueAtTime(.0008,x+.9);os.connect(g);g.connect(ac.destination);os.start(x);os.stop(x+1)}catch(e){}}
 function pianoPlay(tok,soft){var seq=[[523,0],[659,.45],[784,.9],[659,1.4]];if(soft)seq=seq.slice(0,2);seq.forEach(function(n){pnote(n[0],n[1])})}
