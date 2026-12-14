@@ -13,7 +13,7 @@ tere:{n:"てれボン",t:"桃彩詩篇",g:"フレンチ・ミュゼット／パ�
 niji:{n:"にじボン",t:"虹彩漫談",g:"文豪風の、語るような一曲",f:"world_prism_v2.mp3"}};
 var ORD=["oko","niko","hyoe","mogu","nemu","tere","niji"];
 /* ページ専用の曲(window.bmNijiExtra=[{k,n,t,g,f}])。あれば ボンの 並びの 最後に足し、最初の曲にする */
-var EX=null;try{if(window.bmNijiExtra&&bmNijiExtra.length){EX=bmNijiExtra.filter(function(e){return !e.nd})[0]||null;bmNijiExtra.forEach(function(e){S[e.k]={n:e.n,t:e.t,g:e.g,f:e.f};ORD.push(e.k)})}}catch(e){}
+var EX=null;try{if(window.bmNijiExtra&&bmNijiExtra.length){EX=bmNijiExtra.filter(function(e){return !e.nd})[0]||null;bmNijiExtra.forEach(function(e){S[e.k]={n:e.n,t:e.t,g:e.g,f:e.f,c:e.c};ORD.push(e.k)})}}catch(e){}
 var K="bm-niji";
 function ld(){try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return{}}}
 var st=ld();if(!st.ts)st.ts={};function sv(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
@@ -32,7 +32,7 @@ function pick(k){if(!S[k]||!S[k].f||k===cur)return;var was=!a.paused;savePos();a
 /* ボンを えらぶボタン(カードと⚙で共通) */
 function chips(box){var w=document.createElement("div");w.style.cssText="display:flex;flex-wrap:wrap;gap:6px;margin:4px 0";
 ORD.forEach(function(k){var s=S[k],b=document.createElement("button");b.type="button";b.className="sb nj-chip";b.setAttribute("data-k",k);
-b.textContent=s.n.replace(/ボン(?=$|\()/,"")+(s.f?"":"(じゅんび中)");
+b.textContent=(s.c&&s.f)?s.c:s.n.replace(/ボン(?=$|\()/,"")+(s.f?"":"(じゅんび中)");
 if(!s.f){b.disabled=true;b.setAttribute("aria-disabled","true")}
 b.addEventListener("click",function(){pick(k)});w.appendChild(b)});box.appendChild(w);
 function r(){[].forEach.call(w.children,function(b){var k=b.getAttribute("data-k");var on=k===cur;b.setAttribute("aria-pressed",on?"true":"false");if(b.disabled){b.style.opacity=".5"}})}
