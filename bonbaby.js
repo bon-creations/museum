@@ -58,4 +58,5 @@ var B=window.BonBaby={AUTO:1e15,t:0,lastE:"",lastB:-1,tE:0,tV:0,tNeed:0,hungryAt
   var pool=BEH.filter(function(b){return (!b.tag||env.night()||Math.random()<.25)&&(!b.rare||Math.random()<.08)}),i=Math.floor(Math.random()*pool.length),b=pool[i];if(BEH.indexOf(b)===B.lastB)b=pool[(i+1)%pool.length];B.lastB=BEH.indexOf(b);
   if(env.mode()==="r"){if(b.mv==="walk")env.walkTo(24+Math.random()*52);else if(b.mv==="center")env.walkTo(50)}
   env.say2("（"+b.a+"）　"+pk(b.t),b.k,1300);return""}};
+(function(){var K=window.BM_KW;if(!K)return;if(K.behMore)K.behMore.forEach(function(x){BEH.push(x)});if(K.evMore)K.evMore.forEach(function(x){EV.push(x)})})();
 })();
