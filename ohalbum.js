@@ -19,12 +19,12 @@ var sec2=mk("section","oha oha-a");sec2.appendChild(mk("h3",null,"おもいで�
 var alb=mk("div","oha-alb");sec2.appendChild(alb);
 var kl=wrap.querySelector(".ohkl");wrap.insertBefore(sec1,kl.nextSibling);wrap.insertBefore(sec2,sec1.nextSibling);
 function drawLv(){lvBox.innerHTML="";var changed=false;
- BS.R.forEach(function(r){var l=0;try{l=BS.lv(BS.nade(r.id))}catch(e){}
+ BS.R.forEach(function(r){var l=0;try{l=BS.lv(BS.total(r.id))}catch(e){}
   if(S.lv[r.id]==null)S.lv[r.id]=l;else if(l>S.lv[r.id]){S.up.unshift({id:r.id,l:l,t:Date.now()});S.lv[r.id]=l;changed=true}else if(l<S.lv[r.id]){S.lv[r.id]=l;changed=true}
   var c=mk("div","oha-c");c.style.setProperty("--c",r.c);var im=mk("img");im.src="icon_round_"+r.id+".png";im.alt="";im.width=36;im.height=36;c.appendChild(im);
-  var t=mk("div");t.appendChild(mk("b",null,r.nm));t.appendChild(mk("span",null,LV[l]||""));var h=mk("em",null,"♥".repeat(l)+"♡".repeat(5-l));h.setAttribute("aria-label","なかよし "+l+" / 5");t.appendChild(h);c.appendChild(t);lvBox.appendChild(c)});
+  var t=mk("div");t.appendChild(mk("b",null,r.nm));t.appendChild(mk("span",null,(LV[Math.min(l,5)]||"")+(l>5?"＋"+(l-5):"")));var h=mk("em",null,"♥".repeat(Math.min(l,5))+"♡".repeat(Math.max(0,5-l))+(l>5?"＋"+(l-5):""));h.setAttribute("aria-label","なかよし "+l+" / 5");t.appendChild(h);c.appendChild(t);lvBox.appendChild(c)});
  if(S.up.length>5)S.up.length=5;if(changed)ss(K,JSON.stringify(S));
- var u=S.up[0];upBox.textContent=u?"さいきん："+name(u.id)+"と「"+LV[u.l]+"」に なったよ（"+fmt(u.t)+"）":"のんびり すごすほど、なかよしが ふえていくよ"}
+ var u=S.up[0];upBox.textContent=u?"さいきん："+name(u.id)+"と「"+(LV[Math.min(u.l,5)]+(u.l>5?"＋"+(u.l-5):""))+"」に なったよ（"+fmt(u.t)+"）":"のんびり すごすほど、なかよしが ふえていくよ"}
 function drawAlb(){alb.innerHTML="";var all=[];BS.R.forEach(function(r){BD.list(r.id,150).forEach(function(e){if(e.w||SP.test(e.x))all.push({id:r.id,e:e})})});
  all.sort(function(a,b){return b.e.t-a.e.t});all=all.slice(0,24);
  if(!all.length){alb.appendChild(mk("p","oha-e","まだ アルバムは からっぽ。とくべつな できごとが あると、ここに ならぶよ"));return}

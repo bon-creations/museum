@@ -171,7 +171,7 @@ function ss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function jp(k,d){try{var v=JSON.parse(ls(k));return v==null?d:v}catch(e){return d}}
 function byId(id){for(var i=0;i<R.length;i++)if(R[i].id===id)return R[i];return null}
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
-function lv(n){var l=0;TH.forEach(function(x,i){if(n>=x)l=i});return l}
+function lv(n){var l=0;TH.forEach(function(x,i){if(n>=x)l=i});if(n>=100)l=5+Math.floor((n-100)/100);return l}
 var last={k:"",a:"",t:0};
 function load(){var t=jp(KT,{});if(!t||typeof t!=="object")t={};if(!t.c||typeof t.c!=="object")t.c={};if(!Array.isArray(t.h))t.h=[];return t}
 window.BonShare={WALK:WALK,APPR:APPR,
@@ -201,9 +201,10 @@ window.BonShare={WALK:WALK,APPR:APPR,
  hist:function(k,n){var h=load().h.filter(function(x){return !k||x.k===k});return h.slice(-(n||8)).reverse()},
  /* 触れ合いを記録して、セリフを返す。同じ操作が一瞬で重なった時は null(二重記録の防止) */
  touch:function(k,a,place,food){var r=byId(k);if(!r||!ACT[a])return null;var now=Date.now();if(last.k===k&&last.a===a&&now-last.t<350)return null;last={k:k,a:a,t:now};
-  var up=null,t;
-  if(a==="nade"){var d=jp(K,{});if(!d||typeof d!=="object")d={};var n=(typeof d[k]==="number"?d[k]:0)+1,o=lv(n-1),w=lv(n);d[k]=n;ss(K,JSON.stringify(d));if(w>o)up=w===5?"up5":"up"}
+  var up=null,t,o=lv(this.total(k));
+  if(a==="nade"){var d=jp(K,{});if(!d||typeof d!=="object")d={};d[k]=(typeof d[k]==="number"?d[k]:0)+1;ss(K,JSON.stringify(d))}
   else{var tt=load();tt.c[k]=tt.c[k]||{};tt.c[k][a]=(tt.c[k][a]||0)+1;ss(KT,JSON.stringify(tt))}
+  var w=lv(this.total(k));if(w>o)up=w===5?"up5":"up";
   var tt2=load();tt2.h.push({k:k,a:a,p:place||"room",t:now,f:food||undefined});if(tt2.h.length>200)tt2.h=tt2.h.slice(-200);ss(KT,JSON.stringify(tt2));
   this.setSel(k);
   var pool=r[a];
