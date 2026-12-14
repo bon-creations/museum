@@ -321,13 +321,7 @@
       ]
     ]
   ],
-  "orphan_candidates": [
-    "bp_g5-kurashi.html",
-    "bp_g5-nananin.html",
-    "bp_w3-p16.html",
-    "bp_w5-p11.html",
-    "bp_w6-p15.html"
-  ],
+  "orphan_candidates": [],
   "broken_legacy_id_targets": [],
   "broken_page_map_targets": [],
   "missing_h1": [],
