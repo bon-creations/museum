@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-15T08:13:11.951983+09:00",
-  "site_version": "1819",
+  "generated_at": "2026-12-15T08:17:48.345933+09:00",
+  "site_version": "1820",
   "novels": {
     "count": 44,
     "latest": {
-      "path": "novel3.html",
-      "title": "ひょえが来た 夜と なまえの日｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-15T08:12:42+09:00"
+      "path": "novel_puzzle.html",
+      "title": "ゲームの おはなし②　にこボンと ひびく ボンの うた｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-15T08:17:17+09:00"
     },
     "recent": [
+      {
+        "path": "novel_puzzle.html",
+        "title": "ゲームの おはなし②　にこボンと ひびく ボンの うた｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-15T08:17:17+09:00"
+      },
       {
         "path": "novel3.html",
         "title": "ひょえが来た 夜と なまえの日｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel_hensyu.html",
         "title": "我輩は副編集長である｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-15T08:12:42+09:00"
-      },
-      {
-        "path": "novel_nechigai.html",
-        "title": "ねむボンと ひだまりの はり｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-15T08:12:42+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1194,
-    "latest_version": 1819,
+    "version_entries": 1195,
+    "latest_version": 1820,
     "latest_record_date": "2026-12-14"
   }
 }
