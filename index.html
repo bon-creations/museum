@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="site-version" content="20261214-1781">\n<script id="bm-auto-update">(function(){if(window.__bmAutoUpdate)return;window.__bmAutoUpdate=true;var meta=document.querySelector('meta[name="site-version"]');var m=meta&&meta.content.match(/-(\d+)$/);var local=m?Number(m[1]):0;var checking=false;function check(){if(checking||!navigator.onLine)return;checking=true;fetch("version.txt?auto_check="+Date.now(),{cache:"no-store",credentials:"same-origin"}).then(function(r){if(!r.ok)throw new Error("version check failed");return r.text()}).then(function(v){var latest=parseInt(v.trim(),10);if(Number.isFinite(latest)&&latest>local){var u=new URL(location.href);u.searchParams.set("_bmupdate",String(latest));location.replace(u.toString())}}).catch(function(){}).finally(function(){checking=false})}check();window.addEventListener("pageshow",function(e){if(e.persisted)check()});document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});})();</script>
+<meta name="site-version" content="20261214-1782">\n<script id="bm-auto-update">(function(){if(window.__bmAutoUpdate)return;window.__bmAutoUpdate=true;var meta=document.querySelector('meta[name="site-version"]');var m=meta&&meta.content.match(/-(\d+)$/);var local=m?Number(m[1]):0;var checking=false;function check(){if(checking||!navigator.onLine)return;checking=true;fetch("version.txt?auto_check="+Date.now(),{cache:"no-store",credentials:"same-origin"}).then(function(r){if(!r.ok)throw new Error("version check failed");return r.text()}).then(function(v){var latest=parseInt(v.trim(),10);if(Number.isFinite(latest)&&latest>local){var u=new URL(location.href);u.searchParams.set("_bmupdate",String(latest));location.replace(u.toString())}}).catch(function(){}).finally(function(){checking=false})}check();window.addEventListener("pageshow",function(e){if(e.persisted)check()});document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});})();</script>
 <meta name="site-build" content="v1728">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -403,10 +403,10 @@ header>*{position:relative}
 <style id="td-stack">.tdsay{flex-direction:column!important;align-items:stretch!important}.tdsay .tdportraits{max-width:none!important;width:100%;justify-content:center;gap:10px}.tdsay .tdportraits #tdImg{height:170px!important;max-width:60%!important}.tdsay .tdportraits .tdsupervisor{width:auto;max-height:110px}.tdsay .say-body{width:100%}.tdsay .tdtrial-note,.tdsay .tdbubble{max-width:100%!important;width:auto!important}</style><div class="say tdsay"><div class="tdportraits"><img id="tdImg" class="tdimg" alt="" height="190" style="height:190px;width:auto;max-width:48%"><img id="tdSupervisorImg" class="tdsupervisor" alt="" style="display:none"></div><div class="say-body">
 <p><span class="tag on" id="tdName">にじボン</span></p>
 <p class="tdintro" id="tdIntro"></p><p id="tdTrialNote" class="tdtrial-note" style="display:none"></p><p id="tdGreet" class="small" style="margin:0 0 6px">うむ！ よく来たな！</p>
-<p id="tdSay" class="tdbubble"></p>
+<p id="tdSay" class="tdbubble"></p><div class="tdmore-wrap" style="margin:8px 0 2px"><button type="button" class="go" style="margin:0;min-height:46px" id="tdMore">他のひとことを聞く</button></div>
 </div></div>
 <div class="tags"><span class="tag">日替わり</span><span class="tag">1週間で一周</span><span class="tag" id="tdDate"></span></div>
-<div class="tdact"><button type="button" class="go" id="tdMore">他のひとことを聞く</button>
+<div class="tdact">
 <button type="button" class="go" id="tdBgm" style="display:none">♪ BON MEMORIAを流す</button>
 <button type="button" class="go" id="tdNiji" style="display:none">♪ 虹彩漫談を流す</button>
 <a class="go" id="tdOpen" href="#" style="display:none;text-decoration:none"></a>
