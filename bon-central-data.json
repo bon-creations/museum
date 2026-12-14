@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-14T15:10:43.694974+09:00",
-  "site_version": "1731",
+  "generated_at": "2026-12-14T15:47:51.167006+09:00",
+  "site_version": "1732",
   "novels": {
     "count": 41,
     "latest": {
       "path": "novel_hijoushoku.html",
       "title": "もぐボンと みんなの 非常食｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-14T15:09:56+09:00"
+      "updated_at": "2026-12-14T15:47:15+09:00"
     },
     "recent": [
       {
         "path": "novel_hijoushoku.html",
         "title": "もぐボンと みんなの 非常食｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-14T15:09:56+09:00"
+        "updated_at": "2026-12-14T15:47:15+09:00"
       },
       {
         "path": "novels.html",
@@ -37,8 +37,8 @@
     ]
   },
   "archive": {
-    "version_entries": 1106,
-    "latest_version": 1731,
+    "version_entries": 1107,
+    "latest_version": 1732,
     "latest_record_date": "2026-12-14"
   }
 }
