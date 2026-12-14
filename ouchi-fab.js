@@ -1,7 +1,8 @@
-/* 左下の ひとっとび ボタン(全ページ): ふだんは「おしゃべり」へ。おしゃべりページでは「おうち」へ */
+/* 左下の ひとっとび ボタン(全ページ): 「おしゃべり」へ。おしゃべりページ自体では出さない */
 (function(){try{
 if(window.top!==window)return;
 if(/(^|\/)house\.html$/.test(location.pathname))return;
+if(/(^|\/)talk\.html$/.test(location.pathname))return;
 if(document.getElementById("ouchiFab"))return;
 var big=false;[].forEach.call(document.querySelectorAll("canvas"),function(c){var r=c.getBoundingClientRect();if(r.width*r.height>innerWidth*innerHeight*.5)big=true});
 if(big)return;
