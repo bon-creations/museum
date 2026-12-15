@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-15T13:47:48.081831+09:00",
-  "site_version": "1856",
+  "generated_at": "2026-12-15T13:55:22.075939+09:00",
+  "site_version": "1857",
   "novels": {
     "count": 45,
     "latest": {
-      "path": "novel_farm.html",
-      "title": "ゲームの おはなし①　もぐボンと みんなの お米づくり｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-15T12:45:29+09:00"
+      "path": "novel_sakusha3.html",
+      "title": "ボンって なあに ③ ボンの ほっぺ｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-15T13:54:46+09:00"
     },
     "recent": [
+      {
+        "path": "novel_sakusha3.html",
+        "title": "ボンって なあに ③ ボンの ほっぺ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-15T13:54:46+09:00"
+      },
       {
         "path": "novel_farm.html",
         "title": "ゲームの おはなし①　もぐボンと みんなの お米づくり｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel_zosui.html",
         "title": "ほやほやな 日々｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-15T12:45:29+09:00"
-      },
-      {
-        "path": "novel_charasong.html",
-        "title": "ボンたちの うたの おはなし｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-15T11:42:06+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1231,
-    "latest_version": 1856,
+    "version_entries": 1232,
+    "latest_version": 1857,
     "latest_record_date": "2026-12-14"
   }
 }
