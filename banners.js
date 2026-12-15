@@ -5,7 +5,7 @@
 var BANNERS=[
  {id:"charasong",img:"bn_charasong.webp",w:1200,h:675,alt:"ボンたちの キャラソン。8人のボンが それぞれの うたを うたっているバナー",href:"music.html#allsongs"},
  {id:"puzzle",img:"bn_puzzle.webp",w:1200,h:675,alt:"ボン・パズル。船にのった7人のボンが、色とりどりの玉を持っているバナー",href:"games.html#g-puzzle"},
- {id:"funya",img:"bn_funya.webp",w:1200,h:675,alt:"ふにゃ ふにゃ の いちにち。ほやほやひょえの「ふにゃ」に、6人のボンがびっくりしているバナー",href:"novel_funya.html"}
+ {id:"funya",img:"bn_funya.webp?v=1848",w:1200,h:675,alt:"ふにゃ ふにゃ の いちにち。ほやほやひょえの「ふにゃ」に、6人のボンがびっくりしているバナー",href:"novel_funya.html"}
 ];
 var box=document.getElementById("bmBanners");if(!box)return;
 var d=new Date(),t=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);
