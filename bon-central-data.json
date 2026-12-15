@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-15T19:57:46.340966+09:00",
-  "site_version": "1918",
+  "generated_at": "2026-12-15T20:00:35.586917+09:00",
+  "site_version": "1919",
   "novels": {
     "count": 45,
     "latest": {
-      "path": "novel_moshimo1.html",
-      "title": "もしものおはなし①　もしも 二頭身じゃなくなったら｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-15T19:57:17+09:00"
+      "path": "novel_moshimo2.html",
+      "title": "もしものおはなし②　もしも 7人が ほやほや返りしたら｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-15T20:00:04+09:00"
     },
     "recent": [
+      {
+        "path": "novel_moshimo2.html",
+        "title": "もしものおはなし②　もしも 7人が ほやほや返りしたら｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-15T20:00:04+09:00"
+      },
       {
         "path": "novel_moshimo1.html",
         "title": "もしものおはなし①　もしも 二頭身じゃなくなったら｜ボンちゃんの小さな博物館",
@@ -18,11 +23,6 @@
         "path": "novel_hensyu.html",
         "title": "我輩は副編集長である｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-15T19:56:46+09:00"
-      },
-      {
-        "path": "novel_moshimo2.html",
-        "title": "もしものおはなし②　もしも 7人が ほやほや返りしたら｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-15T19:48:19+09:00"
       },
       {
         "path": "novels.html",
@@ -37,8 +37,8 @@
     ]
   },
   "archive": {
-    "version_entries": 1293,
-    "latest_version": 1918,
+    "version_entries": 1294,
+    "latest_version": 1919,
     "latest_record_date": "2026-12-14"
   }
 }
