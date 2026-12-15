@@ -19,6 +19,6 @@ var shown=0;if(a.length){a.slice(0,2).forEach(function(e){inner.appendChild(card
 if(nx&&nx.days<=30&&shown<2){var e=nx.e,c=card(e,"もうすぐ");c.querySelector(".et").textContent=cdText(nx.days)+" "+range(e)+" だよ。";c.querySelector(".en").textContent=e[2]+"（"+N[e[3]]+"）";inner.appendChild(c);shown++}
 if(!shown)return;
 var h=document.createElement("h2");h.id="evh";h.innerHTML='<svg class="i fl" width="24" height="24" aria-hidden="true"><use href="#star"/></svg><span class="t">きせつの イベント</span>';
-s.appendChild(h);s.appendChild(inner);var l=document.createElement("a");l.className="go";l.href="events.html";l.textContent="きせつ ごよみを 見る";l.style.marginTop="8px";inner.appendChild(l);t.parentNode.insertBefore(s,t)}
+s.appendChild(h);s.appendChild(inner);var l=document.createElement("a");l.className="go";l.href="events.html";l.textContent="きせつ ごよみを 見る";l.style.marginTop="8px";inner.appendChild(l);t.parentNode.insertBefore(s,(function(){var an=document.querySelector(".bm-ann");return an&&an.parentNode===t.parentNode?an.nextSibling:t.nextSibling})())}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",banner);else banner();
 })();

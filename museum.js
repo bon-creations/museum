@@ -186,7 +186,7 @@ var lab=document.createElement("p");lab.className="bm-al";lab.innerHTML=I("mega"
 var tx=document.createElement("p");tx.id="bmAnTx";tx.style.cssText="margin:0 0 6px;line-height:1.7";
 var bt=document.createElement("button");bt.type="button";bt.id="bmAn";bt.className="bm-next";bt.textContent="つぎのアナウンス";bt.setAttribute("aria-label","次のアナウンス");
 bd.appendChild(lab);bd.appendChild(tx);bd.appendChild(bt);box.appendChild(im);box.appendChild(bd);
-if(td&&td.parentNode)td.parentNode.insertBefore(box,td);else g.parentNode.insertBefore(box,g);
+if(td&&td.parentNode){var ev0=document.getElementById("evt");td.parentNode.insertBefore(box,ev0&&ev0.parentNode===td.parentNode?ev0:td.nextSibling)}else g.parentNode.insertBefore(box,g);
 g.style.display="none";
 var ai=0,tm=0,first=(g.textContent||"").trim();if(first)M.unshift(first);
 var WD=["日","月","火","水","木","金","土"],mo=now.getMonth()+1,dy=now.getDate();
