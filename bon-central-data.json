@@ -1,14 +1,24 @@
 {
-  "generated_at": "2026-12-15T23:22:28.150829+09:00",
-  "site_version": "1963",
+  "generated_at": "2026-12-15T23:24:27.775543+09:00",
+  "site_version": "1964",
   "novels": {
     "count": 51,
     "latest": {
-      "path": "novel_aisatsu.html",
-      "title": "ひょえボンの あいさつ れんしゅう｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-15T23:17:42+09:00"
+      "path": "novel_pi_yo.html",
+      "title": "第12話　ひょえボンと ちいさな おともだち｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-15T23:23:49+09:00"
     },
     "recent": [
+      {
+        "path": "novel_pi_yo.html",
+        "title": "第12話　ひょえボンと ちいさな おともだち｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-15T23:23:49+09:00"
+      },
+      {
+        "path": "novels.html",
+        "title": "ボンの しょうせつ",
+        "updated_at": "2026-12-15T23:23:49+09:00"
+      },
       {
         "path": "novel_aisatsu.html",
         "title": "ひょえボンの あいさつ れんしゅう｜ボンちゃんの小さな博物館",
@@ -20,25 +30,15 @@
         "updated_at": "2026-12-15T23:17:42+09:00"
       },
       {
-        "path": "novel_pi_yo.html",
-        "title": "第12話　ひょえボンと ちいさな おともだち｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-15T23:17:42+09:00"
-      },
-      {
         "path": "novel_puzzle.html",
         "title": "ゲームの おはなし②　にこボンと ひびく ボンの うた｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-15T23:17:42+09:00"
-      },
-      {
-        "path": "novels.html",
-        "title": "ボンの しょうせつ",
         "updated_at": "2026-12-15T23:17:42+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1338,
-    "latest_version": 1963,
+    "version_entries": 1339,
+    "latest_version": 1964,
     "latest_record_date": "2026-12-14"
   }
 }
