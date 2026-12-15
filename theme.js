@@ -447,3 +447,13 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 window.addEventListener("bm:oshi-change",paint);
 window.addEventListener("storage",function(e){if(!e||["bm-oshis","bm-oshi","bp-favorite-bon"].indexOf(e.key)>=0)paint()});
 })();
+
+
+/* 推しボンの文字色・かげが、ボタン(色つきの地)やグラデ文字を読めなくしないように直す */
+(function(){
+if(document.getElementById("bmOshiFixStyle"))return;
+var st=document.createElement("style");st.id="bmOshiFixStyle";
+st.textContent='html body a.go,html body a.go *,html body .go,html body .go *,html body a.btn,html body a.btn *,html body .btn,html body .btn *,html body .bm-next,html body button.sb[aria-pressed=true]{color:var(--card,#FFF8EA)!important;text-shadow:none!important}'+
+'html[data-bm-accwhite] body a.go,html[data-bm-accwhite] body a.go *,html[data-bm-accwhite] body .go,html[data-bm-accwhite] body .go *,html[data-bm-accwhite] body a.btn,html[data-bm-accwhite] body .btn{color:#1E1A13!important}'+
+'html body [style*="color:transparent"],html body [style*="background-clip"],html body [style*="-webkit-text-fill-color"]{text-shadow:none!important}';
+(document.head||document.documentElement).appendChild(st)})();
