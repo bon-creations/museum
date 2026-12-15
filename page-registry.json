@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "page_count": 113,
+  "page_count": 114,
   "pages": [
     {
       "path": "aisatsu.html",
@@ -390,6 +390,11 @@
     {
       "path": "novel_order.html",
       "url": "https://bon-creations.github.io/museum/novel_order.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel_pi_yo.html",
+      "url": "https://bon-creations.github.io/museum/novel_pi_yo.html",
       "category": "museum"
     },
     {
