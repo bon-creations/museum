@@ -1,22 +1,27 @@
 {
-  "generated_at": "2026-12-15T23:35:45.990586+09:00",
-  "site_version": "1966",
+  "generated_at": "2026-12-15T23:37:57.369973+09:00",
+  "site_version": "1967",
   "novels": {
     "count": 51,
     "latest": {
-      "path": "novel_moshimo4.html",
-      "title": "もしものおはなし④　もしも ボン界が はんたいの せかいだったら｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-15T23:35:07+09:00"
+      "path": "novel_moshimo5.html",
+      "title": "もしものおはなし⑤　もしも 7人が おとなに なったら｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-15T23:37:24+09:00"
     },
     "recent": [
       {
-        "path": "novel_moshimo4.html",
-        "title": "もしものおはなし④　もしも ボン界が はんたいの せかいだったら｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-15T23:35:07+09:00"
+        "path": "novel_moshimo5.html",
+        "title": "もしものおはなし⑤　もしも 7人が おとなに なったら｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-15T23:37:24+09:00"
       },
       {
         "path": "novels.html",
         "title": "ボンの しょうせつ",
+        "updated_at": "2026-12-15T23:37:24+09:00"
+      },
+      {
+        "path": "novel_moshimo4.html",
+        "title": "もしものおはなし④　もしも ボン界が はんたいの せかいだったら｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-15T23:35:07+09:00"
       },
       {
@@ -28,17 +33,12 @@
         "path": "novel_punihoppe.html",
         "title": "第7話　ひょえボンの ぷにぷに ほっぺ｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-15T23:31:24+09:00"
-      },
-      {
-        "path": "novel_pi_yo.html",
-        "title": "第12話　ひょえボンと ちいさな おともだち｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-15T23:23:49+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1341,
-    "latest_version": 1966,
+    "version_entries": 1342,
+    "latest_version": 1967,
     "latest_record_date": "2026-12-14"
   }
 }
