@@ -15,7 +15,7 @@ B.crying=false;B.tCry=0;B.tF=0;B.lastFood="";
 var step0=B.step;
 B.step=function(env){var now=Date.now();
  if(now-env.lastSay()<5500)return step0.call(B,env);
- var lone=now-B.t>150000,hungry=now-B.hungryAt>270000;
+ var lone=now-B.t>60000,hungry=now-B.hungryAt>270000;
  if(lone||hungry){if(now-B.tCry>28000){B.tCry=now;B.crying=true;env.say2(pk(hungry&&Math.random()<.6?CRY_H:CRY_L),"slow",1500);return""}}
  else if(B.crying){B.crying=false;env.say2(pk(CRY_R),"lean",1300);return""}
  if(now-B.tF>18000&&Math.random()<.45){B.tF=now;env.say2(pickFunya(),pk(["sway","squish","lean","hop"]),1200);return""}
@@ -34,4 +34,25 @@ setInterval(function(){var X=window.OHX;if(!X||document.hidden)return;var c=X.cu
  var now=Date.now();
  if(now-oT>80000&&now-oC>35000&&CR[c.id]){oC=now;X.say(pk(CR[c.id]));X.fx(["💧"],3,18);return}
 },5000);
+
+/* ひょえの 14ひょうじょうを ひろげる: おひるねから おきた・おきゃくさん・ごはん/ミルクの あと・ねんねの まえ */
+var WAKE=["（ぼーっと めを あけて）　ふにゃ……？","（びくっ！ と めが さめた）　ふにゃ！？","（ふあぁ〜、と おおきな あくび）　ふにゃ……","（ぼんやり きょろきょろ）　ふにゃ……？"];
+var GUESTR=["（うれしくて ぱたぱた）　ふにゃ！　ふにゃ、ふにゃ！","（えへへ、と もじもじ）　ふにゃ……","（こちらを みて ウインク）　ふにゃ♪","（にこにこ。てを ぶんぶん）　ふにゃ〜♡"];
+var AFTER={milk:["（のみおわって、けぷっ と びくっ）　ふにゃ！？","（ほっと して、ほっぺが ぽかぽか）　ふにゃぁ……","（のみおわって にこにこ）　ふにゃ〜♡"],food:["（たべおわって、ほっと した）　ふにゃぁ……","（ほっぺに ごはんつぶ。にこにこ）　ふにゃ♡","（おなかを ぽんぽん。えへへ と もじもじ）　ふにゃ"]};
+var SLEEPY=["（ふあぁ……めを こすって うとうと）　ふにゃ……","（もうふを ぎゅっと だいて、うとうと）　ふにゃ……","（すやすや……）　ふにゃ……すぴー"];
+var t0=B.touched;B.touched=function(a){var r=t0.apply(B,arguments);
+ try{var X=window.OHX;if(X&&X.st().baby){if(a==="feed"){var k=B.lastFed==="milk"?"milk":"food";setTimeout(function(){if(X.st().baby&&!X.st().asleep)X.say2(pk(AFTER[k]),"relax",1300)},3200)}
+  else if(a==="sleep"){[1400,4200].forEach(function(ms,i){setTimeout(function(){if(X.st().baby)X.say2(SLEEPY[i],"slow",1500)},ms)})}}}catch(e){}return r};
+document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest(".ohfd");if(b)B.lastFed=b.getAttribute("data-f")||""},true);
+var step1=B.step;B.step=function(env){var e2=env;
+ if(env&&!env.__g){e2=Object.create(env);e2.__g=1;e2.showGuest=function(i,ms){env.showGuest(i,ms);env.later(5400,function(){env.say2(pk(GUESTR),"hop",1200)})}}
+ return step1.call(B,e2)};
+var pa=false,pb=false;
+setInterval(function(){var X=window.OHX;if(!X||document.hidden)return;var s=X.st(),c=X.cur();var hb=!!(c&&c.id==="hyoe"&&s.baby);
+ if(hb&&pa&&!s.asleep)X.say2(pk(WAKE),"slow",1300);pa=!!(hb&&s.asleep);
+ var st=document.getElementById("ohStage"),fp=document.getElementById("ohFood");
+ if(fp){var m=fp.querySelector('[data-f="milk"]');if(m){var on=!!(st&&st.classList.contains("baby"));
+  if(on&&!m.__top){m.__top=1;m.__nx=m.nextSibling;m.__sp=m.querySelector("span");fp.insertBefore(m,fp.firstChild);if(m.__sp)m.__sp.textContent="ミルク";m.style.outline="2px solid #ff8fb0"}
+  else if(!on&&m.__top){m.__top=0;m.style.outline="";if(m.__sp)m.__sp.textContent="ホットミルク";if(m.__nx&&m.__nx.parentNode===fp)fp.insertBefore(m,m.__nx)}}}
+},1000);
 })();
