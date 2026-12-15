@@ -70,7 +70,7 @@ if(BM){
   var host=el.tagName==="H2"?(el.querySelector(".t")?el:el):(el.tagName==="H3"?el:(el.querySelector("summary h3")||el.querySelector("h3")||el.querySelector("summary")));if(host)solo(host,BM[k])});
  [].forEach.call(mn.querySelectorAll("details.gl-item>summary"),function(sm){var b=sm.querySelector("b");if(!b)return;var u=BM["term:"+b.textContent.trim()];if(u)solo(sm,u,"単独ページ")})}
 
-/* ---- 記事の見た目 2: 脚注ふう [小説第10話] ---- */
+/* ---- 記事の見た目 2: 脚注ふう [小説第12話] ---- */
 var srcs=[],seen={};
 [].forEach.call(mn.querySelectorAll(".wd-body a[href^='novel']"),function(a){
  var pv=a.previousSibling,nx=a.nextSibling;
