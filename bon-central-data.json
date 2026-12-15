@@ -1,44 +1,44 @@
 {
-  "generated_at": "2026-12-15T22:55:31.731273+09:00",
-  "site_version": "1950",
+  "generated_at": "2026-12-15T22:56:12.213972+09:00",
+  "site_version": "1951",
   "novels": {
     "count": 50,
     "latest": {
-      "path": "novel_moshimo7.html",
-      "title": "もしものおはなし⑦　もしも 7人が ころころに なったら｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-15T22:55:23+09:00"
+      "path": "novel_moshimo2.html",
+      "title": "もしものおはなし②　もしも 7人が ほやほや返りしたら｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-15T22:56:06+09:00"
     },
     "recent": [
       {
-        "path": "novel_moshimo7.html",
-        "title": "もしものおはなし⑦　もしも 7人が ころころに なったら｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-15T22:55:23+09:00"
+        "path": "novel_moshimo2.html",
+        "title": "もしものおはなし②　もしも 7人が ほやほや返りしたら｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-15T22:56:06+09:00"
+      },
+      {
+        "path": "novel_moshimo3.html",
+        "title": "もしものおはなし③　もしも 7人の 性格が 入れ替わったら｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-15T22:56:06+09:00"
       },
       {
         "path": "novel_moshimo4.html",
         "title": "もしものおはなし④　もしも ボン界が はんたいの せかいだったら｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-15T22:53:04+09:00"
+        "updated_at": "2026-12-15T22:56:06+09:00"
       },
       {
         "path": "novel_moshimo5.html",
         "title": "もしものおはなし⑤　もしも 7人が おとなに なったら｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-15T22:53:04+09:00"
+        "updated_at": "2026-12-15T22:56:06+09:00"
       },
       {
         "path": "novel_moshimo6.html",
         "title": "もしものおはなし⑥　もしも 7人が もちもちに なったら｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-15T22:53:04+09:00"
-      },
-      {
-        "path": "novel_aisatsu.html",
-        "title": "ひょえボンの あいさつ れんしゅう｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-15T22:51:58+09:00"
+        "updated_at": "2026-12-15T22:56:06+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1325,
-    "latest_version": 1950,
+    "version_entries": 1326,
+    "latest_version": 1951,
     "latest_record_date": "2026-12-14"
   }
 }
