@@ -103,5 +103,5 @@ run.disabled=false;
 saveReport.addEventListener("click",function(){if(!lastReport)return;var key="bm-patrol-reports",history=[];try{history=JSON.parse(localStorage.getItem(key)||"[]");if(!Array.isArray(history))history=[]}catch(e){history=[]}history.push(lastReport);history=history.slice(-20);try{localStorage.setItem(key,JSON.stringify(history));saveStatus.textContent="にじボンへの報告帳に保存したわ！ バイト日誌から確認できるわよ。";saveReport.disabled=true}catch(e){saveStatus.textContent="保存できなかったわ……。ブラウザの保存容量や設定を確認してちょうだい。"}});
 })();
 </script>
-<script src="ouchi-fab.js?v=1791" defer></script></body>
+</body>
 </html>

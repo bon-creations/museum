@@ -398,5 +398,5 @@ if(show(h)){if(scroll)window.scrollTo(0,0);return}
 var el=document.getElementById(h);if(el){var p=el.closest(".hubpanel");if(p){show(p.id.slice(5));setTimeout(function(){el.scrollIntoView()},30);return}}show(first)}
 T.forEach(function(b){b.addEventListener("click",function(){var k=b.getAttribute("data-hub");try{history.replaceState(null,"",k===T[0].getAttribute("data-hub")?location.pathname+location.search:"#"+k)}catch(e){}show(k)})});
 window.addEventListener("hashchange",function(){route(true)});route(false)})();</script>
-<script src="ouchi-fab.js?v=1791" defer></script></body>
+</body>
 </html>
