@@ -1,22 +1,27 @@
 {
-  "generated_at": "2026-12-15T20:31:59.133905+09:00",
-  "site_version": "1928",
+  "generated_at": "2026-12-15T20:42:43.573009+09:00",
+  "site_version": "1929",
   "novels": {
-    "count": 46,
+    "count": 47,
     "latest": {
-      "path": "novel_moshimo3.html",
-      "title": "もしものおはなし③　もしも 7人の 性格が 入れ替わったら｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-15T20:31:28+09:00"
+      "path": "novel_moshimo4.html",
+      "title": "もしものおはなし④　もしも ボン界が はんたいの せかいだったら｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-15T20:42:09+09:00"
     },
     "recent": [
       {
-        "path": "novel_moshimo3.html",
-        "title": "もしものおはなし③　もしも 7人の 性格が 入れ替わったら｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-15T20:31:28+09:00"
+        "path": "novel_moshimo4.html",
+        "title": "もしものおはなし④　もしも ボン界が はんたいの せかいだったら｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-15T20:42:09+09:00"
       },
       {
         "path": "novels.html",
         "title": "ボンの しょうせつ",
+        "updated_at": "2026-12-15T20:42:09+09:00"
+      },
+      {
+        "path": "novel_moshimo3.html",
+        "title": "もしものおはなし③　もしも 7人の 性格が 入れ替わったら｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-15T20:31:28+09:00"
       },
       {
@@ -28,17 +33,12 @@
         "path": "novel_aisatsu.html",
         "title": "ひょえボンの あいさつ れんしゅう｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-15T20:24:29+09:00"
-      },
-      {
-        "path": "novel_nyanko.html",
-        "title": "ゲームの おはなし④　おこボンと ゆうやけの ゆーふぉー｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-15T20:24:29+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1303,
-    "latest_version": 1928,
+    "version_entries": 1304,
+    "latest_version": 1929,
     "latest_record_date": "2026-12-14"
   }
 }
