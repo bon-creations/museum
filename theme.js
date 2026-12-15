@@ -401,8 +401,12 @@ st.textContent=IDS.map(function(id){
  return "html.bm-oshi-"+id+" body,html.bm-oshi-"+id+" body :is(h1,h2,h3,h4,h5,p,li,dd,dt,summary,label,blockquote,figcaption,td,th,button,a,small,strong,em,span,.wp-leadp,.wp-article,.wd-body,.hc-voice,.njg,.njg2){font-family:"+c.font+"!important}"+
  "html.bm-oshi-"+id+" body :is(h1,h2,h3,h4,h5,p,li,dd,dt,summary,label,blockquote,figcaption,td,th,small,strong,em,.wp-leadp,.wp-article,.wd-body,.hc-voice,.njg,.njg2){color:"+c.color+"!important;"+c.shadow+"}";
 }).join("");
+var FSEL=":is(h1,h2,h3,h4,h5,p,li,dd,dt,summary,label,blockquote,figcaption,td,th,button,a,small,strong,em,span,.wp-leadp,.wp-article,.wd-body,.hc-voice,.njg,.njg2)";
+st.textContent+="html.bm-fontdef body "+FSEL+"{font-family:"+CFG.hyoe.font+"!important}";
 document.head.appendChild(st);
+function chosen(){try{var a=JSON.parse(localStorage.getItem("bm-oshis")||"[]");if(a&&a.length&&IDS.indexOf(a[0])>=0)return true}catch(e){}try{var v=localStorage.getItem("bm-oshi")||localStorage.getItem("bp-favorite-bon");if(IDS.indexOf(v)>=0)return true}catch(e){}return false}
 function apply(){
+ document.documentElement.classList.toggle("bm-fontdef",!chosen());
  var id=selected();
  IDS.forEach(function(x){document.documentElement.classList.toggle("bm-oshi-"+x,x===id)});
  document.documentElement.setAttribute("data-bm-oshi",id);
