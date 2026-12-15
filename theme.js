@@ -1,3 +1,8 @@
+/* 推しボンの 取りだしを ここに ひとつだけ おく(bmOshi.all=選んだ全員 / first=いちばん上 / chosen=選んであるか) */
+(function(){if(window.bmOshi)return;var OK=["oko","niko","hyoe","mogu","nemu","tere","niji"];
+function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function all(){var a=[];try{a=JSON.parse(ls("bm-oshis")||"[]")||[]}catch(e){}if(!a.length){var v=ls("bm-oshi")||ls("bp-favorite-bon");if(v)a=[v]}return a.filter(function(x){return OK.indexOf(x)>=0})}
+window.bmOshi={ids:OK,all:all,first:function(d){var a=all();return a.length?a[0]:(d===undefined?"":d)},chosen:function(){return all().length>0}}})();
 window.bmIco=window.bmIco||function(n){var P={"link":"M10 14c-1.5-1.6-1.2-3.6.2-5l3-3c1.4-1.4 3.6-1.4 4.8 0 1.3 1.3 1.2 3.4-.1 4.7l-1.4 1.4M14 10c1.5 1.6 1.2 3.6-.2 5l-3 3c-1.4 1.4-3.6 1.4-4.8 0-1.3-1.3-1.2-3.4.1-4.7l1.4-1.4","gear":"M12 9a3 3 0 1 0 .1 0zM12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.7l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8","run":"M15.5 4.6a1.6 1.6 0 1 0 .1 0zM13 8.5l-3 2.5 2.5 2.5-1 5M10 11l-3.5.5M13 8.5l3 3 3 .5M12.5 13.5l3 2.5.5 3.5","hall":"M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18","rainbow":"M3.5 18a8.5 8.5 0 0 1 17 0M7 18a5 5 0 0 1 10 0M10.3 18a1.7 1.7 0 0 1 3.4 0","book":"M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zM12 6v13","game":"M6 8h12c2 0 3 2 3.2 5l.5 4c.1 1.5-1.5 2.2-2.6 1l-2.4-2.8H7.3L4.9 18c-1.1 1.2-2.7.5-2.6-1l.5-4C3 10 4 8 6 8zM8 11v3M6.5 12.5h3M15.5 11.5h.1M17.5 13.5h.1","palette":"M12 3.5c-5 0-8.5 3.4-8.5 7.8 0 4.100 3.300 6.200 6 5.700 2-.4 2.200 1.500 1.200 2.700-.7 1 .4 1.800 1.600 1.800 4.600 0 8.200-3.300 8.200-8 0-5-3.600-10-8.500-10zM7.500 11h.1M10 7.500h.1M14.500 7.500h.1M17 11h.1","shelf":"M4.5 5h4v15h-4zM9.5 8h4v12h-4zM14.5 6.5l3.800-1.200 3 14.500-3.800 1z","ticket":"M3.5 8.500h17v2.500a1.500 1.500 0 0 0 0 3v2.500h-17V14a1.500 1.500 0 0 0 0-3zM14 8.500v8","phones":"M4 15v-3a8 8 0 0 1 16 0v3M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z","mega":"M4 10v4l3 .5 9 4.500V5l-9 4.500zM7 14.500l1 5h2.500l-1-4.500M19 9.500v5","map":"M3.500 6l5.500-2 6 2 5.500-2v14l-5.500 2-6-2-5.500 2zM9 4v14M15 6v14","check":"M4.500 12.500l5 5 10-11","search":"M10.500 4a6.500 6.500 0 1 0 .1 0zM15.500 15.500L20 20"};return P[n]?'<svg class="bmi" viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.22em"><path d="'+P[n]+'"/></svg>':""};
 /* いろ(ダークモード) と オフライン対応。設定はこの端末だけに保存 */
 window.bmSet=window.bmSet||{items:[],add:function(f,o){this.items.push({f:f,o:o||9});this.items.sort(function(a,b){return a.o-b.o});if(this.draw)this.draw()}};
@@ -149,7 +154,7 @@ var NM=[["wine","ワインレッド"],["sakusha","さくしゃ"],["oko","おこ"
 var OK=["oko","niko","hyoe","mogu","nemu","tere","niji"];
 function g(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function sv(k,v){try{if(v===null||v===undefined||v==="")localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}}
-function oshis(){var a=[];try{a=JSON.parse(g("bm-oshis")||"[]")||[]}catch(e){}return a.filter(function(x){return OK.indexOf(x)>=0})}
+function oshis(){return window.bmOshi.all()}
 var rnd=null,rnd2=null;
 function syncOn(){return g("bm-accent-sync")!=="0"}
 function key(){var k=g("bm-accent")||"wine";if(syncOn()){var a0=oshis();if(a0.length)return a0[0]}if(k==="random"){if(!rnd2)rnd2=OK[Math.floor(Math.random()*OK.length)];return rnd2}if(syncOn()){var a=oshis();if(a.length)return a[0]}return k}
@@ -248,7 +253,7 @@ if(!seen){function show(){if(document.getElementById("bmNotice"))return;var n=el
 (function(){try{if(sessionStorage.getItem("bm-greet"))return;sessionStorage.setItem("bm-greet","1")}catch(e){return}
 var p=location.pathname;if(/shinjitsu|age|gate/i.test(p))return;
 var now=new Date(),h=now.getHours(),last=0;try{last=+localStorage.getItem("bm-lastvisit")||0;localStorage.setItem("bm-lastvisit",String(now.getTime()))}catch(e){}
-var gid="niji";try{var ga=JSON.parse(localStorage.getItem("bm-oshis")||"[]");gid=(ga&&ga[0])||localStorage.getItem("bm-oshi")||localStorage.getItem("bp-favorite-bon")||"niji"}catch(e){}var GN={oko:["おこボン","来館ね！ アタシが案内してあげるわ！"],niko:["にこボン","来てくれてありがとう！ いっしょに見ていこうね！"],hyoe:["ひょえボン","き、来てくれたんだね……！ ゆっくり見ていってね……"],mogu:["もぐボン","来てくれたんだね〜。うちといっしょに見ていこうね〜"],nemu:["ねむボン","来てくれたんだ……。僕とゆっくり見ていこう……"],tere:["てれボン","いらっしゃいませ。私がご案内しますね。"],niji:["にじボン","ようこそ、小さな博物館へ。我輩が案内しよう！"]};if(!GN[gid])gid="niji";var gn=GN[gid];var t=gn[1];if(last&&now.getTime()-last>3*3600000)t=gid==="niji"?"また来てくれたのか。待っていたぞ。":"また来てくれたんだね。待っていたよ。";
+var gid=window.bmOshi.first("niji");var GN={oko:["おこボン","来館ね！ アタシが案内してあげるわ！"],niko:["にこボン","来てくれてありがとう！ いっしょに見ていこうね！"],hyoe:["ひょえボン","き、来てくれたんだね……！ ゆっくり見ていってね……"],mogu:["もぐボン","来てくれたんだね〜。うちといっしょに見ていこうね〜"],nemu:["ねむボン","来てくれたんだ……。僕とゆっくり見ていこう……"],tere:["てれボン","いらっしゃいませ。私がご案内しますね。"],niji:["にじボン","ようこそ、小さな博物館へ。我輩が案内しよう！"]};if(!GN[gid])gid="niji";var gn=GN[gid];var t=gn[1];if(last&&now.getTime()-last>3*3600000)t=gid==="niji"?"また来てくれたのか。待っていたぞ。":"また来てくれたんだね。待っていたよ。";
 function go(){var o=document.createElement("div");o.id="bmgreet";o.setAttribute("role","status");o.textContent=gn[0]+"：「"+t+"」";
 o.style.cssText="position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);max-width:88vw;z-index:10000;padding:10px 18px;border-radius:999px;border:2px solid var(--ink,#2E241C);background:var(--card,#FFF8EA);color:var(--ink,#2E241C);font:700 14px/1.6 sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.3);text-align:center;pointer-events:none;opacity:0;transition:opacity .4s";
 document.body.appendChild(o);setTimeout(function(){o.style.opacity="1"},50);setTimeout(function(){o.style.opacity="0";setTimeout(function(){if(o.parentNode)o.remove()},500)},4200)}
@@ -309,7 +314,7 @@ var tries=0;(function add(){var row=document.getElementById("bmcopylink");if(!ro
 
 /* おためしバイト: 推しボンの一番目がおこボンなら、館内の案内見出しを赤いマーカー手書き風にする */
 (function(){
-function firstOshi(){try{var a=JSON.parse(localStorage.getItem("bm-oshis")||"[]");return (a&&a[0])||localStorage.getItem("bm-oshi")||localStorage.getItem("bp-favorite-bon")||""}catch(e){return ""}}
+function firstOshi(){return window.bmOshi.first("")}
 function apply(){var on=firstOshi()==="oko";document.documentElement.classList.toggle("bm-oko-baito",on);if(!on)return;
 if(!document.getElementById("bmOkoMarkerFont")){var l=document.createElement("link");l.id="bmOkoMarkerFont";l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Yomogi&display=swap";document.head.appendChild(l)}
 if(!document.getElementById("bmOkoMarkerStyle")){var st=document.createElement("style");st.id="bmOkoMarkerStyle";st.textContent='html.bm-oko-baito h1,html.bm-oko-baito h2,html.bm-oko-baito h3,html.bm-oko-baito .top-title,html.bm-oko-baito .section-title{font-family:"Yomogi",sans-serif!important;font-weight:900!important;color:#c92d27!important;letter-spacing:.015em;text-shadow:1px 0 0 #a91f1b,-.7px .5px 0 #ed6b45,1.5px 1.5px 0 rgba(177,37,31,.22);-webkit-text-stroke:.25px #a91f1b}html.bm-oko-baito h1,html.bm-oko-baito h2{transform:rotate(-.35deg);transform-origin:left center}html.bm-oko-baito #museumLead,html.bm-oko-baito #museumSocialNote{font-family:"Yomogi",sans-serif!important;font-weight:700;color:#9f2925}html.bm-oko-baito .tdtrial-note{border-left-color:#d52d26!important;background:rgba(213,45,38,.10)!important}';document.head.appendChild(st)}
@@ -338,7 +343,7 @@ var TOPIC={
  "talk.html":"ボンたちと 話せる 部屋","wallpaper.html":"壁紙と アイコンの 部屋",
  "events.html":"季節の 行事と 暦","koushin.html":"博物館の 更新記録"
 };
-function first(){try{var a=JSON.parse(localStorage.getItem("bm-oshis")||"[]");return (a&&a[0])||localStorage.getItem("bm-oshi")||localStorage.getItem("bp-favorite-bon")||"niji"}catch(e){return "niji"}}
+function first(){return window.bmOshi.first("niji")}
 function init(){
 var path=location.pathname.split("/").pop()||"index.html",topic=TOPIC[path]||(document.querySelector("h1")&&document.querySelector("h1").textContent.trim())||document.title||"このページ";
 var boxes=null;
@@ -368,7 +373,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 
 /* 推しボンがひょえボンなら、博物館全体の文字をクレヨン風にする */
 (function(){
- function firstOshi(){try{var a=JSON.parse(localStorage.getItem("bm-oshis")||"[]");return (a&&a[0])||localStorage.getItem("bm-oshi")||""}catch(e){return ""}}
+ function firstOshi(){return window.bmOshi.first("")}
  function apply(){var on=firstOshi()==="hyoe";document.documentElement.classList.toggle("bm-hyoe-crayon",on);if(!on)return;
   if(!document.getElementById("bmHyoeCrayonFont")){var l=document.createElement("link");l.id="bmHyoeCrayonFont";l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Yomogi&display=swap";document.head.appendChild(l)}
   if(!document.getElementById("bmHyoeCrayonStyle")){var st=document.createElement("style");st.id="bmHyoeCrayonStyle";st.textContent='html.bm-hyoe-crayon body,html.bm-hyoe-crayon h1,html.bm-hyoe-crayon h2,html.bm-hyoe-crayon h3,html.bm-hyoe-crayon h4,html.bm-hyoe-crayon p,html.bm-hyoe-crayon li,html.bm-hyoe-crayon dd,html.bm-hyoe-crayon dt,html.bm-hyoe-crayon summary,html.bm-hyoe-crayon a,html.bm-hyoe-crayon label,html.bm-hyoe-crayon blockquote,html.bm-hyoe-crayon figcaption,html.bm-hyoe-crayon .sheet,html.bm-hyoe-crayon .card,html.bm-hyoe-crayon .lead,html.bm-hyoe-crayon .fine,html.bm-hyoe-crayon footer{font-family:"Yomogi",sans-serif!important;color:#263B87!important;text-shadow:.45px .35px 0 #8BA8DC,-.35px .2px 0 #A8B9E6,.25px -.35px 0 #6D86C7!important}';document.head.appendChild(st)}
@@ -391,11 +396,7 @@ var CFG={
  tere:{font:"'Klee One','Yomogi',sans-serif",color:"#D4527F",shadow:""},
  niji:{font:"'Shippori Mincho','Yomogi',serif",color:"#6F6F6F",shadow:""}
 };
-function selected(){
- try{var a=JSON.parse(localStorage.getItem("bm-oshis")||"[]");if(a&&a.length&&IDS.indexOf(a[0])>=0)return a[0]}catch(e){}
- try{var v=localStorage.getItem("bm-oshi")||localStorage.getItem("bp-favorite-bon");if(IDS.indexOf(v)>=0)return v}catch(e){}
- return "niji";
-}
+function selected(){return window.bmOshi.first("niji")}
 var font=document.createElement("link");font.rel="stylesheet";font.href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Klee+One&family=Kiwi+Maru&family=M+PLUS+Rounded+1c:wght@500;700&family=Shippori+Mincho:wght@500;600;700&family=Yomogi&family=Zen+Kurenaido&display=swap";font.id="bmOshiFonts";if(!document.getElementById(font.id))document.head.appendChild(font);
 var st=document.createElement("style");st.id="bmOshiAllStyle";
 st.textContent=IDS.map(function(id){
@@ -406,7 +407,7 @@ st.textContent=IDS.map(function(id){
 var FSEL=":is(h1,h2,h3,h4,h5,p,li,dd,dt,summary,label,blockquote,figcaption,td,th,button,a,small,strong,em,span,.wp-leadp,.wp-article,.wd-body,.hc-voice,.njg,.njg2)";
 st.textContent+="html.bm-fontdef body "+FSEL+"{font-family:"+CFG.hyoe.font+"!important}";
 document.head.appendChild(st);
-function chosen(){try{var a=JSON.parse(localStorage.getItem("bm-oshis")||"[]");if(a&&a.length&&IDS.indexOf(a[0])>=0)return true}catch(e){}try{var v=localStorage.getItem("bm-oshi")||localStorage.getItem("bp-favorite-bon");if(IDS.indexOf(v)>=0)return true}catch(e){}return false}
+function chosen(){return window.bmOshi.chosen()}
 function apply(){
  document.documentElement.classList.toggle("bm-fontdef",!chosen());
  var id=selected();
@@ -421,7 +422,7 @@ window.addEventListener("storage",function(e){if(!e||e.key==="bm-oshis"||e.key==
 /* 推しボンの案内文を、本文の案内枠にも反映 */
 (function(){
 var N={oko:["おこボン","ここは"+(document.querySelector("h1")&&document.querySelector("h1").textContent||"このページ")+"ね。アタシが案内するわよ！"],niko:["にこボン","ここは"+(document.querySelector("h1")&&document.querySelector("h1").textContent||"このページ")+"だよ！ いっしょに見ていこうね♪"],hyoe:["ひょえボン","ここは"+(document.querySelector("h1")&&document.querySelector("h1").textContent||"このページ")+"……ボンといっしょに見ていこうね……"],mogu:["もぐボン","ここは"+(document.querySelector("h1")&&document.querySelector("h1").textContent||"このページ")+"だよ〜。ゆっくり見ていこうね〜"],nemu:["ねむボン","ここは"+(document.querySelector("h1")&&document.querySelector("h1").textContent||"このページ") +"……僕といっしょに見ていこう……"],tere:["てれボン","ここは"+(document.querySelector("h1")&&document.querySelector("h1").textContent||"このページ")+"です。私がご案内しますね。"],niji:["にじボン","ここは"+(document.querySelector("h1")&&document.querySelector("h1").textContent||"このページ")+"だ。我輩が案内しよう！"]};
-function paint(){var id="niji";try{var a=JSON.parse(localStorage.getItem("bm-oshis")||"[]");id=(a&&a[0])||localStorage.getItem("bm-oshi")||localStorage.getItem("bp-favorite-bon")||"niji"}catch(e){}if(!N[id])id="niji";var n=N[id];[].forEach.call(document.querySelectorAll(".njg2"),function(el){if(el.dataset.bmOshiVoice===id)return;el.textContent=n[0]+"「"+n[1]+"」";el.dataset.bmOshiVoice=id})}
+function paint(){var id=window.bmOshi.first("niji");if(!N[id])id="niji";var n=N[id];[].forEach.call(document.querySelectorAll(".njg2"),function(el){if(el.dataset.bmOshiVoice===id)return;el.textContent=n[0]+"「"+n[1]+"」";el.dataset.bmOshiVoice=id})}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",paint,{once:true});else paint();
 window.addEventListener("bm:oshi-change",paint);
 window.addEventListener("storage",function(e){if(!e||e.key==="bm-oshis"||e.key==="bm-oshi"||e.key==="bp-favorite-bon")paint()});
@@ -441,7 +442,7 @@ var L={
  tere:["私はおためしバイトのてれボンです。ここにはゲームや音楽、イラストなど、さまざまな作品があります。どうぞ、ゆっくりご覧くださいね。","新しい作品やお知らせは公式SNSでも紹介しています。よろしければ、のぞいてみてくださいね。"],
  niji:["うむ、我輩は副館長のにじボンである。ここにはゲーム、音楽、イラスト、デザインなど、ボンたちの創作が集まっておる。気になるものから巡っていくがよい！","新しい作品や制作のようす、お知らせは公式SNSでも紹介しておるぞ。気になる場所をのぞいてみるがよい。"]
 };
-function selected(){try{var a=JSON.parse(localStorage.getItem("bm-oshis")||"[]"),id=(a&&a[0])||localStorage.getItem("bm-oshi")||localStorage.getItem("bp-favorite-bon")||"niji";return L[id]?id:"niji"}catch(e){return "niji"}}
+function selected(){var id=window.bmOshi.first("niji");return L[id]?id:"niji"}
 function paint(){var id=selected(),a=document.getElementById("museumLead"),b=document.getElementById("museumSocialNote");if(a)a.textContent=L[id][0];if(b)b.textContent=L[id][1]}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",paint,{once:true});else paint();
 window.addEventListener("bm:oshi-change",paint);
