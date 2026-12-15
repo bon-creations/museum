@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-15T22:07:48.804150+09:00",
-  "site_version": "1934",
+  "generated_at": "2026-12-15T22:11:07.256100+09:00",
+  "site_version": "1935",
   "novels": {
     "count": 49,
     "latest": {
-      "path": "novel_moshimo3.html",
-      "title": "もしものおはなし③　もしも 7人の 性格が 入れ替わったら｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-15T22:07:18+09:00"
+      "path": "novels.html",
+      "title": "ボンの しょうせつ",
+      "updated_at": "2026-12-15T22:10:31+09:00"
     },
     "recent": [
+      {
+        "path": "novels.html",
+        "title": "ボンの しょうせつ",
+        "updated_at": "2026-12-15T22:10:31+09:00"
+      },
       {
         "path": "novel_moshimo3.html",
         "title": "もしものおはなし③　もしも 7人の 性格が 入れ替わったら｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-15T22:07:18+09:00"
-      },
-      {
-        "path": "novels.html",
-        "title": "ボンの しょうせつ",
-        "updated_at": "2026-12-15T20:58:32+09:00"
       },
       {
         "path": "novel_moshimo6.html",
@@ -37,8 +37,8 @@
     ]
   },
   "archive": {
-    "version_entries": 1309,
-    "latest_version": 1934,
+    "version_entries": 1310,
+    "latest_version": 1935,
     "latest_record_date": "2026-12-14"
   }
 }
