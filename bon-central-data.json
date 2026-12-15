@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-15T20:07:50.553134+09:00",
-  "site_version": "1923",
+  "generated_at": "2026-12-15T20:11:08.232013+09:00",
+  "site_version": "1924",
   "novels": {
     "count": 45,
     "latest": {
-      "path": "novel_puni.html",
-      "title": "ぷにの いちにち｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-15T20:07:21+09:00"
+      "path": "novel_nakayoshi.html",
+      "title": "なかよしな 日々｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-15T20:10:30+09:00"
     },
     "recent": [
+      {
+        "path": "novel_nakayoshi.html",
+        "title": "なかよしな 日々｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-15T20:10:30+09:00"
+      },
       {
         "path": "novel_puni.html",
         "title": "ぷにの いちにち｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel_hijoushoku.html",
         "title": "もぐボンと みんなの 非常食｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-15T20:01:51+09:00"
-      },
-      {
-        "path": "novel_moshimo2.html",
-        "title": "もしものおはなし②　もしも 7人が ほやほや返りしたら｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-15T20:00:04+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1298,
-    "latest_version": 1923,
+    "version_entries": 1299,
+    "latest_version": 1924,
     "latest_record_date": "2026-12-14"
   }
 }
