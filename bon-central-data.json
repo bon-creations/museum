@@ -1,14 +1,24 @@
 {
-  "generated_at": "2026-12-15T20:25:21.910313+09:00",
-  "site_version": "1927",
+  "generated_at": "2026-12-15T20:31:59.133905+09:00",
+  "site_version": "1928",
   "novels": {
-    "count": 45,
+    "count": 46,
     "latest": {
-      "path": "novel7.html",
-      "title": "ひょえボンの ちいさな日々｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-15T20:24:29+09:00"
+      "path": "novel_moshimo3.html",
+      "title": "もしものおはなし③　もしも 7人の 性格が 入れ替わったら｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-15T20:31:28+09:00"
     },
     "recent": [
+      {
+        "path": "novel_moshimo3.html",
+        "title": "もしものおはなし③　もしも 7人の 性格が 入れ替わったら｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-15T20:31:28+09:00"
+      },
+      {
+        "path": "novels.html",
+        "title": "ボンの しょうせつ",
+        "updated_at": "2026-12-15T20:31:28+09:00"
+      },
       {
         "path": "novel7.html",
         "title": "ひょえボンの ちいさな日々｜ボンちゃんの小さな博物館",
@@ -23,22 +33,12 @@
         "path": "novel_nyanko.html",
         "title": "ゲームの おはなし④　おこボンと ゆうやけの ゆーふぉー｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-15T20:24:29+09:00"
-      },
-      {
-        "path": "novel_puzzle.html",
-        "title": "ゲームの おはなし②　にこボンと ひびく ボンの うた｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-15T20:24:29+09:00"
-      },
-      {
-        "path": "novels.html",
-        "title": "ボンの しょうせつ",
-        "updated_at": "2026-12-15T20:24:29+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1302,
-    "latest_version": 1927,
+    "version_entries": 1303,
+    "latest_version": 1928,
     "latest_record_date": "2026-12-14"
   }
 }
