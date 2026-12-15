@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-15T22:11:07.256100+09:00",
-  "site_version": "1935",
+  "generated_at": "2026-12-15T22:13:20.444221+09:00",
+  "site_version": "1936",
   "novels": {
-    "count": 49,
+    "count": 48,
     "latest": {
       "path": "novels.html",
       "title": "ボンの しょうせつ",
-      "updated_at": "2026-12-15T22:10:31+09:00"
+      "updated_at": "2026-12-15T22:12:47+09:00"
     },
     "recent": [
       {
         "path": "novels.html",
         "title": "ボンの しょうせつ",
-        "updated_at": "2026-12-15T22:10:31+09:00"
+        "updated_at": "2026-12-15T22:12:47+09:00"
       },
       {
         "path": "novel_moshimo3.html",
@@ -37,8 +37,8 @@
     ]
   },
   "archive": {
-    "version_entries": 1310,
-    "latest_version": 1935,
+    "version_entries": 1311,
+    "latest_version": 1936,
     "latest_record_date": "2026-12-14"
   }
 }
