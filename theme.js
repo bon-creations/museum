@@ -151,7 +151,8 @@ function g(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function sv(k,v){try{if(v===null||v===undefined||v==="")localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}}
 function oshis(){var a=[];try{a=JSON.parse(g("bm-oshis")||"[]")||[]}catch(e){}return a.filter(function(x){return OK.indexOf(x)>=0})}
 var rnd=null,rnd2=null;
-function key(){var k=g("bm-accent")||"wine";if(k==="random"){if(!rnd2)rnd2=OK[Math.floor(Math.random()*OK.length)];return rnd2}if(g("bm-accent-sync")==="1"){var a=oshis();if(a.length){if(!rnd||a.indexOf(rnd)<0)rnd=a[Math.floor(Math.random()*a.length)];return rnd}}return k}
+function syncOn(){return g("bm-accent-sync")!=="0"}
+function key(){var k=g("bm-accent")||"wine";if(syncOn()){var a0=oshis();if(a0.length)return a0[0]}if(k==="random"){if(!rnd2)rnd2=OK[Math.floor(Math.random()*OK.length)];return rnd2}if(syncOn()){var a=oshis();if(a.length)return a[0]}return k}
 function dark(){return root.getAttribute("data-bm-theme")==="dark"}
 function color(k){if(k==="niji"&&dark())return"#FFFFFF";return k==="wine"?null:ACC[k]||null}
 function apply(){var k=key(),c=color(k);
@@ -159,6 +160,7 @@ if(c&&k!=="wine"){root.style.setProperty("--vermilion",c);root.style.setProperty
 if(c==="#FFFFFF")root.setAttribute("data-bm-accwhite","1");else root.removeAttribute("data-bm-accwhite")}
 window.bmAccent={apply:apply,key:key};
 apply();
+window.addEventListener("bm:oshi-change",apply);window.addEventListener("storage",function(e){if(!e||e.key==="bm-oshis"||e.key==="bm-oshi"||e.key==="bm-accent"||e.key==="bm-accent-sync")apply()});
 try{new MutationObserver(apply).observe(root,{attributes:true,attributeFilter:["data-bm-theme"]})}catch(e){}
 var st=document.createElement("style");
 st.textContent='html[data-bm-theme="dark"] [style*="--c:#7D7D7D"]{--c:#FFFFFF!important}html[data-bm-theme="dark"] [style*="color:#7D7D7D"]{color:#FFFFFF!important}html[data-bm-theme="dark"] [style*="border-color:#7D7D7D"]{border-color:#FFFFFF!important}html[data-bm-theme="dark"] [style*="background:#7D7D7D"],html[data-bm-theme="dark"] [style*="background-color:#7D7D7D"]{background:#FFFFFF!important;color:#1E1A13!important}html[data-bm-theme="dark"] [fill="#7D7D7D"]{fill:#FFFFFF}html[data-bm-theme="dark"] [stroke="#7D7D7D"]{stroke:#FFFFFF}html[data-bm-accwhite] .go,html[data-bm-accwhite] .btn,html[data-bm-accwhite] button.sb[aria-pressed=true]{color:#1E1A13!important}';
@@ -166,16 +168,16 @@ st.textContent='html[data-bm-theme="dark"] [style*="--c:#7D7D7D"]{--c:#FFFFFF!im
 function ui(){
 bmSet.add(function(d){
 function draw(){d.textContent="";var l=document.createElement("div");l.className="lb";l.textContent="テーマ色(ボンの色)";d.appendChild(l);
-var sync=g("bm-accent-sync")==="1",cur=g("bm-accent")||"wine";
+var sync=syncOn()&&oshis().length>0,cur=g("bm-accent")||"wine";
 NM.forEach(function(p){var on=!sync&&cur===p[0];var b=document.createElement("button");b.type="button";b.className="sb";b.textContent=p[1];b.setAttribute("aria-pressed",on?"true":"false");
-b.onclick=function(){sv("bm-accent",p[0]==="wine"?null:p[0]);sv("bm-accent-sync",null);rnd=null;rnd2=null;apply();draw()};d.appendChild(b)});
+b.onclick=function(){sv("bm-accent",p[0]==="wine"?null:p[0]);sv("bm-accent-sync","0");rnd=null;rnd2=null;apply();draw()};d.appendChild(b)});
 d.appendChild(document.createElement("br"));
-var sb=document.createElement("button");sb.type="button";sb.className="sb";sb.textContent="好きなボンと 同期: "+(sync?"オン":"オフ");sb.setAttribute("aria-pressed",sync?"true":"false");
-sb.onclick=function(){sync=!sync;sv("bm-accent-sync",sync?"1":null);rnd=null;apply();draw()};d.appendChild(sb);
+var sb=document.createElement("button");sb.type="button";sb.className="sb";sb.textContent="推しボンと 同期: "+(sync?"オン":"オフ");sb.setAttribute("aria-pressed",sync?"true":"false");
+sb.onclick=function(){sync=!sync;sv("bm-accent-sync",sync?null:"0");rnd=null;apply();draw()};d.appendChild(sb);
 var h=document.createElement("div");h.style.cssText="font-size:12px;opacity:.8";
-if(sync&&!oshis().length){h.innerHTML='好きなボンが まだ いないのだ。<a href="mine.html" style="color:inherit">じぶんのきろく</a>で えらんでくれ。'}
-else if(sync){h.textContent="ページを ひらくたびに、好きなボンの 中から 1人の 色になるぞ。"}
-else h.textContent="オンにすると、好きなボンの 色に なるぞ。";
+if(syncOn()&&!oshis().length){h.innerHTML='推しボンが まだ いないのだ。<a href="mine.html" style="color:inherit">じぶんのきろく</a>で えらんでくれ。'}
+else if(sync){h.textContent="いちばん 上の 推しボンの 色に ぴったり そろうぞ。推しを かえると すぐ かわる。"}
+else h.textContent="オンにすると、推しボンの 色に ぴったり そろうぞ。";
 d.appendChild(h)}
 draw()},3.6)}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(ui,0)});else setTimeout(ui,0);
