@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-15T22:26:09.050859+09:00",
-  "site_version": "1941",
+  "generated_at": "2026-12-15T22:30:39.683583+09:00",
+  "site_version": "1942",
   "novels": {
     "count": 48,
     "latest": {
-      "path": "novels.html",
-      "title": "ボンの しょうせつ",
-      "updated_at": "2026-12-15T22:25:38+09:00"
+      "path": "novel_moshimo5.html",
+      "title": "もしものおはなし⑤　もしも 7人が おとなに なったら｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-15T22:30:02+09:00"
     },
     "recent": [
+      {
+        "path": "novel_moshimo5.html",
+        "title": "もしものおはなし⑤　もしも 7人が おとなに なったら｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-15T22:30:02+09:00"
+      },
       {
         "path": "novels.html",
         "title": "ボンの しょうせつ",
         "updated_at": "2026-12-15T22:25:38+09:00"
-      },
-      {
-        "path": "novel_moshimo5.html",
-        "title": "もしものおはなし⑤　もしも 7人が おとなに なったら｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-15T22:24:51+09:00"
       },
       {
         "path": "novel_moshimo4.html",
@@ -37,8 +37,8 @@
     ]
   },
   "archive": {
-    "version_entries": 1316,
-    "latest_version": 1941,
+    "version_entries": 1317,
+    "latest_version": 1942,
     "latest_record_date": "2026-12-14"
   }
 }
