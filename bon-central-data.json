@@ -1,22 +1,27 @@
 {
-  "generated_at": "2026-12-15T20:45:43.976007+09:00",
-  "site_version": "1929",
+  "generated_at": "2026-12-15T20:47:20.319363+09:00",
+  "site_version": "1930",
   "novels": {
-    "count": 47,
+    "count": 48,
     "latest": {
-      "path": "novel_moshimo4.html",
-      "title": "もしものおはなし④　もしも ボン界が はんたいの せかいだったら｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-15T20:42:09+09:00"
+      "path": "novel_moshimo5.html",
+      "title": "もしものおはなし⑤　もしも 7人が おとなに なったら｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-15T20:46:48+09:00"
     },
     "recent": [
       {
-        "path": "novel_moshimo4.html",
-        "title": "もしものおはなし④　もしも ボン界が はんたいの せかいだったら｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-15T20:42:09+09:00"
+        "path": "novel_moshimo5.html",
+        "title": "もしものおはなし⑤　もしも 7人が おとなに なったら｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-15T20:46:48+09:00"
       },
       {
         "path": "novels.html",
         "title": "ボンの しょうせつ",
+        "updated_at": "2026-12-15T20:46:48+09:00"
+      },
+      {
+        "path": "novel_moshimo4.html",
+        "title": "もしものおはなし④　もしも ボン界が はんたいの せかいだったら｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-15T20:42:09+09:00"
       },
       {
@@ -28,17 +33,12 @@
         "path": "novel7.html",
         "title": "ひょえボンの ちいさな日々｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-15T20:24:29+09:00"
-      },
-      {
-        "path": "novel_aisatsu.html",
-        "title": "ひょえボンの あいさつ れんしゅう｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-15T20:24:29+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1304,
-    "latest_version": 1929,
+    "version_entries": 1305,
+    "latest_version": 1930,
     "latest_record_date": "2026-12-14"
   }
 }
