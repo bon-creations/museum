@@ -1,22 +1,27 @@
 {
-  "generated_at": "2026-12-15T23:39:27.691309+09:00",
-  "site_version": "1968",
+  "generated_at": "2026-12-15T23:44:57.485685+09:00",
+  "site_version": "1969",
   "novels": {
     "count": 51,
     "latest": {
-      "path": "novel_moshimo6.html",
-      "title": "もしものおはなし⑥　もしも 7人が もちもちに なったら｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-15T23:38:54+09:00"
+      "path": "novel_moshimo2.html",
+      "title": "もしものおはなし②　もしも 7人が ほやほや返りしたら｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-15T23:44:25+09:00"
     },
     "recent": [
       {
-        "path": "novel_moshimo6.html",
-        "title": "もしものおはなし⑥　もしも 7人が もちもちに なったら｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-15T23:38:54+09:00"
+        "path": "novel_moshimo2.html",
+        "title": "もしものおはなし②　もしも 7人が ほやほや返りしたら｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-15T23:44:25+09:00"
       },
       {
         "path": "novels.html",
         "title": "ボンの しょうせつ",
+        "updated_at": "2026-12-15T23:44:25+09:00"
+      },
+      {
+        "path": "novel_moshimo6.html",
+        "title": "もしものおはなし⑥　もしも 7人が もちもちに なったら｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-15T23:38:54+09:00"
       },
       {
@@ -28,17 +33,12 @@
         "path": "novel_moshimo4.html",
         "title": "もしものおはなし④　もしも ボン界が はんたいの せかいだったら｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-15T23:35:07+09:00"
-      },
-      {
-        "path": "novel_moshimo7.html",
-        "title": "もしものおはなし⑦　もしも 7人が ころころに なったら｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-15T23:31:24+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1343,
-    "latest_version": 1968,
+    "version_entries": 1344,
+    "latest_version": 1969,
     "latest_record_date": "2026-12-14"
   }
 }
