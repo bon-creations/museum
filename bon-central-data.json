@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-15T20:02:23.601049+09:00",
-  "site_version": "1920",
+  "generated_at": "2026-12-15T20:05:35.816810+09:00",
+  "site_version": "1921",
   "novels": {
     "count": 45,
     "latest": {
-      "path": "novel_hijoushoku.html",
-      "title": "もぐボンと みんなの 非常食｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-15T20:01:51+09:00"
+      "path": "novel_nyanko.html",
+      "title": "ゲームの おはなし④　おこボンと ゆうやけの ゆーふぉー｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-15T20:05:07+09:00"
     },
     "recent": [
+      {
+        "path": "novel_nyanko.html",
+        "title": "ゲームの おはなし④　おこボンと ゆうやけの ゆーふぉー｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-15T20:05:07+09:00"
+      },
       {
         "path": "novel_hijoushoku.html",
         "title": "もぐボンと みんなの 非常食｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel_hensyu.html",
         "title": "我輩は副編集長である｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-15T19:56:46+09:00"
-      },
-      {
-        "path": "novels.html",
-        "title": "ボンの しょうせつ",
-        "updated_at": "2026-12-15T19:48:19+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1295,
-    "latest_version": 1920,
+    "version_entries": 1296,
+    "latest_version": 1921,
     "latest_record_date": "2026-12-14"
   }
 }
