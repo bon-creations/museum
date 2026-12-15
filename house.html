@@ -526,8 +526,8 @@ function okoFace(name,duration){
  clearTimeout(okoFaceTimer);
  var files={normal:"01_normal",happy:"02_happy",angry:"03_angry",pout:"04_pout",shy:"05_shy",smug:"06_smug",furious:"07_furious",frustrated:"08_frustrated",worried:"09_worried",determined:"10_determined",thinking:"11_thinking",confused:"12_confused",sleepy:"13_sleepy",wink:"14_wink"};
  var file=files[name]||files.normal,img=$("ohImg");
- img.src="oko_"+file+".png";img.alt="おこボン";
- if(duration>0)okoFaceTimer=setTimeout(function(){if(cur&&cur.id==="oko")$("ohImg").src="oko_"+files.normal+".png"},duration);
+ img.src="oko_"+file+".png?v=1888";img.alt="おこボン";
+ if(duration>0)okoFaceTimer=setTimeout(function(){if(cur&&cur.id==="oko")$("ohImg").src="oko_"+files.normal+".png?v=1888"},duration);
 }
 function okoFaceForAction(a){
  var m={nade:"shy",tsun:"angry",hug:"pout",gyu:"pout",hand:"shy",solo:"thinking",play:"happy",sleep:"sleepy",feed:"happy",homeru:"smug"};
