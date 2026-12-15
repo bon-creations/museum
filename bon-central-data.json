@@ -1,14 +1,24 @@
 {
-  "generated_at": "2026-12-15T23:32:01.141366+09:00",
-  "site_version": "1965",
+  "generated_at": "2026-12-15T23:35:45.990586+09:00",
+  "site_version": "1966",
   "novels": {
     "count": 51,
     "latest": {
-      "path": "novel_moshimo7.html",
-      "title": "もしものおはなし⑦　もしも 7人が ころころに なったら｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-15T23:31:24+09:00"
+      "path": "novel_moshimo4.html",
+      "title": "もしものおはなし④　もしも ボン界が はんたいの せかいだったら｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-15T23:35:07+09:00"
     },
     "recent": [
+      {
+        "path": "novel_moshimo4.html",
+        "title": "もしものおはなし④　もしも ボン界が はんたいの せかいだったら｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-15T23:35:07+09:00"
+      },
+      {
+        "path": "novels.html",
+        "title": "ボンの しょうせつ",
+        "updated_at": "2026-12-15T23:35:07+09:00"
+      },
       {
         "path": "novel_moshimo7.html",
         "title": "もしものおはなし⑦　もしも 7人が ころころに なったら｜ボンちゃんの小さな博物館",
@@ -20,25 +30,15 @@
         "updated_at": "2026-12-15T23:31:24+09:00"
       },
       {
-        "path": "novels.html",
-        "title": "ボンの しょうせつ",
-        "updated_at": "2026-12-15T23:31:24+09:00"
-      },
-      {
         "path": "novel_pi_yo.html",
         "title": "第12話　ひょえボンと ちいさな おともだち｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-15T23:23:49+09:00"
-      },
-      {
-        "path": "novel_aisatsu.html",
-        "title": "ひょえボンの あいさつ れんしゅう｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-15T23:17:42+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1340,
-    "latest_version": 1965,
+    "version_entries": 1341,
+    "latest_version": 1966,
     "latest_record_date": "2026-12-14"
   }
 }
