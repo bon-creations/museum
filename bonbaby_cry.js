@@ -19,16 +19,14 @@ var lr=B.lineR,ln=B.line;
 document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest(".ohfd");if(b){B.lastFood=b.getAttribute("data-f")||"";setTimeout(function(){B.lastFood=""},2500)}},true);
 B.lineR=function(a){if(a==="feed"&&B.lastFood==="milk"){B.lastFood="";return pk(MILK)}return lr.call(B,a)};
 B.line=function(a,k){if(a==="feed"&&B.lastFood==="milk"){B.lastFood="";return pk(MILK)}return ln.call(B,a,k)};
-/* ほかの 6にんの おへやでも ふにゃふにゃ、さびしいと なく */
-var FU={oko:["ふにゃ……べ、別に ねむいわけじゃ ないわよ……","（ふにゃ、って へんな こえが でた）……聞かなかったことに しなさいよ！"],niko:["ふにゃふにゃ〜♪ なんか ほっぺが ゆるんじゃう！","ふにゃ〜……ひなたぼっこ、きもちいい〜！"],mogu:["ふにゃ〜……おなかが ふにゃふにゃ〜","ふにゃふにゃ〜♪ ごはん、まだかな〜"],nemu:["ふにゃ……ふあ……","ふにゃふにゃ……ふあ……ぽかぽか……"],tere:["ふ、ふにゃ……あ、あの、いまのは……","ふにゃ……ほっぺが、ゆるんで しまいました……"],niji:["ふにゃ……む？ 今のは 我輩ではないのだ！ ……たぶん","ふにゃふにゃ……我輩の ほっぺも たまには ゆるむのである"]};
-var CR={oko:["……ふにゃ……だれも いないの……？（ぐすん）","べ、別に さびしくなんか……ふにゃぁ……（なみだ）"],niko:["ふにゃぁ……ひとり、さびしいよぉ……（ぐすん）","だれか きてよぉ……ふにゃぁぁ……"],mogu:["ふにゃぁ……さびしいよ〜（ぐすん）","ひとりだと、おなかも こころも ふにゃふにゃだよ〜……"],nemu:["ふにゃぁ……ひとり……ねむれない……（ぐすん）","だれか……となりに……ふにゃぁ……"],tere:["あ、あの……ふにゃ……だれか……（ぐすん）","ひとりは……さびしい、です……ふにゃぁ……"],niji:["む……ふにゃ……我輩も、ひとりは さびしいのである……（ぐすん）","だれか おらぬか……ふにゃぁ……"]};
-var oT=Date.now(),oId="",oC=0,oF=0;
+/* ほかの 6にんの おへやでは、さびしいと ぐすん（ふにゃふにゃは ひょえだけ） */
+var CR={oko:["……だれも いないの……？（ぐすん）","べ、別に さびしくなんか……（なみだ）"],niko:["ひとり、さびしいよぉ……（ぐすん）","だれか きてよぉ……"],mogu:["さびしいよ〜（ぐすん）","ひとりだと、おなかも こころも ぺたんこだよ〜……"],nemu:["ひとり……ねむれない……（ぐすん）","だれか……となりに……"],tere:["あ、あの……だれか……（ぐすん）","ひとりは……さびしい、です……"],niji:["む……我輩も、ひとりは さびしいのである……（ぐすん）","だれか おらぬか……"]};
+var oT=Date.now(),oId="",oC=0,
 document.addEventListener("click",function(){oT=Date.now()},true);document.addEventListener("touchstart",function(){oT=Date.now()},true);
 setInterval(function(){var X=window.OHX;if(!X||document.hidden)return;var c=X.cur();if(!c){oId="";return}
  if(c.id!==oId){oId=c.id;oT=Date.now()}
  if(c.id==="hyoe")return;var s=X.st();if(s.busy||s.asleep||s.baby)return;try{if(window.BonReno&&BonReno.away(c.id))return}catch(e){}
  var now=Date.now();
  if(now-oT>80000&&now-oC>35000&&CR[c.id]){oC=now;X.say(pk(CR[c.id]));X.fx(["💧"],3,18);return}
- if(now-oT<80000&&now-oF>25000&&FU[c.id]&&Math.random()<.35){oF=now;X.say(pk(FU[c.id]))}
 },5000);
 })();
