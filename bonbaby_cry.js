@@ -21,7 +21,7 @@ B.lineR=function(a){if(a==="feed"&&B.lastFood==="milk"){B.lastFood="";return pk(
 B.line=function(a,k){if(a==="feed"&&B.lastFood==="milk"){B.lastFood="";return pk(MILK)}return ln.call(B,a,k)};
 /* ほかの 6にんの おへやでは、さびしいと ぐすん（ふにゃふにゃは ひょえだけ） */
 var CR={oko:["……だれも いないの……？（ぐすん）","べ、別に さびしくなんか……（なみだ）"],niko:["ひとり、さびしいよぉ……（ぐすん）","だれか きてよぉ……"],mogu:["さびしいよ〜（ぐすん）","ひとりだと、おなかも こころも ぺたんこだよ〜……"],nemu:["ひとり……ねむれない……（ぐすん）","だれか……となりに……"],tere:["あ、あの……だれか……（ぐすん）","ひとりは……さびしい、です……"],niji:["む……我輩も、ひとりは さびしいのである……（ぐすん）","だれか おらぬか……"]};
-var oT=Date.now(),oId="",oC=0,
+var oT=Date.now(),oId="",oC=0;
 document.addEventListener("click",function(){oT=Date.now()},true);document.addEventListener("touchstart",function(){oT=Date.now()},true);
 setInterval(function(){var X=window.OHX;if(!X||document.hidden)return;var c=X.cur();if(!c){oId="";return}
  if(c.id!==oId){oId=c.id;oT=Date.now()}
