@@ -1,44 +1,44 @@
 {
-  "generated_at": "2026-12-15T22:52:31.038231+09:00",
-  "site_version": "1947",
+  "generated_at": "2026-12-15T22:53:36.972261+09:00",
+  "site_version": "1948",
   "novels": {
     "count": 50,
     "latest": {
-      "path": "novel_aisatsu.html",
-      "title": "ひょえボンの あいさつ れんしゅう｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-15T22:51:58+09:00"
+      "path": "novel_moshimo4.html",
+      "title": "もしものおはなし④　もしも ボン界が はんたいの せかいだったら｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-15T22:53:04+09:00"
     },
     "recent": [
       {
-        "path": "novel_aisatsu.html",
-        "title": "ひょえボンの あいさつ れんしゅう｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-15T22:51:58+09:00"
-      },
-      {
         "path": "novel_moshimo4.html",
         "title": "もしものおはなし④　もしも ボン界が はんたいの せかいだったら｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-15T22:51:58+09:00"
+        "updated_at": "2026-12-15T22:53:04+09:00"
+      },
+      {
+        "path": "novel_moshimo5.html",
+        "title": "もしものおはなし⑤　もしも 7人が おとなに なったら｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-15T22:53:04+09:00"
+      },
+      {
+        "path": "novel_moshimo6.html",
+        "title": "もしものおはなし⑥　もしも 7人が もちもちに なったら｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-15T22:53:04+09:00"
       },
       {
         "path": "novel_moshimo7.html",
         "title": "もしものおはなし⑦　もしも 7人が ころころに なったら｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-15T22:51:58+09:00"
+        "updated_at": "2026-12-15T22:53:04+09:00"
       },
       {
-        "path": "novel_nyanko.html",
-        "title": "ゲームの おはなし④　おこボンと ゆうやけの ゆーふぉー｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-15T22:51:58+09:00"
-      },
-      {
-        "path": "novel_punihoppe.html",
-        "title": "第7話　ひょえボンの ぷにぷに ほっぺ｜ボンちゃんの小さな博物館",
+        "path": "novel_aisatsu.html",
+        "title": "ひょえボンの あいさつ れんしゅう｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-15T22:51:58+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1322,
-    "latest_version": 1947,
+    "version_entries": 1323,
+    "latest_version": 1948,
     "latest_record_date": "2026-12-14"
   }
 }
