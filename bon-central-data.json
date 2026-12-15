@@ -1,44 +1,44 @@
 {
-  "generated_at": "2026-12-15T11:59:55.658553+09:00",
-  "site_version": "1832",
+  "generated_at": "2026-12-15T12:46:01.894575+09:00",
+  "site_version": "1833",
   "novels": {
     "count": 45,
     "latest": {
-      "path": "novel_charasong.html",
-      "title": "ボンたちの うたの おはなし｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-15T11:42:06+09:00"
+      "path": "novel_farm.html",
+      "title": "ゲームの おはなし①　もぐボンと みんなの お米づくり｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-15T12:45:29+09:00"
     },
     "recent": [
+      {
+        "path": "novel_farm.html",
+        "title": "ゲームの おはなし①　もぐボンと みんなの お米づくり｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-15T12:45:29+09:00"
+      },
+      {
+        "path": "novel_iitai.html",
+        "title": "ボンの いいたい こと｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-15T12:45:29+09:00"
+      },
+      {
+        "path": "novel_tekuteku.html",
+        "title": "てくてくな 日々｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-15T12:45:29+09:00"
+      },
+      {
+        "path": "novel_zosui.html",
+        "title": "ほやほやな 日々｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-15T12:45:29+09:00"
+      },
       {
         "path": "novel_charasong.html",
         "title": "ボンたちの うたの おはなし｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-15T11:42:06+09:00"
-      },
-      {
-        "path": "novels.html",
-        "title": "ボンの しょうせつ",
-        "updated_at": "2026-12-15T11:07:02+09:00"
-      },
-      {
-        "path": "novel_puzzle.html",
-        "title": "ゲームの おはなし②　にこボンと ひびく ボンの うた｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-15T08:17:17+09:00"
-      },
-      {
-        "path": "novel3.html",
-        "title": "ひょえが来た 夜と なまえの日｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-15T08:12:42+09:00"
-      },
-      {
-        "path": "novel_bondail.html",
-        "title": "夢の つづき、ボンダイルへ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-15T08:12:42+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1207,
-    "latest_version": 1832,
+    "version_entries": 1208,
+    "latest_version": 1833,
     "latest_record_date": "2026-12-14"
   }
 }
