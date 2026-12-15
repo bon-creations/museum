@@ -1,14 +1,24 @@
 {
-  "generated_at": "2026-12-15T11:02:51.566342+09:00",
-  "site_version": "1821",
+  "generated_at": "2026-12-15T11:07:30.066131+09:00",
+  "site_version": "1822",
   "novels": {
-    "count": 44,
+    "count": 45,
     "latest": {
-      "path": "novel_puzzle.html",
-      "title": "ゲームの おはなし②　にこボンと ひびく ボンの うた｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-15T08:17:17+09:00"
+      "path": "novel_charasong.html",
+      "title": "ボンたちの うたの おはなし｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-15T11:07:02+09:00"
     },
     "recent": [
+      {
+        "path": "novel_charasong.html",
+        "title": "ボンたちの うたの おはなし｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-15T11:07:02+09:00"
+      },
+      {
+        "path": "novels.html",
+        "title": "ボンの しょうせつ",
+        "updated_at": "2026-12-15T11:07:02+09:00"
+      },
       {
         "path": "novel_puzzle.html",
         "title": "ゲームの おはなし②　にこボンと ひびく ボンの うた｜ボンちゃんの小さな博物館",
@@ -23,22 +33,12 @@
         "path": "novel_bondail.html",
         "title": "夢の つづき、ボンダイルへ｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-15T08:12:42+09:00"
-      },
-      {
-        "path": "novel_farm.html",
-        "title": "ゲームの おはなし①　もぐボンと みんなの お米づくり｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-15T08:12:42+09:00"
-      },
-      {
-        "path": "novel_hensyu.html",
-        "title": "我輩は副編集長である｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-15T08:12:42+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1196,
-    "latest_version": 1821,
+    "version_entries": 1197,
+    "latest_version": 1822,
     "latest_record_date": "2026-12-14"
   }
 }
