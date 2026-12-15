@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "page_count": 111,
+  "page_count": 112,
   "pages": [
     {
       "path": "aisatsu.html",
@@ -355,6 +355,11 @@
     {
       "path": "novel_moshimo6.html",
       "url": "https://bon-creations.github.io/museum/novel_moshimo6.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel_moshimo7.html",
+      "url": "https://bon-creations.github.io/museum/novel_moshimo7.html",
       "category": "museum"
     },
     {
