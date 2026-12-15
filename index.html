@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="site-version" content="20261214-1909">
+<meta name="site-version" content="20261214-1910">
 <script id="bm-auto-update">(function(){if(window.__bmAutoUpdate)return;window.__bmAutoUpdate=true;var meta=document.querySelector('meta[name="site-version"]');var m=meta&&meta.content.match(/-(\d+)$/);var local=m?Number(m[1]):0;var checking=false;function check(){if(checking||!navigator.onLine)return;checking=true;fetch("version.txt?auto_check="+Date.now(),{cache:"no-store",credentials:"same-origin"}).then(function(r){if(!r.ok)throw new Error("version check failed");return r.text()}).then(function(v){var latest=parseInt(v.trim(),10);if(Number.isFinite(latest)&&latest>local){var u=new URL(location.href);u.searchParams.set("_bmupdate",String(latest));location.replace(u.toString())}}).catch(function(){}).finally(function(){checking=false})}check();window.addEventListener("pageshow",function(e){if(e.persisted)check()});document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});})();</script>
 <meta name="site-build" content="v1728">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -789,5 +789,6 @@ window.addEventListener("bm:oshi-change",paint);
 window.addEventListener("storage",function(e){if(!e||["bm-oshis","bm-oshi","bp-favorite-bon"].indexOf(e.key)>=0)paint()});
 })();</script>\n<script>(function(){var p=document.getElementById("trialGuidePicker");if(!p)return;var saved="niji";try{var oa=JSON.parse(localStorage.getItem("bm-oshis")||"[]");saved=(oa&&oa[0])||localStorage.getItem("bm-oshi")||localStorage.getItem("bp-favorite-bon")||localStorage.getItem("bm-trial-guide-once")||"niji"}catch(e){}if(!/^(oko|niko|hyoe|mogu|nemu|tere|niji)$/.test(saved))saved="niji";p.querySelectorAll("[data-trial-guide]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-trial-guide")===saved?"true":"false")});p.addEventListener("click",function(e){var b=e.target.closest("[data-trial-guide]");if(!b)return;var id=b.getAttribute("data-trial-guide");try{var oa=JSON.parse(localStorage.getItem("bm-oshis")||"[]");oa=Array.isArray(oa)?oa.filter(function(x){return x!==id}):[];oa.unshift(id);localStorage.setItem("bm-oshis",JSON.stringify(oa));localStorage.setItem("bm-oshi",id);localStorage.setItem("bp-favorite-bon",id);localStorage.removeItem("bm-trial-guide-once");window.dispatchEvent(new Event("bm:oshi-change"))}catch(e){}location.reload()})})();</script><script src="oshi-diagnosis.js?v=1578"></script>
 <script src="bontoday_motion.js?v=1784" defer></script><script src="today_news.js?v=1799" defer></script>
-<script src="banners.js?v=1853"></script></body>
+<script src="banners.js?v=1853"></script><script src="bonpet.js?v=1910" defer></script>
+</body>
 </html>
