@@ -55,4 +55,26 @@ setInterval(function(){var X=window.OHX;if(!X||document.hidden)return;var s=X.st
   if(on&&!m.__top){m.__top=1;m.__nx=m.nextSibling;m.__sp=m.querySelector("span");fp.insertBefore(m,fp.firstChild);if(m.__sp)m.__sp.textContent="ミルク";m.style.outline="2px solid #ff8fb0"}
   else if(!on&&m.__top){m.__top=0;m.style.outline="";if(m.__sp)m.__sp.textContent="ホットミルク";if(m.__nx&&m.__nx.parentNode===fp)fp.insertBefore(m,m.__nx)}}}
 },1000);
+
+/* ふつうの ひょえ(ほやほやじゃない とき)の 14ひょうじょう */
+var NORM=[["basic","（ぼーっと まどの そとを みている）　……ボン"],["basic","（ぽーっと ひかりを みつめて）　ボン……"],["happy","（にこにこ）　ボン♪"],["happy","（ぷにを ぎゅっと だいて にこにこ）　ぷにゅ〜♪"],["excited","（ぴょん ぴょん はねて）　ひょえっ！　ボン！"],["relaxed","（ほっと して すりすり）　ふぅ……ボン"],["sleepy","（うとうと……あくびを ひとつ）　ふぁ……ボン"],["puzzled","（きょとん。くびを かしげた）　ボン？"],["shy","（えへへ、と もじもじ）　ボン……"],["wink","（こちらを みて ウインク）　ボン♪"],["surprised","（とつぜん くしゃみ。びくっと した）　くしゅん！　ひょえっ"],["dizzy","（くるくる まわって、ふらふら）　ボン〜……めが まわった"],["panicked","（あわあわ じたばた。てを ぱたぱた）　ひょえ〜っ！"],["hyoe_face","（おしりから ころんだ。ぽかん……）　ひょえ……？"],["munching","（おなかを ぽんぽん。ごはんの ほうを ちらちら）　ボン……"]];
+var NCRY=["（ぐすん……）　ボン……ひとり……","（めに なみだが たまって）　ボン……ボン……","（ひざを かかえて、べそを かいた）　ひょえ……さびしい……"];
+var NCRY_R=["（ひくっ、ひくっ。……ほっと して、ちからが ぬけた）　ボン……","（ほっと した。すりすり）　ボン♪"];
+var NWAKE=["（ぼーっと めを あけて）　ボン……？","（びくっ！ と めが さめた）　ひょえっ！？","（ふあぁ〜、と おおきな あくび）　ボン……","（ぼんやり きょろきょろ）　ボン？"];
+var NAFTER=["（たべおわって、ほっと した）　ふぅ……ボン","（ほっぺに ごはんつぶ。にこにこ）　ボン♡","（おなかを ぽんぽん。えへへ と もじもじ）　ボン……","（のみおわって、けぷっ と びくっ）　ひょえっ！？"];
+var NSLEEP=["（ふあぁ……めを こすって うとうと）　ボン……","（すやすや……）　……ボン……"];
+function pickBy(L){var m=1e9,c=[];L.forEach(function(x){var n=B.fcnt[x[0]]||0;if(n<m){m=n;c=[x]}else if(n===m)c.push(x)});return pk(c)[1]}
+var nF=0,nC=0,nCry=false,pn=false;
+function normHyoe(){var X=window.OHX;if(!X)return null;var c=X.cur();if(!c||c.id!=="hyoe")return null;var s=X.st();if(s.baby)return null;return{X:X,s:s}}
+document.addEventListener("click",function(e){var n=normHyoe();if(!n)return;var b=e.target&&e.target.closest&&e.target.closest(".ohfd");
+ if(b)setTimeout(function(){var m=normHyoe();if(m&&!m.s.asleep)m.X.say2(pk(NAFTER),"relax",1300)},3200);
+ var sb=e.target&&e.target.closest&&e.target.closest('[data-a="sleep"]');
+ if(sb)[1400,4200].forEach(function(ms,i){setTimeout(function(){var m=normHyoe();if(m)m.X.say2(NSLEEP[i],"slow",1500)},ms)})},true);
+setInterval(function(){var n=normHyoe();if(!n||document.hidden){nCry=false;return}var X=n.X,s=n.s,now=Date.now();
+ if(pn&&!s.asleep&&!s.busy)X.say2(pk(NWAKE),"slow",1300);pn=!!s.asleep;
+ if(s.busy||s.asleep)return;
+ if(now-oT>70000){if(now-nC>35000){nC=now;nCry=true;X.say2(pk(NCRY),"slow",1500);X.fx(["💧"],3,18)}return}
+ if(nCry){nCry=false;X.say2(pk(NCRY_R),"lean",1300);return}
+ if(now-nF>30000&&now-X.ls()>9000&&Math.random()<.5){nF=now;X.say2(pickBy(NORM),pk(["sway","squish","lean","hop"]),1200)}
+},4000);
 })();
