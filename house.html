@@ -513,8 +513,8 @@ function hyoeFace(name,duration){
  clearTimeout(hyoeFaceTimer);
  var files={basic:"01_basic",happy:"02_happy",crying:"03_crying",hyoe_face:"04_hyoe_face",surprised:"05_surprised",dizzy:"06_dizzy",sleepy:"07_sleepy",puzzled:"08_puzzled",munching:"09_munching",excited:"10_excited",panicked:"11_panicked",shy:"12_shy",relaxed:"13_relaxed",wink:"14_wink"};
  var prefix=baby?"hyoe_baby_":"hyoe_normal_",file=files[name]||files.basic,img=$("ohImg");
- img.src=prefix+file+".png";img.alt="ひょえボン";
- if(duration>0)hyoeFaceTimer=setTimeout(function(){if(cur&&cur.id==="hyoe")$("ohImg").src=(baby?"hyoe_baby_":"hyoe_normal_")+files.basic+".png"},duration);
+ img.src=prefix+file+".png?v=1887";img.alt="ひょえボン";
+ if(duration>0)hyoeFaceTimer=setTimeout(function(){if(cur&&cur.id==="hyoe")$("ohImg").src=(baby?"hyoe_baby_":"hyoe_normal_")+files.basic+".png?v=1887"},duration);
 }
 function hyoeFaceForAction(a,t){
  if(baby&&t&&a!=="sleep"&&window.BonBaby&&BonBaby.face){var bf=BonBaby.face(t,BS.kindOf(a));if(bf){hyoeFace(bf,2600);return}}
