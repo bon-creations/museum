@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="site-version" content="20261214-1853">
+<meta name="site-version" content="20261214-1854">
 <script id="bm-auto-update">(function(){if(window.__bmAutoUpdate)return;window.__bmAutoUpdate=true;var meta=document.querySelector('meta[name="site-version"]');var m=meta&&meta.content.match(/-(\d+)$/);var local=m?Number(m[1]):0;var checking=false;function check(){if(checking||!navigator.onLine)return;checking=true;fetch("version.txt?auto_check="+Date.now(),{cache:"no-store",credentials:"same-origin"}).then(function(r){if(!r.ok)throw new Error("version check failed");return r.text()}).then(function(v){var latest=parseInt(v.trim(),10);if(Number.isFinite(latest)&&latest>local){var u=new URL(location.href);u.searchParams.set("_bmupdate",String(latest));location.replace(u.toString())}}).catch(function(){}).finally(function(){checking=false})}check();window.addEventListener("pageshow",function(e){if(e.persisted)check()});document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});})();</script>
 <meta name="site-build" content="v1728">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -398,6 +398,7 @@ header>*{position:relative}
 </div>
 </section>
 <script>(function(){var b=document.getElementById("bmQuickSettings");if(!b)return;b.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});var g=document.getElementById("bmgear");if(g)g.click();else{var m=document.getElementById("bmQuickSettings");m.textContent="上の設定ボタンを押してね";setTimeout(function(){m.textContent="⚙ 設定"},2200)}})})();</script>
+<div id="bmBanners" aria-label="おしらせバナー" style="display:flex;flex-direction:column;align-items:center;gap:10px;margin:6px auto 14px"></div>
 <section aria-labelledby="sd2" id="today">
 <h2 id="sd2" data-new="2026-11-03"><svg class="i fl" width="24" height="24" aria-hidden="true"><use href="#flower"/></svg><span class="t">今日の ボン</span></h2>
 <div class="sheet plain">
@@ -430,7 +431,6 @@ links();window.addEventListener("load",links);setTimeout(links,600);setTimeout(l
 <div class="band thin" aria-hidden="true"></div>
 
 <p class="lead" id="museumLead">我輩はここで副館長を務めておる、にじボンだ。ゲーム、音楽、イラスト、デザイン……ボンたちの創作が所せましと並んでおるぞ。遊んで、聴いて、眺めて、ゆっくり巡っていくがよい。</p>
-<div id="bmBanners" aria-label="おしらせバナー" style="display:flex;flex-direction:column;align-items:center;gap:10px;margin:6px auto 14px"></div>
 <style>#bmBanners .bmbn{display:block;width:min(100%,760px)}#bmBanners img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 2px 0 rgba(46,36,28,.18)}</style>
 <p class="social-note" id="museumSocialNote" style="margin:0 auto 8px;text-align:center;font-size:14px;line-height:1.7">新しい作品や制作のようす、お知らせは公式SNSでも紹介しておるぞ。気になる場所をのぞいてみるがよい。</p>
 <div id="official-sns-top" aria-label="BON CREATIONS 公式SNS" style="display:flex;justify-content:center;align-items:flex-start;flex-wrap:wrap;gap:12px;margin:18px auto 16px">
