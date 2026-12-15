@@ -1,22 +1,27 @@
 {
-  "generated_at": "2026-12-15T23:37:57.369973+09:00",
-  "site_version": "1967",
+  "generated_at": "2026-12-15T23:39:27.691309+09:00",
+  "site_version": "1968",
   "novels": {
     "count": 51,
     "latest": {
-      "path": "novel_moshimo5.html",
-      "title": "もしものおはなし⑤　もしも 7人が おとなに なったら｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-15T23:37:24+09:00"
+      "path": "novel_moshimo6.html",
+      "title": "もしものおはなし⑥　もしも 7人が もちもちに なったら｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-15T23:38:54+09:00"
     },
     "recent": [
       {
-        "path": "novel_moshimo5.html",
-        "title": "もしものおはなし⑤　もしも 7人が おとなに なったら｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-15T23:37:24+09:00"
+        "path": "novel_moshimo6.html",
+        "title": "もしものおはなし⑥　もしも 7人が もちもちに なったら｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-15T23:38:54+09:00"
       },
       {
         "path": "novels.html",
         "title": "ボンの しょうせつ",
+        "updated_at": "2026-12-15T23:38:54+09:00"
+      },
+      {
+        "path": "novel_moshimo5.html",
+        "title": "もしものおはなし⑤　もしも 7人が おとなに なったら｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-15T23:37:24+09:00"
       },
       {
@@ -28,17 +33,12 @@
         "path": "novel_moshimo7.html",
         "title": "もしものおはなし⑦　もしも 7人が ころころに なったら｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-15T23:31:24+09:00"
-      },
-      {
-        "path": "novel_punihoppe.html",
-        "title": "第7話　ひょえボンの ぷにぷに ほっぺ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-15T23:31:24+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1342,
-    "latest_version": 1967,
+    "version_entries": 1343,
+    "latest_version": 1968,
     "latest_record_date": "2026-12-14"
   }
 }
