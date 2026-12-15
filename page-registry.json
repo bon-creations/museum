@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "page_count": 112,
+  "page_count": 113,
   "pages": [
     {
       "path": "aisatsu.html",
@@ -395,6 +395,11 @@
     {
       "path": "novel_puni.html",
       "url": "https://bon-creations.github.io/museum/novel_puni.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel_punihoppe.html",
+      "url": "https://bon-creations.github.io/museum/novel_punihoppe.html",
       "category": "museum"
     },
     {
