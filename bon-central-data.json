@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-15T14:21:36.281887+09:00",
-  "site_version": "1867",
+  "generated_at": "2026-12-15T14:25:13.941990+09:00",
+  "site_version": "1868",
   "novels": {
     "count": 45,
     "latest": {
-      "path": "novel8.html",
-      "title": "ひょえボンの はじめての ならわし｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-15T14:21:06+09:00"
+      "path": "novel9.html",
+      "title": "ひょえボンの せいちょう の しるし｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-15T14:24:41+09:00"
     },
     "recent": [
+      {
+        "path": "novel9.html",
+        "title": "ひょえボンの せいちょう の しるし｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-15T14:24:41+09:00"
+      },
       {
         "path": "novel8.html",
         "title": "ひょえボンの はじめての ならわし｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel.html",
         "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-15T14:07:49+09:00"
-      },
-      {
-        "path": "novel_sakusha4.html",
-        "title": "ボンって なあに ④ ボンの にとうしんと ころころ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-15T13:58:32+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1242,
-    "latest_version": 1867,
+    "version_entries": 1243,
+    "latest_version": 1868,
     "latest_record_date": "2026-12-14"
   }
 }
