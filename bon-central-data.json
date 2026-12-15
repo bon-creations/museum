@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-15T23:05:26.371210+09:00",
-  "site_version": "1957",
+  "generated_at": "2026-12-15T23:06:57.153768+09:00",
+  "site_version": "1959",
   "novels": {
     "count": 50,
     "latest": {
-      "path": "novels.html",
-      "title": "ボンの しょうせつ",
-      "updated_at": "2026-12-15T22:59:51+09:00"
+      "path": "novel_punihoppe.html",
+      "title": "第7話　ひょえボンの ぷにぷに ほっぺ｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-15T23:06:42+09:00"
     },
     "recent": [
+      {
+        "path": "novel_punihoppe.html",
+        "title": "第7話　ひょえボンの ぷにぷに ほっぺ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-15T23:06:42+09:00"
+      },
       {
         "path": "novels.html",
         "title": "ボンの しょうせつ",
@@ -28,17 +33,12 @@
         "path": "novel_moshimo6.html",
         "title": "もしものおはなし⑥　もしも 7人が もちもちに なったら｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-15T22:56:48+09:00"
-      },
-      {
-        "path": "novel_moshimo3.html",
-        "title": "もしものおはなし③　もしも 7人の 性格が 入れ替わったら｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-15T22:56:06+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1332,
-    "latest_version": 1957,
+    "version_entries": 1334,
+    "latest_version": 1959,
     "latest_record_date": "2026-12-14"
   }
 }
