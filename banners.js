@@ -1,0 +1,16 @@
+/* トップの バナー枠。ふやしたい ときは BANNERS に 1行 たすだけ。
+   読みこむたびに、出せる バナーの なかから 1まいを ランダムで 出す。
+   from/to は 表示する 期間(YYYY-MM-DD、どちらも 省略できる)。 */
+(function(){"use strict";
+var BANNERS=[
+ {id:"charasong",img:"bn_charasong.webp",w:1200,h:675,alt:"ボンたちの キャラソン。8人のボンが それぞれの うたを うたっているバナー",href:"music.html#allsongs"}
+];
+var box=document.getElementById("bmBanners");if(!box)return;
+var d=new Date(),t=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);
+var ok=BANNERS.filter(function(b){return !((b.from&&t<b.from)||(b.to&&t>b.to))});
+if(ok.length)(function(b){
+ var a=document.createElement("a");a.href=b.href;a.className="bmbn";a.setAttribute("data-bn",b.id);
+ var i=document.createElement("img");i.src=b.img;i.alt=b.alt;i.width=b.w;i.height=b.h;i.loading="lazy";
+ a.appendChild(i);box.appendChild(a)})(ok[Math.floor(Math.random()*ok.length)]);
+if(!box.children.length)box.hidden=true;
+})();
