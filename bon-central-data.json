@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-15T18:58:17.442864+09:00",
-  "site_version": "1911",
+  "generated_at": "2026-12-15T19:26:02.559815+09:00",
+  "site_version": "1912",
   "novels": {
     "count": 45,
     "latest": {
-      "path": "novel17.html",
-      "title": "ひょえボンの はじめての お作法｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-15T18:57:46+09:00"
+      "path": "novel_nechigai.html",
+      "title": "ねむボンと ひだまりの はり｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-15T19:25:31+09:00"
     },
     "recent": [
+      {
+        "path": "novel_nechigai.html",
+        "title": "ねむボンと ひだまりの はり｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-15T19:25:31+09:00"
+      },
       {
         "path": "novel17.html",
         "title": "ひょえボンの はじめての お作法｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel_farm.html",
         "title": "ゲームの おはなし①　もぐボンと みんなの お米づくり｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-15T18:57:46+09:00"
-      },
-      {
-        "path": "novel_funya.html",
-        "title": "ふにゃ ふにゃ の いちにち｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-15T18:57:46+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1286,
-    "latest_version": 1911,
+    "version_entries": 1287,
+    "latest_version": 1912,
     "latest_record_date": "2026-12-14"
   }
 }
