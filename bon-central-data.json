@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-16T13:53:43.850529+09:00",
+  "generated_at": "2026-12-16T13:54:18.504462+09:00",
   "site_version": "1990",
   "novels": {
     "count": 51,
     "latest": {
       "path": "novel_funya.html",
       "title": "ふにゃ ふにゃ の いちにち｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-16T13:53:09+09:00"
+      "updated_at": "2026-12-16T13:53:45+09:00"
     },
     "recent": [
       {
         "path": "novel_funya.html",
         "title": "ふにゃ ふにゃ の いちにち｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-16T13:53:09+09:00"
+        "updated_at": "2026-12-16T13:53:45+09:00"
       },
       {
         "path": "novel_niji.html",
@@ -37,8 +37,8 @@
     ]
   },
   "archive": {
-    "version_entries": 1364,
-    "latest_version": 1989,
+    "version_entries": 1365,
+    "latest_version": 1990,
     "latest_record_date": "2026-12-14"
   }
 }
