@@ -322,15 +322,30 @@ img.src="icon_round_"+id+".png";img.alt=b.name;card.style.borderColor=b.color;
 /* 案内文のうち、副館長の一人称で固定されたページ固有の導入文も切り替える */
 var intros=document.querySelectorAll(".lead,.zintro");
 intros.forEach(function(el){
-if(el.closest(".njg")||el.closest(".njg2"))return;
+if(el.closest(".njg")||el.closest(".njg2"))return;if(el.hasAttribute("data-bm-keep"))return;
 if(!/(我輩|にじボン|副館長)/.test(el.textContent||""))return;
 if(!el.hasAttribute("data-bm-intro-original"))el.setAttribute("data-bm-intro-original",el.innerHTML);
 if(id==="niji"||!people[id]){el.innerHTML=el.getAttribute("data-bm-intro-original")||el.innerHTML;return;}
 var b=people[id];el.textContent=b.say(topicFor());
 });
 }
+/* ミュージックページ: 上の案内文は にじボン固定。下の ひとこと欄だけ 推しボンの 声に する */
+function paintMusic(){
+var file=(location.pathname.split("/").pop()||"index.html").toLowerCase();
+if(file!=="music.html")return;
+var bx=document.querySelector(".nj2[data-nj]");if(!bx)return;
+var pi=bx.querySelector("img"),nm=bx.querySelector("b"),p=bx.querySelector("p");if(!pi||!nm||!p)return;
+var id=selected();
+if(!bx.hasAttribute("data-o-txt")){bx.setAttribute("data-o-txt",p.lastChild?p.lastChild.textContent:"");bx.setAttribute("data-o-src",pi.getAttribute("src")||"");bx.setAttribute("data-o-nm",nm.textContent)}
+if(id==="niji"||!people[id]){pi.src=bx.getAttribute("data-o-src");nm.textContent=bx.getAttribute("data-o-nm");while(p.childNodes.length>1)p.removeChild(p.lastChild);p.appendChild(document.createTextNode(bx.getAttribute("data-o-txt")));bx.style.borderLeftColor="";return}
+var b=people[id];pi.src="icon_round_"+id+".png";nm.textContent=b.name;
+while(p.childNodes.length>1)p.removeChild(p.lastChild);
+p.appendChild(document.createTextNode("「"+b.say(topicFor())+"」"));bx.style.borderLeftColor=b.color;
+}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",paint);else paint();
-window.addEventListener("bm:oshi-change",paint);
+window.addEventListener("load",function(){paint();paintMusic()});
+setTimeout(paintMusic,400);
+window.addEventListener("bm:oshi-change",function(){paint();paintMusic()});
 window.addEventListener("storage",function(e){if(!e||["bm-oshis","bm-oshi"].indexOf(e.key)>=0)paint()});
 })();
 
