@@ -2,6 +2,11 @@
   "date": "2026-12-16",
   "entries": [
     {
+      "version": "v1989",
+      "text": "Bump site version",
+      "href": "koushin.html"
+    },
+    {
       "version": "v1988",
       "text": "Bump site version",
       "href": "koushin.html"
@@ -35,11 +40,6 @@
       "version": "v1982",
       "text": "うむ、我輩が 記す。音楽の ページの 案内文は 我輩で 固定に したのである。下の ひとこと欄だけは、推しボンの 声に なるぞ。あわせて、我輩と さくしゃボンの うたも あたらしい 曲に さしかえて おいた。",
       "href": "music.html"
-    },
-    {
-      "version": "v1981",
-      "text": "サイトバージョン更新",
-      "href": "koushin.html"
     }
   ]
 }
