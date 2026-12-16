@@ -1,0 +1,24 @@
+『ふにゃふにゃのいちにち』挿絵セット
+
+画像ファイル（novel_funya.html と同じリポジトリ階層に置く想定）
+- funya_ch01_niko_thinks.webp
+- funya_ch04_first_funya.webp
+- funya_ch15_mogu_recognizes_hunger.webp
+
+挿入位置
+1. 第1章：『ぜんぶ「ボン」なのに、ぜんぶちがう。』の直後
+   にこが、ひょえの「ボン」の表現を思い浮かべている挿絵。
+   物語の核心である「ふにゃ」の正体は明かさない。
+
+2. 第4章：ひょえが初めて『ふにゃ』と言う場面の直後
+   初めての「ふにゃ」を印象づける挿絵。
+
+3. 第15章：もぐがひょえの空腹に気づく場面
+   『ひょえ、おなかすいたんだね〜』という場面に対応する挿絵。
+
+HTML挿入例
+<figure class="story-illust" style="margin:22px auto;max-width:36rem;text-align:center">
+  <img src="画像ファイル名.webp" alt="挿絵の内容を表す説明" style="display:block;width:100%;height:auto;border:2px solid var(--khaki);border-radius:8px">
+</figure>
+
+各画像の figure を、上記の場面の直後に追加する。
