@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-16T19:57:51.091288+09:00",
-  "site_version": "1991",
+  "generated_at": "2026-12-16T22:02:40.172022+09:00",
+  "site_version": "1992",
   "novels": {
     "count": 51,
     "latest": {
       "path": "novel.html",
       "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-16T19:56:53+09:00"
+      "updated_at": "2026-12-16T22:02:06+09:00"
     },
     "recent": [
       {
         "path": "novel.html",
         "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-16T19:56:53+09:00"
+        "updated_at": "2026-12-16T22:02:06+09:00"
       },
       {
         "path": "novel_funya.html",
@@ -37,8 +37,8 @@
     ]
   },
   "archive": {
-    "version_entries": 1367,
-    "latest_version": 1991,
+    "version_entries": 1368,
+    "latest_version": 1992,
     "latest_record_date": "2026-12-14"
   }
 }
