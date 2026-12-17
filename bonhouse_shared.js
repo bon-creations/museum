@@ -88,7 +88,7 @@ function act(scene){
   mark(id,i===0?scene[3]:"♡");
   if(!central){try{if(window.BonDiary)BonDiary.add(id,scene[1],currentRoom())}catch(e){}}
  });
- if(second){try{if(window.BonExtra&&BonExtra.rel)BonExtra.rel(first,second,"共用スペースで "+scene[2]+"を いっしょにした")}catch(e){}}
+ if(second&&!central){try{if(window.BonExtra&&BonExtra.rel)BonExtra.rel(first,second,"共用スペースで "+scene[2]+"を いっしょにした")}catch(e){}}
 }
 function render(){
  var name=currentRoom();if(!name||!SCENES[name]){if(panel)panel.hidden=true;return}
