@@ -2,6 +2,11 @@
   "date": "2026-12-17",
   "entries": [
     {
+      "version": "v2006",
+      "text": "Integrate new Hyoe standing illustrations",
+      "href": "koushin.html"
+    },
+    {
       "version": "v2005",
       "text": "Fix Hyoe artwork filenames to match images",
       "href": "koushin.html"
@@ -34,11 +39,6 @@
     {
       "version": "v1998",
       "text": "Bump site version to 1998",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v1997",
-      "text": "サイトバージョン更新",
       "href": "koushin.html"
     }
   ]
