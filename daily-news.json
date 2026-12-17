@@ -2,6 +2,11 @@
   "date": "2026-12-17",
   "entries": [
     {
+      "version": "v2025",
+      "text": "共用スペースの生活行動と交流機能を追加",
+      "href": "koushin.html"
+    },
+    {
       "version": "v2024",
       "text": "Bump site version to 2024",
       "href": "koushin.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2017",
       "text": "Update Niji Bon round icons on three pages",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2016",
-      "text": "Apply temporary portraits to Bon House and Today's Bon",
       "href": "koushin.html"
     }
   ]
