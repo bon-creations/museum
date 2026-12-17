@@ -2,6 +2,11 @@
   "date": "2026-12-18",
   "entries": [
     {
+      "version": "v2046",
+      "text": "Protect baby Hyoe, add Mogu grocery trips and Niji museum errands",
+      "href": "koushin.html"
+    },
+    {
       "version": "v2045",
       "text": "Add cooldowns to autonomous household chores",
       "href": "koushin.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2036",
       "text": "うむ、BON HOUSEの部屋移動を改良したぞ。七人それぞれに現在位置と次の移動時刻を保存し、部屋の中を自分のタイミングで歩き回る。移動先が重なりにくいよう調整し、歩く間は小さな足取りの動きも加えたのである。",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2035",
-      "text": "うむ、BON HOUSEの交流をさらに豊かにしたぞ。遊びに加わる、読書のそばで過ごす、縁側で一緒に景色を眺める、食器洗いや片付けを手伝うなど、相手の行動を見て自然に動くようになった。共に過ごした出来事は、それぞれの記憶にも残るのである。",
       "href": "koushin.html"
     }
   ]
