@@ -775,6 +775,18 @@
     getState: function () { return state; },
     save: function () { save(true); },
     render: render,
+    openRoom: function (id) {
+      if (!state || !validRoom(id)) return false;
+      var tab = document.querySelector("#bhRooms [data-room=\"" + id + "\"]");
+      if (tab) { personalView = ""; tab.click(); }
+      else {
+        personalView = id;
+        var roomName = document.getElementById("bhRoomName");
+        if (roomName) roomName.textContent = ROOMS[id];
+        render();
+      }
+      return true;
+    },
     openBon: function (id) {
       if (!state || !state.residents[id]) return;
       var tab = document.querySelector("#bhRooms [data-room=\"" + id + "\"]");
