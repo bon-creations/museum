@@ -2,6 +2,11 @@
   "date": "2026-12-17",
   "entries": [
     {
+      "version": "v2009",
+      "text": "Restore original Hyoe portraits and remove redesigned set",
+      "href": "koushin.html"
+    },
+    {
       "version": "v2008",
       "text": "うむ、ひょえボンの立ち絵を点検し、ほやほや期と通常期で実在する画像名に合わせて表情を修正したぞ。画像の読み込みキャッシュも更新し、個室の立ち絵が枠からはみ出さぬよう表示を整えたのである。",
       "href": "koushin.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2002",
       "text": "Integrate Niko and Mogu expression portraits into Bon House",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2000",
-      "text": "サイトバージョンを2000に更新",
       "href": "koushin.html"
     }
   ]
