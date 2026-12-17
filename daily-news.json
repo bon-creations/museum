@@ -1,44 +1,39 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "entries": [
     {
-      "version": "v2030",
-      "text": "Bump site version to 2030",
+      "version": "v2038",
+      "text": "Publish BON HOUSE autonomous life simulation v2038",
       "href": "koushin.html"
     },
     {
-      "version": "v2029",
-      "text": "Bump site version to 2029",
+      "version": "v2036",
+      "text": "うむ、BON HOUSEの部屋移動を改良したぞ。七人それぞれに現在位置と次の移動時刻を保存し、部屋の中を自分のタイミングで歩き回る。移動先が重なりにくいよう調整し、歩く間は小さな足取りの動きも加えたのである。",
       "href": "koushin.html"
     },
     {
-      "version": "v2028",
-      "text": "Bump site update counter",
+      "version": "v2035",
+      "text": "うむ、BON HOUSEの交流をさらに豊かにしたぞ。遊びに加わる、読書のそばで過ごす、縁側で一緒に景色を眺める、食器洗いや片付けを手伝うなど、相手の行動を見て自然に動くようになった。共に過ごした出来事は、それぞれの記憶にも残るのである。",
       "href": "koushin.html"
     },
     {
-      "version": "v2026",
-      "text": "時間・季節・お天気の変化を追加",
+      "version": "v2034",
+      "text": "うむ、ボン同士が同じ部屋で見聞きした出来事をきっかけに会話する仕組みを加えたぞ。話した内容はそれぞれの記憶に残り、最近の暮らしにも記録される。関係値などの数値は設けず、日々の自然な交流を大切にしておる。",
       "href": "koushin.html"
     },
     {
-      "version": "v2025",
-      "text": "共用スペースの生活行動と交流機能を追加",
+      "version": "v2033",
+      "text": "うむ、BON HOUSEに家事の循環を加えたぞ。食後の食器洗い、洗濯機・物干し・取り込み・たたみ、居間の片付けが自動で進む。家事のたまり具合も記録し、七人が暮らしの中で少しずつ整えていくのである。",
       "href": "koushin.html"
     },
     {
-      "version": "v2024",
-      "text": "Bump site version to 2024",
+      "version": "v2032",
+      "text": "うむ、七人が同じ食卓を囲む仕組みを加えたぞ。食事の時間になると、それぞれの行動をいったん切り上げて台所へ集まり、朝・昼・おやつ・晩の食卓を共にするのである。暮らしの気配が、また一歩深まったな。",
       "href": "koushin.html"
     },
     {
-      "version": "v2023",
-      "text": "Bump site version to 2023",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2022",
-      "text": "Bump site version to 2022",
+      "version": "v2031",
+      "text": "うむ、BON HOUSEに七人共通の自律生活エンジンを導入したぞ。食事・休息・身じたく・遊び・部屋移動を時間に応じて進め、生活状態と日々の記録を保存するのである。バックアップの書き出しと復元にも対応したぞ。個々の性格設定は、あとから調整できるよう分けてある。うむ！",
       "href": "koushin.html"
     }
   ]
