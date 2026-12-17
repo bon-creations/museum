@@ -52,7 +52,7 @@
   function freshState(now) {
     var residents = {};
     IDS.forEach(function (id) { residents[id] = freshResident(id, now); });
-    return { schema: 2, updatedAt: now, residents: residents, day: todayKey(now), events: [], socialLastAt: 0, chores: { dishes: 0, laundry: 0, clutter: 0, lastLaundryDay: todayKey(now), laundryStage: "basket" } };
+    return { schema: 2, updatedAt: now, residents: residents, day: todayKey(now), events: [], socialLastAt: 0, chores: { dishes: 0, laundry: 0, clutter: 0, lastLaundryDay: todayKey(now), laundryStage: "basket", laundryNextAt: 0, dishesNextAt: 0, tidyNextAt: 0 } };
   }
   function validRoom(room) { return Object.prototype.hasOwnProperty.call(ROOMS, room); }
   function normalizeResident(id, raw, now) {
@@ -98,7 +98,7 @@
       state.day = parsed.day || todayKey(state.updatedAt);
       state.socialLastAt = Number(parsed.socialLastAt) || 0;
       var oldChores = parsed.chores && typeof parsed.chores === "object" ? parsed.chores : {};
-      state.chores = { dishes: clamp(oldChores.dishes), laundry: clamp(oldChores.laundry), clutter: clamp(oldChores.clutter), lastLaundryDay: typeof oldChores.lastLaundryDay === "string" ? oldChores.lastLaundryDay : state.day, laundryStage: ["basket", "washing", "drying", "folding"].indexOf(oldChores.laundryStage) >= 0 ? oldChores.laundryStage : "basket" };
+      state.chores = { dishes: clamp(oldChores.dishes), laundry: clamp(oldChores.laundry), clutter: clamp(oldChores.clutter), lastLaundryDay: typeof oldChores.lastLaundryDay === "string" ? oldChores.lastLaundryDay : state.day, laundryStage: ["basket", "washing", "drying", "folding"].indexOf(oldChores.laundryStage) >= 0 ? oldChores.laundryStage : "basket", laundryNextAt: Math.max(0, Number(oldChores.laundryNextAt) || 0), dishesNextAt: Math.max(0, Number(oldChores.dishesNextAt) || 0), tidyNextAt: Math.max(0, Number(oldChores.tidyNextAt) || 0) };
     }
     eventLog = state.events;
     advance(now);
@@ -236,7 +236,7 @@
     r.lastUpdatedAt = at;
     ["hunger", "energy", "mood", "clean"].forEach(function (k) { r[k] = clamp(r[k] + (a[k] || 0)); });
     if (key === "play") state.chores.clutter = clamp(state.chores.clutter + 2);
-    if (key === "dishes") state.chores.dishes = clamp(state.chores.dishes - 8);
+    if (key === "dishes") { state.chores.dishes = clamp(state.chores.dishes - 8); state.chores.dishesNextAt = at + 30 * 60000; }
     if (key === "laundry") {
       var stages = ["basket", "washing", "drying", "folding"], current = stages.indexOf(state.chores.laundryStage);
       if (current < 0) current = 0;
@@ -244,8 +244,9 @@
       else if (current === 1) { state.chores.laundryStage = "drying"; addEvent(id, "洗濯物を干した", r.room, at); }
       else if (current === 2) { state.chores.laundryStage = "folding"; addEvent(id, "乾いた洗濯物を取り込んだ", r.room, at); }
       else { state.chores.laundry = clamp(state.chores.laundry - 8); state.chores.laundryStage = "basket"; addEvent(id, "洗濯物をたたんでしまった", r.room, at); }
+      state.chores.laundryNextAt = at + 35 * 60000;
     }
-    if (key === "tidyCommon") state.chores.clutter = clamp(state.chores.clutter - 8);
+    if (key === "tidyCommon") { state.chores.clutter = clamp(state.chores.clutter - 8); state.chores.tidyNextAt = at + 30 * 60000; }
     if (key !== "laundry") addEvent(id, a.text, r.room, at);
   }
   function chooseAction(id, at) {
@@ -255,9 +256,9 @@
     if (r.energy < 24 || (h >= 22 || h < 5) && r.energy < 72) return "sleep";
     if (r.clean < 28) return "wash";
     if (r.mood < 24) return "rest";
-    if (state.chores.dishes >= 8) return "dishes";
-    if (state.chores.laundry >= 8 || state.chores.laundryStage !== "basket") return "laundry";
-    if (state.chores.clutter >= 8) return "tidyCommon";
+    if (state.chores.dishes >= 8 && at >= (state.chores.dishesNextAt || 0)) return "dishes";
+    if ((state.chores.laundry >= 8 || state.chores.laundryStage !== "basket") && at >= (state.chores.laundryNextAt || 0)) return "laundry";
+    if (state.chores.clutter >= 8 && at >= (state.chores.tidyNextAt || 0)) return "tidyCommon";
     var choices = ["play", "talk", "read", "garden", "tidy", "rest"];
     if (h >= 6 && h < 10) choices.push("cook", "tidy");
     if (h >= 10 && h < 17) choices.push("garden", "play");
