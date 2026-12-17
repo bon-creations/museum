@@ -46,7 +46,7 @@ function build(){
  var grid=el("div","bhl-residents");grid.id="bhlResidents";
  IDS.forEach(function(id){
   var b=el("button","bhl-resident");b.type="button";b.dataset.bhlifeBon=id;b.style.setProperty("--bhl-color",COLORS[id]);
-  var im=document.createElement("img");im.src=FILES[id]+(id==="hyoe"?"?v=2022":"?v=2022");im.alt="";im.loading="lazy";im.width=90;im.height=120;
+  var im=document.createElement("img");im.src=(id==="hyoe"&&baby()?"hyoe_baby_01_basic.png":FILES[id])+"?v=2022";im.alt="";im.loading="lazy";im.width=90;im.height=120;
   var nm=el("b","",NAMES[id]);var st=el("span","bhl-status","おうち");
   b.appendChild(im);b.appendChild(nm);b.appendChild(st);
   b.addEventListener("click",function(){openBon(id)});
@@ -77,7 +77,7 @@ function build(){
 function refresh(){
  if(!$("bhLifeHub"))return;
  var d=new Date();var clock=$("bhlClock");if(clock)clock.textContent=d.toLocaleTimeString("ja-JP",{hour:"2-digit",minute:"2-digit"});
- IDS.forEach(function(id){var b=document.querySelector('[data-bhlife-bon="'+id+'"]');if(!b)return;var s=b.querySelector(".bhl-status");if(s)s.textContent=activity(id);b.classList.toggle("is-away",away(id))});
+ IDS.forEach(function(id){var b=document.querySelector('[data-bhlife-bon="'+id+'"]');if(!b)return;var s=b.querySelector(".bhl-status");if(s)s.textContent=activity(id);var im=b.querySelector("img"),src=(id==="hyoe"&&baby()?"hyoe_baby_01_basic.png":FILES[id])+"?v=2022";if(im&&im.getAttribute("src")!==src)im.src=src;b.classList.toggle("is-away",away(id))});
  var day=$("bhlDayText"),source=$("bhDay");if(day&&source)day.textContent=source.textContent.trim()||"きょうは いつもの くらし。";
  var ul=$("bhlDiaryList");if(ul){ul.textContent="";var a=latest();if(!a.length){ul.appendChild(el("li","","まだ記録はないよ。ボンたちと過ごすうちに、思い出が増えていくよ。"))}else a.forEach(function(x){var li=el("li");var t=new Date(x.t);var time=el("time","",("0"+t.getHours()).slice(-2)+":"+("0"+t.getMinutes()).slice(-2));var name=el("b","",NAMES[x.id]);li.appendChild(time);li.appendChild(name);li.appendChild(document.createTextNode(x.x));ul.appendChild(li)})}
 }
