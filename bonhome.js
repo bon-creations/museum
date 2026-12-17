@@ -14,6 +14,7 @@ function fix(s){try{return BonReno.fix(s)}catch(e){return s}}
 function z(n){return n<10?"0"+n:""+n}
 function J(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
 function isBaby(){try{return BonBaby.saved()}catch(e){return false}}
+function standingSrc(id){var files={oko:"IMG_6686.png",niko:"IMG_6687.png",mogu:"IMG_6688.png",tere:"IMG_6695.png",nemu:"IMG_6696.png",niji:"IMG_6698.png"};if(id==="hyoe")return (isBaby()?"hyoe_baby_01_basic.png":"hyoe_normal_01_basic.png")+"?v=2019";return (files[id]||("oh_sit_"+id+".webp"))+"?v=2019"}
 function awayOf(id){try{return BonReno.away(id)}catch(e){return false}}
 function mina(id){try{return BonMina.now(id,BS.tod4())}catch(e){return null}}
 function hour(){return new Date().getHours()}
@@ -81,7 +82,7 @@ function buildStage(){
  var st=$("hmSt");
  R.forEach(function(r){
   var b=mk("button","hmb "+(WH[r.id]||""));b.type="button";b.id="hmb-"+r.id;b.setAttribute("data-id",r.id);
-  b.innerHTML='<img src="'+(r.id==="hyoe"?(isBaby()?"hyoe_baby_01_basic.png?v=2011":"hyoe_normal_01_basic.png?v=2011"):"oh_sit_"+r.id+".webp")+'" alt="" width="302" height="440" draggable="false" style="display:'+(r.id==="hyoe"?"block":"none")+ ';animation-duration:'+(3.2+Math.random()*1.6).toFixed(1)+'s;animation-delay:-'+(Math.random()*3).toFixed(1)+'s"><span class="nm">'+r.nm.replace("ボン","")+'</span><span class="bd" aria-hidden="true"></span>';
+  b.innerHTML='<img src="'+standingSrc(r.id)+'" alt="" width="302" height="440" draggable="false" style="display:block;object-fit:contain;animation-duration:'+(3.2+Math.random()*1.6).toFixed(1)+'s;animation-delay:-'+(Math.random()*3).toFixed(1)+'s"><span class="nm">'+r.nm.replace("ボン","")+'</span><span class="bd" aria-hidden="true"></span>';
   b.style.width=(21*SP[r.id][2])+"%";
   b.addEventListener("click",function(){b.style.transform="translate(-50%,-100%) scale(1.08)";setTimeout(function(){b.style.transform=""},180);if(E.go)E.go(r.id,"r")});
   st.appendChild(b);setPos(r.id,SP[r.id][0],SP[r.id][1]);
@@ -165,7 +166,6 @@ function stageTick(){
  R.forEach(function(r){
   var b=$("hmb-"+r.id);if(!b)return;var m=mina(r.id),a=awayOf(r.id),bd=b.querySelector(".bd"),ic=m?m.ico:"";
   if(r.id==="hyoe"){var him=b.querySelector("img"),hf=(isBaby()?"hyoe_baby_01_basic.png":"hyoe_normal_01_basic.png")+"?v=2011";if(him&&him.getAttribute("data-face")!==hf){him.src=hf;him.setAttribute("data-face",hf)}}
-  if(r.id!=="hyoe"){var portrait=b.querySelector("img");if(portrait)portrait.style.display="none";}
   if(r.id==="hyoe"&&isBaby())ic="🍼";
   if(a)ic="🚶";
   bd.textContent=ic;bd.style.display=ic?"":"none";
@@ -230,7 +230,7 @@ function evHtml(l,withDate){if(!l.length)return'<p class="hmhint">まだ なに�
  return'<ul class="hmev">'+l.map(function(e){var r=byId(e.id),t=new Date(e.t);return'<li style="border-left:4px solid '+(r?r.c:"#999")+';padding-left:8px"><time>'+(withDate?fmtT(e.t):z(t.getHours())+":"+z(t.getMinutes()))+'</time><b>'+esc(e.nm)+'</b>'+esc(fix(e.x))+'</li>'}).join("")+'</ul>'}
 function renderToday(){
  var w=$("hmV-today");if(!w)return;var id=todayBon(),r=byId(id),m=mina(id),mo=moodOf(id),tg=null;try{tg=BS.todayGesture(id)}catch(e){}
- var h='<h2>きょうの ボン</h2><div class="hmc" style="--c:'+r.c+'"><div class="row"><img class="th" src="oh_card_'+id+'.webp" alt="" width="64" height="64"><div><b>'+r.nm+'</b><div class="sm">'+(mo?"いまの きぶん：「"+esc(mo)+"」":"")+'</div><div class="sm">'+(awayOf(id)?"🚶 ほかの ボンの おへやに おでかけ中":m?m.ico+" "+esc(m.text):"")+'</div></div></div>';
+ var h='<h2>きょうの ボン</h2><div class="hmc" style="--c:'+r.c+'"><div class="row"><img class="th" src="'+standingSrc(id)+'" alt="" width="96" height="116" style="width:96px;height:116px;object-fit:contain;object-position:center;background:transparent;border-radius:8px" loading="lazy"><div><b>'+r.nm+'</b><div class="sm">'+(mo?"いまの きぶん：「"+esc(mo)+"」":"")+'</div><div class="sm">'+(awayOf(id)?"🚶 ほかの ボンの おへやに おでかけ中":m?m.ico+" "+esc(m.text):"")+'</div></div></div>';
  if(tg)h+='<p style="margin:8px 0 0;font-size:14px;line-height:1.7">きょうの しぐさ'+(tg.rare?"（めずらしい！）":"")+'：'+esc(r.nm)+'が '+esc(tg.act)+'。「'+esc(fix(tg.text))+'」</p>';
  h+='<div class="acts"><button type="button" data-go="'+id+'">おへやに いく</button><button type="button" class="g" data-gof="'+id+'">ふれあう</button></div></div>';
  h+='<h3>きょうの できごと</h3>'+evHtml(allDiary(25,dayStart()),false);
@@ -394,7 +394,7 @@ window.BonHome={
   var m=location.hash.match(/^#v-(today|care|memo)$/);var sel=$("ohSel");if(sel&&!sel.hidden||m)showView(m?m[1]:"home",true);
   document.addEventListener("visibilitychange",function(){if(!document.hidden&&V==="home")stageTick()});
   window.addEventListener("hashchange",function(){var mm=location.hash.match(/^#v-(today|care|memo)$/);if(mm&&$("ohRoom")&&$("ohRoom").hidden)showView(mm[1],true)})},
- onShow:function(id,mode){stopStage();var n=$("hmNav");if(n)n.hidden=true;VIEWS.forEach(function(v){var s=$("hmV-"+v[0]);if(s)s.hidden=true});var im=$("ohImg");var files={oko:"IMG_6686.png?v=2016",niko:"IMG_6687.png?v=2016",mogu:"IMG_6688.png?v=2016",nemu:"IMG_6696.png?v=2016",tere:"IMG_6695.png?v=2016",niji:"IMG_6698.png?v=2016"};if(im){im.hidden=false;im.style.display="";if(id==="hyoe")im.src=isBaby()?"hyoe_baby_01_basic.png?v=2016":"hyoe_normal_01_basic.png?v=2016";else if(files[id])im.src=files[id];im.alt=(byId(id)||{}).nm||""}tabs(id,mode)},
+ onShow:function(id,mode){stopStage();var n=$("hmNav");if(n)n.hidden=true;VIEWS.forEach(function(v){var s=$("hmV-"+v[0]);if(s)s.hidden=true});var im=$("ohImg");var files={oko:"IMG_6686.png?v=2019",niko:"IMG_6687.png?v=2019",mogu:"IMG_6688.png?v=2019",nemu:"IMG_6696.png?v=2019",tere:"IMG_6695.png?v=2019",niji:"IMG_6698.png?v=2019"};if(im){im.hidden=false;im.style.display="";if(id==="hyoe")im.src=isBaby()?"hyoe_baby_01_basic.png?v=2019":"hyoe_normal_01_basic.png?v=2019";else if(files[id])im.src=files[id];im.alt=(byId(id)||{}).nm||""}tabs(id,mode)},
  afterHome:function(){var n=$("hmNav");if(n)n.hidden=false;afterHome()}
 };
 })();
