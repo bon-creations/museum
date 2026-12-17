@@ -66,7 +66,7 @@ function guestAct(){
   var say=$("ohSay");if(say&&!/だっこ|おんぶ|かたぐるま/.test(say.textContent)&&Math.random()<.5)setTimeout(function(){say.textContent+="\n（"+pk(babyOn()?["そっと だっこして ゆらゆら している","せなかに おんぶして あるいてみせている","となりに ぴったり くっついて すわった"]:["そっと てを つないで ゆらゆら している","となりに ぴったり くっついて すわった"])+"）"},1300);
 }
 if(G){new MutationObserver(function(){if(!G.hidden)guestAct()}).observe(G,{attributes:true,attributeFilter:["hidden","src"]})}
-setInterval(function(){if(document.hidden)return;if(Math.random()<.5)walk()},24000);
-setInterval(function(){if(document.hidden)return;if(Math.random()<.6)hug()},41000);
+setInterval(function(){if(document.hidden||window.BonHouseAutonomy)return;if(Math.random()<.5)walk()},24000);
+setInterval(function(){if(document.hidden||window.BonHouseAutonomy)return;if(Math.random()<.6)hug()},41000);
 window.BonHouseMove={walk:walk,hug:hug};
 })();
