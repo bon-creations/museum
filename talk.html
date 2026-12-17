@@ -155,6 +155,21 @@ footer p{margin:0}
 body{overflow-x:clip!important;overflow-y:visible!important}
 .app{max-width:720px;width:100%;margin-left:auto;margin-right:auto}
 .sheet.chat #f{position:sticky;bottom:0;z-index:5;background:var(--card);padding:8px 0 calc(8px + env(safe-area-inset-bottom));margin:0;box-shadow:0 -6px 8px -6px rgba(0,0,0,.18)}
+/* 手動スタンプ選択 */
+.stamp-open{flex:none;font-size:15px!important;padding:0 11px!important;white-space:nowrap}
+.stamp-picker[hidden]{display:none!important}
+.stamp-picker{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(35,29,22,.78)}
+.stamp-picker-panel{width:min(100%,560px);max-height:min(82dvh,760px);overflow:auto;padding:16px;background:var(--card);border:3px solid var(--khaki);border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.stamp-picker-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.stamp-picker-head strong{font-family:var(--hand);font-size:21px;color:var(--khaki)}
+.stamp-picker-close{font:inherit;font-size:14px;min-height:40px;padding:5px 14px;border:2px solid var(--khaki);border-radius:8px;background:var(--ochre-soft);color:var(--ink)}
+.stamp-picker-note{font-size:13px;color:var(--mute);margin:0 0 12px}
+.stamp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.stamp-choice{min-width:0;min-height:104px;padding:6px;border:2px solid var(--khaki);border-radius:8px;background:#F1E4CC;cursor:pointer}
+.stamp-choice img{display:block;width:100%;height:94px;object-fit:contain}
+.stamp-choice:focus-visible,.stamp-picker-close:focus-visible{outline:3px solid var(--vermilion);outline-offset:2px}
+@media(max-width:440px){.stamp-picker{padding:9px}.stamp-picker-panel{padding:12px}.stamp-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.stamp-choice{min-height:90px}.stamp-choice img{height:80px}}
+
 #cfg .cfgf{display:flex;flex-direction:column;gap:12px}
 </style>
 <script src="theme.js"></script>
@@ -231,8 +246,16 @@ body{font-size:16px;padding-block:26px 44px}@media (min-width:640px){.wall{colum
     <div id="touch" hidden></div>
     <form id="f" autocomplete="off">
       <input type="text" id="t" maxlength="60" placeholder="ひとことどうぞ" aria-label="ボンに話しかける" enterkeyhint="send">
+      <button class="send stamp-open" id="stampOpen" type="button" aria-expanded="false" aria-controls="stampPicker">スタンプ</button>
       <button class="send" id="sb" type="submit">送る</button>
     </form>
+    <div class="stamp-picker" id="stampPicker" hidden role="dialog" aria-modal="true" aria-labelledby="stampPickerTitle">
+      <div class="stamp-picker-panel">
+        <div class="stamp-picker-head"><strong id="stampPickerTitle">スタンプをえらぶ</strong><button class="stamp-picker-close" id="stampClose" type="button">閉じる</button></div>
+        <p class="stamp-picker-note">いま話しているボンのスタンプを選ぶと、会話に送れるぞ。</p>
+        <div class="stamp-grid" id="stampGrid"></div>
+      </div>
+    </div>
     <p class="note">台本で動く会話ツールだよ(AIとのリアルタイムの会話ではないよ)。言葉によっては、うまく返せないこともあるぞ。</p>
   </section>
 
@@ -1197,6 +1220,39 @@ body{font-size:16px;padding-block:26px 44px}@media (min-width:640px){.wall{colum
   });
 
   window.__bonPush = push; window.__bonSelect = select;
+  var stampPicker = $("stampPicker"), stampGrid = $("stampGrid"), stampOpen = $("stampOpen"), stampClose = $("stampClose");
+  function closeStampPicker() {
+    stampPicker.hidden = true;
+    stampOpen.setAttribute("aria-expanded", "false");
+    stampOpen.focus();
+  }
+  function renderStampPicker() {
+    stampGrid.textContent = "";
+    var items = (window.BM_REACT || []).filter(function (item) { return item.bon === cur; });
+    items.forEach(function (item, index) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "stamp-choice";
+      b.setAttribute("aria-label", CH[cur].dn + "のスタンプ " + (index + 1));
+      var im = document.createElement("img");
+      im.src = item.file; im.alt = ""; im.loading = "lazy"; im.decoding = "async";
+      b.appendChild(im);
+      b.addEventListener("click", function () {
+        push(cur, { me: true, st: item.file });
+        closeStampPicker();
+      });
+      stampGrid.appendChild(b);
+    });
+    if (!items.length) stampGrid.textContent = "このボンのスタンプは、まだ登録されていないのだ。";
+  }
+  stampOpen.addEventListener("click", function () {
+    renderStampPicker();
+    stampPicker.hidden = false;
+    stampOpen.setAttribute("aria-expanded", "true");
+    stampClose.focus();
+  });
+  stampClose.addEventListener("click", closeStampPicker);
+  stampPicker.addEventListener("click", function (e) { if (e.target === stampPicker) closeStampPicker(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !stampPicker.hidden) closeStampPicker(); });
   $("f").addEventListener("submit", function (e) { e.preventDefault(); var v = input.value; input.value = ""; send(v); input.focus(); });
   var nameIn = $("nmin");
   function cleanName(v) { return v.normalize("NFKC").replace(/\s/g, ""); }
