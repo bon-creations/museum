@@ -46,7 +46,7 @@
   function freshState(now) {
     var residents = {};
     IDS.forEach(function (id) { residents[id] = freshResident(id, now); });
-    return { schema: 2, updatedAt: now, residents: residents, day: todayKey(now), events: [] };
+    return { schema: 2, updatedAt: now, residents: residents, day: todayKey(now), events: [], chores: { dishes: 0, laundry: 0, clutter: 0, lastLaundryDay: todayKey(now), laundryStage: "basket" } };
   }
   function validRoom(room) { return Object.prototype.hasOwnProperty.call(ROOMS, room); }
   function normalizeResident(id, raw, now) {
@@ -84,13 +84,17 @@
       state.events = Array.isArray(parsed.events) ? parsed.events.slice(-120) : [];
       state.updatedAt = Number(parsed.updatedAt) || now;
       state.day = parsed.day || todayKey(state.updatedAt);
+      var oldChores = parsed.chores && typeof parsed.chores === "object" ? parsed.chores : {};
+      state.chores = { dishes: clamp(oldChores.dishes), laundry: clamp(oldChores.laundry), clutter: clamp(oldChores.clutter), lastLaundryDay: typeof oldChores.lastLaundryDay === "string" ? oldChores.lastLaundryDay : state.day, laundryStage: ["basket", "washing", "drying", "folding"].indexOf(oldChores.laundryStage) >= 0 ? oldChores.laundryStage : "basket" };
     }
     eventLog = state.events;
     advance(now);
     save(true);
   }
   function roomForAction(action, id) {
-    if (action === "meal" || action === "cook" || action === "tidy-kitchen") return "kitchen";
+    if (action === "meal" || action === "cook" || action === "tidy-kitchen" || action === "dishes") return "kitchen";
+    if (action === "laundry") return "bath";
+    if (action === "tidyCommon") return "living";
     if (action === "bath" || action === "wash") return "bath";
     if (action === "sleep") return id;
     if (action === "garden" || action === "window") return "niwa";
@@ -108,7 +112,10 @@
     garden: { text: "窓辺や縁側で外の景色を眺めた", activity: "外をながめている", hunger: -1, energy: -1, mood: 12, clean: 0, minutes: 35 },
     wash: { text: "身のまわりをきれいに整えた", activity: "身じたく中", hunger: 0, energy: -4, mood: 7, clean: 38, minutes: 25 },
     tidy: { text: "お部屋を少し片付けた", activity: "おかたづけ中", hunger: -2, energy: -5, mood: 6, clean: 5, minutes: 30 },
-    cook: { text: "台所で食事の支度をした", activity: "お料理中", hunger: -3, energy: -4, mood: 8, clean: 0, minutes: 40 }
+    cook: { text: "台所で食事の支度をした", activity: "お料理中", hunger: -3, energy: -4, mood: 8, clean: 0, minutes: 40 },
+    dishes: { text: "食後の食器を洗って片付けた", activity: "食器を洗っている", hunger: -1, energy: -5, mood: 5, clean: 2, minutes: 30 },
+    laundry: { text: "洗濯物の世話をしている", activity: "洗濯をしている", hunger: -1, energy: -5, mood: 5, clean: 2, minutes: 35 },
+    tidyCommon: { text: "みんなの居間を整えた", activity: "居間を片付けている", hunger: -1, energy: -5, mood: 6, clean: 3, minutes: 30 }
   };
   function addEvent(id, text, room, at) {
     var event = { id: id, text: text, room: ROOMS[room] || "おうち", at: at || Date.now() };
@@ -146,6 +153,8 @@
         member.clean = clamp(member.clean - 2);
         member.lastMealDay = todayKey(at);
       });
+      state.chores.dishes = clamp(state.chores.dishes + 7);
+      state.chores.clutter = clamp(state.chores.clutter + 1);
       addEvent("all", meal + "を七人で囲んだ。食卓ににぎやかな時間が流れた", "kitchen", at);
       return;
     }
@@ -156,7 +165,18 @@
     r.lastActionAt = at;
     r.lastUpdatedAt = at;
     ["hunger", "energy", "mood", "clean"].forEach(function (k) { r[k] = clamp(r[k] + (a[k] || 0)); });
-    addEvent(id, a.text, r.room, at);
+    if (key === "play") state.chores.clutter = clamp(state.chores.clutter + 2);
+    if (key === "dishes") state.chores.dishes = clamp(state.chores.dishes - 8);
+    if (key === "laundry") {
+      var stages = ["basket", "washing", "drying", "folding"], current = stages.indexOf(state.chores.laundryStage);
+      if (current < 0) current = 0;
+      if (current === 0) { state.chores.laundry = clamp(state.chores.laundry + 2); state.chores.laundryStage = "washing"; addEvent(id, "洗濯機を回しはじめた", r.room, at); }
+      else if (current === 1) { state.chores.laundryStage = "drying"; addEvent(id, "洗濯物を干した", r.room, at); }
+      else if (current === 2) { state.chores.laundryStage = "folding"; addEvent(id, "乾いた洗濯物を取り込んだ", r.room, at); }
+      else { state.chores.laundry = clamp(state.chores.laundry - 8); state.chores.laundryStage = "basket"; addEvent(id, "洗濯物をたたんでしまった", r.room, at); }
+    }
+    if (key === "tidyCommon") state.chores.clutter = clamp(state.chores.clutter - 8);
+    if (key !== "laundry") addEvent(id, a.text, r.room, at);
   }
   function chooseAction(id, at) {
     var r = state.residents[id], d = new Date(at), h = d.getHours(), day = todayKey(at);
@@ -164,6 +184,9 @@
     if (r.energy < 24 || (h >= 22 || h < 5) && r.energy < 72) return "sleep";
     if (r.clean < 28) return "wash";
     if (r.mood < 24) return "rest";
+    if (state.chores.dishes >= 8) return "dishes";
+    if (state.chores.laundry >= 8 || state.chores.laundryStage !== "basket") return "laundry";
+    if (state.chores.clutter >= 8) return "tidyCommon";
     var choices = ["play", "talk", "read", "garden", "tidy", "rest"];
     if (h >= 6 && h < 10) choices.push("cook", "tidy");
     if (h >= 10 && h < 17) choices.push("garden", "play");
@@ -178,6 +201,8 @@
     if (!elapsed) return;
     var start = now - elapsed;
     for (var t = start; t <= now; t += STEP) {
+      var day = todayKey(t);
+      if (state.chores.lastLaundryDay !== day) { state.chores.laundry = clamp(state.chores.laundry + 4); state.chores.clutter = clamp(state.chores.clutter + 1); state.chores.lastLaundryDay = day; }
       IDS.forEach(function (id) {
         var r = state.residents[id];
         r.hunger = clamp(r.hunger - 0.38);
@@ -295,6 +320,8 @@
     intro.textContent = "七人はそれぞれの部屋で、自分の時間を過ごしている。生活状態は自動で変化し、この端末に保存される。";
     var residents = document.createElement("div"); residents.className = "bha-residents";
     var h = document.createElement("h4"); h.textContent = "いまの生活状態";
+    var houseTitle = document.createElement("h4"); houseTitle.textContent = "おうちの家事";
+    var housework = document.createElement("div"); housework.className = "bha-housework";
     var eventTitle = document.createElement("h4"); eventTitle.textContent = "最近の暮らし";
     var events = document.createElement("ol"); events.className = "bha-events";
     var tools = document.createElement("div"); tools.className = "bha-tools";
@@ -307,6 +334,7 @@
     input.addEventListener("change", importBackup);
     tools.appendChild(exportButton); tools.appendChild(importButton); tools.appendChild(input);
     panel.appendChild(title); panel.appendChild(intro); panel.appendChild(h); panel.appendChild(residents);
+    panel.appendChild(houseTitle); panel.appendChild(housework);
     panel.appendChild(eventTitle); panel.appendChild(events); panel.appendChild(tools); panel.appendChild(status);
     panel.querySelector(".bha-events");
     panel.querySelector(".bha-residents");
@@ -320,6 +348,7 @@
       "#bhAutonomyPanel h3{margin:0 0 5px;font-size:19px;color:var(--khaki,#55602A)}#bhAutonomyPanel h4{margin:14px 0 7px;font-size:14px;color:var(--khaki,#55602A)}" +
       ".bha-intro,.bha-status{margin:4px 0;font-size:12px;line-height:1.6;color:var(--mute,#5B4C3E)}" +
       ".bha-residents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}" +
+      ".bha-housework{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.bha-housework div{padding:8px;border:1px solid var(--ochre,#B07A3C);border-radius:9px;background:var(--bg,#F1E4CC);font-size:12px;line-height:1.6}.bha-housework b{display:block;font-size:13px;color:var(--khaki,#55602A)}" +
       ".bha-resident{min-width:0;padding:9px;border:1px solid var(--ochre,#B07A3C);border-radius:10px;background:var(--bg,#F1E4CC)}" +
       ".bha-resident-head{display:flex;flex-direction:column;gap:2px;margin-bottom:5px}.bha-resident-head b{font-size:13px}.bha-resident-head span{font-size:10px;color:var(--mute,#5B4C3E)}" +
       ".bha-meter{display:grid;grid-template-columns:48px minmax(0,1fr);gap:5px;align-items:center;margin:3px 0;font-size:10px}.bha-meter progress{width:100%;height:7px;accent-color:var(--khaki,#55602A)}" +
@@ -353,6 +382,8 @@
         IDS.forEach(function (id) { state.residents[id] = normalizeResident(id, incoming.residents[id], now); });
         state.events = Array.isArray(incoming.events) ? incoming.events.slice(-120) : [];
         eventLog = state.events;
+        var importedChores = incoming.chores && typeof incoming.chores === "object" ? incoming.chores : {};
+        state.chores = { dishes: clamp(importedChores.dishes), laundry: clamp(importedChores.laundry), clutter: clamp(importedChores.clutter), lastLaundryDay: typeof importedChores.lastLaundryDay === "string" ? importedChores.lastLaundryDay : todayKey(now), laundryStage: ["basket", "washing", "drying", "folding"].indexOf(importedChores.laundryStage) >= 0 ? importedChores.laundryStage : "basket" };
         state.updatedAt = Number(incoming.updatedAt) || now;
         advance(now);
         save(true); render();
@@ -362,10 +393,20 @@
     };
     reader.readAsText(file);
   }
+  function renderHousework() {
+    if (!panel || !state || !state.chores) return;
+    var host = panel.querySelector(".bha-housework");
+    if (!host) return;
+    var stages = { basket: "洗濯待ち", washing: "洗濯中", drying: "干している", folding: "たたむところ" };
+    var items = [["食器", state.chores.dishes, "洗い物"], ["洗濯", state.chores.laundry, stages[state.chores.laundryStage] || "洗濯待ち"], ["居間", state.chores.clutter, "片付け"]];
+    host.textContent = "";
+    items.forEach(function (item) { var card=document.createElement("div"), title=document.createElement("b"), detail=document.createElement("span"); title.textContent=item[0]; detail.textContent=item[2]+"・たまり具合 "+Math.round(item[1])+"%"; card.appendChild(title); card.appendChild(detail); host.appendChild(card); });
+  }
   function render() {
     if (!state) return;
     renderStage();
     renderNeeds();
+    renderHousework();
   }
   function tick() {
     if (!state) return;
