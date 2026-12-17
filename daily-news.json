@@ -2,6 +2,11 @@
   "date": "2026-12-17",
   "entries": [
     {
+      "version": "v2023",
+      "text": "Bump site version to 2023",
+      "href": "koushin.html"
+    },
+    {
       "version": "v2022",
       "text": "Bump site version to 2022",
       "href": "koushin.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2014",
       "text": "Bump site version to 2014",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2013",
-      "text": "うむ、にじボンの配布壁紙を整理し、旧「1弾」の壁紙と見本画像を取り下げたぞ。ほかのボンの壁紙や、にじボンのアイコンはそのまま残してあるのだ。",
       "href": "koushin.html"
     }
   ]
