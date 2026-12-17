@@ -22,19 +22,19 @@ function latest(){
  return all.slice(0,5);
 }
 function openBon(id){
- var b=document.querySelector('.bh-face[data-bon="'+id+'"]');
- if(b){b.click();return}
+ var b=document.querySelector('#bhFaces .bh-face[data-bon="'+id+'"]');
+ if(b){b.click();var room=$("ohRoom");if(room)room.scrollIntoView({behavior:"smooth",block:"start"});return}
  var card=document.querySelector('#ohCards [data-id="'+id+'"],#ohCards [data-bon="'+id+'"]');
  if(card){card.click();return}
  var stage=$("hmb-"+id);if(stage)stage.click();
 }
 function openRoom(id){
  var b=document.querySelector('#bhRooms [data-room="'+id+'"]');
- if(b){b.click();var box=$("hmBox");if(box)box.scrollIntoView({behavior:"smooth",block:"start"})}
+ if(b){b.click();var st=$("hmSt");if(st)st.scrollIntoView({behavior:"smooth",block:"center"})}
 }
 function build(){
- var sel=$("ohSel"),box=$("hmBox");
- if(!sel||!box||$("bhLifeHub"))return;
+ var sel=$("ohSel");
+ if(!sel||$("bhLifeHub"))return;
  var hub=el("section","bh-lifehub");hub.id="bhLifeHub";
  var head=el("div","bhl-head");
  var intro=el("div","bhl-intro");
@@ -63,7 +63,7 @@ function build(){
  var dayText=el("p","", "きょうの出来事を たしかめているよ。");dayText.id="bhlDayText";day.appendChild(dayText);hub.appendChild(day);
  var diary=el("section","bhl-diary");diary.appendChild(el("h4","","最近の暮らしの記録"));
  var list=el("ul","bhl-diary-list");list.id="bhlDiaryList";diary.appendChild(list);hub.appendChild(diary);
- box.parentNode.insertBefore(hub,box.nextSibling);
+ sel.parentNode.insertBefore(hub,sel.nextSibling);
  var style=el("style");style.id="bhLifeHubStyle";style.textContent=
  ".bh-lifehub{margin:14px 0 22px;padding:14px;background:var(--card,#FFF8EA);border:2px solid var(--khaki,#55602A);border-radius:18px;box-shadow:3px 3px 0 rgba(46,36,28,.12);color:var(--ink,#2E241C)}"+
  ".bhl-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.bhl-kicker{margin:0;font-size:10px;letter-spacing:.16em;color:var(--khaki);font-weight:700}.bhl-intro h3{margin:2px 0;font-size:22px}.bhl-desc{margin:0;font-size:13px;line-height:1.5}.bhl-clock{flex:none;padding:5px 9px;border:1px solid var(--ochre);border-radius:999px;background:var(--bg);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}"+
