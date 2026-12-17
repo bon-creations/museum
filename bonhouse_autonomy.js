@@ -350,9 +350,14 @@
     [first, second].forEach(function (id, index) {
       var r = state.residents[id];
       r.memories = Array.isArray(r.memories) ? r.memories : [];
-      r.memories.push({ at: at, text: memories[index] });
+      r.memories.push({ at: at, text: memories[index], with: index === 0 ? second : first });
       if (r.memories.length > 20) r.memories.splice(0, r.memories.length - 20);
     });
+    try {
+      if (window.BonExtra && typeof window.BonExtra.rel === "function") {
+        window.BonExtra.rel(first, second, topic + "（" + ROOMS[room] + "）");
+      }
+    } catch (e) {}
   }
   function advance(now) {
     if (!state) return;
