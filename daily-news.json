@@ -2,6 +2,11 @@
   "date": "2026-12-18",
   "entries": [
     {
+      "version": "v2047",
+      "text": "Add a separate dining room for shared meals",
+      "href": "koushin.html"
+    },
+    {
       "version": "v2046",
       "text": "Protect baby Hyoe, add Mogu grocery trips and Niji museum errands",
       "href": "koushin.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2038",
       "text": "Publish BON HOUSE autonomous life simulation v2038",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2036",
-      "text": "うむ、BON HOUSEの部屋移動を改良したぞ。七人それぞれに現在位置と次の移動時刻を保存し、部屋の中を自分のタイミングで歩き回る。移動先が重なりにくいよう調整し、歩く間は小さな足取りの動きも加えたのである。",
       "href": "koushin.html"
     }
   ]
