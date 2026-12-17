@@ -35,8 +35,8 @@ function openBon(id){
  var stage=$("hmb-"+id);if(stage)stage.click();
 }
 function openRoom(id){
- var b=document.querySelector('#bhRooms [data-room="'+id+'"]');
- if(b){b.click();var st=$("hmSt");if(st)st.scrollIntoView({behavior:"smooth",block:"center"})}
+ try{if(window.BonHouseAutonomy&&BonHouseAutonomy.openRoom)BonHouseAutonomy.openRoom(id)}catch(e){}
+ var st=$("hmSt");if(st)st.scrollIntoView({behavior:"smooth",block:"center"});
 }
 function build(){
  var sel=$("ohSel");
