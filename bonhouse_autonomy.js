@@ -40,13 +40,13 @@
       hunger: 82, energy: 82, mood: 78, clean: 90,
       activity: "のんびり過ごしている", activityUntil: now,
       nextActionAt: now + Math.floor(Math.random() * 25 + 15) * 60000,
-      lastMealDay: "", lastActionAt: now, lastUpdatedAt: now
+      lastMealDay: "", lastActionAt: now, lastUpdatedAt: now, memories: []
     };
   }
   function freshState(now) {
     var residents = {};
     IDS.forEach(function (id) { residents[id] = freshResident(id, now); });
-    return { schema: 2, updatedAt: now, residents: residents, day: todayKey(now), events: [], chores: { dishes: 0, laundry: 0, clutter: 0, lastLaundryDay: todayKey(now), laundryStage: "basket" } };
+    return { schema: 2, updatedAt: now, residents: residents, day: todayKey(now), events: [], socialLastAt: 0, chores: { dishes: 0, laundry: 0, clutter: 0, lastLaundryDay: todayKey(now), laundryStage: "basket" } };
   }
   function validRoom(room) { return Object.prototype.hasOwnProperty.call(ROOMS, room); }
   function normalizeResident(id, raw, now) {
@@ -62,6 +62,7 @@
     base.lastMealDay = typeof raw.lastMealDay === "string" ? raw.lastMealDay : "";
     base.lastActionAt = Number(raw.lastActionAt) || now;
     base.lastUpdatedAt = Number(raw.lastUpdatedAt) || now;
+    base.memories = Array.isArray(raw.memories) ? raw.memories.filter(function (m) { return m && typeof m.text === "string"; }).slice(-20) : [];
     return base;
   }
   function load() {
@@ -84,6 +85,7 @@
       state.events = Array.isArray(parsed.events) ? parsed.events.slice(-120) : [];
       state.updatedAt = Number(parsed.updatedAt) || now;
       state.day = parsed.day || todayKey(state.updatedAt);
+      state.socialLastAt = Number(parsed.socialLastAt) || 0;
       var oldChores = parsed.chores && typeof parsed.chores === "object" ? parsed.chores : {};
       state.chores = { dishes: clamp(oldChores.dishes), laundry: clamp(oldChores.laundry), clutter: clamp(oldChores.clutter), lastLaundryDay: typeof oldChores.lastLaundryDay === "string" ? oldChores.lastLaundryDay : state.day, laundryStage: ["basket", "washing", "drying", "folding"].indexOf(oldChores.laundryStage) >= 0 ? oldChores.laundryStage : "basket" };
     }
@@ -194,6 +196,45 @@
     if (r.lastMealDay !== day && (h >= 11 && h < 14 || h >= 17 && h < 21)) return "meal";
     return pick(choices);
   }
+  function maybeSocialize(at) {
+    if (!state || at - (state.socialLastAt || 0) < 45 * 60000) return;
+    var rooms = ["living", "kitchen", "niwa", "shosai"];
+    var candidates = [];
+    rooms.forEach(function (room) {
+      var present = IDS.filter(function (id) {
+        var r = state.residents[id];
+        return r.room === room && r.activity.indexOf("眠") < 0 && r.activity.indexOf("すや") < 0;
+      });
+      if (present.length >= 2) candidates.push({ room: room, residents: present });
+    });
+    if (!candidates.length) return;
+    var gathering = pick(candidates), first = pick(gathering.residents);
+    var others = gathering.residents.filter(function (id) { return id !== first; });
+    if (!others.length) return;
+    var second = pick(others), a = state.residents[first], b = state.residents[second];
+    var topic = "同じ部屋で過ごしていた";
+    if (b.activity.indexOf("読書") >= 0 || a.activity.indexOf("読書") >= 0) topic = "読んでいる本のこと";
+    else if (b.activity.indexOf("片付") >= 0 || a.activity.indexOf("片付") >= 0 || b.activity.indexOf("洗") >= 0 || a.activity.indexOf("洗") >= 0) topic = "おうちのこと";
+    else if (b.activity.indexOf("あそ") >= 0 || a.activity.indexOf("あそ") >= 0) topic = "遊びのこと";
+    else if (b.activity.indexOf("ごはん") >= 0 || a.activity.indexOf("ごはん") >= 0 || gathering.room === "kitchen") topic = "食べもののこと";
+    var lines = [
+      "「" + topic + "、ちょっと話そう」",
+      "「それ、いいね。もう少し聞かせて」",
+      "「いっしょにいると、時間が早いね」",
+      "「さっきのこと、覚えておこう」",
+      "「今度は一緒にやってみよう」"
+    ];
+    var sentence = pick(lines);
+    var memoryText = NAMES[second] + "と" + ROOMS[gathering.room] + "で" + topic + "について話した";
+    [first, second].forEach(function (id) {
+      var r = state.residents[id];
+      r.memories = Array.isArray(r.memories) ? r.memories : [];
+      r.memories.push({ at: at, text: id === first ? memoryText : NAMES[first] + "と" + ROOMS[gathering.room] + "で" + topic + "について話した" });
+      if (r.memories.length > 20) r.memories.splice(0, r.memories.length - 20);
+    });
+    state.socialLastAt = at;
+    addEvent("all", NAMES[first] + "と" + NAMES[second] + "がおしゃべりした。「" + topic + "」" + sentence, gathering.room, at);
+  }
   function advance(now) {
     if (!state) return;
     var from = Number(state.updatedAt) || now;
@@ -211,6 +252,7 @@
         r.clean = clamp(r.clean - 0.025);
         if (t >= r.activityUntil && t >= r.nextActionAt) applyAction(id, chooseAction(id, t), t);
       });
+      maybeSocialize(t);
     }
     state.updatedAt = now;
     state.day = todayKey(now);
@@ -295,6 +337,12 @@
         bar.setAttribute("aria-label", NAMES[id] + "の" + field[1]);
         line.appendChild(label); line.appendChild(bar); card.appendChild(line);
       });
+      if (r.memories && r.memories.length) {
+        var memory = document.createElement("p");
+        memory.className = "bha-memory";
+        memory.textContent = "おぼえていること：" + r.memories[r.memories.length - 1].text;
+        card.appendChild(memory);
+      }
       body.appendChild(card);
     });
     var log = panel.querySelector(".bha-events");
@@ -349,6 +397,7 @@
       ".bha-intro,.bha-status{margin:4px 0;font-size:12px;line-height:1.6;color:var(--mute,#5B4C3E)}" +
       ".bha-residents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}" +
       ".bha-housework{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.bha-housework div{padding:8px;border:1px solid var(--ochre,#B07A3C);border-radius:9px;background:var(--bg,#F1E4CC);font-size:12px;line-height:1.6}.bha-housework b{display:block;font-size:13px;color:var(--khaki,#55602A)}" +
+      ".bha-memory{margin:6px 0 0;padding-top:5px;border-top:1px dashed var(--ochre-soft,#EAD9B2);font-size:10px;line-height:1.5;color:var(--mute,#5B4C3E)}" +
       ".bha-resident{min-width:0;padding:9px;border:1px solid var(--ochre,#B07A3C);border-radius:10px;background:var(--bg,#F1E4CC)}" +
       ".bha-resident-head{display:flex;flex-direction:column;gap:2px;margin-bottom:5px}.bha-resident-head b{font-size:13px}.bha-resident-head span{font-size:10px;color:var(--mute,#5B4C3E)}" +
       ".bha-meter{display:grid;grid-template-columns:48px minmax(0,1fr);gap:5px;align-items:center;margin:3px 0;font-size:10px}.bha-meter progress{width:100%;height:7px;accent-color:var(--khaki,#55602A)}" +
