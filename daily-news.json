@@ -2,6 +2,11 @@
   "date": "2026-12-18",
   "entries": [
     {
+      "version": "v2043",
+      "text": "Connect shared BON HOUSE activity with room position and memories",
+      "href": "koushin.html"
+    },
+    {
       "version": "v2042",
       "text": "BON HOUSE bath care action mapping fix",
       "href": "koushin.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2033",
       "text": "うむ、BON HOUSEに家事の循環を加えたぞ。食後の食器洗い、洗濯機・物干し・取り込み・たたみ、居間の片付けが自動で進む。家事のたまり具合も記録し、七人が暮らしの中で少しずつ整えていくのである。",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2032",
-      "text": "うむ、七人が同じ食卓を囲む仕組みを加えたぞ。食事の時間になると、それぞれの行動をいったん切り上げて台所へ集まり、朝・昼・おやつ・晩の食卓を共にするのである。暮らしの気配が、また一歩深まったな。",
       "href": "koushin.html"
     }
   ]
