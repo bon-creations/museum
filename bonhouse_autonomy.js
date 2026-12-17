@@ -271,12 +271,12 @@
     var r = state.residents[id], d = new Date(at), h = d.getHours(), day = todayKey(at);
     var slot = mealSlot(at), slotKey = slot ? day + "-" + slot : "";
     if (id === "hyoe" && isBabyHyoe()) return "rest";
-    if (id === "mogu" && state.chores.food <= 7 && at >= (state.chores.shoppingNextAt || 0)) return "shopping";
-    if (id === "niji" && at >= (state.chores.museumNextAt || 0) && !state.chores.museumReturnAt) return "museum";
     if (r.hunger < 43 || (slotKey && r.lastMealSlot !== slotKey && r.hunger < 96)) return "meal";
     if (r.energy < 24 || (h >= 22 || h < 5) && r.energy < 72) return "sleep";
     if (r.clean < 28) return "wash";
     if (r.mood < 24) return "rest";
+    if (id === "mogu" && state.chores.food <= 7 && at >= (state.chores.shoppingNextAt || 0)) return "shopping";
+    if (id === "niji" && at >= (state.chores.museumNextAt || 0) && !state.chores.museumReturnAt) return "museum";
     if (state.chores.dishes >= 8 && at >= (state.chores.dishesNextAt || 0)) return "dishes";
     if ((state.chores.laundry >= 8 || state.chores.laundryStage !== "basket") && at >= (state.chores.laundryNextAt || 0)) return "laundry";
     if (state.chores.clutter >= 8 && at >= (state.chores.tidyNextAt || 0)) return "tidyCommon";
@@ -675,9 +675,9 @@
     var host = panel.querySelector(".bha-housework");
     if (!host) return;
     var stages = { basket: "洗濯待ち", washing: "洗濯中", drying: "干している", folding: "たたむところ" };
-    var items = [["食器", state.chores.dishes, "洗い物"], ["洗濯", state.chores.laundry, stages[state.chores.laundryStage] || "洗濯待ち"], ["居間", state.chores.clutter, "片付け"], ["冷蔵庫", state.chores.food, "食料・買い出し目安7以下"], ["缶詰", state.chores.cans, "にじボンのおみやげ"]];
+    var items = [["食器", state.chores.dishes, "洗い物"], ["洗濯", state.chores.laundry, stages[state.chores.laundryStage] || "洗濯待ち"], ["居間", state.chores.clutter, "片付け"], ["冷蔵庫", state.chores.food, "food"], ["缶詰", state.chores.cans, "cans"]];
     host.textContent = "";
-    items.forEach(function (item) { var card=document.createElement("div"), title=document.createElement("b"), detail=document.createElement("span"); title.textContent=item[0]; detail.textContent=item[2]+"・たまり具合 "+Math.round(item[1])+"%"; card.appendChild(title); card.appendChild(detail); host.appendChild(card); });
+    items.forEach(function (item) { var card=document.createElement("div"), title=document.createElement("b"), detail=document.createElement("span"); title.textContent=item[0]; detail.textContent=item[2]==="food" ? "食料 "+Math.round(item[1])+"/28（7以下で買い出し）" : item[2]==="cans" ? "おみやげ "+Math.round(item[1])+"個" : item[2]+"・たまり具合 "+Math.round(item[1])+"%"; card.appendChild(title); card.appendChild(detail); host.appendChild(card); });
   }
   function render() {
     if (!state) return;
@@ -693,6 +693,7 @@
     var action = ACTIONS[key];
     advance(now);
     if (key === "meal") {
+      state.chores.food = Math.max(0, (Number(state.chores.food) || 0) - 1);
       r.room = "kitchen"; var pos = furnitureSpot("kitchen", "meal", id);
       r.x = pos[0]; r.y = pos[1]; r.walkingUntil = now + 120000;
       r.activity = "ごはんを食べている"; r.activityUntil = now + 30 * 60000;
