@@ -199,41 +199,99 @@
   function maybeSocialize(at) {
     if (!state || at - (state.socialLastAt || 0) < 45 * 60000) return;
     var rooms = ["living", "kitchen", "niwa", "shosai"];
-    var candidates = [];
+    var chances = [];
+    function canJoin(id) {
+      var activity = state.residents[id].activity;
+      return activity.indexOf("ひとやすみ") >= 0 || activity.indexOf("読書") >= 0 ||
+        activity.indexOf("外をながめ") >= 0 || activity.indexOf("のんびり") >= 0;
+    }
     rooms.forEach(function (room) {
       var present = IDS.filter(function (id) {
         var r = state.residents[id];
-        return r.room === room && r.activity.indexOf("眠") < 0 && r.activity.indexOf("すや") < 0;
+        return r.room === room && r.activity.indexOf("眠") < 0 &&
+          r.activity.indexOf("すや") < 0 && r.activity.indexOf("ごはん") < 0;
       });
-      if (present.length >= 2) candidates.push({ room: room, residents: present });
+      if (present.length < 2) return;
+      present.forEach(function (leadId) {
+        var activity = state.residents[leadId].activity;
+        var kind = "";
+        if (activity.indexOf("食器を洗") >= 0) kind = "dishes";
+        else if (activity.indexOf("洗濯") >= 0) kind = "laundry";
+        else if (activity.indexOf("片付") >= 0) kind = "tidy";
+        else if (activity.indexOf("あそび") >= 0) kind = "play";
+        else if (activity.indexOf("外をながめ") >= 0) kind = "garden";
+        else if (activity.indexOf("読書") >= 0) kind = "read";
+        if (!kind) return;
+        present.filter(function (id) { return id !== leadId && canJoin(id); }).forEach(function (helperId) {
+          chances.push({ room: room, lead: leadId, helper: helperId, kind: kind });
+        });
+      });
     });
-    if (!candidates.length) return;
-    var gathering = pick(candidates), first = pick(gathering.residents);
-    var others = gathering.residents.filter(function (id) { return id !== first; });
-    if (!others.length) return;
-    var second = pick(others), a = state.residents[first], b = state.residents[second];
-    var topic = "同じ部屋で過ごしていた";
-    if (b.activity.indexOf("読書") >= 0 || a.activity.indexOf("読書") >= 0) topic = "読んでいる本のこと";
-    else if (b.activity.indexOf("片付") >= 0 || a.activity.indexOf("片付") >= 0 || b.activity.indexOf("洗") >= 0 || a.activity.indexOf("洗") >= 0) topic = "おうちのこと";
-    else if (b.activity.indexOf("あそ") >= 0 || a.activity.indexOf("あそ") >= 0) topic = "遊びのこと";
-    else if (b.activity.indexOf("ごはん") >= 0 || a.activity.indexOf("ごはん") >= 0 || gathering.room === "kitchen") topic = "食べもののこと";
-    var lines = [
-      "「" + topic + "、ちょっと話そう」",
-      "「それ、いいね。もう少し聞かせて」",
-      "「いっしょにいると、時間が早いね」",
-      "「さっきのこと、覚えておこう」",
-      "「今度は一緒にやってみよう」"
+    if (!chances.length) {
+      var pairs = [];
+      rooms.forEach(function (room) {
+        var present = IDS.filter(function (id) {
+          var r = state.residents[id];
+          return r.room === room && r.activity.indexOf("眠") < 0 && r.activity.indexOf("すや") < 0;
+        });
+        if (present.length >= 2) pairs.push({ room: room, residents: present });
+      });
+      if (!pairs.length) return;
+      var pair = pick(pairs), first = pick(pair.residents);
+      var others = pair.residents.filter(function (id) { return id !== first; });
+      var second = pick(others);
+      var topic = "同じ部屋で過ごしていた";
+      var a = state.residents[first], b = state.residents[second];
+      if (b.activity.indexOf("読書") >= 0 || a.activity.indexOf("読書") >= 0) topic = "読んでいる本のこと";
+      else if (b.activity.indexOf("片付") >= 0 || a.activity.indexOf("片付") >= 0 || b.activity.indexOf("洗") >= 0 || a.activity.indexOf("洗") >= 0) topic = "おうちのこと";
+      else if (b.activity.indexOf("あそ") >= 0 || a.activity.indexOf("あそ") >= 0) topic = "遊びのこと";
+      else if (b.activity.indexOf("ごはん") >= 0 || a.activity.indexOf("ごはん") >= 0 || pair.room === "kitchen") topic = "食べもののこと";
+      var lines = ["「" + topic + "、ちょっと話そう」","「それ、いいね。もう少し聞かせて」","「いっしょにいると、時間が早いね」","「さっきのこと、覚えておこう」","「今度は一緒にやってみよう」"];
+      rememberTogether(first, second, pair.room, topic, at);
+      state.socialLastAt = at;
+      addEvent("all", NAMES[first] + "と" + NAMES[second] + "がおしゃべりした。「" + topic + "」" + pick(lines), pair.room, at);
+      return;
+    }
+    var choice = pick(chances), leader = state.residents[choice.lead], helper = state.residents[choice.helper];
+    var detail = "", topic = "";
+    if (choice.kind === "dishes") {
+      helper.activity = "食器を拭いて手伝っている"; state.chores.dishes = clamp(state.chores.dishes - 2);
+      detail = "食器洗いを手伝った"; topic = "食後の片付け";
+    } else if (choice.kind === "laundry") {
+      helper.activity = "洗濯物を一緒に干している";
+      detail = "洗濯物の世話を手伝った"; topic = "洗濯のこと";
+    } else if (choice.kind === "tidy") {
+      helper.activity = "一緒に居間を片付けている"; state.chores.clutter = clamp(state.chores.clutter - 2);
+      detail = "居間の片付けを手伝った"; topic = "お部屋の片付け";
+    } else if (choice.kind === "play") {
+      helper.activity = "いっしょに遊んでいる"; helper.mood = clamp(helper.mood + 7); helper.energy = clamp(helper.energy - 3);
+      detail = "遊びに加わった"; topic = "一緒に遊んだこと";
+    } else if (choice.kind === "garden") {
+      helper.activity = "一緒に外をながめている"; helper.mood = clamp(helper.mood + 4);
+      detail = "縁側で一緒に景色を眺めた"; topic = "外の景色";
+    } else {
+      helper.activity = "そばで静かに本を読んでいる";
+      detail = "そばで一緒に読書をした"; topic = "本のこと";
+    }
+    helper.activityUntil = Math.max(at + 15 * 60000, Math.min(leader.activityUntil || at + 25 * 60000, at + 30 * 60000));
+    helper.nextActionAt = helper.activityUntil + 20 * 60000;
+    helper.lastActionAt = at;
+    helper.lastUpdatedAt = at;
+    rememberTogether(choice.lead, choice.helper, choice.room, topic, at);
+    state.socialLastAt = at;
+    addEvent("all", NAMES[choice.helper] + "が" + NAMES[choice.lead] + "のところへ来て、" + detail + "。", choice.room, at);
+  }
+  function rememberTogether(first, second, room, topic, at) {
+    var memories = [
+      NAMES[second] + "と" + ROOMS[room] + "で" + topic + "を一緒に過ごした",
+      NAMES[first] + "と" + ROOMS[room] + "で" + topic + "を一緒に過ごした"
     ];
-    var sentence = pick(lines);
-    var memoryText = NAMES[second] + "と" + ROOMS[gathering.room] + "で" + topic + "について話した";
-    [first, second].forEach(function (id) {
+    [first, second].forEach(function (id, index) {
       var r = state.residents[id];
       r.memories = Array.isArray(r.memories) ? r.memories : [];
-      r.memories.push({ at: at, text: id === first ? memoryText : NAMES[first] + "と" + ROOMS[gathering.room] + "で" + topic + "について話した" });
+      r.memories.push({ at: at, text: memories[index] });
       if (r.memories.length > 20) r.memories.splice(0, r.memories.length - 20);
     });
-    state.socialLastAt = at;
-    addEvent("all", NAMES[first] + "と" + NAMES[second] + "がおしゃべりした。「" + topic + "」" + sentence, gathering.room, at);
   }
   function advance(now) {
     if (!state) return;
