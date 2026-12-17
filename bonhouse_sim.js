@@ -9,7 +9,7 @@ var $=function(id){return document.getElementById(id)};
 function el(tag,cls,txt){var n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n}
 function baby(){try{return !!(window.BonBaby&&BonBaby.saved())}catch(e){return false}}
 function away(id){if(id==="hyoe"&&baby())return false;try{return !!(window.BonReno&&BonReno.away&&BonReno.away(id))}catch(e){return false}}
-var ROOM_LABELS={living:"居間",kitchen:"台所",bath:"おふろ",genkan:"げんかん",niwa:"縁側",shosai:"書斎",oko:"おこ個室",niko:"にこ個室",hyoe:"ひょえ個室",mogu:"もぐ個室",nemu:"ねむ個室",tere:"てれ個室",niji:"にじ個室"};
+var ROOM_LABELS={living:"居間",kitchen:"台所",dining:"ダイニング",bath:"おふろ",genkan:"げんかん",niwa:"縁側",shosai:"書斎",oko:"おこ個室",niko:"にこ個室",hyoe:"ひょえ個室",mogu:"もぐ個室",nemu:"ねむ個室",tere:"てれ個室",niji:"にじ個室"};
 function residentState(id){try{var s=window.BonHouseAutonomy&&BonHouseAutonomy.getState();return s&&s.residents&&s.residents[id]||null}catch(e){return null}}
 function activity(id){
  if(away(id))return "おでかけ中";
@@ -61,7 +61,7 @@ function build(){
  hub.appendChild(grid);
  var roomSec=el("div","bhl-rooms-wrap");roomSec.appendChild(el("h4","","おうちの中を歩く"));
  var rooms=el("div","bhl-rooms");
- [["living","居間"],["kitchen","台所"],["bath","おふろ"],["genkan","げんかん"],["niwa","にわ・縁側"],["shosai","書斎"]].forEach(function(x){
+ [["living","居間"],["kitchen","台所"],["dining","ダイニング"],["bath","おふろ"],["genkan","げんかん"],["niwa","にわ・縁側"],["shosai","書斎"]].forEach(function(x){
   var b=el("button","bhl-room",x[1]);b.type="button";b.dataset.bhlifeRoom=x[0];b.addEventListener("click",function(){openRoom(x[0])});rooms.appendChild(b);
  });
  roomSec.appendChild(rooms);hub.appendChild(roomSec);
