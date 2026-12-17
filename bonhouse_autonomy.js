@@ -486,6 +486,7 @@
     style.id = "bhaStyle";
     style.textContent =
       "#bhAutonomyPanel{margin:14px 0;padding:14px;background:var(--card,#FFF8EA);border:2px solid var(--khaki,#55602A);border-radius:14px;color:var(--ink,#2E241C)}" +
+      "#hmSt .walking img{animation:bhaWalkBob .42s ease-in-out infinite alternate}@keyframes bhaWalkBob{from{transform:translateY(0)}to{transform:translateY(-3px)}}"+
       "#bhAutonomyPanel h3{margin:0 0 5px;font-size:19px;color:var(--khaki,#55602A)}#bhAutonomyPanel h4{margin:14px 0 7px;font-size:14px;color:var(--khaki,#55602A)}" +
       ".bha-intro,.bha-status{margin:4px 0;font-size:12px;line-height:1.6;color:var(--mute,#5B4C3E)}" +
       ".bha-residents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}" +
