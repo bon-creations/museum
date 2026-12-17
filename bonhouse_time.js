@@ -9,7 +9,7 @@ var WEATHER=[
  {id:"rain",name:"雨",icon:"☂",line:"雨音が しとしと。おうちの中で のんびりする日。"},
  {id:"snow",name:"雪",icon:"❄",line:"外は しんしん雪景色。あたたかい飲みものが ほしくなるね。"}
 ];
-var state={weather:"sun",panel:null,clock:null,detail:null,buttons:null,stage:null,lastDay:""};
+var state={weather:"sun",panel:null,clock:null,detail:null,buttons:null,stage:null,lastDay:"",started:false};
 function season(d){var m=d.getMonth()+1;return m>=3&&m<=5?"春":m>=6&&m<=8?"夏":m>=9&&m<=11?"秋":"冬"}
 function seasonClass(s){return {春:"spring",夏:"summer",秋:"autumn",冬:"winter"}[s]}
 function timeBand(h){return h<5?"深夜":h<7?"早朝":h<10?"朝":h<12?"午前":h<14?"昼":h<17?"午後":h<19?"夕方":h<22?"夜":"夜ふけ"}
@@ -43,7 +43,7 @@ function build(){
  ".bht-panel{margin:8px 0 12px;padding:10px 11px;border:1.7px solid var(--ochre,#B07A3C);border-radius:12px;background:var(--card,#FFF8EA);color:var(--ink,#2E241C)}"+
  ".bht-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.bht-title{font-size:14px;color:var(--khaki,#55602A)}.bht-clock{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.04em}.bht-info{margin:4px 0 7px;font-size:12px;line-height:1.6;white-space:pre-line}.bht-weather-label{margin:0 0 5px;font-size:11px;color:var(--mute,#5B4C3E)}.bht-weather{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.bht-weather-btn{min-height:38px;padding:4px 2px;border:1.4px solid var(--ochre,#B07A3C);border-radius:8px;background:var(--bg,#F1E4CC);color:var(--ink,#2E241C);font:inherit;font-size:12px}.bht-weather-btn[aria-pressed=true]{background:var(--khaki,#55602A);color:white;border-color:var(--khaki,#55602A);font-weight:700}.bht-weather-btn:focus-visible{outline:3px solid var(--vermilion,#7A2434);outline-offset:2px}.bht-note{margin:5px 0 0;font-size:10px;line-height:1.4;color:var(--mute,#5B4C3E)}"+
  "#hmSt.bht-spring{filter:saturate(1.06)}#hmSt.bht-summer{filter:saturate(1.13) brightness(1.02)}#hmSt.bht-autumn{filter:saturate(.94) sepia(.08)}#hmSt.bht-winter{filter:saturate(.82) brightness(1.03)}"+
- "#hmSt.bht-rain{background-image:linear-gradient(rgba(104,129,151,.19),rgba(104,129,151,.07)),var(--bht-base,none)!important}#hmSt.bht-cloud{filter:brightness(.96) saturate(.84)}#hmSt.bht-snow{filter:brightness(1.07) saturate(.8)}"+
+ "#hmSt.bht-rain{filter:brightness(.92) saturate(.78)}#hmSt.bht-cloud{filter:brightness(.96) saturate(.84)}#hmSt.bht-snow{filter:brightness(1.07) saturate(.8)}"+
  "@media(max-width:380px){.bht-panel{padding:9px}.bht-weather{gap:3px}.bht-weather-btn{font-size:11px;min-height:40px}}@media(prefers-reduced-motion:reduce){.bht-weather-btn{transition:none}}";
  document.head.appendChild(style);
 }
@@ -61,6 +61,7 @@ function update(){
  }
 }
 function start(){
+ if(state.started||!$("bhDay"))return;state.started=true;
  loadWeather();build();update();
  window.setInterval(update,30000);
  document.addEventListener("visibilitychange",function(){if(!document.hidden)update()});
