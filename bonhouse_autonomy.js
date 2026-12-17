@@ -251,7 +251,7 @@
   function chooseAction(id, at) {
     var r = state.residents[id], d = new Date(at), h = d.getHours(), day = todayKey(at);
     var slot = mealSlot(at), slotKey = slot ? day + "-" + slot : "";
-    if (r.hunger < 43 || (slotKey && r.lastMealSlot !== slotKey && r.hunger < 88)) return "meal";
+    if (r.hunger < 43 || (slotKey && r.lastMealSlot !== slotKey && r.hunger < 96)) return "meal";
     if (r.energy < 24 || (h >= 22 || h < 5) && r.energy < 72) return "sleep";
     if (r.clean < 28) return "wash";
     if (r.mood < 24) return "rest";
