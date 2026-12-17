@@ -664,13 +664,18 @@
     var now=Date.now(), valid=ids.filter(function(id){return state.residents[id];});
     if(!valid.length)return false;
     advance(now);
+    var targetRoom = validRoom(room) ? room : "living";
     valid.forEach(function(id){
-      var r=state.residents[id]; r.mood=clamp(r.mood+10); r.energy=clamp(r.energy-2);
+      var r=state.residents[id], pos=furnitureSpot(targetRoom,"talk",id);
+      r.room=targetRoom; r.x=pos[0]; r.y=pos[1]; r.walkingUntil=now+120000;
+      r.mood=clamp(r.mood+10); r.energy=clamp(r.energy-2);
       r.hunger=clamp(r.hunger-1); r.activity="みんなでおしゃべり中";
-      r.activityUntil=now+25*60000; r.nextActionAt=r.activityUntil+20*60000;
+      r.activityUntil=now+25*60000; r.nextMoveAt=r.activityUntil+20*60000;
+      r.nextActionAt=r.activityUntil+20*60000;
       r.lastActionAt=now; r.lastUpdatedAt=now;
-      addEvent(id,text,validRoom(room)?room:r.room,now);
+      addEvent(id,text,targetRoom,now);
     });
+    if(valid.length>1) rememberTogether(valid[0],valid[1],targetRoom,text,now);
     state.socialLastAt=now; save(true); render(); return true;
   }
   function tick() {
