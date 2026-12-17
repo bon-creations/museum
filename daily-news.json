@@ -2,6 +2,11 @@
   "date": "2026-12-17",
   "entries": [
     {
+      "version": "v2013",
+      "text": "うむ、にじボンの配布壁紙を整理し、旧「1弾」の壁紙と見本画像を取り下げたぞ。ほかのボンの壁紙や、にじボンのアイコンはそのまま残してあるのだ。",
+      "href": "koushin.html"
+    },
+    {
       "version": "v2012",
       "text": "Hide six character visitor standees in Bon House",
       "href": "koushin.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2006",
       "text": "Integrate new Hyoe standing illustrations",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2005",
-      "text": "Fix Hyoe artwork filenames to match images",
       "href": "koushin.html"
     }
   ]
