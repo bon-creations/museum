@@ -9,11 +9,16 @@ var $=function(id){return document.getElementById(id)};
 function el(tag,cls,txt){var n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n}
 function baby(){try{return !!(window.BonBaby&&BonBaby.saved())}catch(e){return false}}
 function away(id){if(id==="hyoe"&&baby())return false;try{return !!(window.BonReno&&BonReno.away&&BonReno.away(id))}catch(e){return false}}
+var ROOM_LABELS={living:"居間",kitchen:"台所",bath:"おふろ",genkan:"げんかん",niwa:"縁側",shosai:"書斎",oko:"おこ個室",niko:"にこ個室",hyoe:"ひょえ個室",mogu:"もぐ個室",nemu:"ねむ個室",tere:"てれ個室",niji:"にじ個室"};
+function residentState(id){try{var s=window.BonHouseAutonomy&&BonHouseAutonomy.getState();return s&&s.residents&&s.residents[id]||null}catch(e){return null}}
 function activity(id){
  if(away(id))return "おでかけ中";
+ var r=residentState(id);
+ if(r){var room=ROOM_LABELS[r.room]||"おうち";return room+"・"+(r.activity||"のんびり")}
  try{var m=BonMina.now(id,BonShare.tod4());if(m)return (m.ico?m.ico+" ":"")+m.text}catch(e){}
  return "おうちで のんびり";
 }
+function condition(id){var r=residentState(id);if(!r)return "";var low=Math.min(Number(r.hunger)||0,Number(r.energy)||0,Number(r.mood)||0,Number(r.clean)||0);return low<25?"お手伝いが必要":low<50?"少しおつかれ":"元気に暮らし中"}
 function latest(){
  var all=[];
  if(!window.BonDiary)return all;
@@ -22,6 +27,7 @@ function latest(){
  return all.slice(0,5);
 }
 function openBon(id){
+ try{if(window.BonHouseAutonomy&&BonHouseAutonomy.openBon){BonHouseAutonomy.openBon(id);var room=$("ohRoom");if(room)room.scrollIntoView({behavior:"smooth",block:"start"});return}}catch(e){}
  var b=document.querySelector('#bhFaces .bh-face[data-bon="'+id+'"]');
  if(b){b.click();var room=$("ohRoom");if(room)room.scrollIntoView({behavior:"smooth",block:"start"});return}
  var card=document.querySelector('#ohCards [data-id="'+id+'"],#ohCards [data-bon="'+id+'"]');
@@ -47,8 +53,8 @@ function build(){
  IDS.forEach(function(id){
   var b=el("button","bhl-resident");b.type="button";b.dataset.bhlifeBon=id;b.style.setProperty("--bhl-color",COLORS[id]);
   var im=document.createElement("img");im.src=(id==="hyoe"&&baby()?"hyoe_baby_01_basic.png":FILES[id])+"?v=2022";im.alt="";im.loading="lazy";im.width=90;im.height=120;
-  var nm=el("b","",NAMES[id]);var st=el("span","bhl-status","おうち");
-  b.appendChild(im);b.appendChild(nm);b.appendChild(st);
+  var nm=el("b","",NAMES[id]);var st=el("span","bhl-status","おうち");var cond=el("span","bhl-condition","");
+  b.appendChild(im);b.appendChild(nm);b.appendChild(st);b.appendChild(cond);
   b.addEventListener("click",function(){openBon(id)});
   grid.appendChild(b);
  });
@@ -72,12 +78,12 @@ function build(){
  ".bhl-day,.bhl-diary{margin-top:12px;padding:9px 11px;border:1px dashed var(--ochre);border-radius:11px;background:var(--bg)}.bhl-day p{margin:0;font-size:13px;line-height:1.6;white-space:pre-line}.bhl-diary-list{list-style:none;margin:0;padding:0}.bhl-diary-list li{padding:5px 0;border-top:1px dashed rgba(46,36,28,.2);font-size:12px;line-height:1.5}.bhl-diary-list time{display:inline-block;min-width:42px;color:var(--mute);font-variant-numeric:tabular-nums}.bhl-diary-list b{margin-right:5px}"+
  ".bhl-resident:focus-visible,.bhl-room:focus-visible{outline:3px solid var(--vermilion);outline-offset:2px}@media(max-width:420px){.bh-lifehub{padding:10px}.bhl-residents{gap:3px}.bhl-resident{padding:5px 1px}.bhl-resident img{height:54px}.bhl-resident b{font-size:9px}.bhl-status{font-size:8px}.bhl-desc{max-width:230px}}@media(prefers-reduced-motion:reduce){.bhl-resident:active,.bhl-room:active{transform:none}}";
  document.head.appendChild(style);
- refresh();window.setInterval(refresh,60000);
+ refresh();window.setInterval(refresh,15000);document.addEventListener("visibilitychange",function(){if(!document.hidden)refresh()});
 }
 function refresh(){
  if(!$("bhLifeHub"))return;
  var d=new Date();var clock=$("bhlClock");if(clock)clock.textContent=d.toLocaleTimeString("ja-JP",{hour:"2-digit",minute:"2-digit"});
- IDS.forEach(function(id){var b=document.querySelector('[data-bhlife-bon="'+id+'"]');if(!b)return;var s=b.querySelector(".bhl-status");if(s)s.textContent=activity(id);var im=b.querySelector("img"),src=(id==="hyoe"&&baby()?"hyoe_baby_01_basic.png":FILES[id])+"?v=2022";if(im&&im.getAttribute("src")!==src)im.src=src;b.classList.toggle("is-away",away(id))});
+ IDS.forEach(function(id){var b=document.querySelector('[data-bhlife-bon="'+id+'"]');if(!b)return;var s=b.querySelector(".bhl-status");if(s)s.textContent=activity(id);var q=b.querySelector(".bhl-condition");if(q)q.textContent=condition(id);b.classList.toggle("needs-help",condition(id)==="お手伝いが必要");var im=b.querySelector("img"),src=(id==="hyoe"&&baby()?"hyoe_baby_01_basic.png":FILES[id])+"?v=2022";if(im&&im.getAttribute("src")!==src)im.src=src;b.classList.toggle("is-away",away(id))});
  var day=$("bhlDayText"),source=$("bhDay");if(day&&source)day.textContent=source.textContent.trim()||"きょうは いつもの くらし。";
  var ul=$("bhlDiaryList");if(ul){ul.textContent="";var a=latest();if(!a.length){ul.appendChild(el("li","","まだ記録はないよ。ボンたちと過ごすうちに、思い出が増えていくよ。"))}else a.forEach(function(x){var li=el("li");var t=new Date(x.t);var time=el("time","",("0"+t.getHours()).slice(-2)+":"+("0"+t.getMinutes()).slice(-2));var name=el("b","",NAMES[x.id]);li.appendChild(time);li.appendChild(name);li.appendChild(document.createTextNode(x.x));ul.appendChild(li)})}
 }
