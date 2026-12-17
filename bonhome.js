@@ -91,10 +91,48 @@ function buildStage(){
  stageTick();
 }
 function todCls(){var t=BS.tod4();var s=$("hmSt");if(!s)return;["morning","day","evening","night"].forEach(function(x){s.classList.remove("t-"+x)});s.classList.add("t-"+t)}
+function houseFace(id,m){
+ var t=((m&&m.text)||"")+" "+(moodOf(id)||""),n=1;
+ if(id==="niko"){
+  if(/泣|かなしい|悲し|涙/.test(t))n=11;
+  else if(/照|はずかし|恥ずかし|てれ/.test(t))n=8;
+  else if(/おこ|怒|ぷんぷん|いや/.test(t))n=6;
+  else if(/困|汗|不安|心配|こわ/.test(t))n=10;
+  else if(/びっくり|おどろ|驚|発見/.test(t))n=9;
+  else if(/好き|だいすき|ぎゅ|なで|ハート/.test(t))n=14;
+  else if(/おでかけ|出発|走|あそび/.test(t))n=7;
+  else if(/おしゃべり|おはなし|会話|お手伝い/.test(t))n=2;
+  else if(/ごはん|おやつ|食べ|おいし/.test(t))n=3;
+  else if(/うれし|にこにこ|ほめ/.test(t))n=4;
+  else if(/あいさつ|こんにちは|おかえり/.test(t))n=13;
+  else if(/考え|思い/.test(t))n=5;
+  else if(/しずか|のんびり|休/.test(t))n=12;
+ }else{
+  if(/ねむ|眠|おひるね|おやすみ/.test(t))n=10;
+  else if(/料理|台所|コンロ|調理/.test(t))n=12;
+  else if(/食べ|ごはん|もぐもぐ|おかわり/.test(t))n=6;
+  else if(/おやつ|おいし|できあが|食卓/.test(t))n=13;
+  else if(/考え|なに|どれ/.test(t))n=8;
+  else if(/きらきら|ぴか|発見|宝/.test(t))n=9;
+  else if(/好き|だいすき|ハート|うれし/.test(t))n=3;
+  else if(/おしゃべり|あそび|おでかけ/.test(t))n=2;
+  else if(/お手伝い|準備|ならべ/.test(t))n=14;
+  else if(/びっくり|おどろ|驚/.test(t))n=5;
+  else if(/休|くつろ/.test(t))n=4;
+  else if(/おなか|空腹|ほしい/.test(t))n=11;
+  else if(/あいさつ|こんにちは|おかえり/.test(t))n=7;
+ }
+ var prefix=(id==="niko"?"にこボン_":"もぐボン_").normalize("NFD");
+ return prefix+(n<10?"0"+n:n)+".png";
+}
 function stageTick(){
  todCls();var night=BS.tod4()==="night";
  R.forEach(function(r){
   var b=$("hmb-"+r.id);if(!b)return;var m=mina(r.id),a=awayOf(r.id),bd=b.querySelector(".bd"),ic=m?m.ico:"";
+  if(r.id==="niko"||r.id==="mogu"){
+   var face=houseFace(r.id,m),im=b.querySelector("img");
+   if(im&&im.getAttribute("data-face")!==face){im.src=face;im.setAttribute("data-face",face)}
+  }
   if(r.id==="hyoe"&&isBaby())ic="🍼";
   if(a)ic="🚶";
   bd.textContent=ic;bd.style.display=ic?"":"none";
