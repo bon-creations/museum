@@ -46,7 +46,7 @@
       hunger: 82, energy: 82, mood: 78, clean: 90,
       activity: "のんびり過ごしている", activityUntil: now,
       nextActionAt: now + Math.floor(Math.random() * 25 + 15) * 60000,
-      lastMealDay: "", lastActionAt: now, lastUpdatedAt: now, memories: []
+      lastMealDay: "", lastMealSlot: "", lastActionAt: now, lastUpdatedAt: now, memories: []
     };
   }
   function freshState(now) {
@@ -66,6 +66,7 @@
     base.activityUntil = Number(raw.activityUntil) || now;
     base.nextActionAt = Number(raw.nextActionAt) || now;
     base.lastMealDay = typeof raw.lastMealDay === "string" ? raw.lastMealDay : "";
+    base.lastMealSlot = typeof raw.lastMealSlot === "string" ? raw.lastMealSlot : "";
     base.lastActionAt = Number(raw.lastActionAt) || now;
     var position = initialPosition(id);
     base.x = Number.isFinite(Number(raw.x)) ? Math.max(10, Math.min(90, Number(raw.x))) : position.x;
@@ -183,12 +184,17 @@
       }
     } catch (e) {}
   }
-  function mealName(at) {
+  function mealSlot(at) {
     var h = new Date(at).getHours();
-    if (h >= 5 && h < 10) return "朝ごはん";
-    if (h >= 10 && h < 15) return "お昼ごはん";
-    if (h >= 15 && h < 17) return "おやつ";
-    return "晩ごはん";
+    if (h >= 5 && h < 10) return "breakfast";
+    if (h >= 10 && h < 15) return "lunch";
+    if (h >= 15 && h < 17) return "snack";
+    if (h >= 17 && h < 21) return "dinner";
+    return "";
+  }
+  function mealName(at) {
+    var slot = mealSlot(at);
+    return slot === "breakfast" ? "朝ごはん" : slot === "lunch" ? "お昼ごはん" : slot === "snack" ? "おやつ" : "晩ごはん";
   }
   function applyAction(id, key, at) {
     var r = state.residents[id], a = ACTIONS[key];
@@ -211,6 +217,7 @@
         member.mood = clamp(member.mood + 10);
         member.clean = clamp(member.clean - 2);
         member.lastMealDay = todayKey(at);
+        member.lastMealSlot = todayKey(at) + "-" + (mealSlot(at) || "meal");
       });
       state.chores.dishes = clamp(state.chores.dishes + 7);
       state.chores.clutter = clamp(state.chores.clutter + 1);
@@ -243,7 +250,8 @@
   }
   function chooseAction(id, at) {
     var r = state.residents[id], d = new Date(at), h = d.getHours(), day = todayKey(at);
-    if (r.hunger < 43 || ((h >= 6 && h < 9 || h >= 11 && h < 14 || h >= 17 && h < 20) && r.hunger < 72)) return "meal";
+    var slot = mealSlot(at), slotKey = slot ? day + "-" + slot : "";
+    if (r.hunger < 43 || (slotKey && r.lastMealSlot !== slotKey && r.hunger < 88)) return "meal";
     if (r.energy < 24 || (h >= 22 || h < 5) && r.energy < 72) return "sleep";
     if (r.clean < 28) return "wash";
     if (r.mood < 24) return "rest";
@@ -254,7 +262,7 @@
     if (h >= 6 && h < 10) choices.push("cook", "tidy");
     if (h >= 10 && h < 17) choices.push("garden", "play");
     if (h >= 18 && h < 22) choices.push("talk", "rest");
-    if (r.lastMealDay !== day && (h >= 11 && h < 14 || h >= 17 && h < 21)) return "meal";
+    if (slotKey && r.lastMealSlot !== slotKey && r.hunger < 96) return "meal";
     return pick(choices);
   }
   function maybeSocialize(at) {
@@ -643,7 +651,7 @@
       r.nextActionAt = r.activityUntil + 20 * 60000;
       r.hunger = clamp(r.hunger + 52); r.energy = clamp(r.energy + 5);
       r.mood = clamp(r.mood + 8); r.clean = clamp(r.clean - 2);
-      r.lastMealDay = todayKey(now); r.lastActionAt = now; r.lastUpdatedAt = now;
+      r.lastMealDay = todayKey(now); r.lastMealSlot = todayKey(now) + "-" + (mealSlot(now) || "meal"); r.lastActionAt = now; r.lastUpdatedAt = now;
       state.chores.dishes = clamp(state.chores.dishes + 1);
       addEvent(id, "ごはんを食べて、ひと息ついた", "kitchen", now);
     } else {
