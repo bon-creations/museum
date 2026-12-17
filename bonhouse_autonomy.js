@@ -437,8 +437,21 @@
         b.style.transition = "left 3.2s ease-in-out, top 3.2s ease-in-out";
         b.style.left = (Number.isFinite(r.x) ? r.x : p[0]) + "%";
         b.style.top = (Number.isFinite(r.y) ? r.y : p[1]) + "%";
-        b.classList.toggle("walking", Date.now() < (r.walkingUntil || 0));
+        var walking = Date.now() < (r.walkingUntil || 0);
+        b.classList.toggle("walking", walking);
         b.classList.remove("away");
+        ["pose-sit","pose-sleep","pose-eat","pose-read","pose-play","pose-wash","pose-work","pose-talk","pose-rest","pose-idle"].forEach(function (cls) { b.classList.remove(cls); });
+        var activity = r.activity || "";
+        var pose = walking ? "pose-idle" :
+          /眠|すや/.test(activity) ? "pose-sleep" :
+          /ごはん|食卓/.test(activity) ? "pose-eat" :
+          /読書|本を/.test(activity) ? "pose-read" :
+          /あそび|遊んで/.test(activity) ? "pose-play" :
+          /身じたく|はみがき|おふろ/.test(activity) ? "pose-wash" :
+          /料理|食器|洗濯|片付|おかたづけ|手伝/.test(activity) ? "pose-work" :
+          /おしゃべり|話し/.test(activity) ? "pose-talk" :
+          /ひとやすみ|くつろぎ|外をながめ|景色/.test(activity) ? "pose-sit" : "pose-idle";
+        b.classList.add(pose);
       }
     });
     var note = document.getElementById("bhRoomNote");
@@ -531,7 +544,23 @@
     style.id = "bhaStyle";
     style.textContent =
       "#bhAutonomyPanel{margin:14px 0;padding:14px;background:var(--card,#FFF8EA);border:2px solid var(--khaki,#55602A);border-radius:14px;color:var(--ink,#2E241C)}" +
-      "#hmSt .walking img{animation:bhaWalkBob .42s ease-in-out infinite alternate}@keyframes bhaWalkBob{from{transform:translateY(0)}to{transform:translateY(-3px)}}"+
+      "#hmSt .walking img{animation:bhaWalkBob .42s ease-in-out infinite alternate}@keyframes bhaWalkBob{from{transform:translateY(0)}to{transform:translateY(-3px)}}" +
+      "#hmSt .pose-sit img{transform-origin:50% 88%;animation:bhaSit 2.8s ease-in-out infinite}" +
+      "#hmSt .pose-sleep img{transform-origin:50% 88%;animation:bhaSleep 2.4s ease-in-out infinite}" +
+      "#hmSt .pose-eat img{transform-origin:50% 88%;animation:bhaEat .72s ease-in-out infinite}" +
+      "#hmSt .pose-read img{transform-origin:50% 88%;animation:bhaRead 3.2s ease-in-out infinite}" +
+      "#hmSt .pose-play img{transform-origin:50% 88%;animation:bhaPlay .9s ease-in-out infinite}" +
+      "#hmSt .pose-wash img,#hmSt .pose-work img{transform-origin:50% 88%;animation:bhaWork 1.3s ease-in-out infinite}" +
+      "#hmSt .pose-talk img{transform-origin:50% 88%;animation:bhaTalk 1.5s ease-in-out infinite}" +
+      "#hmSt .pose-idle img{transform-origin:50% 88%;animation:bhaIdle 3.6s ease-in-out infinite}" +
+      "@keyframes bhaSit{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(2px) scaleY(.97)}}" +
+      "@keyframes bhaSleep{0%,100%{transform:scale(1,1)}50%{transform:scale(1.025,.98)}}" +
+      "@keyframes bhaEat{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(2px) rotate(-2deg)}75%{transform:translateY(1px) rotate(2deg)}}" +
+      "@keyframes bhaRead{0%,100%{transform:rotate(0)}50%{transform:translateY(1px) rotate(-2deg)}}" +
+      "@keyframes bhaPlay{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-5px) rotate(-4deg)}70%{transform:translateY(0) rotate(4deg)}}" +
+      "@keyframes bhaWork{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(2px) rotate(-3deg)}}" +
+      "@keyframes bhaTalk{0%,100%{transform:rotate(0)}30%{transform:rotate(-3deg)}70%{transform:rotate(3deg)}}" +
+      "@keyframes bhaIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-1px)}}" +
       "#bhAutonomyPanel h3{margin:0 0 5px;font-size:19px;color:var(--khaki,#55602A)}#bhAutonomyPanel h4{margin:14px 0 7px;font-size:14px;color:var(--khaki,#55602A)}" +
       ".bha-intro,.bha-status{margin:4px 0;font-size:12px;line-height:1.6;color:var(--mute,#5B4C3E)}" +
       ".bha-residents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}" +
