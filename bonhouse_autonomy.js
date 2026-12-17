@@ -389,6 +389,23 @@
       }
     } catch (e) {}
   }
+  function ensureBabyCompany(at) {
+    if (!isBabyHyoe() || !state || !state.residents.hyoe) return;
+    var baby = state.residents.hyoe;
+    baby.room = "living";
+    baby.activity = "ほやほや期・みんなのそばで過ごしている";
+    baby.activityUntil = at + STEP;
+    baby.nextActionAt = at + STEP;
+    var companions = IDS.filter(function (otherId) { return otherId !== "hyoe" && state.residents[otherId].room === "living"; });
+    if (!companions.length) {
+      var guardian = state.residents.niko;
+      guardian.room = "living";
+      var gp = furnitureSpot("living", "rest", "niko");
+      guardian.x = gp[0]; guardian.y = gp[1]; guardian.walkingUntil = 0;
+      guardian.activity = "ほやほやひょえをそばで見守っている";
+      guardian.activityUntil = at + STEP; guardian.nextActionAt = at + STEP;
+    }
+  }
   function advance(now) {
     if (!state) return;
     var from = Number(state.updatedAt) || now;
@@ -430,23 +447,8 @@
           r.nextMoveAt = t + (15 + Math.floor(Math.random() * 31)) * 60000;
         }
       });
-      if (isBabyHyoe()) {
-        var baby = state.residents.hyoe;
-        baby.room = "living";
-        baby.activity = "ほやほや期・みんなのそばで過ごしている";
-        baby.activityUntil = t + STEP;
-        baby.nextActionAt = t + STEP;
-        var companions = IDS.filter(function (otherId) { return otherId !== "hyoe" && state.residents[otherId].room === "living"; });
-        if (!companions.length) {
-          var guardian = state.residents.niko;
-          guardian.room = "living";
-          var gp = furnitureSpot("living", "rest", "niko");
-          guardian.x = gp[0]; guardian.y = gp[1]; guardian.walkingUntil = 0;
-          guardian.activity = "ほやほやひょえをそばで見守っている";
-          guardian.activityUntil = t + STEP; guardian.nextActionAt = t + STEP;
-        }
-      }
       maybeSocialize(t);
+      ensureBabyCompany(t);
     }
     state.updatedAt = now;
     state.day = todayKey(now);
@@ -711,6 +713,7 @@
       if(key==="play") state.chores.clutter=clamp(state.chores.clutter+1);
       addEvent(id, action.text, r.room, now);
     }
+    ensureBabyCompany(now);
     save(true); render(); return true;
   }
   function socialize(ids, text, room) {
@@ -730,6 +733,7 @@
       addEvent(id,text,targetRoom,now);
     });
     if(valid.length>1) rememberTogether(valid[0],valid[1],targetRoom,text,now);
+    ensureBabyCompany(now);
     state.socialLastAt=now; save(true); render(); return true;
   }
   function tick() {
