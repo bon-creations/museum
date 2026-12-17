@@ -166,7 +166,6 @@
   }
   function save(makeBackup) {
     if (!state) return;
-    state.updatedAt = Date.now();
     state.day = todayKey(state.updatedAt);
     try {
       localStorage.setItem(KEY, JSON.stringify(state));
@@ -200,7 +199,7 @@
       var b = document.getElementById("hmb-" + id);
       if (!b) return;
       var index = residents.indexOf(id);
-      var visible = index >= 0;
+      var visible = index >= 0 || room === id;
       b.style.display = visible ? "block" : "none";
       if (visible) {
         var p = positions[index % positions.length];
@@ -236,7 +235,7 @@
       var top = document.createElement("div");
       top.className = "bha-resident-head";
       var name = document.createElement("b"); name.textContent = NAMES[id];
-      var activity = document.createElement("span"); activity.textContent = r.activity;
+      var activity = document.createElement("span"); activity.textContent = ROOMS[r.room] + "・" + r.activity;
       top.appendChild(name); top.appendChild(activity); card.appendChild(top);
       [["hunger", "おなか"], ["energy", "元気"], ["mood", "ごきげん"], ["clean", "身ぎれい"]].forEach(function (field) {
         var line = document.createElement("div"), label = document.createElement("span"), bar = document.createElement("progress");
@@ -364,7 +363,17 @@
     tick: tick,
     getState: function () { return state; },
     save: function () { save(true); },
-    render: render
+    render: render,
+    openBon: function (id) {
+      if (!state || !state.residents[id]) return;
+      var tab = document.querySelector("#bhRooms [data-room=\"" + id + "\"]");
+      if (tab) tab.click();
+      else {
+        var name = document.getElementById("bhRoomName");
+        if (name) name.textContent = ROOMS[id] || "個室";
+        render();
+      }
+    }
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
