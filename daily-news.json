@@ -2,6 +2,11 @@
   "date": "2026-12-18",
   "entries": [
     {
+      "version": "v2042",
+      "text": "BON HOUSE bath care action mapping fix",
+      "href": "koushin.html"
+    },
+    {
       "version": "v2041",
       "text": "Connect BON HOUSE overview to autonomous resident status",
       "href": "koushin.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2032",
       "text": "うむ、七人が同じ食卓を囲む仕組みを加えたぞ。食事の時間になると、それぞれの行動をいったん切り上げて台所へ集まり、朝・昼・おやつ・晩の食卓を共にするのである。暮らしの気配が、また一歩深まったな。",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2031",
-      "text": "うむ、BON HOUSEに七人共通の自律生活エンジンを導入したぞ。食事・休息・身じたく・遊び・部屋移動を時間に応じて進め、生活状態と日々の記録を保存するのである。バックアップの書き出しと復元にも対応したぞ。個々の性格設定は、あとから調整できるよう分けてある。うむ！",
       "href": "koushin.html"
     }
   ]
