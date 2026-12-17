@@ -2,6 +2,16 @@
   "date": "2026-12-17",
   "entries": [
     {
+      "version": "v2012",
+      "text": "Hide six character visitor standees in Bon House",
+      "href": "koushin.html"
+    },
+    {
+      "version": "v2011",
+      "text": "Hide six character standees from Bon House",
+      "href": "koushin.html"
+    },
+    {
       "version": "v2010",
       "text": "Remove newly added house standee image sets",
       "href": "koushin.html"
@@ -29,16 +39,6 @@
     {
       "version": "v2005",
       "text": "Fix Hyoe artwork filenames to match images",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2004",
-      "text": "Bump site version to 2004",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2003",
-      "text": "Bump site version to 2003",
       "href": "koushin.html"
     }
   ]
