@@ -625,6 +625,47 @@
     renderNeeds();
     renderHousework();
   }
+  function care(id, key) {
+    if (!state || !state.residents[id]) return false;
+    var now = Date.now(), r = state.residents[id], action = ACTIONS[key];
+    advance(now);
+    if (key === "meal") {
+      r.room = "kitchen"; var pos = furnitureSpot("kitchen", "meal", id);
+      r.x = pos[0]; r.y = pos[1]; r.walkingUntil = now + 120000;
+      r.activity = "ごはんを食べている"; r.activityUntil = now + 30 * 60000;
+      r.nextActionAt = r.activityUntil + 20 * 60000;
+      r.hunger = clamp(r.hunger + 52); r.energy = clamp(r.energy + 5);
+      r.mood = clamp(r.mood + 8); r.clean = clamp(r.clean - 2);
+      r.lastMealDay = todayKey(now); r.lastActionAt = now; r.lastUpdatedAt = now;
+      state.chores.dishes = clamp(state.chores.dishes + 1);
+      addEvent(id, "ごはんを食べて、ひと息ついた", "kitchen", now);
+    } else {
+      if (!action) return false;
+      r.room = roomForAction(key, id); var spot2 = furnitureSpot(r.room, key, id);
+      r.x = spot2[0]; r.y = spot2[1]; r.walkingUntil = now + 120000;
+      r.activity = action.activity; r.activityUntil = now + action.minutes * 60000;
+      r.nextMoveAt = r.activityUntil + 20 * 60000; r.nextActionAt = r.activityUntil + 20 * 60000;
+      r.lastActionAt = now; r.lastUpdatedAt = now;
+      ["hunger","energy","mood","clean"].forEach(function(k){r[k]=clamp(r[k]+(action[k]||0));});
+      if(key==="play") state.chores.clutter=clamp(state.chores.clutter+1);
+      addEvent(id, action.text, r.room, now);
+    }
+    save(true); render(); return true;
+  }
+  function socialize(ids, text, room) {
+    if (!state || !Array.isArray(ids)) return false;
+    var now=Date.now(), valid=ids.filter(function(id){return state.residents[id];});
+    if(!valid.length)return false;
+    advance(now);
+    valid.forEach(function(id){
+      var r=state.residents[id]; r.mood=clamp(r.mood+10); r.energy=clamp(r.energy-2);
+      r.hunger=clamp(r.hunger-1); r.activity="みんなでおしゃべり中";
+      r.activityUntil=now+25*60000; r.nextActionAt=r.activityUntil+20*60000;
+      r.lastActionAt=now; r.lastUpdatedAt=now;
+      addEvent(id,text,validRoom(room)?room:r.room,now);
+    });
+    state.socialLastAt=now; save(true); render(); return true;
+  }
   function tick() {
     if (!state) return;
     var now = Date.now();
@@ -653,6 +694,8 @@
   }
   window.BonHouseAutonomy = {
     tick: tick,
+    care: care,
+    socialize: socialize,
     getState: function () { return state; },
     save: function () { save(true); },
     render: render,
