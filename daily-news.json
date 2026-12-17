@@ -2,6 +2,11 @@
   "date": "2026-12-17",
   "entries": [
     {
+      "version": "v2021",
+      "text": "Bump site version",
+      "href": "koushin.html"
+    },
+    {
       "version": "v2020",
       "text": "Bump site version",
       "href": "koushin.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2012",
       "text": "Hide six character visitor standees in Bon House",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2011",
-      "text": "Hide six character standees from Bon House",
       "href": "koushin.html"
     }
   ]
