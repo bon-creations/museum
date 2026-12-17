@@ -2,6 +2,11 @@
   "date": "2026-12-17",
   "entries": [
     {
+      "version": "v2020",
+      "text": "Bump site version",
+      "href": "koushin.html"
+    },
+    {
       "version": "v2019",
       "text": "うむ、追加された立ち絵を「ボンたちのおうち」のホーム画面と「きょうのボン」にも反映したぞ。七人全員の姿が並び、今日の主役も全身で表示されるのである。画像の読み込み番号も更新したぞ。うむ！",
       "href": "koushin.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2011",
       "text": "Hide six character standees from Bon House",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2010",
-      "text": "Remove newly added house standee image sets",
       "href": "koushin.html"
     }
   ]
