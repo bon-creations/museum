@@ -632,7 +632,9 @@
   }
   function care(id, key) {
     if (!state || !state.residents[id]) return false;
-    var now = Date.now(), r = state.residents[id], action = ACTIONS[key];
+    var now = Date.now(), r = state.residents[id];
+    if (key === "bath") key = "wash";
+    var action = ACTIONS[key];
     advance(now);
     if (key === "meal") {
       r.room = "kitchen"; var pos = furnitureSpot("kitchen", "meal", id);
