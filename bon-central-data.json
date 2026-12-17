@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-17T13:41:57.781095+09:00",
-  "site_version": "1995",
+  "generated_at": "2026-12-17T14:08:59.524223+09:00",
+  "site_version": "1996",
   "novels": {
     "count": 51,
     "latest": {
-      "path": "novel6.html",
-      "title": "ひょえボンの はじめての ほんのう｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-17T13:40:58+09:00"
+      "path": "novels.html",
+      "title": "ボンの しょうせつ",
+      "updated_at": "2026-12-17T14:08:29+09:00"
     },
     "recent": [
+      {
+        "path": "novels.html",
+        "title": "ボンの しょうせつ",
+        "updated_at": "2026-12-17T14:08:29+09:00"
+      },
       {
         "path": "novel6.html",
         "title": "ひょえボンの はじめての ほんのう｜ボンちゃんの小さな博物館",
@@ -28,11 +33,6 @@
         "path": "novel_funya.html",
         "title": "ふにゃ ふにゃ の いちにち｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-16T13:53:45+09:00"
-      },
-      {
-        "path": "novel_niji.html",
-        "title": "番外編　我輩は副館長である｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-16T11:09:44+09:00"
       }
     ]
   },
