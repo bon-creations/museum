@@ -42,8 +42,7 @@ function build(){
  var style=el("style");style.id="bhTimeSeasonStyle";style.textContent=
  ".bht-panel{margin:8px 0 12px;padding:10px 11px;border:1.7px solid var(--ochre,#B07A3C);border-radius:12px;background:var(--card,#FFF8EA);color:var(--ink,#2E241C)}"+
  ".bht-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.bht-title{font-size:14px;color:var(--khaki,#55602A)}.bht-clock{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.04em}.bht-info{margin:4px 0 7px;font-size:12px;line-height:1.6;white-space:pre-line}.bht-weather-label{margin:0 0 5px;font-size:11px;color:var(--mute,#5B4C3E)}.bht-weather{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.bht-weather-btn{min-height:38px;padding:4px 2px;border:1.4px solid var(--ochre,#B07A3C);border-radius:8px;background:var(--bg,#F1E4CC);color:var(--ink,#2E241C);font:inherit;font-size:12px}.bht-weather-btn[aria-pressed=true]{background:var(--khaki,#55602A);color:white;border-color:var(--khaki,#55602A);font-weight:700}.bht-weather-btn:focus-visible{outline:3px solid var(--vermilion,#7A2434);outline-offset:2px}.bht-note{margin:5px 0 0;font-size:10px;line-height:1.4;color:var(--mute,#5B4C3E)}"+
- "#hmSt.bht-spring{filter:saturate(1.06)}#hmSt.bht-summer{filter:saturate(1.13) brightness(1.02)}#hmSt.bht-autumn{filter:saturate(.94) sepia(.08)}#hmSt.bht-winter{filter:saturate(.82) brightness(1.03)}"+
- "#hmSt.bht-rain{filter:brightness(.92) saturate(.78)}#hmSt.bht-cloud{filter:brightness(.96) saturate(.84)}#hmSt.bht-snow{filter:brightness(1.07) saturate(.8)}"+
+ "#hmSt.bht-spring{outline-color:#8DAA67}#hmSt.bht-summer{outline-color:#D9B64C}#hmSt.bht-autumn{outline-color:#B97842}#hmSt.bht-winter{outline-color:#9CAFC2}"+
  "@media(max-width:380px){.bht-panel{padding:9px}.bht-weather{gap:3px}.bht-weather-btn{font-size:11px;min-height:40px}}@media(prefers-reduced-motion:reduce){.bht-weather-btn{transition:none}}";
  document.head.appendChild(style);
 }
@@ -57,6 +56,7 @@ function update(){
   stage.classList.remove("bht-spring","bht-summer","bht-autumn","bht-winter","bht-sun","bht-cloud","bht-rain","bht-snow","bht-morning","bht-day","bht-evening","bht-night");
   stage.classList.add("bht-"+seasonClass(s),"bht-"+state.weather);
   stage.classList.add(now.getHours()<6?"bht-night":now.getHours()<10?"bht-morning":now.getHours()<17?"bht-day":now.getHours()<19?"bht-evening":"bht-night");
+  var sf={春:"saturate(1.06)",夏:"saturate(1.13) brightness(1.02)",秋:"saturate(.94) sepia(.08)",冬:"saturate(.82) brightness(1.03)"}[s];var wf={sun:"",cloud:"brightness(.96) saturate(.84)",rain:"brightness(.92) saturate(.78)",snow:"brightness(1.07) saturate(.8)"}[state.weather];var tf=now.getHours()<6?"brightness(.91)":now.getHours()>=19?"brightness(.94)":"";stage.style.filter=[sf,wf,tf].filter(Boolean).join(" ");
   stage.dataset.season=s;stage.dataset.weather=w.name;
  }
 }
