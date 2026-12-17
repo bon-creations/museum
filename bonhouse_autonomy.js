@@ -106,6 +106,7 @@
     }
     eventLog = state.events;
     advance(now);
+    ensureBabyCompany(now);
     save(true);
   }
   function furnitureSpot(room, key, id) {
