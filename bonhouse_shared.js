@@ -80,11 +80,13 @@ function act(scene){
  var message=who.map(function(id){return N[id]+"「"+say(id)+"」"}).join("　");
  var line=who.map(function(id){return N[id]}).join("と");
  var text=line+"が "+scene[1]+"。";
+ var roomIds={"みんなの居間":"living","台所":"kitchen","おふろ・洗面所":"bath","げんかん":"genkan","にわ・縁側":"niwa","書斎・本だな":"shosai"};
+ var central=window.BonHouseAutonomy&&BonHouseAutonomy.socialize&&BonHouseAutonomy.socialize(who,scene[1],roomIds[currentRoom()]||"living");
  var note=$("bhRoomNote");if(note)note.textContent=text+"\n"+message;
  log(text+" "+message);
  who.forEach(function(id,i){
   mark(id,i===0?scene[3]:"♡");
-  try{if(window.BonDiary)BonDiary.add(id,scene[1],currentRoom())}catch(e){}
+  if(!central){try{if(window.BonDiary)BonDiary.add(id,scene[1],currentRoom())}catch(e){}}
  });
  if(second){try{if(window.BonExtra&&BonExtra.rel)BonExtra.rel(first,second,"共用スペースで "+scene[2]+"を いっしょにした")}catch(e){}}
 }
