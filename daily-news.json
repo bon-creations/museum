@@ -2,6 +2,11 @@
   "date": "2026-12-17",
   "entries": [
     {
+      "version": "v2000",
+      "text": "サイトバージョンを2000に更新",
+      "href": "koushin.html"
+    },
+    {
       "version": "v1999",
       "text": "サイトバージョンを1999に更新",
       "href": "koushin.html"
