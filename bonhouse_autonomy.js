@@ -34,9 +34,15 @@
     var d = new Date(ms);
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   }
+  function initialPosition(id) {
+    var index = Math.max(0, IDS.indexOf(id));
+    return { x: [20, 50, 80, 24, 48, 74, 60][index], y: [66, 63, 66, 88, 88, 88, 77][index] };
+  }
   function freshResident(id, now) {
+    var position = initialPosition(id);
     return {
       id: id, room: id === "mogu" ? "kitchen" : "living",
+      x: position.x, y: position.y, nextMoveAt: now + (8 + Math.floor(Math.random() * 18)) * 60000, walkingUntil: 0,
       hunger: 82, energy: 82, mood: 78, clean: 90,
       activity: "のんびり過ごしている", activityUntil: now,
       nextActionAt: now + Math.floor(Math.random() * 25 + 15) * 60000,
@@ -61,7 +67,11 @@
     base.nextActionAt = Number(raw.nextActionAt) || now;
     base.lastMealDay = typeof raw.lastMealDay === "string" ? raw.lastMealDay : "";
     base.lastActionAt = Number(raw.lastActionAt) || now;
-    base.lastUpdatedAt = Number(raw.lastUpdatedAt) || now;
+    var position = initialPosition(id);
+    base.x = Number.isFinite(Number(raw.x)) ? Math.max(10, Math.min(90, Number(raw.x))) : position.x;
+    base.y = Number.isFinite(Number(raw.y)) ? Math.max(60, Math.min(94, Number(raw.y))) : position.y;
+    base.nextMoveAt = Number(raw.nextMoveAt) || now + 10 * 60000;
+    base.walkingUntil = Number(raw.walkingUntil) || 0;
     base.memories = Array.isArray(raw.memories) ? raw.memories.filter(function (m) { return m && typeof m.text === "string"; }).slice(-20) : [];
     return base;
   }
@@ -144,6 +154,9 @@
       IDS.forEach(function (residentId) {
         var member = state.residents[residentId];
         member.room = "kitchen";
+        var mealPosition = initialPosition(residentId);
+        member.x = mealPosition.x; member.y = mealPosition.y; member.walkingUntil = 0;
+        member.nextMoveAt = at + 45 * 60000;
         member.activity = "みんなで食卓を囲んでいる";
         member.activityUntil = at + 35 * 60000;
         member.nextActionAt = member.activityUntil + (20 + Math.floor(Math.random() * 55)) * 60000;
@@ -161,6 +174,9 @@
       return;
     }
     r.room = roomForAction(key, id);
+    var startPosition = initialPosition(id);
+    r.x = startPosition.x; r.y = startPosition.y; r.walkingUntil = 0;
+    r.nextMoveAt = at + (10 + Math.floor(Math.random() * 20)) * 60000;
     r.activity = a.activity;
     r.activityUntil = at + a.minutes * 60000;
     r.nextActionAt = r.activityUntil + (20 + Math.floor(Math.random() * 55)) * 60000;
@@ -310,6 +326,23 @@
         r.clean = clamp(r.clean - 0.025);
         if (t >= r.activityUntil && t >= r.nextActionAt) applyAction(id, chooseAction(id, t), t);
       });
+      IDS.forEach(function (id) {
+        var r = state.residents[id], sleeping = r.activity.indexOf("眠") >= 0 || r.activity.indexOf("すや") >= 0;
+        var eating = r.activity.indexOf("ごはん") >= 0 || r.activity.indexOf("食卓") >= 0;
+        if (!sleeping && !eating && t >= (r.nextMoveAt || 0)) {
+          var others = IDS.filter(function (otherId) { return otherId !== id && state.residents[otherId].room === r.room; }).map(function (otherId) { return state.residents[otherId]; });
+          var nx = r.x, ny = r.y, attempts = 0, clear = false;
+          while (attempts++ < 10 && !clear) {
+            nx = 12 + Math.random() * 76; ny = 62 + Math.random() * 30;
+            clear = others.every(function (other) { return Math.hypot(other.x - nx, other.y - ny) > 13; });
+          }
+          if (Math.hypot(r.x - nx, r.y - ny) > 5) {
+            r.x = Math.round(nx * 10) / 10; r.y = Math.round(ny * 10) / 10;
+            r.walkingUntil = t + 3 * 60000;
+          }
+          r.nextMoveAt = t + (15 + Math.floor(Math.random() * 31)) * 60000;
+        }
+      });
       maybeSocialize(t);
     }
     state.updatedAt = now;
@@ -354,10 +387,12 @@
       var visible = index >= 0 || room === id;
       b.style.display = visible ? "block" : "none";
       if (visible) {
-        var p = positions[index % positions.length];
+        var r = state.residents[id], p = positions[index % positions.length];
         b.style.width = room === "hyoe" ? "14%" : "18%";
-        b.style.left = p[0] + "%";
-        b.style.top = p[1] + "%";
+        b.style.transition = "left 3.2s ease-in-out, top 3.2s ease-in-out";
+        b.style.left = (Number.isFinite(r.x) ? r.x : p[0]) + "%";
+        b.style.top = (Number.isFinite(r.y) ? r.y : p[1]) + "%";
+        b.classList.toggle("walking", Date.now() < (r.walkingUntil || 0));
         b.classList.remove("away");
       }
     });
