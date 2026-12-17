@@ -29,6 +29,10 @@
   var eventLog = [];
 
   function clamp(n) { return Math.max(0, Math.min(100, Number(n) || 0)); }
+  function isBabyHyoe() {
+    try { return !!(window.BonBaby && typeof window.BonBaby.saved === "function" && window.BonBaby.saved()); }
+    catch (e) { return false; }
+  }
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   function todayKey(ms) {
     var d = new Date(ms);
@@ -52,7 +56,7 @@
   function freshState(now) {
     var residents = {};
     IDS.forEach(function (id) { residents[id] = freshResident(id, now); });
-    return { schema: 2, updatedAt: now, residents: residents, day: todayKey(now), events: [], socialLastAt: 0, chores: { dishes: 0, laundry: 0, clutter: 0, lastLaundryDay: todayKey(now), laundryStage: "basket", laundryNextAt: 0, dishesNextAt: 0, tidyNextAt: 0 } };
+    return { schema: 2, updatedAt: now, residents: residents, day: todayKey(now), events: [], socialLastAt: 0, chores: { dishes: 0, laundry: 0, clutter: 0, lastLaundryDay: todayKey(now), laundryStage: "basket", laundryNextAt: 0, dishesNextAt: 0, tidyNextAt: 0, food: 21, cans: 0, shoppingNextAt: 0, museumNextAt: now + (24 + Math.floor(Math.random() * 48)) * 60 * 60000, museumReturnAt: 0 } };
   }
   function validRoom(room) { return Object.prototype.hasOwnProperty.call(ROOMS, room); }
   function normalizeResident(id, raw, now) {
@@ -98,7 +102,7 @@
       state.day = parsed.day || todayKey(state.updatedAt);
       state.socialLastAt = Number(parsed.socialLastAt) || 0;
       var oldChores = parsed.chores && typeof parsed.chores === "object" ? parsed.chores : {};
-      state.chores = { dishes: clamp(oldChores.dishes), laundry: clamp(oldChores.laundry), clutter: clamp(oldChores.clutter), lastLaundryDay: typeof oldChores.lastLaundryDay === "string" ? oldChores.lastLaundryDay : state.day, laundryStage: ["basket", "washing", "drying", "folding"].indexOf(oldChores.laundryStage) >= 0 ? oldChores.laundryStage : "basket", laundryNextAt: Math.max(0, Number(oldChores.laundryNextAt) || 0), dishesNextAt: Math.max(0, Number(oldChores.dishesNextAt) || 0), tidyNextAt: Math.max(0, Number(oldChores.tidyNextAt) || 0) };
+      state.chores = { dishes: clamp(oldChores.dishes), laundry: clamp(oldChores.laundry), clutter: clamp(oldChores.clutter), lastLaundryDay: typeof oldChores.lastLaundryDay === "string" ? oldChores.lastLaundryDay : state.day, laundryStage: ["basket", "washing", "drying", "folding"].indexOf(oldChores.laundryStage) >= 0 ? oldChores.laundryStage : "basket", laundryNextAt: Math.max(0, Number(oldChores.laundryNextAt) || 0), dishesNextAt: Math.max(0, Number(oldChores.dishesNextAt) || 0), tidyNextAt: Math.max(0, Number(oldChores.tidyNextAt) || 0), food: Math.max(0, Number.isFinite(Number(oldChores.food)) ? Number(oldChores.food) : 21), cans: Math.max(0, Number(oldChores.cans) || 0), shoppingNextAt: Math.max(0, Number(oldChores.shoppingNextAt) || 0), museumNextAt: Math.max(0, Number(oldChores.museumNextAt) || now + 48 * 60 * 60000), museumReturnAt: Math.max(0, Number(oldChores.museumReturnAt) || 0) };
     }
     eventLog = state.events;
     advance(now);
@@ -156,7 +160,7 @@
     if (action === "sleep") return id;
     if (action === "garden" || action === "window") return "niwa";
     if (action === "read") return "shosai";
-    if (action === "entry") return "genkan";
+    if (action === "entry" || action === "shopping" || action === "museum") return "genkan";
     return pick(["living", "living", "niwa", "shosai"]);
   }
   var ACTIONS = {
@@ -172,7 +176,9 @@
     cook: { text: "台所で食事の支度をした", activity: "お料理中", hunger: -3, energy: -4, mood: 8, clean: 0, minutes: 40 },
     dishes: { text: "食後の食器を洗って片付けた", activity: "食器を洗っている", hunger: -1, energy: -5, mood: 5, clean: 2, minutes: 30 },
     laundry: { text: "洗濯物の世話をしている", activity: "洗濯をしている", hunger: -1, energy: -5, mood: 5, clean: 2, minutes: 35 },
-    tidyCommon: { text: "みんなの居間を整えた", activity: "居間を片付けている", hunger: -1, energy: -5, mood: 6, clean: 3, minutes: 30 }
+    tidyCommon: { text: "みんなの居間を整えた", activity: "居間を片付けている", hunger: -1, energy: -5, mood: 6, clean: 3, minutes: 30 },
+    shopping: { text: "冷蔵庫の食料を買い足してきた", activity: "食料の買い出しに出かけている", hunger: -2, energy: -8, mood: 8, clean: 0, minutes: 60 },
+    museum: { text: "博物館の仕事をしてきた", activity: "博物館で仕事をしている", hunger: -4, energy: -12, mood: 10, clean: 0, minutes: 180 }
   };
   function addEvent(id, text, room, at) {
     var event = { id: id, text: text, room: ROOMS[room] || "おうち", at: at || Date.now() };
@@ -199,7 +205,9 @@
   function applyAction(id, key, at) {
     var r = state.residents[id], a = ACTIONS[key];
     if (!r || !a) return;
+    if (id === "hyoe" && isBabyHyoe() && ["tidy","cook","dishes","laundry","tidyCommon","shopping","museum"].indexOf(key) >= 0) return;
     if (key === "meal") {
+      state.chores.food = Math.max(0, (Number(state.chores.food) || 0) - 7);
       var meal = mealName(at);
       IDS.forEach(function (residentId) {
         var member = state.residents[residentId];
@@ -225,6 +233,16 @@
       return;
     }
     r.room = roomForAction(key, id);
+    if (key === "shopping") {
+      state.chores.food = Math.min(28, (Number(state.chores.food) || 0) + 21);
+      state.chores.shoppingNextAt = at + 6 * 60 * 60000;
+      addEvent(id, "冷蔵庫の食料が少なくなり、もぐボンが買い出しへ。食料を補充した", "genkan", at);
+    }
+    if (key === "museum") {
+      state.chores.museumReturnAt = at + a.minutes * 60000;
+      state.chores.museumNextAt = at + (48 + Math.floor(Math.random() * 48)) * 60 * 60000;
+      addEvent(id, "にじボンが博物館の仕事へ出かけた", "genkan", at);
+    }
     var activityRoom = r.room;
     var targetPosition = furnitureSpot(activityRoom, key, id);
     r.x = targetPosition[0]; r.y = targetPosition[1]; r.walkingUntil = at + 3 * 60000;
@@ -247,11 +265,14 @@
       state.chores.laundryNextAt = at + 35 * 60000;
     }
     if (key === "tidyCommon") { state.chores.clutter = clamp(state.chores.clutter - 8); state.chores.tidyNextAt = at + 30 * 60000; }
-    if (key !== "laundry") addEvent(id, a.text, r.room, at);
+    if (key !== "laundry" && key !== "shopping" && key !== "museum") addEvent(id, a.text, r.room, at);
   }
   function chooseAction(id, at) {
     var r = state.residents[id], d = new Date(at), h = d.getHours(), day = todayKey(at);
     var slot = mealSlot(at), slotKey = slot ? day + "-" + slot : "";
+    if (id === "hyoe" && isBabyHyoe()) return "rest";
+    if (id === "mogu" && state.chores.food <= 7 && at >= (state.chores.shoppingNextAt || 0)) return "shopping";
+    if (id === "niji" && at >= (state.chores.museumNextAt || 0) && !state.chores.museumReturnAt) return "museum";
     if (r.hunger < 43 || (slotKey && r.lastMealSlot !== slotKey && r.hunger < 96)) return "meal";
     if (r.energy < 24 || (h >= 22 || h < 5) && r.energy < 72) return "sleep";
     if (r.clean < 28) return "wash";
@@ -383,12 +404,19 @@
         r.energy = clamp(r.energy - 0.22);
         r.mood = clamp(r.mood - 0.06);
         r.clean = clamp(r.clean - 0.025);
-        if (t >= r.activityUntil && t >= r.nextActionAt) applyAction(id, chooseAction(id, t), t);
+        if (!(id === "hyoe" && isBabyHyoe()) && t >= r.activityUntil && t >= r.nextActionAt) applyAction(id, chooseAction(id, t), t);
       });
+      if (state.chores.museumReturnAt && t >= state.chores.museumReturnAt) {
+        state.chores.museumReturnAt = 0;
+        state.chores.cans = Math.min(99, (Number(state.chores.cans) || 0) + 3);
+        addEvent("niji", "博物館の仕事から帰宅。おみやげに缶詰を3つ持ち帰った", "genkan", t);
+        var nr = state.residents.niji;
+        nr.room = "living"; nr.activity = "缶詰をおみやげに持ち帰った"; nr.activityUntil = t + 20 * 60000;
+      }
       IDS.forEach(function (id) {
         var r = state.residents[id], sleeping = r.activity.indexOf("眠") >= 0 || r.activity.indexOf("すや") >= 0;
         var eating = r.activity.indexOf("ごはん") >= 0 || r.activity.indexOf("食卓") >= 0;
-        if (!sleeping && !eating && t >= (r.activityUntil || 0) && t >= (r.nextMoveAt || 0)) {
+        if (!(id === "hyoe" && isBabyHyoe()) && !sleeping && !eating && t >= (r.activityUntil || 0) && t >= (r.nextMoveAt || 0)) {
           var others = IDS.filter(function (otherId) { return otherId !== id && state.residents[otherId].room === r.room; }).map(function (otherId) { return state.residents[otherId]; });
           var nx = r.x, ny = r.y, attempts = 0, clear = false;
           while (attempts++ < 10 && !clear) {
@@ -402,6 +430,22 @@
           r.nextMoveAt = t + (15 + Math.floor(Math.random() * 31)) * 60000;
         }
       });
+      if (isBabyHyoe()) {
+        var baby = state.residents.hyoe;
+        baby.room = "living";
+        baby.activity = "ほやほや期・みんなのそばで過ごしている";
+        baby.activityUntil = t + STEP;
+        baby.nextActionAt = t + STEP;
+        var companions = IDS.filter(function (otherId) { return otherId !== "hyoe" && state.residents[otherId].room === "living"; });
+        if (!companions.length) {
+          var guardian = state.residents.niko;
+          guardian.room = "living";
+          var gp = furnitureSpot("living", "rest", "niko");
+          guardian.x = gp[0]; guardian.y = gp[1]; guardian.walkingUntil = 0;
+          guardian.activity = "ほやほやひょえをそばで見守っている";
+          guardian.activityUntil = t + STEP; guardian.nextActionAt = t + STEP;
+        }
+      }
       maybeSocialize(t);
     }
     state.updatedAt = now;
@@ -629,7 +673,7 @@
     var host = panel.querySelector(".bha-housework");
     if (!host) return;
     var stages = { basket: "洗濯待ち", washing: "洗濯中", drying: "干している", folding: "たたむところ" };
-    var items = [["食器", state.chores.dishes, "洗い物"], ["洗濯", state.chores.laundry, stages[state.chores.laundryStage] || "洗濯待ち"], ["居間", state.chores.clutter, "片付け"]];
+    var items = [["食器", state.chores.dishes, "洗い物"], ["洗濯", state.chores.laundry, stages[state.chores.laundryStage] || "洗濯待ち"], ["居間", state.chores.clutter, "片付け"], ["冷蔵庫", state.chores.food, "食料・買い出し目安7以下"], ["缶詰", state.chores.cans, "にじボンのおみやげ"]];
     host.textContent = "";
     items.forEach(function (item) { var card=document.createElement("div"), title=document.createElement("b"), detail=document.createElement("span"); title.textContent=item[0]; detail.textContent=item[2]+"・たまり具合 "+Math.round(item[1])+"%"; card.appendChild(title); card.appendChild(detail); host.appendChild(card); });
   }
@@ -643,6 +687,7 @@
     if (!state || !state.residents[id]) return false;
     var now = Date.now(), r = state.residents[id];
     if (key === "bath") key = "wash";
+    if (id === "hyoe" && isBabyHyoe() && ["tidy","cook","dishes","laundry","tidyCommon","shopping","museum"].indexOf(key) >= 0) return false;
     var action = ACTIONS[key];
     advance(now);
     if (key === "meal") {
@@ -673,7 +718,7 @@
     var now=Date.now(), valid=ids.filter(function(id){return state.residents[id];});
     if(!valid.length)return false;
     advance(now);
-    var targetRoom = validRoom(room) ? room : "living";
+    var targetRoom = isBabyHyoe() && valid.indexOf("hyoe") >= 0 ? "living" : (validRoom(room) ? room : "living");
     valid.forEach(function(id){
       var r=state.residents[id], pos=furnitureSpot(targetRoom,"talk",id);
       r.room=targetRoom; r.x=pos[0]; r.y=pos[1]; r.walkingUntil=now+120000;
