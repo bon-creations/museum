@@ -128,18 +128,18 @@ function houseFace(id,m){
  }
  if(id==="nemu"){
   if(/おやすみ|就寝|ねる|寝る/.test(t))return "14_おやすみ.png".normalize("NFD");
-  if(/あくび|欠伸|眠い|ねむい/.test(t))return "02_あくび.png".normalize("NFD");
+  if(/あくび|欠伸|眠い|ねむい/.test(t))return "02_あくび.png".normalize("NFD");
   if(/うとうと|まどろ/.test(t))return "03_うとうと.png".normalize("NFD");
   if(/立ち寝|立ったまま/.test(t))return "04_立ち寝.png".normalize("NFD");
   if(/まくら|枕/.test(t))return "05_まくら抱き.png".normalize("NFD");
-  if(/うつぶせ|ふせ寝/.test(t))return "06_うつぶせ寝.png".normalize("NFD");
-  if(/毛布|ふとん|布団/.test(t))return "07_毛布でおやすみ.png".normalize("NFD");
+  if(/うつぶせ|ふせ寝/.test(t))return "06_うつぶせ寝.png".normalize("NFD");
+  if(/毛布|ふとん|布団/.test(t))return "07_毛布でおやすみ.png".normalize("NFD");
   if(/目覚まし|起き|朝/.test(t))return "08_目覚まし.png".normalize("NFD");
-  if(/寝ぐせ|ぼさぼさ/.test(t))return "09_寝ぐせ.png".normalize("NFD");
-  if(/のび|伸び|ストレッチ/.test(t))return "10_のび.png".normalize("NFD");
-  if(/ぼんやり|ぼーっ|ぼうっと/.test(t))return "11_ぼんやり.png".normalize("NFD");
+  if(/寝ぐせ|ぼさぼさ/.test(t))return "09_寝ぐせ.png".normalize("NFD");
+  if(/のび|伸び|ストレッチ/.test(t))return "10_のび.png".normalize("NFD");
+  if(/ぼんやり|ぼーっ|ぼうっと/.test(t))return "11_ぼんやり.png".normalize("NFD");
   if(/にっこり|笑顔|うれし|ごきげん/.test(t))return "12_にっこり.png".normalize("NFD");
-  if(/ひざ|膝|ちぢこま/.test(t))return "13_ひざを抱える.png".normalize("NFD");
+  if(/ひざ|膝|ちぢこま/.test(t))return "13_ひざを抱える.png".normalize("NFD");
   if(/星|クッション/.test(t))return "14_星クッション.png".normalize("NFD");
   return "01_通常.png".normalize("NFD");
  }
@@ -150,14 +150,14 @@ function houseFace(id,m){
   if(/手を振|ばいばい|こんにちは|あいさつ/.test(t))return "07_手を振る.png".normalize("NFD");
   if(/メモ|記録|書き留め/.test(t))return "08_メモを取る.png".normalize("NFD");
   if(/手紙|おてがみ|便せん/.test(t))return "09_お手紙を書く.png".normalize("NFD");
-  if(/ありがと|感謝/.test(t))return "10_ありがとう.png".normalize("NFD");
-  if(/びっくり|おどろ|驚/.test(t))return "11_びっくり.png".normalize("NFD");
+  if(/ありがと|感謝/.test(t))return "10_ありがとう.png".normalize("NFD");
+  if(/びっくり|おどろ|驚/.test(t))return "11_びっくり.png".normalize("NFD");
   if(/好き|だいすき|ハート|ぎゅ/.test(t))return "12_ハートを贈る.png".normalize("NFD");
-  if(/おじぎ|ぺこり|礼/.test(t))return "13_おじぎ.png".normalize("NFD");
+  if(/おじぎ|ぺこり|礼/.test(t))return "13_おじぎ.png".normalize("NFD");
   if(/おやすみ|眠|ねむ|寝る/.test(t))return "14_おやすみ.png".normalize("NFD");
-  if(/もじもじ|ためら|緊張/.test(t))return "04_もじもじ.png".normalize("NFD");
-  if(/笑|にこ|うれし/.test(t))return "03_恥ずかしい.png".normalize("NFD");
-  return "04_もじもじ.png".normalize("NFD");
+  if(/もじもじ|ためら|緊張/.test(t))return "04_もじもじ.png".normalize("NFD");
+  if(/笑|にこ|うれし/.test(t))return "03_恥ずかしい.png".normalize("NFD");
+  return "04_もじもじ.png".normalize("NFD");
  }
  return "";
 }
