@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-17",
-  "title": "はっぱの おせわ",
-  "room": "kitchen",
-  "room_name": "台所",
+  "date": "2026-12-18",
+  "title": "てあそび",
+  "room": "living",
+  "room_name": "みんなの居間",
   "participants": [
-    "mogu",
-    "niko"
+    "niko",
+    "hyoe"
   ],
-  "action": "もぐボンが はっぱの ようすを みて、にこボンが みずを はこんでいるよ。",
-  "line": "おおきく なあれ〜！"
+  "action": "にこボンが てあそびを はじめ、ひょえボンが まねしているよ。",
+  "line": "…こう？ えへへ"
 }
