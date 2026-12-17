@@ -2,6 +2,11 @@
   "date": "2026-12-17",
   "entries": [
     {
+      "version": "v2010",
+      "text": "Remove newly added house standee image sets",
+      "href": "koushin.html"
+    },
+    {
       "version": "v2009",
       "text": "Restore original Hyoe portraits and remove redesigned set",
       "href": "koushin.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2003",
       "text": "Bump site version to 2003",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2002",
-      "text": "Integrate Niko and Mogu expression portraits into Bon House",
       "href": "koushin.html"
     }
   ]
