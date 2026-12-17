@@ -10,7 +10,7 @@
     mogu: "もぐボン", nemu: "ねむボン", tere: "てれボン", niji: "にじボン"
   };
   var ROOMS = {
-    living: "みんなの居間", kitchen: "台所", bath: "おふろ・洗面所",
+    living: "みんなの居間", kitchen: "台所", dining: "ダイニング", bath: "おふろ・洗面所",
     genkan: "げんかん", niwa: "にわ・縁側", shosai: "書斎・本だな",
     oko: "おこ個室", niko: "にこ個室", hyoe: "ひょえ個室",
     mogu: "もぐ個室", nemu: "ねむ個室", tere: "てれ個室", niji: "にじ個室"
@@ -121,10 +121,13 @@
         default: [[42,76],[50,76],[58,76],[34,86],[66,86],[74,78],[26,78]]
       },
       kitchen: {
-        meal: [[68,72],[76,72],[84,72],[72,82],[80,82],[88,82],[76,88]],
         cook: [[28,70],[36,70],[44,70],[32,78],[40,78],[48,78],[36,84]],
         dishes: [[48,70],[54,70],[60,70],[46,78],[54,78],[62,78],[50,84]],
         default: [[28,82],[40,82],[52,82],[64,82],[76,82],[84,76],[36,88]]
+      },
+      dining: {
+        meal: [[32,66],[44,66],[56,66],[68,66],[38,82],[50,82],[62,82]],
+        default: [[32,78],[44,78],[56,78],[68,78],[38,88],[50,88],[62,88]]
       },
       bath: {
         wash: [[26,70],[34,70],[42,70],[50,70],[58,70],[66,70],[74,70]],
@@ -154,7 +157,8 @@
     return choices[index % choices.length];
   }
   function roomForAction(action, id) {
-    if (action === "meal" || action === "cook" || action === "tidy-kitchen" || action === "dishes") return "kitchen";
+    if (action === "meal") return "dining";
+    if (action === "cook" || action === "tidy-kitchen" || action === "dishes") return "kitchen";
     if (action === "laundry") return "bath";
     if (action === "tidyCommon") return "living";
     if (action === "bath" || action === "wash") return "bath";
@@ -212,8 +216,8 @@
       var meal = mealName(at);
       IDS.forEach(function (residentId) {
         var member = state.residents[residentId];
-        member.room = "kitchen";
-        var mealPosition = furnitureSpot("kitchen", "meal", residentId);
+        member.room = "dining";
+        var mealPosition = furnitureSpot("dining", "meal", residentId);
         member.x = mealPosition[0]; member.y = mealPosition[1]; member.walkingUntil = 0;
         member.nextMoveAt = at + 35 * 60000 + (15 + Math.floor(Math.random() * 31)) * 60000;
         member.activity = "みんなで食卓を囲んでいる";
@@ -230,7 +234,7 @@
       });
       state.chores.dishes = clamp(state.chores.dishes + 7);
       state.chores.clutter = clamp(state.chores.clutter + 1);
-      addEvent("all", meal + "を七人で囲んだ。食卓ににぎやかな時間が流れた", "kitchen", at);
+      addEvent("all", meal + "を七人で囲んだ。食卓ににぎやかな時間が流れた", "dining", at);
       return;
     }
     r.room = roomForAction(key, id);
@@ -695,7 +699,7 @@
     advance(now);
     if (key === "meal") {
       state.chores.food = Math.max(0, (Number(state.chores.food) || 0) - 1);
-      r.room = "kitchen"; var pos = furnitureSpot("kitchen", "meal", id);
+      r.room = "dining"; var pos = furnitureSpot("dining", "meal", id);
       r.x = pos[0]; r.y = pos[1]; r.walkingUntil = now + 120000;
       r.activity = "ごはんを食べている"; r.activityUntil = now + 30 * 60000;
       r.nextActionAt = r.activityUntil + 20 * 60000;
@@ -703,7 +707,7 @@
       r.mood = clamp(r.mood + 8); r.clean = clamp(r.clean - 2);
       r.lastMealDay = todayKey(now); r.lastMealSlot = todayKey(now) + "-" + (mealSlot(now) || "meal"); r.lastActionAt = now; r.lastUpdatedAt = now;
       state.chores.dishes = clamp(state.chores.dishes + 1);
-      addEvent(id, "ごはんを食べて、ひと息ついた", "kitchen", now);
+      addEvent(id, "ごはんを食べて、ひと息ついた", "dining", now);
     } else {
       if (!action) return false;
       r.room = roomForAction(key, id); var spot2 = furnitureSpot(r.room, key, id);
