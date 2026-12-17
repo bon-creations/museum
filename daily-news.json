@@ -2,6 +2,16 @@
   "date": "2026-12-18",
   "entries": [
     {
+      "version": "v2045",
+      "text": "Add cooldowns to autonomous household chores",
+      "href": "koushin.html"
+    },
+    {
+      "version": "v2044",
+      "text": "Improve BON HOUSE daily meal scheduling",
+      "href": "koushin.html"
+    },
+    {
       "version": "v2043",
       "text": "Connect shared BON HOUSE activity with room position and memories",
       "href": "koushin.html"
@@ -29,16 +39,6 @@
     {
       "version": "v2035",
       "text": "うむ、BON HOUSEの交流をさらに豊かにしたぞ。遊びに加わる、読書のそばで過ごす、縁側で一緒に景色を眺める、食器洗いや片付けを手伝うなど、相手の行動を見て自然に動くようになった。共に過ごした出来事は、それぞれの記憶にも残るのである。",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2034",
-      "text": "うむ、ボン同士が同じ部屋で見聞きした出来事をきっかけに会話する仕組みを加えたぞ。話した内容はそれぞれの記憶に残り、最近の暮らしにも記録される。関係値などの数値は設けず、日々の自然な交流を大切にしておる。",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2033",
-      "text": "うむ、BON HOUSEに家事の循環を加えたぞ。食後の食器洗い、洗濯機・物干し・取り込み・たたみ、居間の片付けが自動で進む。家事のたまり具合も記録し、七人が暮らしの中で少しずつ整えていくのである。",
       "href": "koushin.html"
     }
   ]
