@@ -23,6 +23,7 @@
   var state = null;
   var panel = null;
   var lastRenderedRoom = "";
+  var personalView = "";
   var saveTimer = 0;
   var renderTimer = 0;
   var eventLog = [];
@@ -176,6 +177,7 @@
     }
   }
   function currentRoom() {
+    if (personalView && validRoom(personalView)) return personalView;
     var active = document.querySelector("#bhRooms .bh-room.on");
     if (active && validRoom(active.dataset.room)) return active.dataset.room;
     var title = document.getElementById("bhRoomName");
@@ -350,6 +352,13 @@
   function start() {
     if (state) return;
     load();
+    var roomTabs = document.getElementById("bhRooms");
+    if (roomTabs) roomTabs.addEventListener("click", function (e) {
+      if (e.target && e.target.closest && e.target.closest(".bh-room")) {
+        personalView = "";
+        window.setTimeout(render, 0);
+      }
+    }, true);
     buildPanel();
     render();
     window.setInterval(tick, 30000);
@@ -367,8 +376,9 @@
     openBon: function (id) {
       if (!state || !state.residents[id]) return;
       var tab = document.querySelector("#bhRooms [data-room=\"" + id + "\"]");
-      if (tab) tab.click();
+      if (tab) { personalView = ""; tab.click(); }
       else {
+        personalView = id;
         var name = document.getElementById("bhRoomName");
         if (name) name.textContent = ROOMS[id] || "個室";
         render();
