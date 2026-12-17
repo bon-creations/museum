@@ -1,4 +1,4 @@
-/* bonhome.js (v744): ボンのおへや ホーム(みんなの おへや)・きょう・おせわ・おもいで・ぷにごっこ
+/* bonhome.js (v745): ボンのおへや ホーム(みんなの おへや)・きょう・おせわ・おもいで・ぷにごっこ
    ・既存の きろく(bm-diary / bm-rel / bm-relh / bm-mem / bm-puni など)を そのまま よむ。あたらしい データは bm-puni の tc(さわった かず)だけ。
    ・ふれあいは 独立(#id:f)。おへや(#id)は お世話・観察。ぷには ひょえボンの「ぷにごっこ」(ぷには うごかない・しゃべらない。声は ひょえボンが つける) */
 (function(){
@@ -81,7 +81,7 @@ function buildStage(){
  var st=$("hmSt");
  R.forEach(function(r){
   var b=mk("button","hmb "+(WH[r.id]||""));b.type="button";b.id="hmb-"+r.id;b.setAttribute("data-id",r.id);
-  b.innerHTML='<img src="'+(r.id==="hyoe"?((isBaby()?"ひょえボン_01_にこにこ笑顔.png":"ひょえボン_01_きょとん.png").normalize("NFD")+"?v=2006"):"oh_sit_"+r.id+".webp")+'" alt="" width="302" height="440" draggable="false" style="display:'+(r.id==="oko"?"none":"block")+ ';animation-duration:'+(3.2+Math.random()*1.6).toFixed(1)+'s;animation-delay:-'+(Math.random()*3).toFixed(1)+'s"><span class="nm">'+r.nm.replace("ボン","")+'</span><span class="bd" aria-hidden="true"></span>';
+  b.innerHTML='<img src="'+(r.id==="hyoe"?((isBaby()?"ひょえボン_01_にこにこ笑顔.png":"ひょえボン_01_きょとん.png").normalize("NFD")+"?v=2008"):"oh_sit_"+r.id+".webp")+'" alt="" width="302" height="440" draggable="false" style="display:'+(r.id==="oko"?"none":"block")+ ';animation-duration:'+(3.2+Math.random()*1.6).toFixed(1)+'s;animation-delay:-'+(Math.random()*3).toFixed(1)+'s"><span class="nm">'+r.nm.replace("ボン","")+'</span><span class="bd" aria-hidden="true"></span>';
   b.style.width=(21*SP[r.id][2])+"%";
   b.addEventListener("click",function(){b.style.transform="translate(-50%,-100%) scale(1.08)";setTimeout(function(){b.style.transform=""},180);if(E.go)E.go(r.id,"r")});
   st.appendChild(b);setPos(r.id,SP[r.id][0],SP[r.id][1]);
@@ -164,7 +164,7 @@ function stageTick(){
  todCls();var night=BS.tod4()==="night";
  R.forEach(function(r){
   var b=$("hmb-"+r.id);if(!b)return;var m=mina(r.id),a=awayOf(r.id),bd=b.querySelector(".bd"),ic=m?m.ico:"";
-  if(r.id==="hyoe"){var him=b.querySelector("img"),hf=(isBaby()?"ひょえボン_01_にこにこ笑顔.png":"ひょえボン_01_きょとん.png").normalize("NFD")+"?v=2006";if(him&&him.getAttribute("data-face")!==hf){him.src=hf;him.setAttribute("data-face",hf)}}
+  if(r.id==="hyoe"){var him=b.querySelector("img"),hf=(isBaby()?"ひょえボン_01_にこにこ笑顔.png":"ひょえボン_01_きょとん.png").normalize("NFD")+"?v=2008";if(him&&him.getAttribute("data-face")!==hf){him.src=hf;him.setAttribute("data-face",hf)}}
   if(r.id==="niko"||r.id==="mogu"||r.id==="nemu"||r.id==="tere"){
    var face=houseFace(r.id,m),im=b.querySelector("img");
    if(im&&im.getAttribute("data-face")!==face){im.src=face;im.setAttribute("data-face",face)}
@@ -397,7 +397,7 @@ window.BonHome={
   var m=location.hash.match(/^#v-(today|care|memo)$/);var sel=$("ohSel");if(sel&&!sel.hidden||m)showView(m?m[1]:"home",true);
   document.addEventListener("visibilitychange",function(){if(!document.hidden&&V==="home")stageTick()});
   window.addEventListener("hashchange",function(){var mm=location.hash.match(/^#v-(today|care|memo)$/);if(mm&&$("ohRoom")&&$("ohRoom").hidden)showView(mm[1],true)})},
- onShow:function(id,mode){stopStage();var n=$("hmNav");if(n)n.hidden=true;VIEWS.forEach(function(v){var s=$("hmV-"+v[0]);if(s)s.hidden=true});var im=$("ohImg");if(im){im.hidden=(id==="oko");if(!im.hidden){im.style.display="";if(id==="hyoe"){im.src=(isBaby()?"ひょえボン_01_にこにこ笑顔.png":"ひょえボン_01_きょとん.png").normalize("NFD")+"?v=2006";im.alt=byId(id).nm}else if(id==="niko"||id==="mogu"||id==="nemu"||id==="tere"){im.onerror=null;im.src=houseFace(id,mina(id));im.alt=byId(id).nm}}}tabs(id,mode)},
+ onShow:function(id,mode){stopStage();var n=$("hmNav");if(n)n.hidden=true;VIEWS.forEach(function(v){var s=$("hmV-"+v[0]);if(s)s.hidden=true});var im=$("ohImg");if(im){im.hidden=(id==="oko");if(!im.hidden){im.style.display="";if(id==="hyoe"){im.src=(isBaby()?"ひょえボン_01_にこにこ笑顔.png":"ひょえボン_01_きょとん.png").normalize("NFD")+"?v=2008";im.alt=byId(id).nm}else if(id==="niko"||id==="mogu"||id==="nemu"||id==="tere"){im.onerror=null;im.src=houseFace(id,mina(id));im.alt=byId(id).nm}}}tabs(id,mode)},
  afterHome:function(){var n=$("hmNav");if(n)n.hidden=false;afterHome()}
 };
 })();
