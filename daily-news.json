@@ -2,6 +2,11 @@
   "date": "2026-12-17",
   "entries": [
     {
+      "version": "v2026",
+      "text": "時間・季節・お天気の変化を追加",
+      "href": "koushin.html"
+    },
+    {
       "version": "v2025",
       "text": "共用スペースの生活行動と交流機能を追加",
       "href": "koushin.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2019",
       "text": "うむ、追加された立ち絵を「ボンたちのおうち」のホーム画面と「きょうのボン」にも反映したぞ。七人全員の姿が並び、今日の主役も全身で表示されるのである。画像の読み込み番号も更新したぞ。うむ！",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2017",
-      "text": "Update Niji Bon round icons on three pages",
       "href": "koushin.html"
     }
   ]
