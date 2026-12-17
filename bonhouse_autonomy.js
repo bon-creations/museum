@@ -120,9 +120,35 @@
       }
     } catch (e) {}
   }
+  function mealName(at) {
+    var h = new Date(at).getHours();
+    if (h >= 5 && h < 10) return "朝ごはん";
+    if (h >= 10 && h < 15) return "お昼ごはん";
+    if (h >= 15 && h < 17) return "おやつ";
+    return "晩ごはん";
+  }
   function applyAction(id, key, at) {
     var r = state.residents[id], a = ACTIONS[key];
     if (!r || !a) return;
+    if (key === "meal") {
+      var meal = mealName(at);
+      IDS.forEach(function (residentId) {
+        var member = state.residents[residentId];
+        member.room = "kitchen";
+        member.activity = "みんなで食卓を囲んでいる";
+        member.activityUntil = at + 35 * 60000;
+        member.nextActionAt = member.activityUntil + (20 + Math.floor(Math.random() * 55)) * 60000;
+        member.lastActionAt = at;
+        member.lastUpdatedAt = at;
+        member.hunger = clamp(member.hunger + 52);
+        member.energy = clamp(member.energy + 5);
+        member.mood = clamp(member.mood + 10);
+        member.clean = clamp(member.clean - 2);
+        member.lastMealDay = todayKey(at);
+      });
+      addEvent("all", meal + "を七人で囲んだ。食卓ににぎやかな時間が流れた", "kitchen", at);
+      return;
+    }
     r.room = roomForAction(key, id);
     r.activity = a.activity;
     r.activityUntil = at + a.minutes * 60000;
@@ -130,7 +156,6 @@
     r.lastActionAt = at;
     r.lastUpdatedAt = at;
     ["hunger", "energy", "mood", "clean"].forEach(function (k) { r[k] = clamp(r[k] + (a[k] || 0)); });
-    if (key === "meal") r.lastMealDay = todayKey(at);
     addEvent(id, a.text, r.room, at);
   }
   function chooseAction(id, at) {
@@ -253,7 +278,7 @@
       eventLog.slice(-8).reverse().forEach(function (e) {
         var li = document.createElement("li"), time = document.createElement("time"), name = document.createElement("b");
         time.textContent = new Date(e.at).toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit" });
-        name.textContent = NAMES[e.id] || "ボン";
+        name.textContent = e.id === "all" ? "みんな" : (NAMES[e.id] || "ボン");
         li.appendChild(time); li.appendChild(name); li.appendChild(document.createTextNode(e.text));
         log.appendChild(li);
       });
