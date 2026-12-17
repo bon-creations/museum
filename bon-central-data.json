@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-17T13:38:36.491811+09:00",
-  "site_version": "1994",
+  "generated_at": "2026-12-17T13:41:25.095335+09:00",
+  "site_version": "1995",
   "novels": {
     "count": 51,
     "latest": {
-      "path": "novel_moshimo6.html",
-      "title": "もしものおはなし⑥　もしも 7人が もちもちに なったら｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-17T13:38:03+09:00"
+      "path": "novel6.html",
+      "title": "ひょえボンの はじめての ほんのう｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-17T13:40:58+09:00"
     },
     "recent": [
+      {
+        "path": "novel6.html",
+        "title": "ひょえボンの はじめての ほんのう｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-17T13:40:58+09:00"
+      },
       {
         "path": "novel_moshimo6.html",
         "title": "もしものおはなし⑥　もしも 7人が もちもちに なったら｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel_niji.html",
         "title": "番外編　我輩は副館長である｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-16T11:09:44+09:00"
-      },
-      {
-        "path": "novel_hijoushoku.html",
-        "title": "もぐボンと みんなの 非常食｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-16T10:16:31+09:00"
       }
     ]
   },
   "archive": {
     "version_entries": 1370,
     "latest_version": 1994,
-    "latest_record_date": "2026-12-14"
+    "latest_record_date": "2026-12-17"
   }
 }
