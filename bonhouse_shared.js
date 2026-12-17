@@ -116,9 +116,10 @@ function build(){
 function sync(){if(!$("bhRooms"))return;render()}
 function start(){
  if(observer)return;
+ var root=$("bhRooms");if(!root)return;
  build();sync();
  observer=new MutationObserver(function(){sync()});
- var root=$("bhRooms");if(root)observer.observe(root,{subtree:true,childList:true,attributes:true,attributeFilter:["class"]});
+ observer.observe(root,{subtree:true,childList:true,attributes:true,attributeFilter:["class"]});
  var title=$("bhRoomName");if(title)observer.observe(title,{childList:true,characterData:true,subtree:true});
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
