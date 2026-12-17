@@ -41,13 +41,15 @@ function renderCard(id){
  ACTIONS.forEach(function(a){var b=el("button","bhn-action",a.name);b.type="button";b.title=a.desc;b.addEventListener("click",function(){act(id,a)});actions.appendChild(b)});
  card.appendChild(actions);return card;
 }
+function currentValues(id){var core=window.BonHouseAutonomy&&BonHouseAutonomy.getState&&BonHouseAutonomy.getState();return core&&core.residents&&core.residents[id]?core.residents[id]:state[id]}
 function updateCard(id){
  if(!body)return;var card=body.querySelector('[data-bon="'+id+'"]');if(!card)return;
- var vals=FIELDS.map(function(f){return state[id][f[0]]}),low=Math.min.apply(Math,vals);
+ var values=currentValues(id),vals=FIELDS.map(function(f){return values[f[0]]}),low=Math.min.apply(Math,vals);
  card.querySelector(".bhn-condition").textContent=label(low);
- card.querySelectorAll(".bhn-meter").forEach(function(line,i){var v=state[id][FIELDS[i][0]];line.querySelector("progress").value=v;line.querySelector(".bhn-meter-value").textContent=String(v)});
+ card.querySelectorAll(".bhn-meter").forEach(function(line,i){var v=currentValues(id)[FIELDS[i][0]];line.querySelector("progress").value=v;line.querySelector(".bhn-meter-value").textContent=String(v)});
 }
 function act(id,a){
+ if(window.BonHouseAutonomy&&BonHouseAutonomy.care){BonHouseAutonomy.care(id,a.id);updateCard(id);var note=document.getElementById("bhNeedsNote");if(note)note.textContent=N[id]+"は "+a.name+"をした。";return}
  FIELDS.forEach(function(f){var k=f[0];state[id][k]=clamp(state[id][k]+(a.delta[k]||0))});
  state.updated=Date.now();save();updateCard(id);
  var msg=N[id]+"は "+a.name+"をした。"+a.desc;
@@ -73,7 +75,7 @@ function start(){
  if(document.getElementById("bhNeedsPanel"))return true;
  load();if(!build())return false;
  IDS.forEach(updateCard);ready=true;
- window.setInterval(function(){decay();IDS.forEach(updateCard)},60000);
+ window.setInterval(function(){if(!(window.BonHouseAutonomy&&BonHouseAutonomy.getState&&BonHouseAutonomy.getState()))decay();IDS.forEach(updateCard)},60000);
  return true;
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){var n=0,t=setInterval(function(){if(start()||++n>40)clearInterval(t)},500)});else{var n=0,t=setInterval(function(){if(start()||++n>40)clearInterval(t)},500)}
