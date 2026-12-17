@@ -210,6 +210,7 @@ function autonomousAct(){
 function scheduleAutonomous(){
  if(autoTimer)clearTimeout(autoTimer);
  autoTimer=window.setTimeout(function(){
+  if(window.BonHouseAutonomy){ return; }
   var sel=$("ohSel");
   if(!document.hidden&&sel&&!sel.hidden&&current==="kitchen"&&Math.random()<.55&&collabKitchen()){
    /* 台所の共同調理イベントを優先 */

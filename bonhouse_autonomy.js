@@ -1,0 +1,376 @@
+/* BON HOUSE Autonomous Life Core v1
+ * Shared, editable-later simulation layer. Character-specific tuning is intentionally neutral for now.
+ */
+(function () {
+  "use strict";
+
+  var IDS = ["oko", "niko", "hyoe", "mogu", "nemu", "tere", "niji"];
+  var NAMES = {
+    oko: "おこボン", niko: "にこボン", hyoe: "ひょえボン",
+    mogu: "もぐボン", nemu: "ねむボン", tere: "てれボン", niji: "にじボン"
+  };
+  var ROOMS = {
+    living: "みんなの居間", kitchen: "台所", bath: "おふろ・洗面所",
+    genkan: "げんかん", niwa: "にわ・縁側", shosai: "書斎・本だな",
+    oko: "おこ個室", niko: "にこ個室", hyoe: "ひょえ個室",
+    mogu: "もぐ個室", nemu: "ねむ個室", tere: "てれ個室", niji: "にじ個室"
+  };
+  var KEY = "bon-house-world-v2";
+  var BACKUP_KEY = "bon-house-world-v2-backup";
+  var LOG_KEY = "bon-house-world-v2-log";
+  var STEP = 15 * 60 * 1000;
+  var MAX_CATCHUP = 30 * 24 * 60 * 60 * 1000;
+  var state = null;
+  var panel = null;
+  var lastRenderedRoom = "";
+  var saveTimer = 0;
+  var renderTimer = 0;
+  var eventLog = [];
+
+  function clamp(n) { return Math.max(0, Math.min(100, Number(n) || 0)); }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function todayKey(ms) {
+    var d = new Date(ms);
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function freshResident(id, now) {
+    return {
+      id: id, room: id === "mogu" ? "kitchen" : "living",
+      hunger: 82, energy: 82, mood: 78, clean: 90,
+      activity: "のんびり過ごしている", activityUntil: now,
+      nextActionAt: now + Math.floor(Math.random() * 25 + 15) * 60000,
+      lastMealDay: "", lastActionAt: now, lastUpdatedAt: now
+    };
+  }
+  function freshState(now) {
+    var residents = {};
+    IDS.forEach(function (id) { residents[id] = freshResident(id, now); });
+    return { schema: 2, updatedAt: now, residents: residents, day: todayKey(now), events: [] };
+  }
+  function validRoom(room) { return Object.prototype.hasOwnProperty.call(ROOMS, room); }
+  function normalizeResident(id, raw, now) {
+    var base = freshResident(id, now);
+    if (!raw || typeof raw !== "object") return base;
+    base.room = validRoom(raw.room) ? raw.room : base.room;
+    ["hunger", "energy", "mood", "clean"].forEach(function (k) {
+      if (Number.isFinite(Number(raw[k]))) base[k] = clamp(raw[k]);
+    });
+    base.activity = typeof raw.activity === "string" ? raw.activity.slice(0, 50) : base.activity;
+    base.activityUntil = Number(raw.activityUntil) || now;
+    base.nextActionAt = Number(raw.nextActionAt) || now;
+    base.lastMealDay = typeof raw.lastMealDay === "string" ? raw.lastMealDay : "";
+    base.lastActionAt = Number(raw.lastActionAt) || now;
+    base.lastUpdatedAt = Number(raw.lastUpdatedAt) || now;
+    return base;
+  }
+  function load() {
+    var now = Date.now(), parsed = null;
+    try { parsed = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+    if (!parsed || parsed.schema !== 2 || !parsed.residents) {
+      var legacy = null;
+      try { legacy = JSON.parse(localStorage.getItem("bm-house-needs-v1") || "null"); } catch (e2) {}
+      state = freshState(now);
+      if (legacy) IDS.forEach(function (id) {
+        var old = legacy[id];
+        if (!old) return;
+        ["hunger", "energy", "mood", "clean"].forEach(function (k) {
+          if (Number.isFinite(Number(old[k]))) state.residents[id][k] = clamp(old[k]);
+        });
+      });
+    } else {
+      state = freshState(now);
+      IDS.forEach(function (id) { state.residents[id] = normalizeResident(id, parsed.residents[id], now); });
+      state.events = Array.isArray(parsed.events) ? parsed.events.slice(-120) : [];
+      state.updatedAt = Number(parsed.updatedAt) || now;
+      state.day = parsed.day || todayKey(state.updatedAt);
+    }
+    eventLog = state.events;
+    advance(now);
+    save(true);
+  }
+  function roomForAction(action, id) {
+    if (action === "meal" || action === "cook" || action === "tidy-kitchen") return "kitchen";
+    if (action === "bath" || action === "wash") return "bath";
+    if (action === "sleep") return id;
+    if (action === "garden" || action === "window") return "niwa";
+    if (action === "read") return "shosai";
+    if (action === "entry") return "genkan";
+    return pick(["living", "living", "niwa", "shosai"]);
+  }
+  var ACTIONS = {
+    meal: { text: "ごはんを食べて、ひと息ついた", activity: "ごはん中", hunger: 52, energy: 5, mood: 8, clean: -2, minutes: 35 },
+    sleep: { text: "ゆっくり眠って、元気を回復した", activity: "すやすや眠っている", hunger: -5, energy: 58, mood: 8, clean: -1, minutes: 180 },
+    rest: { text: "ひとやすみしている", activity: "ひとやすみ中", hunger: -2, energy: 24, mood: 6, clean: 0, minutes: 45 },
+    play: { text: "おもちゃで遊んでいる", activity: "あそび中", hunger: -7, energy: -9, mood: 20, clean: -2, minutes: 45 },
+    talk: { text: "近くのボンとおしゃべりした", activity: "おしゃべり中", hunger: -2, energy: -3, mood: 15, clean: 0, minutes: 30 },
+    read: { text: "本を読んで、静かな時間を過ごした", activity: "読書中", hunger: -2, energy: -2, mood: 8, clean: 0, minutes: 55 },
+    garden: { text: "窓辺や縁側で外の景色を眺めた", activity: "外をながめている", hunger: -1, energy: -1, mood: 12, clean: 0, minutes: 35 },
+    wash: { text: "身のまわりをきれいに整えた", activity: "身じたく中", hunger: 0, energy: -4, mood: 7, clean: 38, minutes: 25 },
+    tidy: { text: "お部屋を少し片付けた", activity: "おかたづけ中", hunger: -2, energy: -5, mood: 6, clean: 5, minutes: 30 },
+    cook: { text: "台所で食事の支度をした", activity: "お料理中", hunger: -3, energy: -4, mood: 8, clean: 0, minutes: 40 }
+  };
+  function addEvent(id, text, room, at) {
+    var event = { id: id, text: text, room: ROOMS[room] || "おうち", at: at || Date.now() };
+    eventLog.push(event);
+    if (eventLog.length > 120) eventLog.splice(0, eventLog.length - 120);
+    try {
+      if (window.BonDiary && typeof window.BonDiary.add === "function" && Date.now() - event.at < 48 * 60 * 60 * 1000) {
+        window.BonDiary.add(id, text, event.room);
+      }
+    } catch (e) {}
+  }
+  function applyAction(id, key, at) {
+    var r = state.residents[id], a = ACTIONS[key];
+    if (!r || !a) return;
+    r.room = roomForAction(key, id);
+    r.activity = a.activity;
+    r.activityUntil = at + a.minutes * 60000;
+    r.nextActionAt = r.activityUntil + (20 + Math.floor(Math.random() * 55)) * 60000;
+    r.lastActionAt = at;
+    r.lastUpdatedAt = at;
+    ["hunger", "energy", "mood", "clean"].forEach(function (k) { r[k] = clamp(r[k] + (a[k] || 0)); });
+    if (key === "meal") r.lastMealDay = todayKey(at);
+    addEvent(id, a.text, r.room, at);
+  }
+  function chooseAction(id, at) {
+    var r = state.residents[id], d = new Date(at), h = d.getHours(), day = todayKey(at);
+    if (r.hunger < 43 || ((h >= 6 && h < 9 || h >= 11 && h < 14 || h >= 17 && h < 20) && r.hunger < 72)) return "meal";
+    if (r.energy < 24 || (h >= 22 || h < 5) && r.energy < 72) return "sleep";
+    if (r.clean < 28) return "wash";
+    if (r.mood < 24) return "rest";
+    var choices = ["play", "talk", "read", "garden", "tidy", "rest"];
+    if (h >= 6 && h < 10) choices.push("cook", "tidy");
+    if (h >= 10 && h < 17) choices.push("garden", "play");
+    if (h >= 18 && h < 22) choices.push("talk", "rest");
+    if (r.lastMealDay !== day && (h >= 11 && h < 14 || h >= 17 && h < 21)) return "meal";
+    return pick(choices);
+  }
+  function advance(now) {
+    if (!state) return;
+    var from = Number(state.updatedAt) || now;
+    var elapsed = Math.max(0, Math.min(MAX_CATCHUP, now - from));
+    if (!elapsed) return;
+    var start = now - elapsed;
+    for (var t = start; t <= now; t += STEP) {
+      IDS.forEach(function (id) {
+        var r = state.residents[id];
+        r.hunger = clamp(r.hunger - 0.38);
+        r.energy = clamp(r.energy - 0.22);
+        r.mood = clamp(r.mood - 0.06);
+        r.clean = clamp(r.clean - 0.025);
+        if (t >= r.activityUntil && t >= r.nextActionAt) applyAction(id, chooseAction(id, t), t);
+      });
+    }
+    state.updatedAt = now;
+    state.day = todayKey(now);
+  }
+  function save(makeBackup) {
+    if (!state) return;
+    state.updatedAt = Date.now();
+    state.day = todayKey(state.updatedAt);
+    try {
+      localStorage.setItem(KEY, JSON.stringify(state));
+      if (makeBackup) localStorage.setItem(BACKUP_KEY, JSON.stringify({ savedAt: state.updatedAt, data: state }));
+      localStorage.setItem(LOG_KEY, JSON.stringify(eventLog.slice(-120)));
+    } catch (e) {
+      statusMessage("保存領域がいっぱいのようだ。バックアップを書き出しておくと安心である。");
+    }
+  }
+  function currentRoom() {
+    var active = document.querySelector("#bhRooms .bh-room.on");
+    if (active && validRoom(active.dataset.room)) return active.dataset.room;
+    var title = document.getElementById("bhRoomName");
+    if (title) {
+      var text = title.textContent.trim();
+      var key = Object.keys(ROOMS).filter(function (k) { return ROOMS[k] === text; })[0];
+      if (key) return key;
+    }
+    return "living";
+  }
+  function statusMessage(text) {
+    var n = document.getElementById("bhaStatus");
+    if (n) n.textContent = text;
+  }
+  function renderStage() {
+    var stage = document.getElementById("hmSt");
+    if (!stage || !state) return;
+    var room = currentRoom(), residents = IDS.filter(function (id) { return state.residents[id].room === room; });
+    var positions = [[20, 64], [50, 62], [80, 64], [20, 88], [50, 88], [80, 88], [50, 76]];
+    IDS.forEach(function (id) {
+      var b = document.getElementById("hmb-" + id);
+      if (!b) return;
+      var index = residents.indexOf(id);
+      var visible = index >= 0;
+      b.style.display = visible ? "block" : "none";
+      if (visible) {
+        var p = positions[index % positions.length];
+        b.style.width = room === "hyoe" ? "14%" : "18%";
+        b.style.left = p[0] + "%";
+        b.style.top = p[1] + "%";
+        b.classList.remove("away");
+      }
+    });
+    var note = document.getElementById("bhRoomNote");
+    if (note) {
+      if (residents.length) note.textContent = residents.map(function (id) { return NAMES[id] + "は" + state.residents[id].activity + "。"; }).join(" ");
+      else note.textContent = "この部屋には、いまボンはいないようだ。";
+    }
+    var faces = document.getElementById("bhFaces");
+    if (faces) IDS.forEach(function (id) {
+      var b = faces.querySelector('[data-bon="' + id + '"]');
+      if (!b) return;
+      var s = b.querySelector(".bh-face-status");
+      if (s) s.textContent = state.residents[id].activity;
+      b.classList.toggle("present", state.residents[id].room === room);
+    });
+    lastRenderedRoom = room;
+  }
+  function renderNeeds() {
+    if (!panel) return;
+    var body = panel.querySelector(".bha-residents");
+    if (!body) return;
+    body.textContent = "";
+    IDS.forEach(function (id) {
+      var r = state.residents[id], card = document.createElement("article");
+      card.className = "bha-resident";
+      var top = document.createElement("div");
+      top.className = "bha-resident-head";
+      var name = document.createElement("b"); name.textContent = NAMES[id];
+      var activity = document.createElement("span"); activity.textContent = r.activity;
+      top.appendChild(name); top.appendChild(activity); card.appendChild(top);
+      [["hunger", "おなか"], ["energy", "元気"], ["mood", "ごきげん"], ["clean", "身ぎれい"]].forEach(function (field) {
+        var line = document.createElement("div"), label = document.createElement("span"), bar = document.createElement("progress");
+        line.className = "bha-meter"; label.textContent = field[1]; bar.max = 100; bar.value = r[field[0]];
+        bar.setAttribute("aria-label", NAMES[id] + "の" + field[1]);
+        line.appendChild(label); line.appendChild(bar); card.appendChild(line);
+      });
+      body.appendChild(card);
+    });
+    var log = panel.querySelector(".bha-events");
+    if (log) {
+      log.textContent = "";
+      eventLog.slice(-8).reverse().forEach(function (e) {
+        var li = document.createElement("li"), time = document.createElement("time"), name = document.createElement("b");
+        time.textContent = new Date(e.at).toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit" });
+        name.textContent = NAMES[e.id] || "ボン";
+        li.appendChild(time); li.appendChild(name); li.appendChild(document.createTextNode(e.text));
+        log.appendChild(li);
+      });
+    }
+  }
+  function buildPanel() {
+    var host = document.getElementById("bhLifeHub") || document.getElementById("bhDay");
+    if (!host || document.getElementById("bhAutonomyPanel")) return;
+    panel = document.createElement("section");
+    panel.id = "bhAutonomyPanel";
+    panel.className = "bha-panel";
+    var title = document.createElement("h3"); title.textContent = "ボンたちの自律生活";
+    var intro = document.createElement("p"); intro.className = "bha-intro";
+    intro.textContent = "七人はそれぞれの部屋で、自分の時間を過ごしている。生活状態は自動で変化し、この端末に保存される。";
+    var residents = document.createElement("div"); residents.className = "bha-residents";
+    var h = document.createElement("h4"); h.textContent = "いまの生活状態";
+    var eventTitle = document.createElement("h4"); eventTitle.textContent = "最近の暮らし";
+    var events = document.createElement("ol"); events.className = "bha-events";
+    var tools = document.createElement("div"); tools.className = "bha-tools";
+    var exportButton = document.createElement("button"); exportButton.type = "button"; exportButton.textContent = "バックアップを書き出す";
+    var importButton = document.createElement("button"); importButton.type = "button"; importButton.textContent = "バックアップを復元";
+    var input = document.createElement("input"); input.type = "file"; input.accept = "application/json,.json"; input.hidden = true;
+    var status = document.createElement("p"); status.id = "bhaStatus"; status.className = "bha-status"; status.textContent = "自動保存中。バックアップは定期的に更新される。";
+    exportButton.addEventListener("click", exportBackup);
+    importButton.addEventListener("click", function () { input.click(); });
+    input.addEventListener("change", importBackup);
+    tools.appendChild(exportButton); tools.appendChild(importButton); tools.appendChild(input);
+    panel.appendChild(title); panel.appendChild(intro); panel.appendChild(h); panel.appendChild(residents);
+    panel.appendChild(eventTitle); panel.appendChild(events); panel.appendChild(tools); panel.appendChild(status);
+    panel.querySelector(".bha-events");
+    panel.querySelector(".bha-residents");
+    panel.querySelector(".bha-events").className = "bha-events";
+    panel.querySelector(".bha-residents").className = "bha-residents";
+    host.parentNode.insertBefore(panel, host.nextSibling);
+    var style = document.createElement("style");
+    style.id = "bhaStyle";
+    style.textContent =
+      "#bhAutonomyPanel{margin:14px 0;padding:14px;background:var(--card,#FFF8EA);border:2px solid var(--khaki,#55602A);border-radius:14px;color:var(--ink,#2E241C)}" +
+      "#bhAutonomyPanel h3{margin:0 0 5px;font-size:19px;color:var(--khaki,#55602A)}#bhAutonomyPanel h4{margin:14px 0 7px;font-size:14px;color:var(--khaki,#55602A)}" +
+      ".bha-intro,.bha-status{margin:4px 0;font-size:12px;line-height:1.6;color:var(--mute,#5B4C3E)}" +
+      ".bha-residents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}" +
+      ".bha-resident{min-width:0;padding:9px;border:1px solid var(--ochre,#B07A3C);border-radius:10px;background:var(--bg,#F1E4CC)}" +
+      ".bha-resident-head{display:flex;flex-direction:column;gap:2px;margin-bottom:5px}.bha-resident-head b{font-size:13px}.bha-resident-head span{font-size:10px;color:var(--mute,#5B4C3E)}" +
+      ".bha-meter{display:grid;grid-template-columns:48px minmax(0,1fr);gap:5px;align-items:center;margin:3px 0;font-size:10px}.bha-meter progress{width:100%;height:7px;accent-color:var(--khaki,#55602A)}" +
+      ".bha-events{list-style:none;padding:0;margin:0}.bha-events li{padding:5px 0;border-top:1px dashed var(--ochre-soft,#EAD9B2);font-size:12px;line-height:1.5}.bha-events time{display:inline-block;min-width:43px;color:var(--mute,#5B4C3E);font-variant-numeric:tabular-nums}.bha-events b{margin-right:5px}" +
+      ".bha-tools{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.bha-tools button{min-height:42px;padding:7px 12px;border:1.5px solid var(--khaki,#55602A);border-radius:9px;background:var(--ochre-soft,#EAD9B2);color:var(--ink,#2E241C);font:inherit;font-size:12px}.bha-status{min-height:1.5em}" +
+      "@media(max-width:380px){.bha-residents{grid-template-columns:1fr}.bha-tools button{flex:1 1 100%}}" +
+      "#bhCalls,#bhNeedsPanel,.bhs-panel{display:none!important}";
+    document.head.appendChild(style);
+  }
+  function exportBackup() {
+    save(true);
+    var payload = { app: "BON HOUSE", schema: 2, exportedAt: Date.now(), data: state };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    var url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = "bon-house-backup-" + todayKey(Date.now()) + ".json";
+    document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    statusMessage("バックアップを書き出したぞ。大切に保管しておくのだ。");
+  }
+  function importBackup(e) {
+    var file = e.target.files && e.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var payload = JSON.parse(String(reader.result || ""));
+        var incoming = payload && payload.data;
+        if (!incoming || incoming.schema !== 2 || !incoming.residents || !IDS.every(function (id) { return incoming.residents[id]; })) throw new Error("invalid backup");
+        if (!window.confirm("現在のおうちの記録を、選んだバックアップの内容に置き換えるか？")) return;
+        var now = Date.now();
+        state = freshState(now);
+        IDS.forEach(function (id) { state.residents[id] = normalizeResident(id, incoming.residents[id], now); });
+        state.events = Array.isArray(incoming.events) ? incoming.events.slice(-120) : [];
+        eventLog = state.events;
+        state.updatedAt = Number(incoming.updatedAt) || now;
+        advance(now);
+        save(true); render();
+        statusMessage("バックアップを復元した。");
+      } catch (err) { statusMessage("このバックアップは読み込めなかった。ファイルを確認してほしい。"); }
+      e.target.value = "";
+    };
+    reader.readAsText(file);
+  }
+  function render() {
+    if (!state) return;
+    renderStage();
+    renderNeeds();
+  }
+  function tick() {
+    if (!state) return;
+    var now = Date.now();
+    if (now - state.updatedAt >= STEP) advance(now);
+    if (!document.hidden) render();
+    if (!saveTimer || now - saveTimer > 60000) { save(true); saveTimer = now; }
+  }
+  function start() {
+    if (state) return;
+    load();
+    buildPanel();
+    render();
+    window.setInterval(tick, 30000);
+    window.setInterval(renderStage, 1600);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) { advance(Date.now()); render(); save(true); } });
+    window.addEventListener("pagehide", function () { save(true); });
+    window.addEventListener("beforeunload", function () { save(true); });
+    window.setTimeout(function () { render(); }, 900);
+  }
+  window.BonHouseAutonomy = {
+    tick: tick,
+    getState: function () { return state; },
+    save: function () { save(true); },
+    render: render
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+  var attempts = 0, waiter = window.setInterval(function () {
+    if (document.getElementById("hmSt") && document.getElementById("bhRoomName")) {
+      window.clearInterval(waiter); start();
+    } else if (++attempts > 60) window.clearInterval(waiter);
+  }, 500);
+})();
