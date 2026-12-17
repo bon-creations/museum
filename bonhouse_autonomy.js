@@ -103,6 +103,50 @@
     advance(now);
     save(true);
   }
+  function furnitureSpot(room, key, id) {
+    var index = Math.max(0, IDS.indexOf(id));
+    var slot = index % 4;
+    var spots = {
+      living: {
+        meal: [[72,72],[80,72],[88,72],[76,82],[84,82],[68,82],[80,88]],
+        rest: [[17,68],[23,68],[29,68],[45,86],[55,86],[40,86],[60,86]],
+        play: [[38,82],[48,82],[58,82],[68,86],[30,88],[78,86],[50,91]],
+        read: [[84,38],[78,42],[88,45],[72,48],[82,50],[90,52],[76,55]],
+        default: [[42,76],[50,76],[58,76],[34,86],[66,86],[74,78],[26,78]]
+      },
+      kitchen: {
+        meal: [[68,72],[76,72],[84,72],[72,82],[80,82],[88,82],[76,88]],
+        cook: [[28,70],[36,70],[44,70],[32,78],[40,78],[48,78],[36,84]],
+        dishes: [[48,70],[54,70],[60,70],[46,78],[54,78],[62,78],[50,84]],
+        default: [[28,82],[40,82],[52,82],[64,82],[76,82],[84,76],[36,88]]
+      },
+      bath: {
+        wash: [[26,70],[34,70],[42,70],[50,70],[58,70],[66,70],[74,70]],
+        laundry: [[76,72],[82,72],[88,72],[74,82],[82,82],[88,82],[80,88]],
+        default: [[30,82],[42,82],[54,82],[66,82],[78,82],[86,76],[48,88]]
+      },
+      niwa: {
+        garden: [[24,78],[32,78],[40,78],[48,78],[56,78],[64,78],[72,78]],
+        laundry: [[72,68],[80,68],[88,68],[74,78],[82,78],[88,84],[80,88]],
+        default: [[20,84],[32,84],[44,84],[56,84],[68,84],[80,84],[50,90]]
+      },
+      shosai: {
+        read: [[68,70],[76,70],[84,70],[72,80],[80,80],[88,80],[76,86]],
+        rest: [[42,82],[50,82],[58,82],[66,86],[34,86],[74,86],[50,90]],
+        default: [[28,82],[40,82],[52,82],[64,82],[76,82],[86,76],[48,90]]
+      },
+      genkan: {
+        default: [[24,76],[34,76],[44,76],[54,76],[64,76],[74,76],[84,76]]
+      }
+    };
+    var roomSpots = spots[room] || {
+      sleep: [[30,68],[38,68],[46,68],[34,78],[42,78],[50,78],[38,84]],
+      rest: [[62,82],[70,82],[78,82],[66,88],[74,88],[82,88],[70,92]],
+      default: [[24,78],[36,78],[48,78],[60,78],[72,78],[84,78],[50,90]]
+    };
+    var choices = roomSpots[key] || roomSpots.default || [[24,78],[36,78],[48,78],[60,78],[72,78],[84,78],[50,90]];
+    return choices[index % choices.length];
+  }
   function roomForAction(action, id) {
     if (action === "meal" || action === "cook" || action === "tidy-kitchen" || action === "dishes") return "kitchen";
     if (action === "laundry") return "bath";
@@ -154,9 +198,9 @@
       IDS.forEach(function (residentId) {
         var member = state.residents[residentId];
         member.room = "kitchen";
-        var mealPosition = initialPosition(residentId);
-        member.x = mealPosition.x; member.y = mealPosition.y; member.walkingUntil = 0;
-        member.nextMoveAt = at + 45 * 60000;
+        var mealPosition = furnitureSpot("kitchen", "meal", residentId);
+        member.x = mealPosition[0]; member.y = mealPosition[1]; member.walkingUntil = 0;
+        member.nextMoveAt = at + 35 * 60000 + (15 + Math.floor(Math.random() * 31)) * 60000;
         member.activity = "みんなで食卓を囲んでいる";
         member.activityUntil = at + 35 * 60000;
         member.nextActionAt = member.activityUntil + (20 + Math.floor(Math.random() * 55)) * 60000;
@@ -174,11 +218,12 @@
       return;
     }
     r.room = roomForAction(key, id);
-    var startPosition = initialPosition(id);
-    r.x = startPosition.x; r.y = startPosition.y; r.walkingUntil = 0;
-    r.nextMoveAt = at + (10 + Math.floor(Math.random() * 20)) * 60000;
+    var activityRoom = r.room;
+    var targetPosition = furnitureSpot(activityRoom, key, id);
+    r.x = targetPosition[0]; r.y = targetPosition[1]; r.walkingUntil = at + 3 * 60000;
     r.activity = a.activity;
     r.activityUntil = at + a.minutes * 60000;
+    r.nextMoveAt = r.activityUntil + (15 + Math.floor(Math.random() * 31)) * 60000;
     r.nextActionAt = r.activityUntil + (20 + Math.floor(Math.random() * 55)) * 60000;
     r.lastActionAt = at;
     r.lastUpdatedAt = at;
@@ -329,7 +374,7 @@
       IDS.forEach(function (id) {
         var r = state.residents[id], sleeping = r.activity.indexOf("眠") >= 0 || r.activity.indexOf("すや") >= 0;
         var eating = r.activity.indexOf("ごはん") >= 0 || r.activity.indexOf("食卓") >= 0;
-        if (!sleeping && !eating && t >= (r.nextMoveAt || 0)) {
+        if (!sleeping && !eating && t >= (r.activityUntil || 0) && t >= (r.nextMoveAt || 0)) {
           var others = IDS.filter(function (otherId) { return otherId !== id && state.residents[otherId].room === r.room; }).map(function (otherId) { return state.residents[otherId]; });
           var nx = r.x, ny = r.y, attempts = 0, clear = false;
           while (attempts++ < 10 && !clear) {
