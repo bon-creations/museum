@@ -107,7 +107,9 @@ function houseFace(id,m){
   else if(/あいさつ|こんにちは|おかえり/.test(t))n=13;
   else if(/考え|思い/.test(t))n=5;
   else if(/しずか|のんびり|休/.test(t))n=12;
- }else{
+  return ("にこボン_"+(n<10?"0"+n:n)+".png").normalize("NFD");
+ }
+ if(id==="mogu"){
   if(/ねむ|眠|おひるね|おやすみ/.test(t))n=10;
   else if(/料理|台所|コンロ|調理/.test(t))n=12;
   else if(/食べ|ごはん|もぐもぐ|おかわり/.test(t))n=6;
@@ -121,15 +123,48 @@ function houseFace(id,m){
   else if(/休|くつろ/.test(t))n=4;
   else if(/おなか|空腹|ほしい/.test(t))n=11;
   else if(/あいさつ|こんにちは|おかえり/.test(t))n=7;
+  return ("もぐボン_"+(n<10?"0"+n:n)+".png").normalize("NFD");
  }
- var prefix=(id==="niko"?"にこボン_":"もぐボン_").normalize("NFD");
- return prefix+(n<10?"0"+n:n)+".png";
+ if(id==="nemu"){
+  if(/おやすみ|就寝|ねる|寝る/.test(t))return "14_おやすみ.png".normalize("NFD");
+  if(/あくび|欠伸|眠い|ねむい/.test(t))return "02_あくび.png".normalize("NFD");
+  if(/うとうと|まどろ/.test(t))return "03_うとうと.png".normalize("NFD");
+  if(/立ち寝|立ったまま/.test(t))return "04_立ち寝.png".normalize("NFD");
+  if(/まくら|枕/.test(t))return "05_まくら抱き.png".normalize("NFD");
+  if(/うつぶせ|ふせ寝/.test(t))return "06_うつぶせ寝.png".normalize("NFD");
+  if(/毛布|ふとん|布団/.test(t))return "07_毛布でおやすみ.png".normalize("NFD");
+  if(/目覚まし|起き|朝/.test(t))return "08_目覚まし.png".normalize("NFD");
+  if(/寝ぐせ|ぼさぼさ/.test(t))return "09_寝ぐせ.png".normalize("NFD");
+  if(/のび|伸び|ストレッチ/.test(t))return "10_のび.png".normalize("NFD");
+  if(/ぼんやり|ぼーっ|ぼうっと/.test(t))return "11_ぼんやり.png".normalize("NFD");
+  if(/にっこり|笑顔|うれし|ごきげん/.test(t))return "12_にっこり.png".normalize("NFD");
+  if(/ひざ|膝|ちぢこま/.test(t))return "13_ひざを抱える.png".normalize("NFD");
+  if(/星|クッション/.test(t))return "14_星クッション.png".normalize("NFD");
+  return "01_通常.png".normalize("NFD");
+ }
+ if(id==="tere"){
+  if(/照|はずかし|恥ずかし|てれ|もじもじ/.test(t))return "02_照れ笑い.png".normalize("NFD");
+  if(/顔かくし|隠す|かくす/.test(t))return "06_顔かくし.png".normalize("NFD");
+  if(/うつむ|しょんぼり|困/.test(t))return "05_うつむく.png".normalize("NFD");
+  if(/手を振|ばいばい|こんにちは|あいさつ/.test(t))return "07_手を振る.png".normalize("NFD");
+  if(/メモ|記録|書き留め/.test(t))return "08_メモを取る.png".normalize("NFD");
+  if(/手紙|おてがみ|便せん/.test(t))return "09_お手紙を書く.png".normalize("NFD");
+  if(/ありがと|感謝/.test(t))return "10_ありがとう.png".normalize("NFD");
+  if(/びっくり|おどろ|驚/.test(t))return "11_びっくり.png".normalize("NFD");
+  if(/好き|だいすき|ハート|ぎゅ/.test(t))return "12_ハートを贈る.png".normalize("NFD");
+  if(/おじぎ|ぺこり|礼/.test(t))return "13_おじぎ.png".normalize("NFD");
+  if(/おやすみ|眠|ねむ|寝る/.test(t))return "14_おやすみ.png".normalize("NFD");
+  if(/もじもじ|ためら|緊張/.test(t))return "04_もじもじ.png".normalize("NFD");
+  if(/笑|にこ|うれし/.test(t))return "03_恥ずかしい.png".normalize("NFD");
+  return "04_もじもじ.png".normalize("NFD");
+ }
+ return "";
 }
 function stageTick(){
  todCls();var night=BS.tod4()==="night";
  R.forEach(function(r){
   var b=$("hmb-"+r.id);if(!b)return;var m=mina(r.id),a=awayOf(r.id),bd=b.querySelector(".bd"),ic=m?m.ico:"";
-  if(r.id==="niko"||r.id==="mogu"){
+  if(r.id==="niko"||r.id==="mogu"||r.id==="nemu"||r.id==="tere"){
    var face=houseFace(r.id,m),im=b.querySelector("img");
    if(im&&im.getAttribute("data-face")!==face){im.src=face;im.setAttribute("data-face",face)}
   }
@@ -361,7 +396,7 @@ window.BonHome={
   var m=location.hash.match(/^#v-(today|care|memo)$/);var sel=$("ohSel");if(sel&&!sel.hidden||m)showView(m?m[1]:"home",true);
   document.addEventListener("visibilitychange",function(){if(!document.hidden&&V==="home")stageTick()});
   window.addEventListener("hashchange",function(){var mm=location.hash.match(/^#v-(today|care|memo)$/);if(mm&&$("ohRoom")&&$("ohRoom").hidden)showView(mm[1],true)})},
- onShow:function(id,mode){stopStage();var n=$("hmNav");if(n)n.hidden=true;VIEWS.forEach(function(v){var s=$("hmV-"+v[0]);if(s)s.hidden=true});if(id==="niko"||id==="mogu"){var im=$("ohImg");if(im){im.onerror=null;im.src=houseFace(id,mina(id));im.alt=byId(id).nm}}tabs(id,mode)},
+ onShow:function(id,mode){stopStage();var n=$("hmNav");if(n)n.hidden=true;VIEWS.forEach(function(v){var s=$("hmV-"+v[0]);if(s)s.hidden=true});if(id==="niko"||id==="mogu"||id==="nemu"||id==="tere"){var im=$("ohImg");if(im){im.onerror=null;im.src=houseFace(id,mina(id));im.alt=byId(id).nm}}tabs(id,mode)},
  afterHome:function(){var n=$("hmNav");if(n)n.hidden=false;afterHome()}
 };
 })();
