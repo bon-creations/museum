@@ -1,4 +1,4 @@
-/* bonhome.js (v745): ボンのおへや ホーム(みんなの おへや)・きょう・おせわ・おもいで・ぷにごっこ
+/* bonhome.js (v746): ボンのおへや ホーム(みんなの おへや)・きょう・おせわ・おもいで・ぷにごっこ
    ・既存の きろく(bm-diary / bm-rel / bm-relh / bm-mem / bm-puni など)を そのまま よむ。あたらしい データは bm-puni の tc(さわった かず)だけ。
    ・ふれあいは 独立(#id:f)。おへや(#id)は お世話・観察。ぷには ひょえボンの「ぷにごっこ」(ぷには うごかない・しゃべらない。声は ひょえボンが つける) */
 (function(){
@@ -59,6 +59,17 @@ var CSS=[
 ".hmc b{font-size:17px}.hmc .sm{font-size:13px;color:var(--mute,#6b5a49)}",
 ".hmc .acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.hmc .acts button,.hmgo{font:inherit;font-size:14px;font-weight:700;min-height:44px;padding:4px 12px;border:2px solid var(--ink,#2E241C);border-radius:10px;background:var(--ochre-soft,#F6D98B);color:var(--ink,#2E241C);cursor:pointer;flex:1;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}",
 ".hmc .acts button.g{background:var(--card,#FFF8EA)}",
+".hmcare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}",
+".hmcare-grid .hmc{min-width:0;margin:0;padding:8px;border-width:2px}",
+".hmcare-grid .hmc .row{gap:7px;min-width:0}",
+".hmcare-grid .hmc img.th{width:46px;height:46px;border-radius:10px}",
+".hmcare-grid .hmc .row>div{min-width:0}",
+".hmcare-grid .hmc b{font-size:15px}",
+".hmcare-grid .hmc .sm{font-size:11px;line-height:1.35;overflow-wrap:anywhere}",
+".hmcare-grid .hmc .acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:7px}",
+".hmcare-grid .hmc .acts button{min-width:0;min-height:38px;padding:4px 5px;font-size:12px;line-height:1.25}",
+".hmcare-grid .hmc .acts button:first-child{grid-column:1/-1}",
+"@media(max-width:340px){.hmcare-grid{gap:6px}.hmcare-grid .hmc{padding:7px}.hmcare-grid .hmc img.th{width:40px;height:40px}}",
 ".hmev{list-style:none;margin:0;padding:0}.hmev li{padding:8px 4px;border-bottom:1.5px dashed rgba(46,36,28,.25);font-size:14px;line-height:1.6}.hmev li time{font-size:12px;color:var(--mute,#6b5a49);margin-right:6px}",
 ".hmev li b{font-size:13px;margin-right:4px}",
 ".hmchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.hmchips button{font:inherit;font-size:13px;font-weight:700;min-height:40px;padding:2px 10px;border:2px solid var(--ink,#2E241C);border-radius:999px;background:var(--card,#FFF8EA);color:var(--ink,#2E241C);cursor:pointer}.hmchips button[aria-pressed=true]{background:var(--ochre-soft,#F6D98B)}",
@@ -256,12 +267,13 @@ function renderOshi(){
 function puniData(){var d=J("bm-puni",null);return d}
 function renderCare(){
  var w=$("hmV-care");if(!w)return;
- var h='<h2>おせわ</h2><p class="hmhint" style="margin-top:-4px">ごはん・おやつ・のみものは、ボンの おへやで あげられるよ。</p>';
+ var h='<h2>おせわ</h2><div class="hmcare-grid">';
  R.forEach(function(r){var m=mina(r.id),mo=moodOf(r.id),a=awayOf(r.id);
-  h+='<div class="hmc" style="--c:'+r.c+'"><div class="row"><img class="th" src="oh_card_'+r.id+'.webp" alt="" width="64" height="64" loading="lazy"><div><b>'+r.nm+'</b><div class="sm">'+(mo?"きぶん：「"+esc(mo)+"」":"")+(r.id==="hyoe"&&isBaby()?"　🍼":"")+'</div><div class="sm">'+(a?"🚶 おでかけ中":m?m.ico+" "+esc(m.text):"")+'</div></div></div><div class="acts"><button type="button" data-gop="gohan:'+r.id+'">ごはん・おやつ</button><button type="button" class="g" data-go="'+r.id+'">おへや</button><button type="button" class="g" data-gof="'+r.id+'">ふれあい</button></div></div>'});
- var pd=puniData(),g=pd&&pd.g||0;
- h+='<div class="hmc" style="--c:#3F7BE0"><div class="row"><img class="th" src="IMG_6705.png" alt="" width="64" height="63" style="object-fit:contain" loading="lazy"><div><b>ぷにごっこ</b><div class="sm">ひょえボンの おへやで あそべるよ</div><div class="sm">おせわした かず：'+g+'</div></div></div><div class="acts"><button type="button" data-gop="puni:hyoe">ぷにの おせわ</button><button type="button" class="g" data-gofp="hyoe">ぷにと ふれあう</button></div></div>';
- h+='<div class="hmlk"><a class="hmgo" href="talk.html">ボンと おしゃべり →</a></div>';
+  var status=a?"🚶 おでかけ中":m?m.ico+" "+esc(m.text):mo?esc(mo):"";
+  h+='<div class="hmc" style="--c:'+r.c+'"><div class="row"><img class="th" src="oh_card_'+r.id+'.webp" alt="" width="46" height="46" loading="lazy"><div><b>'+r.nm+'</b><div class="sm">'+status+(r.id==="hyoe"&&isBaby()?"　🍼":"")+'</div></div></div><div class="acts"><button type="button" data-gop="gohan:'+r.id+'">ごはん・おやつ</button><button type="button" class="g" data-go="'+r.id+'">おへや</button><button type="button" class="g" data-gof="'+r.id+'">ふれあい</button></div></div>'});
+ h+='</div>';
+ var pd=puniData();
+ h+='<div class="hmc" style="--c:#3F7BE0;margin-top:8px"><div class="row"><img class="th" src="IMG_6705.png" alt="" width="46" height="46" style="object-fit:contain" loading="lazy"><div><b>ぷにごっこ</b><div class="sm">ひょえボンのおへや</div></div></div><div class="acts"><button type="button" data-gop="puni:hyoe">ぷにのおせわ</button><button type="button" class="g" data-gofp="hyoe">ぷにとふれあう</button></div></div>';
  w.innerHTML=h;bindGo(w)}
 
 /* ---------- おもいで ---------- */
