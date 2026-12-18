@@ -2,6 +2,16 @@
   "date": "2026-12-18",
   "entries": [
     {
+      "version": "v2053",
+      "text": "サイトバージョンを2053へ更新",
+      "href": "koushin.html"
+    },
+    {
+      "version": "v2052",
+      "text": "サイトバージョンを2052へ更新",
+      "href": "koushin.html"
+    },
+    {
       "version": "v2051",
       "text": "サイトバージョンを2051へ更新",
       "href": "koushin.html"
@@ -29,16 +39,6 @@
     {
       "version": "v2046",
       "text": "Protect baby Hyoe, add Mogu grocery trips and Niji museum errands",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2045",
-      "text": "Add cooldowns to autonomous household chores",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2044",
-      "text": "Improve BON HOUSE daily meal scheduling",
       "href": "koushin.html"
     }
   ]
