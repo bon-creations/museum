@@ -334,6 +334,41 @@ body:has(#ohRoom:not([hidden])) .ohg .ohbtn{min-height:44px;font-size:15px}
 #hubp-badge .bgc{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:10px 8px;text-align:center}
 #hubp-badge .bgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}@media (max-width:700px){#ohRoom{--stk:58px;--sw:min(28dvh,185px)}#ohRoom #ohStage{position:sticky;top:var(--stk);z-index:40;width:var(--sw);min-width:0}#ohRoom #ohSay{position:sticky;top:calc(var(--stk) + var(--sw) + 12px);z-index:41;min-height:0;max-height:22dvh;overflow:auto}}
 .house-version{display:flex;align-items:center;justify-content:center;gap:7px;width:max-content;max-width:100%;margin:7px auto 0;padding:3px 11px;border:1.5px solid var(--khaki);border-radius:999px;background:var(--card);color:var(--mute);font:700 11px/1.5 system-ui,sans-serif;letter-spacing:.08em}.house-version b{color:var(--khaki);font-size:12px}
+
+/* 2026-12-18: お世話画面を最優先に配置。操作パネルは折りたたまない。 */
+.oh-intro-fold{max-width:640px;margin:10px auto 14px;padding:0 14px;border:2px solid var(--khaki);border-radius:12px;background:var(--card);box-shadow:2px 2px 0 rgba(85,96,42,.18)}
+.oh-intro-fold>summary{display:flex;align-items:center;min-height:48px;cursor:pointer;font-weight:700;color:var(--khaki);list-style:none}
+.oh-intro-fold>summary::-webkit-details-marker{display:none}
+.oh-intro-fold>summary::after{content:"＋";margin-left:auto;font-size:20px}
+.oh-intro-fold[open]>summary::after{content:"−"}
+.oh-intro-content{padding:0 0 10px}
+.oh-intro-content .zintro{margin-top:0}
+@media(max-width:859px){
+ body:has(#ohRoom:not([hidden])) #ohRoom{display:flex!important;flex-direction:column!important;gap:8px!important}
+ body:has(#ohRoom:not([hidden])) #ohRoom>.ohtop{order:0}
+ body:has(#ohRoom:not([hidden])) #ohRoom>.ohstage{order:1;position:relative!important;top:auto!important;z-index:1;width:min(100%,430px)!important;min-width:0;margin:0 auto}
+ body:has(#ohRoom:not([hidden])) #ohRoom>.ohtimel{order:2}
+ body:has(#ohRoom:not([hidden])) #ohRoom>.ohsay{order:3}
+ body:has(#ohRoom:not([hidden])) #ohRoom>.ohpanel{order:4;width:100%}
+ body:has(#ohRoom:not([hidden])) #ohRoom>.ohname{order:5}
+ body:has(#ohRoom:not([hidden])) #ohRoom>.ohpick{order:6}
+ body:has(#ohRoom:not([hidden])) #ohRoom>.ohlv{order:7}
+ body:has(#ohRoom:not([hidden])) #ohRoom>#ohMode{order:8}
+ body:has(#ohRoom:not([hidden])) #ohRoom>#ohHist{order:9}
+ body:has(#ohRoom:not([hidden])) #ohRoom>.ohdiary{order:10}
+}
+@media(min-width:860px){
+ body:has(#ohRoom:not([hidden])) #ohRoom{grid-template-columns:minmax(0,430px) minmax(0,1fr)!important;grid-template-rows:auto auto auto auto auto auto!important;gap:10px 22px!important;align-items:start!important}
+ body:has(#ohRoom:not([hidden])) #ohRoom>.ohtop{grid-column:1/-1!important;grid-row:1!important}
+ body:has(#ohRoom:not([hidden])) #ohRoom>.ohstage{grid-column:1!important;grid-row:2/5!important;width:min(100%,430px)!important;position:relative!important;top:auto!important}
+ body:has(#ohRoom:not([hidden])) #ohRoom>.ohtimel{grid-column:1!important;grid-row:5!important}
+ body:has(#ohRoom:not([hidden])) #ohRoom>.ohsay{grid-column:2!important;grid-row:2!important;max-width:none!important;width:100%!important;margin:0!important}
+ body:has(#ohRoom:not([hidden])) #ohRoom>.ohpanel{grid-column:2!important;grid-row:3/6!important;max-width:none!important;width:100%!important}
+ body:has(#ohRoom:not([hidden])) #ohRoom>.ohname{grid-column:1/-1!important;grid-row:6!important}
+ body:has(#ohRoom:not([hidden])) #ohRoom>.ohpick{grid-column:1/-1!important;grid-row:7!important}
+ body:has(#ohRoom:not([hidden])) #ohRoom>.ohlv{grid-column:1/-1!important;grid-row:8!important}
+}
+
 </style>
 <script src="theme.js"></script>
 <link rel="stylesheet" href="rooms.css"><link rel="stylesheet" href="bonroom2.css?v=1775"><link rel="stylesheet" href="oheya-tomo.css"><link rel="stylesheet" href="bonhouse_ui.css?v=2067">
@@ -361,13 +396,13 @@ body:has(#ohRoom:not([hidden])) .ohg .ohbtn{min-height:44px;font-size:15px}
 <a class="back" href="index.html">← 博物館に戻る</a>
 <p class="kicker">BON HOME</p>
 <h1>ボンたちのおうち</h1>
-<p class="house-version" aria-label="アプリバージョン 2085">APP VERSION <b>VER.2085</b></p>
+<p class="house-version" aria-label="アプリバージョン 2086">APP VERSION <b>VER.2086</b></p>
 <div class="band thin" aria-hidden="true"></div>
 </header><p style="text-align:center;margin:10px auto 14px"><a href="baito.html" style="display:inline-block;padding:10px 18px;min-height:44px;border:2px solid #55602A;border-radius:999px;background:#FFF8EA;color:#30271F;font-weight:700;text-decoration:none">スタッフの バイト日誌を見る</a></p><p style="margin:10px auto;text-align:center;max-width:760px"><img src="8722BE20-9531-47E1-8FF4-94B11AAD66D2.png" alt="ボンたちのおうち。7人のボンがそれぞれのおうちで暮らすバナー" width="1400" height="467" style="width:100%;height:auto;border-radius:10px"></p><div class="njg" style="display:flex;gap:10px;align-items:center;margin:10px auto 14px;max-width:760px;padding:8px 12px;border:2px solid #55602A;border-radius:12px;background:#FFF8EA;color:#2E241C;font-size:14px;line-height:1.7"><img src="icon_round_niji.png" alt="にじボン" width="48" height="48" style="flex:none;width:48px;height:48px;border-radius:50%;border:2px solid #55602A;background:#fff"><p style="margin:0"><b>にじボン</b>「ボンたちの 暮らしを のぞける 部屋だ。副館長の 我輩が 案内しよう。そっと 見守って やるのだぞ。」</p></div>
 
 <section id="ohSel" aria-labelledby="oh0">
 <h2 id="oh0"><svg class="i fl" width="24" height="24" aria-hidden="true"><use href="#flower"/></svg><span class="t">だれの おへやに いく？</span></h2>
-<div class="gl-lead zintro"><p>7人の くらしを 見守ろう。ボンを えらぶと、その ボンの おへやに いけるぞ。おへやでは、なでなで・だっこ・ぎゅっ・てを つなぐ…ボンごとの はんのうも 見られるぞ。</p><p class="small">ノルマも ランキングも ないのだ。すきなボンと、すきなだけ すごしてくれ。なでなでの きろくは「なかよし度」に つながるよ（この端末のブラウザの中だけに保存）。</p></div><p style="margin:10px auto;text-align:center"><a class="go" href="https://youtu.be/MO_Z7n9KKlk" target="_blank" rel="noopener" style="display:inline-block;padding:10px 16px;min-height:44px;text-decoration:none">▶ おうちの 動画を 見る（YouTube）</a></p><p style="margin:10px auto;text-align:center;max-width:640px"><img src="bn_fureai.webp" alt="ボンとふれあう。7人のボンの頭をなでたり、ほっぺをつまんだりしている手" width="1400" height="788" loading="lazy" style="width:100%;height:auto;border-radius:10px"></p>
+<details class="oh-intro-fold"><summary>おうちの あそびかた・動画を見る</summary><div class="oh-intro-content"><div class="gl-lead zintro"><p>7人の くらしを 見守ろう。ボンを えらぶと、その ボンの おへやに いけるぞ。おへやでは、なでなで・だっこ・ぎゅっ・てを つなぐ…ボンごとの はんのうも 見られるぞ。</p><p class="small">ノルマも ランキングも ないのだ。すきなボンと、すきなだけ すごしてくれ。なでなでの きろくは「なかよし度」に つながるよ（この端末のブラウザの中だけに保存）。</p></div><p style="margin:10px auto;text-align:center"><a class="go" href="https://youtu.be/MO_Z7n9KKlk" target="_blank" rel="noopener" style="display:inline-block;padding:10px 16px;min-height:44px;text-decoration:none">▶ おうちの 動画を 見る（YouTube）</a></p><p style="margin:10px auto;text-align:center;max-width:640px"><img src="bn_fureai.webp" alt="ボンとふれあう。7人のボンの頭をなでたり、ほっぺをつまんだりしている手" width="1400" height="788" loading="lazy" style="width:100%;height:auto;border-radius:10px"></p></div></details>
 <p id="ohSeasonBan" class="small" role="status" hidden style="margin:8px auto 0;text-align:center;max-width:640px;padding:8px 12px;border:2px dashed #B07A3C;border-radius:10px;background:#FFF1D6"></p><div id="ohCards" class="ohcards" role="list"></div><details class="ohrel" id="ohRel"><summary>なかよし そうかんず</summary><div id="ohRelB"></div></details>
 </section>
 
