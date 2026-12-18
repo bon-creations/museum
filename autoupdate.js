@@ -84,7 +84,7 @@ function reload(n){
   function finish(){if(done)return;done=true;clearTimeout(timer);resolve()}
   im.onload=finish;
   im.onerror=function(){im.alt="にじの更新中";im.style.minHeight="100px";im.style.background="#FFF8EA";finish()};
-  var u=new URL("./bp_updating.webp",location.href);u.searchParams.set("v",String(n));im.src=u.href;
+  var u=new URL("./koushin_chu.webp",location.href);u.searchParams.set("v",String(n));im.src=u.href;
  });
  put(RK,n);
  Promise.all([workers(),imageReady]).then(function(){
