@@ -375,6 +375,84 @@ body:has(#ohRoom:not([hidden])) .ohg .ohbtn{min-height:44px;font-size:15px}
 .ohstage.baby .bbtint,.ohstage.baby .bbban,.ohstage.baby .bbf{display:none!important}
 .ohstage.baby #ohImg{filter:drop-shadow(0 4px 0 rgba(46,36,28,.18))!important}
 
+
+/* 2026-12-18: おへや画面の重複レイアウト指定と sticky 重なりを整理 */
+@media(max-width:859px){
+ body:has(#ohRoom:not([hidden])) main{padding-top:12px!important;gap:8px!important}
+ body:has(#ohRoom:not([hidden])) #ohRoom{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  gap:9px!important;padding:10px 12px 28px!important;width:100%!important;
+  box-sizing:border-box!important;transform:none!important;left:auto!important;
+ }
+ body:has(#ohRoom:not([hidden])) #ohRoom>.ohtop{
+  display:flex!important;order:0!important;justify-content:space-between!important;
+  align-items:center!important;gap:10px!important;margin:0 0 2px!important;
+ }
+ body:has(#ohRoom:not([hidden])) #ohBack,
+ body:has(#ohRoom:not([hidden])) #ohSe{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:auto!important;min-width:46px!important;min-height:42px!important;
+  padding:7px 13px!important;font-size:14px!important;border-radius:12px!important;
+ }
+ body:has(#ohRoom:not([hidden])) #ohBack{font-size:14px!important}
+ body:has(#ohRoom:not([hidden])) #ohBack::before,
+ body:has(#ohRoom:not([hidden])) #ohSe::before{content:none!important}
+ body:has(#ohRoom:not([hidden])) #ohRoom>.ohname{display:none!important}
+ body:has(#ohRoom:not([hidden])) #ohRoom>.ohpick{
+  order:1!important;display:flex!important;flex-wrap:nowrap!important;
+  justify-content:space-between!important;gap:5px!important;width:100%!important;
+  overflow-x:auto!important;overflow-y:visible!important;padding:4px 2px 7px!important;
+  margin:0!important;box-sizing:border-box!important;
+ }
+ body:has(#ohRoom:not([hidden])) #ohRoom>.ohlv{
+  order:2!important;display:flex!important;align-items:center!important;flex-wrap:wrap!important;
+  gap:6px!important;margin:0!important;min-height:28px!important;overflow:visible!important;
+ }
+ body:has(#ohRoom:not([hidden])) #ohRoom>.ohstage{
+  order:3!important;position:relative!important;top:auto!important;z-index:1!important;
+  width:min(100%,400px)!important;min-width:0!important;margin:0 auto!important;
+  flex:0 0 auto!important;aspect-ratio:1/1!important;scroll-margin-top:12px!important;
+ }
+ body:has(#ohRoom:not([hidden])) #ohRoom>.ohtimel{
+  order:4!important;margin:0 auto!important;width:100%!important;max-width:440px!important;
+  text-align:center!important;line-height:1.45!important;
+ }
+ body:has(#ohRoom:not([hidden])) #ohRoom>.ohsay{
+  order:5!important;position:static!important;top:auto!important;z-index:auto!important;
+  width:100%!important;max-width:520px!important;min-height:0!important;max-height:none!important;
+  overflow:visible!important;margin:0 auto!important;padding:10px 14px!important;
+  box-sizing:border-box!important;border-radius:16px!important;font-size:16px!important;line-height:1.55!important;
+ }
+ body:has(#ohRoom:not([hidden])) #ohRoom>.ohpanel{
+  order:6!important;width:100%!important;max-width:560px!important;margin:0 auto!important;
+  box-sizing:border-box!important;
+ }
+ body:has(#ohRoom:not([hidden])) #ohRoom>#ohMode{order:7!important}
+ body:has(#ohRoom:not([hidden])) #ohRoom>#ohHist{order:8!important}
+ body:has(#ohRoom:not([hidden])) #ohRoom>.ohdiary{order:9!important}
+ body:has(#ohRoom:not([hidden])) #ohRoom>.ohrel{order:10!important}
+ body:has(#ohRoom:not([hidden])) #ohRoom #ohStage,
+ body:has(#ohRoom:not([hidden])) #ohRoom #ohSay{position:static!important;top:auto!important;z-index:auto!important}
+ body:has(#ohRoom:not([hidden])) #ohRoom .ohpanel .ohtabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important}
+ body:has(#ohRoom:not([hidden])) #ohRoom .ohpanel .ohtab{min-width:0!important;white-space:normal!important;line-height:1.3!important;padding:6px 3px!important}
+}
+@media(min-width:860px){
+ body:has(#ohRoom:not([hidden])) #ohRoom{
+  display:grid!important;grid-template-columns:minmax(0,400px) minmax(0,1fr)!important;
+  grid-template-rows:auto auto auto 1fr!important;gap:10px 22px!important;
+  align-items:start!important;width:min(1040px,94vw)!important;margin:0 auto!important;
+  padding:12px 0 30px!important;transform:none!important;left:auto!important;
+ }
+ body:has(#ohRoom:not([hidden])) #ohRoom>.ohtop{grid-column:1/-1!important;grid-row:1!important;display:flex!important}
+ body:has(#ohRoom:not([hidden])) #ohRoom>.ohpick{grid-column:1/-1!important;grid-row:2!important}
+ body:has(#ohRoom:not([hidden])) #ohRoom>.ohlv{grid-column:1/-1!important;grid-row:3!important}
+ body:has(#ohRoom:not([hidden])) #ohRoom>.ohstage{grid-column:1!important;grid-row:4/8!important;position:relative!important;top:auto!important;width:100%!important;min-width:0!important}
+ body:has(#ohRoom:not([hidden])) #ohRoom>.ohtimel{grid-column:2!important;grid-row:4!important;width:100%!important}
+ body:has(#ohRoom:not([hidden])) #ohRoom>.ohsay{grid-column:2!important;grid-row:5!important;position:static!important;max-width:none!important;width:100%!important}
+ body:has(#ohRoom:not([hidden])) #ohRoom>.ohpanel{grid-column:2!important;grid-row:6/9!important;max-width:none!important;width:100%!important}
+ body:has(#ohRoom:not([hidden])) #ohRoom>.ohname{display:none!important}
+}
+
 </style>
 <script src="theme.js"></script>
 <link rel="stylesheet" href="rooms.css"><link rel="stylesheet" href="bonroom2.css?v=1775"><link rel="stylesheet" href="oheya-tomo.css"><link rel="stylesheet" href="bonhouse_ui.css?v=2067">
@@ -402,7 +480,7 @@ body:has(#ohRoom:not([hidden])) .ohg .ohbtn{min-height:44px;font-size:15px}
 <a class="back" href="index.html">← 博物館に戻る</a>
 <p class="kicker">BON HOME</p>
 <h1>ボンたちのおうち</h1>
-<p class="house-version" aria-label="アプリバージョン 2087">APP VERSION <b>VER.2087</b></p>
+<p class="house-version" aria-label="アプリバージョン 2088">APP VERSION <b>VER.2088</b></p>
 <div class="band thin" aria-hidden="true"></div>
 </header><p style="text-align:center;margin:10px auto 14px"><a href="baito.html" style="display:inline-block;padding:10px 18px;min-height:44px;border:2px solid #55602A;border-radius:999px;background:#FFF8EA;color:#30271F;font-weight:700;text-decoration:none">スタッフの バイト日誌を見る</a></p><p style="margin:10px auto;text-align:center;max-width:760px"><img src="8722BE20-9531-47E1-8FF4-94B11AAD66D2.png" alt="ボンたちのおうち。7人のボンがそれぞれのおうちで暮らすバナー" width="1400" height="467" style="width:100%;height:auto;border-radius:10px"></p><div class="njg" style="display:flex;gap:10px;align-items:center;margin:10px auto 14px;max-width:760px;padding:8px 12px;border:2px solid #55602A;border-radius:12px;background:#FFF8EA;color:#2E241C;font-size:14px;line-height:1.7"><img src="icon_round_niji.png" alt="にじボン" width="48" height="48" style="flex:none;width:48px;height:48px;border-radius:50%;border:2px solid #55602A;background:#fff"><p style="margin:0"><b>にじボン</b>「ボンたちの 暮らしを のぞける 部屋だ。副館長の 我輩が 案内しよう。そっと 見守って やるのだぞ。」</p></div>
 
