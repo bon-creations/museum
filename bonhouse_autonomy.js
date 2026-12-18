@@ -515,7 +515,7 @@
     };
     var roomBackground = room === "hyoe" && isBabyHyoe() ? "ほやほやひょえボンのお部屋.jpg" : roomBackgrounds[room];
     if (roomBackground) {
-      stage.style.backgroundImage = 'url("' + encodeURI(roomBackground) + '?v=2048")';
+      stage.style.backgroundImage = 'url("' + encodeURI(roomBackground) + '?v=2049")';
       stage.style.backgroundSize = "cover";
       stage.style.backgroundPosition = "center";
       stage.style.backgroundRepeat = "no-repeat";
@@ -528,6 +528,7 @@
       stage.style.backgroundRepeat = "";
     }
     var positions = [[20, 64], [50, 62], [80, 64], [20, 88], [50, 88], [80, 88], [50, 76]];
+    var illustrated = !!roomBackground;
     IDS.forEach(function (id) {
       var b = document.getElementById("hmb-" + id);
       if (!b) return;
@@ -536,10 +537,17 @@
       b.style.display = visible ? "block" : "none";
       if (visible) {
         var r = state.residents[id], p = positions[index % positions.length];
-        b.style.width = room === "hyoe" ? "14%" : "18%";
+        var displayX = Number.isFinite(r.x) ? r.x : p[0];
+        var displayY = Number.isFinite(r.y) ? r.y : p[1];
+        if (illustrated) {
+          // 家具の前景に重なりすぎないよう、イラスト部屋ではボンを少し小さくし、床面の高さに寄せる。
+          displayX = residents.length === 1 ? 44 : Math.max(4, Math.min(86, displayX));
+          displayY = Math.max(74, Math.min(80, displayY));
+        }
+        b.style.width = room === "hyoe" && isBabyHyoe() ? "10%" : illustrated ? "12%" : room === "hyoe" ? "14%" : "18%";
         b.style.transition = "left 3.2s ease-in-out, top 3.2s ease-in-out";
-        b.style.left = (Number.isFinite(r.x) ? r.x : p[0]) + "%";
-        b.style.top = (Number.isFinite(r.y) ? r.y : p[1]) + "%";
+        b.style.left = displayX + "%";
+        b.style.top = displayY + "%";
         var walking = Date.now() < (r.walkingUntil || 0);
         b.classList.toggle("walking", walking);
         b.classList.remove("away");
