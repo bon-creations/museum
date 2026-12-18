@@ -2,6 +2,11 @@
   "date": "2026-12-18",
   "entries": [
     {
+      "version": "v2049",
+      "text": "Update site version to 2049",
+      "href": "koushin.html"
+    },
+    {
       "version": "v2048",
       "text": "Bump site version to 2048",
       "href": "koushin.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2042",
       "text": "BON HOUSE bath care action mapping fix",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2041",
-      "text": "Connect BON HOUSE overview to autonomous resident status",
       "href": "koushin.html"
     }
   ]
