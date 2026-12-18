@@ -173,6 +173,8 @@
     if (action === "sleep") return id;
     if (action === "garden" || action === "window") return "niwa";
     if (action === "read") return "shosai";
+    if (action === "talk" || action === "rest" || action === "tidyCommon") return "living";
+    if (action === "play") return pick(["living", "niwa"]);
     if (action === "entry" || action === "shopping" || action === "museum") return "genkan";
     return pick(["living", "living", "niwa", "shosai"]);
   }
@@ -213,7 +215,7 @@
   }
   function mealName(at) {
     var slot = mealSlot(at);
-    return slot === "breakfast" ? "朝ごはん" : slot === "lunch" ? "お昼ごはん" : slot === "snack" ? "おやつ" : "晩ごはん";
+    return slot === "breakfast" ? "朝ごはん" : slot === "lunch" ? "お昼ごはん" : slot === "snack" ? "おやつ" : slot === "dinner" ? "晩ごはん" : "夜食";
   }
   function applyAction(id, key, at) {
     var r = state.residents[id], a = ACTIONS[key];
@@ -309,10 +311,16 @@
       if ((state.chores.laundry >= 8 || state.chores.laundryStage !== "basket") && at >= (state.chores.laundryNextAt || 0)) return "laundry";
       if (state.chores.clutter >= 8 && at >= (state.chores.tidyNextAt || 0)) return "tidyCommon";
     }
-    var choices = ["play", "talk", "read", "garden", "tidy", "rest"];
-    if (h >= 6 && h < 10) choices.push("cook", "tidy");
-    if (h >= 10 && h < 17) choices.push("garden", "play");
-    if (h >= 18 && h < 22) choices.push("talk", "rest");
+    var choices;
+    if (h >= 5 && h < 9) {
+      choices = ["wash", "garden", "read", "tidy", "talk", "rest"];
+    } else if (h >= 9 && h < 17) {
+      choices = ["play", "play", "garden", "read", "talk", "tidy", "rest"];
+    } else if (h >= 17 && h < 22) {
+      choices = ["talk", "talk", "rest", "read", "wash", "tidy"];
+    } else {
+      choices = ["sleep", "sleep", "rest", "read"];
+    }
     if (slotKey && r.lastMealSlot !== slotKey && r.hunger < 96) return "meal";
     return pick(choices);
   }
