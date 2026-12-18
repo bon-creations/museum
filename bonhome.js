@@ -70,6 +70,15 @@ var CSS=[
 ".hmcare-grid .hmc .acts button{min-width:0;min-height:38px;padding:4px 5px;font-size:12px;line-height:1.25}",
 ".hmcare-grid .hmc .acts button:first-child{grid-column:1/-1}",
 "@media(max-width:340px){.hmcare-grid{gap:6px}.hmcare-grid .hmc{padding:7px}.hmcare-grid .hmc img.th{width:40px;height:40px}}",
+".hmcare-intro{margin:6px 0 10px;padding:9px 11px;border:2px solid var(--khaki,#55602A);border-radius:12px;background:var(--card,#FFF8EA);font-size:13px;line-height:1.65}",
+".hmcare-group{margin:0 0 12px;padding:10px;border:2.5px solid var(--ochre,#B07A3C);border-radius:14px;background:var(--card,#FFF8EA)}",
+".hmcare-group b{display:block;font-size:16px;margin-bottom:3px}",
+".hmcare-group p{margin:0 0 8px;font-size:12px;color:var(--mute,#6b5a49);line-height:1.5}",
+".hmcare-group button{width:100%;min-height:44px;border:2px solid var(--ink,#2E241C);border-radius:10px;background:var(--ochre-soft,#F6D98B);color:var(--ink,#2E241C);font:inherit;font-weight:700;cursor:pointer}",
+".hmcare-baby{margin:10px 0;padding:10px;border:2.5px solid #8A79B8;border-radius:14px;background:var(--card,#FFF8EA)}",
+".hmcare-baby .acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}",
+".hmcare-baby button{min-height:42px;padding:5px 8px;border:2px solid var(--ink,#2E241C);border-radius:10px;background:var(--ochre-soft,#F6D98B);color:var(--ink,#2E241C);font:inherit;font-size:13px;font-weight:700;cursor:pointer}",
+".hmcare-status{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:rgba(176,122,60,.12);font-size:13px;line-height:1.6;min-height:2.8em}",
 ".hmev{list-style:none;margin:0;padding:0}.hmev li{padding:8px 4px;border-bottom:1.5px dashed rgba(46,36,28,.25);font-size:14px;line-height:1.6}.hmev li time{font-size:12px;color:var(--mute,#6b5a49);margin-right:6px}",
 ".hmev li b{font-size:13px;margin-right:4px}",
 ".hmchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.hmchips button{font:inherit;font-size:13px;font-weight:700;min-height:40px;padding:2px 10px;border:2px solid var(--ink,#2E241C);border-radius:999px;background:var(--card,#FFF8EA);color:var(--ink,#2E241C);cursor:pointer}.hmchips button[aria-pressed=true]{background:var(--ochre-soft,#F6D98B)}",
@@ -265,16 +274,60 @@ function renderOshi(){
  
 /* ---------- おせわ ---------- */
 function puniData(){var d=J("bm-puni",null);return d}
+/* お世話モード確定仕様（2026-12-18）
+   ・7人の個別ケアと、みんなで過ごす機能。ほやほやひょえは専用ケア導線を設け、通常ひょえと切替可能。
+   ・食事/飲み物、ふれあい、遊び、体調と気分のケア。好き嫌い・お気に入り・反応はボンごとに扱う。
+   ・数値の好感度は設けず、表情/会話/仕草で親密さを表現。お世話履歴は実際に起きたことだけを記録し、会話や行動に反映。
+   ・現実時刻と自律生活を継続し、お世話を閉じても生活は止めない。放置による取り返しのつかない悪化は起こさない。
+   ・着替え機能、お風呂/清潔ケア機能は設けない。ほやほやひょえに家事をさせず、常に誰かが見守る。
+   ・お世話中の演出はアニメーション/表情/専用ポーズ/会話/効果音。終了はいつでも可能。
+*/
+function careNeedText(id){
+ var st=null;try{st=window.BonHouseAutonomy&&window.BonHouseAutonomy.getState&&window.BonHouseAutonomy.getState()}catch(e){}
+ var r=st&&st.residents&&st.residents[id],bits=[];
+ if(r){
+  if(Number(r.hunger)<38)bits.push("おなかがすいた");
+  if(Number(r.energy)<32)bits.push("ねむそう");
+  if(Number(r.mood)<36)bits.push("ちょっと しょんぼり");
+  if(!bits.length)bits.push("げんきに すごしている");
+ }
+ return bits.join("・");
+}
 function renderCare(){
  var w=$("hmV-care");if(!w)return;
- var h='<h2>おせわ</h2><div class="hmcare-grid">';
- R.forEach(function(r){var m=mina(r.id),mo=moodOf(r.id),a=awayOf(r.id);
-  var status=a?"🚶 おでかけ中":m?m.ico+" "+esc(m.text):mo?esc(mo):"";
-  h+='<div class="hmc" style="--c:'+r.c+'"><div class="row"><img class="th" src="oh_card_'+r.id+'.webp" alt="" width="46" height="46" loading="lazy"><div><b>'+r.nm+'</b><div class="sm">'+status+(r.id==="hyoe"&&isBaby()?"　🍼":"")+'</div></div></div><div class="acts"><button type="button" data-gop="gohan:'+r.id+'">ごはん・おやつ</button><button type="button" class="g" data-go="'+r.id+'">おへや</button><button type="button" class="g" data-gof="'+r.id+'">ふれあい</button></div></div>'});
+ var baby=isBaby();
+ var h='<h2>おせわモード</h2><p class="hmcare-intro">ボンたちの生活に、館長どのも参加できる場所である。お世話を閉じても、みんなの自律生活は続くぞ。いつでも好きなときに戻ってこられるのだ。</p>';
+ h+='<div class="hmcare-group"><b>みんなで過ごす</b><p>7人で居間に集まり、いっしょにおしゃべりする。ほやほやひょえも、見守り役のボンと一緒に参加するぞ。</p><button type="button" data-care-all="talk">7人でおしゃべりする</button></div>';
+ h+='<div class="hmcare-grid">';
+ R.forEach(function(r){
+  var m=mina(r.id),mo=moodOf(r.id),a=awayOf(r.id);
+  var need=careNeedText(r.id);
+  var status=a?"🚶 おでかけ中":need|| (m?m.ico+" "+esc(m.text):mo?esc(mo):"");
+  if(r.id==="hyoe"&&baby)status="🍼 ほやほや期・見守り中";
+  h+='<div class="hmc" style="--c:'+r.c+'"><div class="row"><img class="th" src="oh_card_'+r.id+'.webp" alt="" width="46" height="46" loading="lazy"><div><b>'+r.nm+'</b><div class="sm">'+esc(status)+'</div></div></div><div class="acts"><button type="button" data-gop="gohan:'+r.id+'">'+(r.id==="hyoe"&&baby?"ミルク・離乳食":"ごはん・おやつ")+'</button><button type="button" class="g" data-go="'+r.id+'">おへや</button><button type="button" class="g" data-gof="'+r.id+'">ふれあい</button>';
+  if(r.id==="hyoe")h+='<button type="button" class="g" data-baby-mode="'+(baby?"normal":"baby")+'">'+(baby?"通常ひょえに戻す":"ほやほやひょえに切替")+'</button>';
+  h+='</div></div>';
+ });
  h+='</div>';
- var pd=puniData();
+ if(baby){
+  h+='<section class="hmcare-baby" aria-label="ほやほやひょえ専用のお世話"><b>🍼 ほやほやひょえのお世話</b><p class="hmhint">ミルク・離乳食、抱っこやふれあい、寝かしつけは専用の生活に合わせて行うぞ。家事やお手伝いはさせず、いつも誰かがそばで見守る。</p><div class="acts"><button type="button" data-gop="gohan:hyoe">ミルク・離乳食</button><button type="button" data-gof="hyoe">抱っこ・ふれあい</button><button type="button" data-go="hyoe">ほやほやのおへや</button><button type="button" data-baby-mode="normal">通常ひょえに戻す</button></div></section>';
+ }else{
+  h+='<section class="hmcare-baby" aria-label="ほやほやひょえのお世話"><b>🍼 ほやほやひょえ専用のお世話</b><p class="hmhint">通常ひょえとは別の赤ちゃんのお世話に切り替えられる。ミルク・離乳食や、抱っこ・寝かしつけなどの専用の反応があるぞ。</p><div class="acts"><button type="button" data-baby-mode="baby">ほやほやひょえのお世話を開く</button></div></section>';
+ }
+ h+='<div class="hmcare-status" id="hmCareStatus" role="status">ボンを選ぶと個別のお世話へ進める。いつでも戻ってこられるぞ。</div>';
  h+='<div class="hmc" style="--c:#3F7BE0;margin-top:8px"><div class="row"><img class="th" src="IMG_6705.png" alt="" width="46" height="46" style="object-fit:contain" loading="lazy"><div><b>ぷにごっこ</b><div class="sm">ひょえボンのおへや</div></div></div><div class="acts"><button type="button" data-gop="puni:hyoe">ぷにのおせわ</button><button type="button" class="g" data-gofp="hyoe">ぷにとふれあう</button></div></div>';
- w.innerHTML=h;bindGo(w)}
+ w.innerHTML=h;bindGo(w);
+ w.querySelectorAll("[data-care-all]").forEach(function(b){b.addEventListener("click",function(){
+  var api=window.BonHouseAutonomy,ok=false;
+  try{ok=!!(api&&typeof api.socialize==="function"&&api.socialize(R.map(function(x){return x.id}),"館長どのと七人でおしゃべりした","living"))}catch(e){}
+  var n=$("hmCareStatus");if(n)n.textContent=ok?"7人が居間に集まって、おしゃべりを始めたぞ。ほやほやひょえのそばには見守り役もいる。":"みんなの生活システムを読み込んでおる。少し待ってから試してほしい。";
+ })});
+ w.querySelectorAll("[data-baby-mode]").forEach(function(b){b.addEventListener("click",function(){
+  var mode=b.getAttribute("data-baby-mode");
+  try{if(window.BonBaby&&typeof BonBaby.save==="function")BonBaby.save(mode==="baby");if(mode==="baby"&&window.BonBaby&&typeof BonBaby.start==="function")BonBaby.start()}catch(e){}
+  if(E.go)E.go("hyoe","r");
+ })});
+}
 
 /* ---------- おもいで ---------- */
 var memF="all";
