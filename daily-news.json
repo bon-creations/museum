@@ -2,6 +2,11 @@
   "date": "2026-12-18",
   "entries": [
     {
+      "version": "v2065",
+      "text": "Bump site version to 2065",
+      "href": "koushin.html"
+    },
+    {
       "version": "v2064",
       "text": "Add pantry and laundry rooms to BON HOUSE navigation",
       "href": "koushin.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2058",
       "text": "サイトバージョンを2058へ更新",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2057",
-      "text": "サイトバージョンを2057へ更新",
       "href": "koushin.html"
     }
   ]
