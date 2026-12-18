@@ -34,3 +34,161 @@
 
 #ohRoom .ohpnote{padding:7px 8px;line-height:1.5}
 #ohRoom .ohfreq button{min-height:44px}
+
+
+/* v2065: 部屋画面と操作パネルのレイアウト整理 */
+body:has(#ohRoom:not([hidden])) main{
+  width:min(100%,1200px);
+  max-width:1200px;
+  margin-inline:auto;
+  padding:8px 12px 36px;
+  gap:12px;
+}
+body:has(#ohRoom:not([hidden])) #ohRoom{
+  width:100%;
+  max-width:1160px;
+  margin:0 auto;
+  position:static;
+  left:auto;
+  transform:none;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:10px;
+  align-items:start;
+}
+body:has(#ohRoom:not([hidden])) #ohRoom>.ohstage{
+  grid-column:1;
+  grid-row:auto;
+  width:min(100%,400px,88vw);
+  max-width:400px;
+  min-width:0;
+  margin:0 auto;
+  position:relative;
+  top:auto;
+  z-index:1;
+}
+body:has(#ohRoom:not([hidden])) #ohRoom>.ohsay{
+  grid-column:1;
+  grid-row:auto;
+  width:100%;
+  max-width:560px;
+  min-height:3em;
+  max-height:none;
+  margin:0 auto;
+  position:relative;
+  top:auto;
+  z-index:auto;
+  overflow:visible;
+}
+body:has(#ohRoom:not([hidden])) #ohRoom>.ohtimel{
+  grid-column:1;
+  grid-row:auto;
+  margin:0 auto;
+  width:100%;
+  max-width:560px;
+}
+body:has(#ohRoom:not([hidden])) #ohRoom>.ohpanel{
+  grid-column:1;
+  grid-row:auto;
+  width:100%;
+  max-width:760px;
+  min-width:0;
+  margin:0 auto;
+}
+#ohRoom .ohtabs{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+}
+#ohRoom .ohtab{
+  min-height:48px;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+#ohRoom .ohpn{
+  width:100%;
+  max-width:none;
+  min-width:0;
+}
+#ohRoom .ohg{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+}
+#ohRoom .ohg .ohbtn{
+  min-width:0;
+  min-height:48px;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+#ohRoom .ohcats{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+}
+#ohRoom .ohcat{
+  min-height:44px;
+  white-space:normal;
+}
+#ohRoom .ohpick{
+  max-width:100%;
+}
+@media(min-width:640px){
+  #ohRoom .ohtabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #ohRoom .ohg{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:860px){
+  body:has(#ohRoom:not([hidden])) main{
+    width:min(100%,1240px);
+    max-width:1240px;
+    padding-inline:20px;
+  }
+  body:has(#ohRoom:not([hidden])) #ohRoom{
+    width:100%;
+    max-width:1160px;
+    grid-template-columns:minmax(0,430px) minmax(0,1fr);
+    column-gap:24px;
+    row-gap:10px;
+  }
+  body:has(#ohRoom:not([hidden])) #ohRoom>.ohstage{
+    grid-column:1;
+    grid-row:4;
+    width:min(100%,430px);
+    max-width:430px;
+    margin:0;
+  }
+  body:has(#ohRoom:not([hidden])) #ohRoom>.ohsay{
+    grid-column:1;
+    grid-row:5;
+    max-width:430px;
+    margin:0;
+  }
+  body:has(#ohRoom:not([hidden])) #ohRoom>.ohtimel{
+    grid-column:1;
+    grid-row:6;
+    max-width:430px;
+    margin:0;
+  }
+  body:has(#ohRoom:not([hidden])) #ohRoom>.ohpanel{
+    grid-column:2;
+    grid-row:4/7;
+    align-self:start;
+    max-width:none;
+    margin:0;
+  }
+  #ohRoom .ohtabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #ohRoom .ohg{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  body:has(#ohRoom:not([hidden])) #ohRoom #ohStage{
+    position:relative!important;
+    top:auto!important;
+    z-index:1!important;
+    width:min(100%,400px,88vw)!important;
+  }
+  body:has(#ohRoom:not([hidden])) #ohRoom #ohSay{
+    position:relative!important;
+    top:auto!important;
+    z-index:auto!important;
+    max-height:none!important;
+    overflow:visible!important;
+  }
+}
