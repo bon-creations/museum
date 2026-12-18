@@ -419,6 +419,19 @@
       guardian.activityUntil = at + STEP; guardian.nextActionAt = at + STEP;
     }
   }
+  function finishMeal(id, at) {
+    var r = state.residents[id];
+    if (!r || r.activity !== "みんなで食卓を囲んでいる" || at < r.activityUntil) return;
+    var destination = Math.random() < 0.6 ? "living" : id;
+    r.room = destination;
+    var position = furnitureSpot(destination, "rest", id);
+    r.x = position[0]; r.y = position[1];
+    r.walkingUntil = at + 3 * 60000;
+    r.activity = "食後のひとやすみ";
+    r.activityUntil = at + 15 * 60000;
+    r.nextMoveAt = r.activityUntil;
+    addEvent(id, "食事を終え、" + ROOMS[destination] + "へ移動してひとやすみ", destination, at);
+  }
   function advance(now) {
     if (!state) return;
     var from = Number(state.updatedAt) || now;
@@ -434,7 +447,10 @@
         r.energy = clamp(r.energy - 0.22);
         r.mood = clamp(r.mood - 0.06);
         r.clean = clamp(r.clean - 0.025);
-        if (!(id === "hyoe" && isBabyHyoe()) && t >= r.activityUntil && t >= r.nextActionAt) applyAction(id, chooseAction(id, t), t);
+        if (!(id === "hyoe" && isBabyHyoe())) {
+          finishMeal(id, t);
+          if (t >= r.activityUntil && t >= r.nextActionAt) applyAction(id, chooseAction(id, t), t);
+        }
       });
       if (state.chores.museumReturnAt && t >= state.chores.museumReturnAt) {
         state.chores.museumReturnAt = 0;
