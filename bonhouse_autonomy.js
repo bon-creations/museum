@@ -11,7 +11,7 @@
   };
   var ROOMS = {
     living: "みんなの居間", kitchen: "台所", dining: "ダイニング", bath: "おふろ・洗面所",
-    genkan: "げんかん", niwa: "にわ・縁側", shosai: "書斎・本だな",
+    genkan: "げんかん", laundry: "洗濯・洗面所", pantry: "食品庫", niwa: "にわ・縁側", shosai: "書斎・本だな",
     oko: "おこ個室", niko: "にこ個室", hyoe: "ひょえ個室",
     mogu: "もぐ個室", nemu: "ねむ個室", tere: "てれ個室", niji: "にじ個室"
   };
@@ -134,6 +134,14 @@
         laundry: [[76,72],[82,72],[88,72],[74,82],[82,82],[88,82],[80,88]],
         default: [[30,82],[42,82],[54,82],[66,82],[78,82],[86,76],[48,88]]
       },
+      laundry: {
+        laundry: [[28,70],[40,70],[52,70],[64,70],[76,70],[36,84],[60,84]],
+        default: [[28,82],[40,82],[52,82],[64,82],[76,82],[36,90],[60,90]]
+      },
+      pantry: {
+        shopping: [[28,70],[40,70],[52,70],[64,70],[76,70],[36,84],[60,84]],
+        default: [[28,82],[40,82],[52,82],[64,82],[76,82],[36,90],[60,90]]
+      },
       niwa: {
         garden: [[24,78],[32,78],[40,78],[48,78],[56,78],[64,78],[72,78]],
         laundry: [[72,68],[80,68],[88,68],[74,78],[82,78],[88,84],[80,88]],
@@ -159,7 +167,7 @@
   function roomForAction(action, id) {
     if (action === "meal") return "dining";
     if (action === "cook" || action === "tidy-kitchen" || action === "dishes") return "kitchen";
-    if (action === "laundry") return "bath";
+    if (action === "laundry") return "laundry";
     if (action === "tidyCommon") return "living";
     if (action === "bath" || action === "wash") return "bath";
     if (action === "sleep") return id;
@@ -489,6 +497,36 @@
     var stage = document.getElementById("hmSt");
     if (!stage || !state) return;
     var room = currentRoom(), residents = IDS.filter(function (id) { return state.residents[id].room === room; });
+    var roomBackgrounds = {
+      living: "居間.jpg",
+      kitchen: "キッチン.jpg",
+      dining: "ダイニング.jpg",
+      bath: "お風呂場.jpg",
+      laundry: "洗濯・洗面所.jpg",
+      genkan: "玄関.jpg",
+      pantry: "食品庫.jpg",
+      oko: "おこボンの個室.jpg",
+      niko: "にこボンの個室.jpg",
+      hyoe: "ひょえボンの個室.jpg",
+      mogu: "もぐボンの個室.jpg",
+      nemu: "ねむボンの個室.jpg",
+      tere: "てれボンの個室.jpg",
+      niji: "にじボンの個室.jpg"
+    };
+    var roomBackground = room === "hyoe" && isBabyHyoe() ? "ほやほやひょえボンのお部屋.jpg" : roomBackgrounds[room];
+    if (roomBackground) {
+      stage.style.backgroundImage = 'url("' + encodeURI(roomBackground) + '?v=2048")';
+      stage.style.backgroundSize = "cover";
+      stage.style.backgroundPosition = "center";
+      stage.style.backgroundRepeat = "no-repeat";
+      stage.style.backgroundColor = "#F1E4CC";
+      stage.querySelectorAll(".bh-furniture").forEach(function (item) { item.remove(); });
+    } else {
+      stage.style.backgroundImage = "";
+      stage.style.backgroundSize = "";
+      stage.style.backgroundPosition = "";
+      stage.style.backgroundRepeat = "";
+    }
     var positions = [[20, 64], [50, 62], [80, 64], [20, 88], [50, 88], [80, 88], [50, 76]];
     IDS.forEach(function (id) {
       var b = document.getElementById("hmb-" + id);
