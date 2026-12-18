@@ -508,7 +508,7 @@
     var sleeping = guardian.activity.indexOf("眠") >= 0 || guardian.activity.indexOf("すや") >= 0;
     var eating = guardian.activity.indexOf("食卓") >= 0 || guardian.activity.indexOf("ごはん") >= 0;
     if (!sleeping && !eating) {
-      guardian.activity = "ほやほやひょえをそばで見守っている";
+      guardian.activity = "ひょえボン(ほやほや)をそばで見守っている";
       guardian.activityUntil = Math.max(guardian.activityUntil || 0, at + STEP);
       guardian.nextActionAt = Math.max(guardian.nextActionAt || 0, at + STEP);
       guardian.nextMoveAt = Math.max(guardian.nextMoveAt || 0, at + STEP);
@@ -530,41 +530,41 @@
     if (baby.hunger < 58) {
       if (baby.lastMealType === "milk") {
         baby.lastMealType = "food";
-        text = "ほやほやひょえがみんなと同じダイニングで、別に用意された離乳食を食べさせてもらった";
+        text = "ひょえボン(ほやほや)がみんなと同じダイニングで、別に用意された離乳食を食べさせてもらった";
         activity = "みんなと同じ食卓で 離乳食を食べさせてもらっている";
       } else {
         baby.lastMealType = "milk";
-        text = "ほやほやひょえがみんなと同じダイニングで、ミルクを飲んでほっとした";
+        text = "ひょえボン(ほやほや)がみんなと同じダイニングで、ミルクを飲んでほっとした";
         activity = "みんなと同じ食卓で ミルクを飲んでいる";
       }
       duration = 25; delta = { hunger: 58, mood: 5 };
     } else if (baby.energy < 58 || (night && baby.energy < 88) ||
       (hour >= 12 && hour < 17 && baby.energy < 82 && Math.random() < 0.22)) {
-      text = "ほやほやひょえが目をこすり、" + caregiverName + "に寝かしつけてもらった";
+      text = "ひょえボン(ほやほや)が目をこすり、" + caregiverName + "に寝かしつけてもらった";
       activity = "お気に入りの毛布とぬいぐるみを抱いて お昼寝している";
       duration = 70 + Math.floor(Math.random() * 45); delta = { energy: 48, mood: 5 };
     } else if (baby.mood < 48) {
-      text = caregiverName + "がほやほやひょえを抱っこして、ゆらゆら揺らした";
+      text = caregiverName + "がひょえボン(ほやほや)を抱っこして、ゆらゆら揺らした";
       activity = caregiverName + "に 抱っこされて ゆらゆら甘えている";
       duration = 20; delta = { mood: 24, energy: -2 };
     } else {
       var games = [
-        ["ぬいぐるみをぎゅっと抱いて、ほっぺを寄せている", "ほやほやひょえがぬいぐるみを抱っこして遊んだ", "ぬいぐるみを ぎゅっと抱いている"],
-        ["お気に入りの毛布を、ちいさな手でにぎにぎしている", "ほやほやひょえが毛布をにぎにぎして遊んだ", "毛布を にぎにぎしている"],
-        ["安全な遊び場で、ゆっくりずりばいをしている", "ほやほやひょえが見守り役の近くをずりばいで探検した", "ずりばいで ゆっくり探検中"],
-        [caregiverName + "の顔を見上げて、にこにこ笑っている", "ほやほやひょえが" + caregiverName + "に笑いかけた", caregiverName + "の顔を見て にこにこ"],
-        ["あんよをぱたぱた動かして、キャッキャと笑っている", "ほやほやひょえが手足をぱたぱたさせて笑った", "手足を ぱたぱた ごきげん"],
-        [caregiverName + "の後ろを、少しだけずりばいで追いかけている", "ほやほやひょえが" + caregiverName + "の後ろを追いかけた", caregiverName + "の後ろを ちょこっと追いかけている"],
-        [caregiverName + "の膝の上で、絵本を読んでもらっている", "ほやほやひょえが" + caregiverName + "に絵本を読んでもらった", caregiverName + "の膝で 絵本を読んでもらっている"],
-        ["両手を伸ばして、抱っこしてほしそうにしている", "ほやほやひょえが両手を伸ばして抱っこをおねだりした", "両手を伸ばして 抱っこをおねだり"],
-        ["クッションに寄りかかり、毛布を抱いてくつろいでいる", "ほやほやひょえが柔らかいクッションでくつろいだ", "クッションで 毛布をぎゅっ"]
+        ["ぬいぐるみをぎゅっと抱いて、ほっぺを寄せている", "ひょえボン(ほやほや)がぬいぐるみを抱っこして遊んだ", "ぬいぐるみを ぎゅっと抱いている"],
+        ["お気に入りの毛布を、ちいさな手でにぎにぎしている", "ひょえボン(ほやほや)が毛布をにぎにぎして遊んだ", "毛布を にぎにぎしている"],
+        ["安全な遊び場で、ゆっくりずりばいをしている", "ひょえボン(ほやほや)が見守り役の近くをずりばいで探検した", "ずりばいで ゆっくり探検中"],
+        [caregiverName + "の顔を見上げて、にこにこ笑っている", "ひょえボン(ほやほや)が" + caregiverName + "に笑いかけた", caregiverName + "の顔を見て にこにこ"],
+        ["あんよをぱたぱた動かして、キャッキャと笑っている", "ひょえボン(ほやほや)が手足をぱたぱたさせて笑った", "手足を ぱたぱた ごきげん"],
+        [caregiverName + "の後ろを、少しだけずりばいで追いかけている", "ひょえボン(ほやほや)が" + caregiverName + "の後ろを追いかけた", caregiverName + "の後ろを ちょこっと追いかけている"],
+        [caregiverName + "の膝の上で、絵本を読んでもらっている", "ひょえボン(ほやほや)が" + caregiverName + "に絵本を読んでもらった", caregiverName + "の膝で 絵本を読んでもらっている"],
+        ["両手を伸ばして、抱っこしてほしそうにしている", "ひょえボン(ほやほや)が両手を伸ばして抱っこをおねだりした", "両手を伸ばして 抱っこをおねだり"],
+        ["クッションに寄りかかり、毛布を抱いてくつろいでいる", "ひょえボン(ほやほや)が柔らかいクッションでくつろいだ", "クッションで 毛布をぎゅっ"]
       ];
       var game = pick(games);
       activity = game[2]; text = game[1]; duration = 15 + Math.floor(Math.random() * 16);
       delta = { hunger: -2, energy: -4, mood: 8 };
       if (Math.random() < 0.24) {
         activity = caregiverName + "に 抱っこされて ゆらゆら";
-        text = caregiverName + "がほやほやひょえを抱っこして、ゆっくり揺らした";
+        text = caregiverName + "がひょえボン(ほやほや)を抱っこして、ゆっくり揺らした";
         duration = 20; delta = { hunger: -1, energy: 2, mood: 12 };
       }
     }
@@ -691,7 +691,7 @@
       tere: "てれボンの個室.jpg",
       niji: "にじボンの個室.jpg"
     };
-    var roomBackground = room === "hyoe" && isBabyHyoe() ? "ほやほやひょえボンのお部屋.jpg" : roomBackgrounds[room];
+    var roomBackground = room === "hyoe" && isBabyHyoe() ? "ひょえボン(ほやほや)ボンのお部屋.jpg" : roomBackgrounds[room];
     if (roomBackground) {
       stage.style.backgroundImage = 'url("' + encodeURI(roomBackground) + '?v=2049")';
       stage.style.backgroundSize = "cover";
