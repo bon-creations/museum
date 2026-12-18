@@ -55,7 +55,7 @@ function $(id){return document.getElementById(id)}
 function el(tag,cls,txt){var n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n}
 function currentRoom(){
  var active=document.querySelector("#bhRooms .bh-room.on");
- if(active){var id=active.dataset.room;var names={living:"みんなの居間",kitchen:"台所",bath:"おふろ・洗面所",genkan:"げんかん",niwa:"にわ・縁側",shosai:"書斎・本だな"};return names[id]||""}
+ if(active){var id=active.dataset.room;var names={living:"みんなの居間",kitchen:"台所",dining:"ダイニング",bath:"おふろ・洗面所",genkan:"げんかん",niwa:"にわ・縁側",shosai:"書斎・本だな"};return names[id]||""}
  var t=$("bhRoomName");return t?t.textContent.trim():"";
 }
 function present(){
