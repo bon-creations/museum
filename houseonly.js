@@ -24,5 +24,5 @@ function installButton(){
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./house-sw.js",{scope:"./"}).catch(function(e){console.warn("おうちのオフライン準備に失敗:",e)})})}
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;installButton()});
 window.addEventListener("appinstalled",function(){var b=document.getElementById("houseInstallBtn");if(b)b.remove();deferred=null});
-if(!((window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true)){installButton()}
+if(!((window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true)){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",installButton,{once:true});else installButton()}
 }catch(e){}})();
