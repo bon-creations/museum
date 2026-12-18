@@ -306,11 +306,11 @@ function renderOshi(){
 /* ---------- おせわ ---------- */
 function puniData(){var d=J("bm-puni",null);return d}
 /* お世話モード確定仕様（2026-12-18）
-   ・7人の個別ケアと、みんなで過ごす機能。ほやほやひょえは専用ケア導線を設け、通常ひょえと切替可能。
+   ・7人の個別ケアと、みんなで過ごす機能。ひょえボン(ほやほや)は専用ケア導線を設け、通常ひょえと切替可能。
    ・食事/飲み物、ふれあい、遊び、体調と気分のケア。好き嫌い・お気に入り・反応はボンごとに扱う。
    ・数値の好感度は設けず、表情/会話/仕草で親密さを表現。お世話履歴は実際に起きたことだけを記録し、会話や行動に反映。
    ・現実時刻と自律生活を継続し、お世話を閉じても生活は止めない。放置による取り返しのつかない悪化は起こさない。
-   ・着替え機能、お風呂/清潔ケア機能は設けない。ほやほやひょえに家事をさせず、常に誰かが見守る。
+   ・着替え機能、お風呂/清潔ケア機能は設けない。ひょえボン(ほやほや)に家事をさせず、常に誰かが見守る。
    ・お世話中の演出はアニメーション/表情/専用ポーズ/会話/効果音。終了はいつでも可能。
 */
 function careNeedText(id){
@@ -328,7 +328,7 @@ function renderCare(){
  var w=$("hmV-care");if(!w)return;
  var baby=isBaby();
  var h='<div class="hmcare-head"><div><span class="eyebrow">BON HOUSE / CARE TIME</span><h2>おせわモード</h2><p>ボンたちの毎日に、館長どのも参加しよう。お世話を閉じても自律生活は続くぞ。</p></div><span class="hmcare-count">7 BONS</span></div>';
- h+='<div class="hmcare-group"><b>みんなで過ごす</b><p>7人で居間に集まり、いっしょにおしゃべりする。ほやほやひょえも、見守り役のボンと一緒に参加するぞ。</p><button type="button" data-care-all="talk">7人でおしゃべりする</button></div>';
+ h+='<div class="hmcare-group"><b>みんなで過ごす</b><p>7人で居間に集まり、いっしょにおしゃべりする。ひょえボン(ほやほや)も、見守り役のボンと一緒に参加するぞ。</p><button type="button" data-care-all="talk">7人でおしゃべりする</button></div>';
  h+='<div class="hmcare-section-title"><b>ひとりずつ おせわ</b><span>7人のようす</span></div><div class="hmcare-grid">';
  R.forEach(function(r){
   var m=mina(r.id),mo=moodOf(r.id),a=awayOf(r.id);
@@ -336,14 +336,14 @@ function renderCare(){
   var status=a?"🚶 おでかけ中":need|| (m?m.ico+" "+esc(m.text):mo?esc(mo):"");
   if(r.id==="hyoe"&&baby)status="🍼 ほやほや期・見守り中";
   h+='<div class="hmc" style="--c:'+r.c+'"><div class="row"><img class="th" src="oh_card_'+r.id+'.webp" alt="" width="46" height="46" loading="lazy"><div><b>'+r.nm+'</b><div class="sm">'+esc(status)+'</div></div></div><div class="acts"><button type="button" data-gop="gohan:'+r.id+'">'+(r.id==="hyoe"&&baby?"ミルク・離乳食":"ごはん・おやつ")+'</button><button type="button" class="g" data-go="'+r.id+'">おへや</button><button type="button" class="g" data-gof="'+r.id+'">ふれあい</button>';
-  if(r.id==="hyoe")h+='<button type="button" class="g" data-baby-mode="'+(baby?"normal":"baby")+'">'+(baby?"通常ひょえに戻す":"ほやほやひょえに切替")+'</button>';
+  if(r.id==="hyoe")h+='<button type="button" class="g" data-baby-mode="'+(baby?"normal":"baby")+'">'+(baby?"通常ひょえに戻す":"ひょえボン(ほやほや)に切替")+'</button>';
   h+='</div></div>';
  });
  h+='</div>';
  if(baby){
-  h+='<section class="hmcare-baby" aria-label="ほやほやひょえ専用のお世話"><b>🍼 ほやほやひょえのお世話</b><p class="hmhint">ミルク・離乳食、抱っこやふれあい、寝かしつけは専用の生活に合わせて行うぞ。家事やお手伝いはさせず、いつも誰かがそばで見守る。</p><div class="acts"><button type="button" data-gop="gohan:hyoe">ミルク・離乳食</button><button type="button" data-gof="hyoe">抱っこ・ふれあい</button><button type="button" data-go="hyoe">ほやほやのおへや</button><button type="button" data-baby-mode="normal">通常ひょえに戻す</button></div></section>';
+  h+='<section class="hmcare-baby" aria-label="ひょえボン(ほやほや)専用のお世話"><b>🍼 ひょえボン(ほやほや)のお世話</b><p class="hmhint">ミルク・離乳食、抱っこやふれあい、寝かしつけは専用の生活に合わせて行うぞ。家事やお手伝いはさせず、いつも誰かがそばで見守る。</p><div class="acts"><button type="button" data-gop="gohan:hyoe">ミルク・離乳食</button><button type="button" data-gof="hyoe">抱っこ・ふれあい</button><button type="button" data-go="hyoe">ほやほやのおへや</button><button type="button" data-baby-mode="normal">通常ひょえに戻す</button></div></section>';
  }else{
-  h+='<section class="hmcare-baby" aria-label="ほやほやひょえのお世話"><b>🍼 ほやほやひょえ専用のお世話</b><p class="hmhint">通常ひょえとは別の赤ちゃんのお世話に切り替えられる。ミルク・離乳食や、抱っこ・寝かしつけなどの専用の反応があるぞ。</p><div class="acts"><button type="button" data-baby-mode="baby">ほやほやひょえのお世話を開く</button></div></section>';
+  h+='<section class="hmcare-baby" aria-label="ひょえボン(ほやほや)のお世話"><b>🍼 ひょえボン(ほやほや)専用のお世話</b><p class="hmhint">通常ひょえとは別の赤ちゃんのお世話に切り替えられる。ミルク・離乳食や、抱っこ・寝かしつけなどの専用の反応があるぞ。</p><div class="acts"><button type="button" data-baby-mode="baby">ひょえボン(ほやほや)のお世話を開く</button></div></section>';
  }
  h+='<div class="hmcare-status" id="hmCareStatus" role="status">ボンを選ぶと個別のお世話へ進める。いつでも戻ってこられるぞ。</div>';
  h+='<div class="hmc hmcare-puni" style="--c:#3F7BE0;margin-top:8px"><div class="row"><img class="th" src="IMG_6705.png" alt="" width="46" height="46" style="object-fit:contain" loading="lazy"><div><b>ぷにごっこ</b><div class="sm">ひょえボンのおへや</div></div></div><div class="acts"><button type="button" data-gop="puni:hyoe">ぷにのおせわ</button><button type="button" class="g" data-gofp="hyoe">ぷにとふれあう</button></div></div>';
@@ -351,7 +351,7 @@ function renderCare(){
  w.querySelectorAll("[data-care-all]").forEach(function(b){b.addEventListener("click",function(){
   var api=window.BonHouseAutonomy,ok=false;
   try{ok=!!(api&&typeof api.socialize==="function"&&api.socialize(R.map(function(x){return x.id}),"館長どのと七人でおしゃべりした","living"))}catch(e){}
-  var n=$("hmCareStatus");if(n)n.textContent=ok?"7人が居間に集まって、おしゃべりを始めたぞ。ほやほやひょえのそばには見守り役もいる。":"みんなの生活システムを読み込んでおる。少し待ってから試してほしい。";
+  var n=$("hmCareStatus");if(n)n.textContent=ok?"7人が居間に集まって、おしゃべりを始めたぞ。ひょえボン(ほやほや)のそばには見守り役もいる。":"みんなの生活システムを読み込んでおる。少し待ってから試してほしい。";
  })});
  w.querySelectorAll("[data-baby-mode]").forEach(function(b){b.addEventListener("click",function(){
   var mode=b.getAttribute("data-baby-mode");
