@@ -79,6 +79,37 @@ var CSS=[
 ".hmcare-baby .acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}",
 ".hmcare-baby button{min-height:42px;padding:5px 8px;border:2px solid var(--ink,#2E241C);border-radius:10px;background:var(--ochre-soft,#F6D98B);color:var(--ink,#2E241C);font:inherit;font-size:13px;font-weight:700;cursor:pointer}",
 ".hmcare-status{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:rgba(176,122,60,.12);font-size:13px;line-height:1.6;min-height:2.8em}",
+".hmcare-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:2px 0 12px;padding:13px 14px;border-radius:16px;background:linear-gradient(135deg,#f7edda,#fff8ea);border:1px solid rgba(85,96,42,.25)}",
+".hmcare-head .eyebrow{display:block;font-size:10px;letter-spacing:.16em;font-weight:800;color:#7b633e;margin-bottom:3px}",
+".hmcare-head h2{margin:0 0 5px;font-size:23px;line-height:1.25}",
+".hmcare-head p{margin:0;font-size:12px;line-height:1.6;color:var(--mute,#5b4c3e)}",
+".hmcare-count{flex:none;padding:6px 9px;border-radius:999px;background:#55602A;color:#fff8ea;font-size:11px;font-weight:800;letter-spacing:.06em}",
+".hmcare-section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:15px 2px 8px}",
+".hmcare-section-title b{font-size:15px}",
+".hmcare-section-title span{font-size:11px;color:var(--mute,#5b4c3e);background:#eee4d2;padding:3px 8px;border-radius:999px}",
+".hmcare-grid{grid-template-columns:minmax(0,1fr);gap:8px}",
+".hmcare-grid .hmc{display:block;min-width:0;margin:0;padding:10px 11px;border:1px solid rgba(46,36,28,.16);border-left:5px solid var(--c,#55602A);border-radius:13px;box-shadow:0 2px 0 rgba(46,36,28,.05)}",
+".hmcare-grid .hmc .row{gap:10px;align-items:center}",
+".hmcare-grid .hmc img.th{width:54px;height:54px;border-radius:13px;border:1px solid rgba(46,36,28,.12)}",
+".hmcare-grid .hmc b{font-size:16px;line-height:1.3}",
+".hmcare-grid .hmc .sm{display:inline-block;margin-top:3px;padding:3px 8px;border-radius:999px;background:#f2eadc;color:#5b4c3e;font-size:11px;line-height:1.35}",
+".hmcare-grid .hmc .acts{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:9px}",
+".hmcare-grid .hmc .acts button{min-height:43px;padding:5px 4px;border-radius:9px;font-size:12px;font-weight:700}",
+".hmcare-grid .hmc .acts button:first-child{grid-column:auto}",
+".hmcare-grid .hmc .acts button:focus-visible,.hmcare-group button:focus-visible,.hmcare-baby button:focus-visible{outline:3px solid #3f7be0;outline-offset:2px}",
+".hmcare-group{margin:0 0 12px;padding:12px;border:1px solid rgba(85,96,42,.25);border-left:5px solid #8b9a4b;border-radius:14px;background:linear-gradient(135deg,#f7f0df,#fffaf0)}",
+".hmcare-group b{font-size:16px}",
+".hmcare-group p{font-size:12px;line-height:1.55}",
+".hmcare-group button{background:#55602A;color:#fff8ea;border-color:#39421d;box-shadow:0 2px 0 rgba(46,36,28,.14)}",
+".hmcare-baby{margin:12px 0;padding:12px;border:1px solid rgba(138,121,184,.35);border-left:5px solid #8a79b8;border-radius:14px;background:linear-gradient(135deg,#f3effa,#fffaf0)}",
+".hmcare-baby>b{font-size:16px}",
+".hmcare-baby .hmhint{font-size:12px;line-height:1.6}",
+".hmcare-baby button{min-height:44px;border-radius:10px}",
+".hmcare-status{margin:8px 0;padding:8px 10px;border:1px dashed rgba(85,96,42,.3);border-radius:10px;background:#f7f0df;font-size:12px;line-height:1.5;min-height:0}",
+".hmcare-puni{border-left-color:#3F7BE0!important;background:linear-gradient(135deg,#edf3ff,#fff8ea)!important}",
+"@media(min-width:620px){.hmcare-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hmcare-grid .hmc{padding:10px}.hmcare-grid .hmc .acts{grid-template-columns:repeat(2,minmax(0,1fr))}.hmcare-grid .hmc .acts button:first-child{grid-column:1/-1}}",
+"@media(min-width:980px){.hmcare-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}",
+"@media(max-width:360px){.hmcare-head{padding:10px}.hmcare-head h2{font-size:21px}.hmcare-grid .hmc{padding:8px}.hmcare-grid .hmc img.th{width:46px;height:46px}.hmcare-grid .hmc .acts{gap:4px}.hmcare-grid .hmc .acts button{font-size:11px}}",
 ".hmev{list-style:none;margin:0;padding:0}.hmev li{padding:8px 4px;border-bottom:1.5px dashed rgba(46,36,28,.25);font-size:14px;line-height:1.6}.hmev li time{font-size:12px;color:var(--mute,#6b5a49);margin-right:6px}",
 ".hmev li b{font-size:13px;margin-right:4px}",
 ".hmchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.hmchips button{font:inherit;font-size:13px;font-weight:700;min-height:40px;padding:2px 10px;border:2px solid var(--ink,#2E241C);border-radius:999px;background:var(--card,#FFF8EA);color:var(--ink,#2E241C);cursor:pointer}.hmchips button[aria-pressed=true]{background:var(--ochre-soft,#F6D98B)}",
@@ -296,9 +327,9 @@ function careNeedText(id){
 function renderCare(){
  var w=$("hmV-care");if(!w)return;
  var baby=isBaby();
- var h='<h2>おせわモード</h2><p class="hmcare-intro">ボンたちの生活に、館長どのも参加できる場所である。お世話を閉じても、みんなの自律生活は続くぞ。いつでも好きなときに戻ってこられるのだ。</p>';
+ var h='<div class="hmcare-head"><div><span class="eyebrow">BON HOUSE / CARE TIME</span><h2>おせわモード</h2><p>ボンたちの毎日に、館長どのも参加しよう。お世話を閉じても自律生活は続くぞ。</p></div><span class="hmcare-count">7 BONS</span></div>';
  h+='<div class="hmcare-group"><b>みんなで過ごす</b><p>7人で居間に集まり、いっしょにおしゃべりする。ほやほやひょえも、見守り役のボンと一緒に参加するぞ。</p><button type="button" data-care-all="talk">7人でおしゃべりする</button></div>';
- h+='<div class="hmcare-grid">';
+ h+='<div class="hmcare-section-title"><b>ひとりずつ おせわ</b><span>7人のようす</span></div><div class="hmcare-grid">';
  R.forEach(function(r){
   var m=mina(r.id),mo=moodOf(r.id),a=awayOf(r.id);
   var need=careNeedText(r.id);
@@ -315,7 +346,7 @@ function renderCare(){
   h+='<section class="hmcare-baby" aria-label="ほやほやひょえのお世話"><b>🍼 ほやほやひょえ専用のお世話</b><p class="hmhint">通常ひょえとは別の赤ちゃんのお世話に切り替えられる。ミルク・離乳食や、抱っこ・寝かしつけなどの専用の反応があるぞ。</p><div class="acts"><button type="button" data-baby-mode="baby">ほやほやひょえのお世話を開く</button></div></section>';
  }
  h+='<div class="hmcare-status" id="hmCareStatus" role="status">ボンを選ぶと個別のお世話へ進める。いつでも戻ってこられるぞ。</div>';
- h+='<div class="hmc" style="--c:#3F7BE0;margin-top:8px"><div class="row"><img class="th" src="IMG_6705.png" alt="" width="46" height="46" style="object-fit:contain" loading="lazy"><div><b>ぷにごっこ</b><div class="sm">ひょえボンのおへや</div></div></div><div class="acts"><button type="button" data-gop="puni:hyoe">ぷにのおせわ</button><button type="button" class="g" data-gofp="hyoe">ぷにとふれあう</button></div></div>';
+ h+='<div class="hmc hmcare-puni" style="--c:#3F7BE0;margin-top:8px"><div class="row"><img class="th" src="IMG_6705.png" alt="" width="46" height="46" style="object-fit:contain" loading="lazy"><div><b>ぷにごっこ</b><div class="sm">ひょえボンのおへや</div></div></div><div class="acts"><button type="button" data-gop="puni:hyoe">ぷにのおせわ</button><button type="button" class="g" data-gofp="hyoe">ぷにとふれあう</button></div></div>';
  w.innerHTML=h;bindGo(w);
  w.querySelectorAll("[data-care-all]").forEach(function(b){b.addEventListener("click",function(){
   var api=window.BonHouseAutonomy,ok=false;
