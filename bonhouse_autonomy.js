@@ -56,7 +56,7 @@
   function freshState(now) {
     var residents = {};
     IDS.forEach(function (id) { residents[id] = freshResident(id, now); });
-    return { schema: 2, updatedAt: now, residents: residents, day: todayKey(now), events: [], socialLastAt: 0, chores: { dishes: 0, laundry: 0, clutter: 0, lastLaundryDay: todayKey(now), laundryStage: "basket", laundryNextAt: 0, dishesNextAt: 0, tidyNextAt: 0, food: 21, cans: 0, shoppingNextAt: 0, museumNextAt: now + (24 + Math.floor(Math.random() * 48)) * 60 * 60000, museumReturnAt: 0, choreTurn: 0 } };
+    return { schema: 2, updatedAt: now, residents: residents, day: todayKey(now), events: [], socialLastAt: 0, chores: { dishes: 0, laundry: 0, clutter: 0, lastLaundryDay: todayKey(now), laundryStage: "basket", laundryNextAt: 0, dishesNextAt: 0, tidyNextAt: 0, food: 21, cans: 0, shoppingNextAt: 0, museumNextAt: now + (24 + Math.floor(Math.random() * 48)) * 60 * 60000, museumReturnAt: 0, choreTurn: 0, lastChoreAt: 0 } };
   }
   function validRoom(room) { return Object.prototype.hasOwnProperty.call(ROOMS, room); }
   function normalizeResident(id, raw, now) {
@@ -102,7 +102,7 @@
       state.day = parsed.day || todayKey(state.updatedAt);
       state.socialLastAt = Number(parsed.socialLastAt) || 0;
       var oldChores = parsed.chores && typeof parsed.chores === "object" ? parsed.chores : {};
-      state.chores = { dishes: clamp(oldChores.dishes), laundry: clamp(oldChores.laundry), clutter: clamp(oldChores.clutter), lastLaundryDay: typeof oldChores.lastLaundryDay === "string" ? oldChores.lastLaundryDay : state.day, laundryStage: ["basket", "washing", "drying", "folding"].indexOf(oldChores.laundryStage) >= 0 ? oldChores.laundryStage : "basket", laundryNextAt: Math.max(0, Number(oldChores.laundryNextAt) || 0), dishesNextAt: Math.max(0, Number(oldChores.dishesNextAt) || 0), tidyNextAt: Math.max(0, Number(oldChores.tidyNextAt) || 0), food: Math.max(0, Number.isFinite(Number(oldChores.food)) ? Number(oldChores.food) : 21), cans: Math.max(0, Number(oldChores.cans) || 0), shoppingNextAt: Math.max(0, Number(oldChores.shoppingNextAt) || 0), museumNextAt: Math.max(0, Number(oldChores.museumNextAt) || now + 48 * 60 * 60000), museumReturnAt: Math.max(0, Number(oldChores.museumReturnAt) || 0), choreTurn: Math.max(0, Math.floor(Number(oldChores.choreTurn) || 0)) % IDS.length };
+      state.chores = { dishes: clamp(oldChores.dishes), laundry: clamp(oldChores.laundry), clutter: clamp(oldChores.clutter), lastLaundryDay: typeof oldChores.lastLaundryDay === "string" ? oldChores.lastLaundryDay : state.day, laundryStage: ["basket", "washing", "drying", "folding"].indexOf(oldChores.laundryStage) >= 0 ? oldChores.laundryStage : "basket", laundryNextAt: Math.max(0, Number(oldChores.laundryNextAt) || 0), dishesNextAt: Math.max(0, Number(oldChores.dishesNextAt) || 0), tidyNextAt: Math.max(0, Number(oldChores.tidyNextAt) || 0), food: Math.max(0, Number.isFinite(Number(oldChores.food)) ? Number(oldChores.food) : 21), cans: Math.max(0, Number(oldChores.cans) || 0), shoppingNextAt: Math.max(0, Number(oldChores.shoppingNextAt) || 0), museumNextAt: Math.max(0, Number(oldChores.museumNextAt) || now + 48 * 60 * 60000), museumReturnAt: Math.max(0, Number(oldChores.museumReturnAt) || 0), choreTurn: Math.max(0, Math.floor(Number(oldChores.choreTurn) || 0)) % IDS.length, lastChoreAt: Math.max(0, Number(oldChores.lastChoreAt) || 0) };
     }
     eventLog = state.events;
     advance(now);
@@ -267,7 +267,7 @@
     r.lastUpdatedAt = at;
     ["hunger", "energy", "mood", "clean"].forEach(function (k) { r[k] = clamp(r[k] + (a[k] || 0)); });
     if (key === "play") state.chores.clutter = clamp(state.chores.clutter + 2);
-    if (key === "dishes") { state.chores.dishes = clamp(state.chores.dishes - 8); state.chores.dishesNextAt = at + 30 * 60000; advanceChoreTurn(id); }
+    if (key === "dishes") { state.chores.dishes = clamp(state.chores.dishes - 8); state.chores.dishesNextAt = at + 30 * 60000; advanceChoreTurn(id, at); }
     if (key === "laundry") {
       advanceChoreTurn(id);
       var stages = ["basket", "washing", "drying", "folding"], current = stages.indexOf(state.chores.laundryStage);
@@ -289,9 +289,10 @@
     }
     return "";
   }
-  function advanceChoreTurn(id) {
+  function advanceChoreTurn(id, at) {
     var index = IDS.indexOf(id);
     state.chores.choreTurn = index < 0 ? 0 : (index + 1) % IDS.length;
+    state.chores.lastChoreAt = at || Date.now();
   }
   function chooseAction(id, at) {
     var r = state.residents[id], d = new Date(at), h = d.getHours(), day = todayKey(at);
@@ -303,7 +304,7 @@
     if (r.mood < 24) return "rest";
     if (id === "mogu" && state.chores.food <= 7 && at >= (state.chores.shoppingNextAt || 0)) return "shopping";
     if (id === "niji" && at >= (state.chores.museumNextAt || 0) && !state.chores.museumReturnAt) return "museum";
-    if (id === choreWorker()) {
+    if (id === choreWorker() && at > (state.chores.lastChoreAt || 0)) {
       if (state.chores.dishes >= 8 && at >= (state.chores.dishesNextAt || 0)) return "dishes";
       if ((state.chores.laundry >= 8 || state.chores.laundryStage !== "basket") && at >= (state.chores.laundryNextAt || 0)) return "laundry";
       if (state.chores.clutter >= 8 && at >= (state.chores.tidyNextAt || 0)) return "tidyCommon";
