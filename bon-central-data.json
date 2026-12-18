@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-18T20:42:02.608867+09:00",
-  "site_version": "2080",
+  "generated_at": "2026-12-18T20:42:41.394654+09:00",
+  "site_version": "2081",
   "novels": {
     "count": 52,
     "latest": {
       "path": "novel_hoyahoya.html",
       "title": "ほやほやひょえと 7人の おせわ｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-18T20:41:32+09:00"
+      "updated_at": "2026-12-18T20:42:22+09:00"
     },
     "recent": [
       {
         "path": "novel_hoyahoya.html",
         "title": "ほやほやひょえと 7人の おせわ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-18T20:41:32+09:00"
+        "updated_at": "2026-12-18T20:42:22+09:00"
       },
       {
         "path": "novels.html",
@@ -37,8 +37,8 @@
     ]
   },
   "archive": {
-    "version_entries": 1455,
-    "latest_version": 2079,
+    "version_entries": 1456,
+    "latest_version": 2080,
     "latest_record_date": "2026-12-18"
   }
 }
