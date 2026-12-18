@@ -18,7 +18,7 @@ function standingSrc(id){var files={oko:"IMG_6686.png",niko:"IMG_6687.png",mogu:
 function awayOf(id){try{return BonReno.away(id)}catch(e){return false}}
 function mina(id){try{return BonMina.now(id,BS.tod4())}catch(e){return null}}
 function hour(){return new Date().getHours()}
-var VIEWS=[["home","🏠","ホーム"],["today","📅","きょう"],["care","🍙","おせわ"],["memo","📖","おもいで"]];
+var VIEWS=[["home","🏠","ホーム"],["oshi","⭐","推しボン"],["today","📅","きょう"],["care","🍙","おせわ"],["memo","📖","おもいで"]];
 
 /* ---------- CSS ---------- */
 var CSS=[
@@ -60,6 +60,7 @@ var CSS=[
 ".hmev{list-style:none;margin:0;padding:0}.hmev li{padding:8px 4px;border-bottom:1.5px dashed rgba(46,36,28,.25);font-size:14px;line-height:1.6}.hmev li time{font-size:12px;color:var(--mute,#6b5a49);margin-right:6px}",
 ".hmev li b{font-size:13px;margin-right:4px}",
 ".hmchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.hmchips button{font:inherit;font-size:13px;font-weight:700;min-height:40px;padding:2px 10px;border:2px solid var(--ink,#2E241C);border-radius:999px;background:var(--card,#FFF8EA);color:var(--ink,#2E241C);cursor:pointer}.hmchips button[aria-pressed=true]{background:var(--ochre-soft,#F6D98B)}",
+".hmoshi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.hmoshi-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:132px;padding:10px 6px;border:2.5px solid var(--c,#2E241C);border-radius:14px;background:var(--card,#FFF8EA);color:var(--ink,#2E241C);font:inherit;font-weight:700;cursor:pointer}.hmoshi-card img{width:76px;height:76px;object-fit:contain}.hmoshi-card[aria-pressed=true]{background:var(--ochre-soft,#F6D98B);box-shadow:inset 0 0 0 2px var(--c,#2E241C)}.hmoshi-card[aria-pressed=true]::after{content:'★ いちばん好き！';font-size:11px;color:var(--vermilion,#96344A)}.hmoshi-clear{width:100%;min-height:44px;border:2px solid var(--ink,#2E241C);border-radius:10px;background:var(--card,#FFF8EA);color:var(--ink,#2E241C);font:inherit;font-weight:700;cursor:pointer}@media(max-width:350px){.hmoshi-card img{width:64px;height:64px}}",
 ".hmlk{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}",
 /* ぷにごっこ */
 ".hpw{display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0}.hpw svg{width:min(62%,190px);height:auto;display:block}",
@@ -237,6 +238,18 @@ function renderToday(){
  h+='<p class="hmhint">ボンたちの にっきから あつめているよ。もっと むかしの ことは「おもいで」で 見られるよ。</p>';
  w.innerHTML=h;bindGo(w)}
 
+/* ---------- 推しボン ---------- */
+function renderOshi(){
+ var w=$("hmV-oshi");if(!w)return;
+ var chosen="";try{chosen=localStorage.getItem("bm-oshi")||""}catch(e){}
+ var imgs={oko:"square_oko.png",niko:"square_niko.png",hyoe:"square_hyoe.png",mogu:"square_mogu.png",nemu:"square_nemu.png",tere:"square_tere.png",niji:"square_niji.png"};
+ var h='<h2>推しボン</h2><p class="hmhint">いちばん好きなボンを えらんでね。えらんだボンは「きょうの ボン」にも 反映されるよ。</p><div class="hmoshi-grid" role="group" aria-label="推しボンを えらぶ">';
+ R.forEach(function(r){h+='<button type="button" class="hmoshi-card" style="--c:'+r.c+'" data-oshi="'+r.id+'" aria-pressed="'+(chosen===r.id?'true':'false')+'"><img src="'+imgs[r.id]+'" alt="" width="76" height="76" loading="lazy"><span>'+r.nm+'</span></button>'});
+ h+='</div><button type="button" class="hmoshi-clear">推しボンを いったん解除する</button><p class="hmhint" id="hmOshiStatus" role="status">'+(chosen&&byId(chosen)?'いまの推しは '+esc(byId(chosen).nm)+' だよ。':'まだ推しボンは えらばれていないよ。')+'</p>';
+ w.innerHTML=h;
+ w.querySelectorAll("[data-oshi]").forEach(function(b){b.addEventListener("click",function(){var id=b.getAttribute("data-oshi");try{localStorage.setItem("bm-oshi",id)}catch(e){}w.querySelectorAll("[data-oshi]").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});$("hmOshiStatus").textContent="推しボンを "+(byId(id)||{}).nm+" にしたよ！「きょうの ボン」にも反映されるよ。"})});
+ var clear=w.querySelector(".hmoshi-clear");clear.addEventListener("click",function(){try{localStorage.removeItem("bm-oshi")}catch(e){}w.querySelectorAll("[data-oshi]").forEach(function(x){x.setAttribute("aria-pressed","false")});$("hmOshiStatus").textContent="推しボンを解除したよ。これからは曜日ごとのボンが「きょうの ボン」に登場するよ。"})}
+ 
 /* ---------- おせわ ---------- */
 function puniData(){var d=J("bm-puni",null);return d}
 function renderCare(){
@@ -271,7 +284,7 @@ function showView(k,quiet){
  var sel=$("ohSel");
  VIEWS.forEach(function(v){var s=$("hmV-"+v[0]);if(s)s.hidden=v[0]!==k||v[0]==="home";var b=$("hmN-"+v[0]);if(b)b.setAttribute("aria-selected",v[0]===k?"true":"false")});
  if(sel)sel.hidden=k!=="home";
- if(k==="today")renderToday();else if(k==="care")renderCare();else if(k==="memo")renderMemo();
+ if(k==="oshi")renderOshi();else if(k==="today")renderToday();else if(k==="care")renderCare();else if(k==="memo")renderMemo();
  if(k==="home")startStage();else stopStage();
  if(!quiet){try{history.replaceState(null,"",k==="home"?location.pathname+location.search:"#v-"+k)}catch(e){}window.scrollTo(0,0)}}
 function buildNav(){
@@ -280,7 +293,7 @@ function buildNav(){
  VIEWS.forEach(function(v){var b=mk("button","",'<span class="i2" aria-hidden="true">'+v[1]+'</span><span>'+v[2]+'</span>');b.type="button";b.id="hmN-"+v[0];b.setAttribute("aria-selected","false");b.addEventListener("click",function(){showView(v[0])});nav.appendChild(b)});
  document.body.appendChild(nav);
  var anchor=$("ohSel");
- ["today","care","memo"].forEach(function(k){var s=mk("section","hmv");s.id="hmV-"+k;s.hidden=true;anchor.parentNode.insertBefore(s,anchor.nextSibling)})}
+ ["oshi","today","care","memo"].forEach(function(k){var s=mk("section","hmv");s.id="hmV-"+k;s.hidden=true;anchor.parentNode.insertBefore(s,anchor.nextSibling)})}
 
 /* ---------- ぷにごっこ(ひょえボンの おへや) ---------- */
 var PST=[["ちびぷに",0,.78],["ぷに",15,.92],["おおきぷに",50,1.05],["ふわぷに",120,1.15]];
@@ -388,7 +401,7 @@ function simulateAwayLife(){
 }
 
 /* ---------- 公開 ---------- */
-function afterHome(){if(!$("hmNav"))return;var m=location.hash.match(/^#v-(today|care|memo)$/),k=m?m[1]:(V!=="home"&&!location.hash?V:"home");if(location.hash&&!m)k="home";showView(k,true)}
+function afterHome(){if(!$("hmNav"))return;var m=location.hash.match(/^#v-(oshi|today|care|memo)$/),k=m?m[1]:(V!=="home"&&!location.hash?V:"home");if(location.hash&&!m)k="home";showView(k,true)}
 window.BonHome={
  init:function(o){E=o||{};var st=mk("style");st.textContent=CSS;document.head.appendChild(st);var awayNotes=simulateAwayLife();buildNav();buildStage();awayNotes.forEach(addLog);
   var m=location.hash.match(/^#v-(today|care|memo)$/);var sel=$("ohSel");if(sel&&!sel.hidden||m)showView(m?m[1]:"home",true);
