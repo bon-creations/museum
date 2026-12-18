@@ -2,6 +2,16 @@
   "date": "2026-12-18",
   "entries": [
     {
+      "version": "v2051",
+      "text": "サイトバージョンを2051へ更新",
+      "href": "koushin.html"
+    },
+    {
+      "version": "v2050",
+      "text": "BON HOUSE: add dining room navigation and separate cooking from shared meals",
+      "href": "koushin.html"
+    },
+    {
       "version": "v2049",
       "text": "Update site version to 2049",
       "href": "koushin.html"
@@ -29,16 +39,6 @@
     {
       "version": "v2044",
       "text": "Improve BON HOUSE daily meal scheduling",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2043",
-      "text": "Connect shared BON HOUSE activity with room position and memories",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2042",
-      "text": "BON HOUSE bath care action mapping fix",
       "href": "koushin.html"
     }
   ]
