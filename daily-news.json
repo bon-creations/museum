@@ -2,6 +2,11 @@
   "date": "2026-12-18",
   "entries": [
     {
+      "version": "v2092",
+      "text": "うむ、博物館トップの看板を新しい七人集合ロゴ「IMG_6742.png」に差し替えたぞ。スマートフォンでも全体が見えるように表示するのである。",
+      "href": "index.html"
+    },
+    {
       "version": "v2091",
       "text": "Bump site version to 2091",
       "href": "koushin.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2085",
       "text": "Bump site version to 2085",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2084",
-      "text": "Bump site version to 2084",
       "href": "koushin.html"
     }
   ]
