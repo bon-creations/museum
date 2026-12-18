@@ -2,6 +2,11 @@
   "date": "2026-12-18",
   "entries": [
     {
+      "version": "v2088",
+      "text": "Bump site version to 2088",
+      "href": "koushin.html"
+    },
+    {
       "version": "v2087",
       "text": "Bump site version to 2087",
       "href": "koushin.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2081",
       "text": "サイトバージョンを2081へ更新",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2080",
-      "text": "サイトバージョンを2080へ更新",
       "href": "koushin.html"
     }
   ]
