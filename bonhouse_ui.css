@@ -388,3 +388,11 @@ body:has(#ohRoom:not([hidden])) #ohRoom > .ohpanel {
     margin:0!important;
   }
 }
+
+
+/* v2093: BON HOME文字見出しを七人集合ロゴに置き換え */
+header{display:flex;flex-direction:column;align-items:center;gap:0}
+header>.back{align-self:flex-start;order:0}
+header>.kicker,header>h1{display:none!important}
+header::after{content:"";order:1;display:block;width:min(100%,420px);aspect-ratio:1536/900;margin:8px auto 2px;background:url("IMG_6742.png?v=2093") center/contain no-repeat}
+header>.house-version{order:2;margin:0 auto 7px}
