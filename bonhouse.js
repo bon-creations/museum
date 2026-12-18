@@ -67,7 +67,7 @@ function ensureCare(){
  var cand=ids.filter(function(x){return x!=="hyoe"&&!away(x)});if(!cand.length)cand=ids.filter(function(x){return x!=="hyoe"});
  var c=cand[Math.floor(Math.random()*cand.length)];if(!c)return;
  members.push(c);called.push(c);
- var log=$("hmLog");if(log){var d=el("div","","🍼 "+label(c)+"が ほやほやひょえを みていてくれるよ");log.appendChild(d);while(log.children.length>3)log.removeChild(log.firstChild)}
+ var log=$("hmLog");if(log){var d=el("div","","🍼 "+label(c)+"が ひょえボン(ほやほや)を みていてくれるよ");log.appendChild(d);while(log.children.length>3)log.removeChild(log.firstChild)}
 }
 function layout(){
  var stage=$("hmSt");if(!stage)return;
