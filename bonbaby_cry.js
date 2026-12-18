@@ -1,24 +1,24 @@
-/* bonbaby_cry.js: おうち(house.html)の ふにゃふにゃ ふやし・さびしいと なく・ミルク。bonbaby.js の あとに よみこむ */
+/* bonbaby_cry.js: おうちの赤ちゃん反応。『ふにゃ』は空腹時だけ。 */
 (function(){var B=window.BonBaby;if(!B||!B.step||B.cryOn)return;B.cryOn=1;
 function pk(a){return a[Math.floor(Math.random()*a.length)]}
-var FUNYA=[["basic","（ぼーっと そらを みて）　ふにゃ……"],["basic","（ぽーっと ひかりを みつめて）　ふにゃふにゃ"],["happy","（こちらを みて にこっ）　ふにゃ〜♡"],["happy","（ごろんと ころがって、にこにこ）　ふにゃふにゃ♪"],["excited","（きゃっきゃ ぴょん）　ふにゃ！　ふにゃ、ふにゃ！"],["excited","（ちいさな てを ぐーぱー ぐーぱー）　ふにゃ、ふにゃ"],["relaxed","（ほっと して すりすり）　ふにゃぁ……"],["relaxed","（もうふを ぎゅっと だいて、ほっと した）　ふにゃぁ……"],["sleepy","（うとうと……あくびを ひとつ）　ふにゃ〜……"],["munching","（ゆびを ちゅぱちゅぱ）　ふにゃ♡"],["puzzled","（きょとん。くびを かしげた）　ふにゃ？"],["puzzled","（てんじょうを きょろきょろ みあげて）　ふにゃ？　ふにゃふにゃ〜？"],["shy","（えへへ、と もじもじ）　ふにゃ……"],["shy","（ほっぺを じぶんの てで ぷにぷに）　ふにゃふにゃ……"],["wink","（こちらを みて ウインク）　ふにゃ♪"],["surprised","（とつぜん くしゃみ。びくっと した）　くしゅん！　ふにゃ？"],["surprised","（おおきな おとに はっと した）　ふにゃ！？"],["dizzy","（くるくる まわって、ふらふら）　ふにゃ〜……めが まわった"],["panicked","（あわあわ じたばた。てを ぱたぱた）　ふにゃふにゃ〜！"],["hyoe_face","（ごろんと ひっくり かえって、ぽかん）　ふにゃ……？"],["hyoe_face","（おしりから ころんだ。ぽかん……）　ふにゃ……"]];
+var BABY_TALK=[["basic","（ぼーっと そらを みて）　ボン……"],["happy","（こちらを みて にこっ）　ボン〜♡"],["excited","（きゃっきゃ と わらって）　ボン！"],["relaxed","（毛布を ぎゅっと だいて、ほっと した）　ボン……"],["sleepy","（うとうと……あくびを ひとつ）　……ボン……"],["puzzled","（きょとん。くびを かしげた）　ボン？"],["shy","（えへへ、と もじもじ）　ボン……"],["surprised","（おおきな おとに はっと した）　ボン！？"]];
 B.fcnt={};B.FACE_RULES.unshift(["basic",/ぼーっと|ぽーっと/]);
 var fc0=B.face;B.face=function(txt,kind){var f=fc0.call(B,txt,kind);
  if(f&&["happy","excited","relaxed","basic"].indexOf(f)>=0&&Math.random()<.4){var pool=["wink","shy","basic","relaxed","happy"],m=1e9,c=[];pool.forEach(function(p){var n=B.fcnt[p]||0;if(n<m){m=n;c=[p]}else if(n===m)c.push(p)});f=pk(c)}
  if(f)B.fcnt[f]=(B.fcnt[f]||0)+1;return f};
-function pickFunya(){var m=1e9,c=[];FUNYA.forEach(function(x){var n=B.fcnt[x[0]]||0;if(n<m){m=n;c=[x]}else if(n===m)c.push(x)});return pk(c)[1]}
-var CRY_L=["（きょろきょろ。だれも いなくて、めに なみだが たまった）　ふにゃ……ふにゃぁ……","（ぐすん……と はなを すすって）　ふにゃ……ふにゃぁぁ……","（ぷるぷる ふるえて、なみだが ぽろっ）　ふにゃぁ……ボン……","（ちいさな てを のばして、べそを かいた）　ふにゃ……ふにゃ……"];
+function pickBabyTalk(){var m=1e9,c=[];BABY_TALK.forEach(function(x){var n=B.fcnt[x[0]]||0;if(n<m){m=n;c=[x]}else if(n===m)c.push(x)});return pk(c)[1]}
+var CRY_L=["（きょろきょろ。だれも いなくて、めに なみだが たまった）　ボン……ボン……","（ぐすん……と はなを すすって）　ボン……","（ぷるぷる ふるえて、なみだが ぽろっ）　ボン……","（ちいさな てを のばして、べそを かいた）　ボン……"];
 var CRY_H=["（おなかを ぽんぽん。なみだが ぽろぽろ）　ふにゃぁ……ミルク……","（ぐすん、ぐすん。ミルクを さがして きょろきょろ）　ふにゃ、ふにゃぁ……","（おなかが すいて、べそを かいた）　ふにゃぁぁ……ボン……","（おなかが すいて ぷるぷる ふるえて）　ふにゃぁ……ミルク……"];
-var CRY_R=["（ひくっ、ひくっ。……ふにゃ……と わらった）　ボン……♡","（めを ぱちぱち。ほっと して、ちからが ぬけた）　ふにゃ……","（なきやんで、すりすり……）　ふにゃ〜♡"];
-var MILK=["（ほにゅうびんを りょうてで かかえて）　ちゅぱちゅぱ……ふにゃ〜♡","（ミルクを ごくごく。ほっぺが ふくらんだ）　ふにゃ……ボン♡","（ミルクの あとに ちいさな げっぷ）　けぷっ。……ふにゃ♡","（のみおわって、うとうと）　ふにゃ……ありがと……"];
+var CRY_R=["（ひくっ、ひくっ。……ほっと して、にこっ）　ボン……♡","（めを ぱちぱち。ほっと して、ちからが ぬけた）　ボン……","（なきやんで、すりすり……）　ボン〜♡"];
+var MILK=["（ほにゅうびんを りょうてで かかえて）　ちゅぱちゅぱ……ボン〜♡","（ミルクを ごくごく。ほっぺが ふくらんだ）　ボン♡","（ミルクの あとに ちいさな げっぷ）　けぷっ。……ボン！","（のみおわって、うとうと）　……ボン……"];
 B.crying=false;B.tCry=0;B.tF=0;B.lastFood="";
 var step0=B.step;
 B.step=function(env){var now=Date.now();
  if(now-env.lastSay()<5500)return step0.call(B,env);
  var lone=now-B.t>60000,hungry=now-B.hungryAt>270000;
- if(lone||hungry){if(now-B.tCry>28000){B.tCry=now;B.crying=true;env.say2(pk(hungry&&Math.random()<.6?CRY_H:CRY_L),"slow",1500);return""}}
+ if(lone||hungry){if(now-B.tCry>28000){B.tCry=now;B.crying=true;env.say2(pk(hungry?CRY_H:CRY_L),"slow",1500);return""}}
  else if(B.crying){B.crying=false;env.say2(pk(CRY_R),"lean",1300);return""}
- if(now-B.tF>18000&&Math.random()<.45){B.tF=now;env.say2(pickFunya(),pk(["sway","squish","lean","hop"]),1200);return""}
+ if(now-B.tF>18000&&Math.random()<.45){B.tF=now;env.say2(pickBabyTalk(),pk(["sway","squish","lean","hop"]),1200);return""}
  return step0.call(B,env)};
 var lr=B.lineR,ln=B.line;
 document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest(".ohfd");if(b){B.lastFood=b.getAttribute("data-f")||"";setTimeout(function(){B.lastFood=""},2500)}},true);
@@ -35,11 +35,11 @@ setInterval(function(){var X=window.OHX;if(!X||document.hidden)return;var c=X.cu
  if(now-oT>80000&&now-oC>35000&&CR[c.id]){oC=now;X.say(pk(CR[c.id]));X.fx(["💧"],3,18);return}
 },5000);
 
-/* ひょえの 14ひょうじょうを ひろげる: おひるねから おきた・おきゃくさん・ごはん/ミルクの あと・ねんねの まえ */
-var WAKE=["（ぼーっと めを あけて）　ふにゃ……？","（びくっ！ と めが さめた）　ふにゃ！？","（ふあぁ〜、と おおきな あくび）　ふにゃ……","（ぼんやり きょろきょろ）　ふにゃ……？"];
-var GUESTR=["（うれしくて ぱたぱた）　ふにゃ！　ふにゃ、ふにゃ！","（えへへ、と もじもじ）　ふにゃ……","（こちらを みて ウインク）　ふにゃ♪","（にこにこ。てを ぶんぶん）　ふにゃ〜♡"];
-var AFTER={milk:["（のみおわって、けぷっ と びくっ）　ふにゃ！？","（ほっと して、ほっぺが ぽかぽか）　ふにゃぁ……","（のみおわって にこにこ）　ふにゃ〜♡"],food:["（たべおわって、ほっと した）　ふにゃぁ……","（ほっぺに ごはんつぶ。にこにこ）　ふにゃ♡","（おなかを ぽんぽん。えへへ と もじもじ）　ふにゃ"]};
-var SLEEPY=["（ふあぁ……めを こすって うとうと）　ふにゃ……","（もうふを ぎゅっと だいて、うとうと）　ふにゃ……","（すやすや……）　ふにゃ……すぴー"];
+/* ほやほやひょえの表情：起床・来客・食後・寝かしつけ */
+var WAKE=["（ぼーっと めを あけて）　ボン……？","（びくっ！ と めが さめた）　ボン！？","（ふあぁ〜、と おおきな あくび）　……ボン……","（ぼんやり きょろきょろ）　ボン？"];
+var GUESTR=["（うれしくて ぱたぱた）　ボン！","（えへへ、と もじもじ）　ボン……","（こちらを みて ウインク）　ボン♪","（にこにこ。てを ぶんぶん）　ボン〜♡"];
+var AFTER={milk:["（のみおわって、けぷっ と びくっ）　ボン！？","（ほっと して、ほっぺが ぽかぽか）　ボン……","（のみおわって にこにこ）　ボン〜♡"],food:["（たべおわって、ほっと した）　ボン……","（ほっぺに ごはんつぶ。にこにこ）　ボン♡","（おなかを ぽんぽん。えへへ と もじもじ）　ボン"]};
+var SLEEPY=["（ふあぁ……めを こすって うとうと）　……ボン……","（もうふを ぎゅっと だいて、うとうと）　……ボン……","（すやすや……）　……ボン……"];
 var t0=B.touched;B.touched=function(a){var r=t0.apply(B,arguments);
  try{var X=window.OHX;if(X&&X.st().baby){if(a==="feed"){var k=B.lastFed==="milk"?"milk":"food";setTimeout(function(){if(X.st().baby&&!X.st().asleep)X.say2(pk(AFTER[k]),"relax",1300)},3200)}
   else if(a==="sleep"){[1400,4200].forEach(function(ms,i){setTimeout(function(){if(X.st().baby)X.say2(SLEEPY[i],"slow",1500)},ms)})}}}catch(e){}return r};
