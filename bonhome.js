@@ -218,7 +218,7 @@ function stopStage(){clearInterval(stT);clearInterval(wdT);clearInterval(lgT);cl
 /* ---------- きょう ---------- */
 var BORD=["niji","oko","niko","hyoe","mogu","nemu","tere"];
 function todayBon(){
- var d=new Date(),osh=null;try{osh=localStorage.getItem("bm-oshi")}catch(e){}if(osh&&byId(osh))return osh;
+ var d=new Date(),osh=null;try{var oa=JSON.parse(localStorage.getItem("bm-oshis")||"[]");osh=(oa&&oa[0])||localStorage.getItem("bm-oshi")}catch(e){}if(osh&&byId(osh))return osh;
  var wk=Math.floor((Math.floor(new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()/864e5)+3)/7),seed=wk*2654435761>>>0;
  function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
  var ord=[0,1,2,3,4,5,6];for(var q=6;q>0;q--){var w=Math.floor(rnd()*(q+1)),t=ord[q];ord[q]=ord[w];ord[w]=t}
@@ -241,14 +241,14 @@ function renderToday(){
 /* ---------- 推しボン ---------- */
 function renderOshi(){
  var w=$("hmV-oshi");if(!w)return;
- var chosen="";try{chosen=localStorage.getItem("bm-oshi")||""}catch(e){}
+ var chosen="";try{var oa=JSON.parse(localStorage.getItem("bm-oshis")||"[]");chosen=(oa&&oa[0])||localStorage.getItem("bm-oshi")||""}catch(e){}
  var imgs={oko:"square_oko.png",niko:"square_niko.png",hyoe:"square_hyoe.png",mogu:"square_mogu.png",nemu:"square_nemu.png",tere:"square_tere.png",niji:"square_niji.png"};
- var h='<h2>推しボン</h2><p class="hmhint">いちばん好きなボンを えらんでね。えらんだボンは「きょうの ボン」にも 反映されるよ。</p><div class="hmoshi-grid" role="group" aria-label="推しボンを えらぶ">';
+ var h='<h2>推しボン</h2><p class="hmhint">えらんだボンが、毎日の「今日の ボン」に なるぞ。</p><div class="hmoshi-grid" role="group" aria-label="推しボンを えらぶ">';
  R.forEach(function(r){h+='<button type="button" class="hmoshi-card" style="--c:'+r.c+'" data-oshi="'+r.id+'" aria-pressed="'+(chosen===r.id?'true':'false')+'"><img src="'+imgs[r.id]+'" alt="" width="76" height="76" loading="lazy"><span>'+r.nm+'</span></button>'});
- h+='</div><button type="button" class="hmoshi-clear">推しボンを いったん解除する</button><p class="hmhint" id="hmOshiStatus" role="status">'+(chosen&&byId(chosen)?'いまの推しは '+esc(byId(chosen).nm)+' だよ。':'まだ推しボンは えらばれていないよ。')+'</p>';
+ h+='</div><button type="button" class="hmoshi-clear">推しボンを 解除する</button><p class="hmhint" id="hmOshiStatus" role="status">'+(chosen&&byId(chosen)?'現在の推しボンは '+esc(byId(chosen).nm)+' である。':'まだ推しボンは選ばれておらぬぞ。')+'</p>';
  w.innerHTML=h;
- w.querySelectorAll("[data-oshi]").forEach(function(b){b.addEventListener("click",function(){var id=b.getAttribute("data-oshi");try{localStorage.setItem("bm-oshi",id)}catch(e){}w.querySelectorAll("[data-oshi]").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});$("hmOshiStatus").textContent="推しボンを "+(byId(id)||{}).nm+" にしたよ！「きょうの ボン」にも反映されるよ。"})});
- var clear=w.querySelector(".hmoshi-clear");clear.addEventListener("click",function(){try{localStorage.removeItem("bm-oshi")}catch(e){}w.querySelectorAll("[data-oshi]").forEach(function(x){x.setAttribute("aria-pressed","false")});$("hmOshiStatus").textContent="推しボンを解除したよ。これからは曜日ごとのボンが「きょうの ボン」に登場するよ。"})}
+ w.querySelectorAll("[data-oshi]").forEach(function(b){b.addEventListener("click",function(){var id=b.getAttribute("data-oshi");try{localStorage.setItem("bm-oshi",id);localStorage.setItem("bm-oshis",JSON.stringify([id]))}catch(e){}try{window.dispatchEvent(new Event("bm:oshi-change"))}catch(e){}w.querySelectorAll("[data-oshi]").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});$("hmOshiStatus").textContent="推しボンを "+(byId(id)||{}).nm+" に設定したぞ。毎日の「今日の ボン」に登場するのである。"})});
+ var clear=w.querySelector(".hmoshi-clear");clear.addEventListener("click",function(){try{localStorage.removeItem("bm-oshi");localStorage.removeItem("bm-oshis")}catch(e){}try{window.dispatchEvent(new Event("bm:oshi-change"))}catch(e){}w.querySelectorAll("[data-oshi]").forEach(function(x){x.setAttribute("aria-pressed","false")});$("hmOshiStatus").textContent="推しボンを解除したぞ。これからは曜日ごとのボンが「今日の ボン」に登場するのである。"})}
  
 /* ---------- おせわ ---------- */
 function puniData(){var d=J("bm-puni",null);return d}
