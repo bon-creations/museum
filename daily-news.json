@@ -2,6 +2,11 @@
   "date": "2026-12-18",
   "entries": [
     {
+      "version": "v2074",
+      "text": "サイトバージョンを2074へ更新",
+      "href": "koushin.html"
+    },
+    {
       "version": "v2073",
       "text": "サイトバージョンを2073へ更新",
       "href": "koushin.html"
@@ -35,11 +40,6 @@
       "version": "v2067",
       "text": "うむ、我輩が 記す。おうちの 部屋画面を ととのえたぞ。ボンの 吹き出しを お部屋の すぐ近くに 戻し、PC版では ステージ・会話欄・操作パネルの 行が 重ならぬよう 配置を 整理したのである。スマホ版の 縦並びも 保ち、生活の 動きや ふれあい機能には 手を 加えておらぬ。",
       "href": "house.html"
-    },
-    {
-      "version": "v2066",
-      "text": "Update site version to 2066",
-      "href": "koushin.html"
     }
   ]
 }
