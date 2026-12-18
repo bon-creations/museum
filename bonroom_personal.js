@@ -1,4 +1,4 @@
-/* bonroom_personal.js (v1752): 個室（#ohStage）の絵を写実っぽくする。いまは ひょえボンの へやだけ。
+/* bonroom_personal.js (v2091): 個室（#ohStage）の絵を写実っぽくする。いまは ひょえボンの へやだけ。
    せなか(かべ・ゆか・ラグ)と、まど まわり(カーテン・まどだい)を SVG で 重ねる。 */
 (function(){
 var P={
@@ -65,4 +65,4 @@ function build(){var st=document.getElementById("ohStage");if(!st)return false;v
  st.querySelectorAll(".bhp,.bhpf").forEach(function(e){e.remove()});
  var c=P[id];st.insertBefore(mk("bhp",wall(c)),win);win.parentNode.insertBefore(mk("bhpf",front(c)),win.nextSibling);cur=id;
  try{window.dispatchEvent(new CustomEvent("bhproom",{detail:id}))}catch(e){}return true}
-var n=0,t=setInterval(function(){if(build()){clearInterval(t);var st=document.getElementById("ohStage");try{new MutationObserver(build).observe(st,{attributes:true,attributeFilter:["class"]})}catch(e){}}else if(++n>80)clearInterval(t)},150)})();
+var st=document.getElementById("ohStage");if(st){try{new MutationObserver(function(){build()}).observe(st,{attributes:true,attributeFilter:["class"]})}catch(e){}build()}else{var n=0,t=setInterval(function(){st=document.getElementById("ohStage");if(st){clearInterval(t);try{new MutationObserver(function(){build()}).observe(st,{attributes:true,attributeFilter:["class"]})}catch(e){}build()}else if(++n>80)clearInterval(t)},150)}})();
