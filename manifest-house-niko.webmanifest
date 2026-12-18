@@ -5,10 +5,10 @@
  "description": "ボンたちと いっしょに くらす おうち",
  "lang": "ja",
  "start_url": "house.html?app=house",
- "scope": "./house.html",
+ "scope": "./",
  "display": "standalone",
- "background_color": "#ffffff",
- "theme_color": "#ffffff",
+ "background_color": "#F1E4CC",
+ "theme_color": "#55602A",
  "icons": [
   {
    "src": "icons/house-niko-192.png",
