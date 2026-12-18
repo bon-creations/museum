@@ -1,8 +1,8 @@
-/* bonhouse_nav.js: ボンの おへやの がめんから、おうちの ほかの ばしょ(居間・台所・おふろ…)へ いけるボタン */
+/* bonhouse_nav.js v2064: 食品庫・洗濯洗面所も含む、おうちの移動メニュー */
 (function(){
 "use strict";
 function $(i){return document.getElementById(i)}
-var P=[["living","🛋 居間"],["kitchen","🍳 台所"],["dining","🍽 ダイニング"],["bath","🛁 おふろ"],["genkan","🚪 げんかん"],["niwa","🌿 にわ・縁側"],["shosai","📚 書斎"]];
+var P=[["living","🛋 居間"],["kitchen","🍳 台所"],["dining","🍽 ダイニング"],["pantry","🥫 食品庫"],["laundry","🧺 洗濯・洗面所"],["bath","🛁 おふろ"],["genkan","🚪 げんかん"],["niwa","🌿 にわ・縁側"],["shosai","📚 書斎"]];
 function build(){
   var room=$("ohRoom");if(!room||$("ohWhere"))return;
   var box=document.createElement("details");box.id="ohWhere";box.className="ohwhere";

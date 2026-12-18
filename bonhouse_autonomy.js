@@ -1,4 +1,4 @@
-/* BON HOUSE Autonomous Life Core v1
+/* BON HOUSE Autonomous Life Core v2
  * Shared, editable-later simulation layer. Character-specific tuning is intentionally neutral for now.
  */
 (function () {
@@ -175,7 +175,8 @@
     if (action === "read") return "shosai";
     if (action === "talk" || action === "rest" || action === "tidyCommon") return "living";
     if (action === "play") return pick(["living", "niwa"]);
-    if (action === "entry" || action === "shopping" || action === "museum") return "genkan";
+    if (action === "shopping") return "pantry";
+    if (action === "entry" || action === "museum") return "genkan";
     return pick(["living", "living", "niwa", "shosai"]);
   }
   var ACTIONS = {
@@ -193,7 +194,7 @@
     dishes: { text: "食後の食器を洗って片付けた", activity: "食器を洗っている", hunger: -1, energy: -5, mood: 5, clean: 2, minutes: 30 },
     laundry: { text: "洗濯物の世話をしている", activity: "洗濯をしている", hunger: -1, energy: -5, mood: 5, clean: 2, minutes: 35 },
     tidyCommon: { text: "みんなの居間を整えた", activity: "居間を片付けている", hunger: -1, energy: -5, mood: 6, clean: 3, minutes: 30 },
-    shopping: { text: "冷蔵庫の食料を買い足してきた", activity: "食料の買い出しに出かけている", hunger: -2, energy: -8, mood: 8, clean: 0, minutes: 60 },
+    shopping: { text: "冷蔵庫の食料を買い足してきた", activity: "食品庫に食材をしまっている", hunger: -2, energy: -8, mood: 8, clean: 0, minutes: 60 },
     museum: { text: "博物館の仕事をしてきた", activity: "博物館で仕事をしている", hunger: -4, energy: -12, mood: 10, clean: 0, minutes: 180 }
   };
   function addEvent(id, text, room, at) {
@@ -274,7 +275,7 @@
     if (key === "shopping") {
       state.chores.food = Math.min(28, (Number(state.chores.food) || 0) + 21);
       state.chores.shoppingNextAt = at + 6 * 60 * 60000;
-      addEvent(id, "冷蔵庫の食料が少なくなり、もぐボンが買い出しへ。食料を補充した", "genkan", at);
+      addEvent(id, "冷蔵庫の食料が少なくなり、もぐボンが買い出しから帰宅。食品庫に食料を補充した", "pantry", at);
     }
     if (key === "museum") {
       state.chores.museumReturnAt = at + a.minutes * 60000;
