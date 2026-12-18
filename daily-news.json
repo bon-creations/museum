@@ -2,6 +2,16 @@
   "date": "2026-12-18",
   "entries": [
     {
+      "version": "v2097",
+      "text": "Bump site version to 2097",
+      "href": "koushin.html"
+    },
+    {
+      "version": "v2096",
+      "text": "Use shared update image and standardize Hyoe baby label",
+      "href": "koushin.html"
+    },
+    {
       "version": "v2095",
       "text": "Bump site version to 2095",
       "href": "koushin.html"
@@ -29,16 +39,6 @@
     {
       "version": "v2090",
       "text": "Bump site version to 2090",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2089",
-      "text": "Bump site version to 2089",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2088",
-      "text": "Bump site version to 2088",
       "href": "koushin.html"
     }
   ]
