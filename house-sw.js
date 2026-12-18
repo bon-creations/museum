@@ -1,15 +1,56 @@
-/* BON HOUSE PWA service worker. Caches the house app and its same-origin assets. */
-const CACHE="bon-house-pwa-v1";
+/* BON HOUSE PWA service worker. Cache the house page and assets requested by its app window. */
+const CACHE="bon-house-pwa-v2";
+const HOUSE_PATH=new URL("./house.html",self.registration.scope).pathname;
+
 self.addEventListener("install",event=>{
- event.waitUntil((async()=>{const c=await caches.open(CACHE);try{await c.add(new URL("./house.html?app=house",self.registration.scope))}catch(e){}await self.skipWaiting()})());
+ event.waitUntil((async()=>{
+  const cache=await caches.open(CACHE);
+  try{await cache.add(new URL("./house.html?app=house",self.registration.scope))}catch(e){}
+  await self.skipWaiting();
+ })());
 });
+
 self.addEventListener("activate",event=>{
- event.waitUntil((async()=>{const ks=await caches.keys();await Promise.all(ks.filter(k=>k.indexOf("bon-house-pwa-")===0&&k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim()})());
+ event.waitUntil((async()=>{
+  const keys=await caches.keys();
+  await Promise.all(keys.filter(key=>key.indexOf("bon-house-pwa-")===0&&key!==CACHE).map(key=>caches.delete(key)));
+  await self.clients.claim();
+ })());
 });
+
 self.addEventListener("fetch",event=>{
- const req=event.request;if(req.method!=="GET")return;
- const u=new URL(req.url);if(u.origin!==self.location.origin)return;
- const isHouse=u.pathname.endsWith("/house.html")||u.pathname.includes("/icons/house-niko-")||/\/(houseonly|bonhouse_[^/]+|bonroom_life|bonlight|ohmenu|ohalbum|ohreform|koneta|stamp|museum|bgm|a11y)\.(js|css)$/.test(u.pathname)||/\.(png|webp|jpg)$/.test(u.pathname);
- if(!isHouse)return;
- event.respondWith((async()=>{const c=await caches.open(CACHE);try{const res=await fetch(req);if(res&&res.ok)c.put(req,res.clone());return res}catch(e){const hit=await c.match(req,{ignoreSearch:true});if(hit)return hit;if(req.mode==="navigate")return (await c.match(new URL("./house.html?app=house",self.registration.scope)))||Response.error();return Response.error()}})());
+ const request=event.request;
+ if(request.method!=="GET")return;
+ const url=new URL(request.url);
+ if(url.origin!==self.location.origin)return;
+
+ const isHouseDocument=url.pathname===HOUSE_PATH;
+ const isStaticAsset=/\.(?:css|js|mjs|json|webmanifest|png|webp|jpe?g|gif|svg|ico|woff2?|ttf|otf|mp3|ogg|wav|mp4|webm)$/i.test(url.pathname);
+ if(!isHouseDocument&&!isStaticAsset)return;
+
+ event.respondWith((async()=>{
+  let fromHouse=isHouseDocument;
+  if(!fromHouse&&event.clientId){
+   try{
+    const client=await self.clients.get(event.clientId);
+    fromHouse=!!client&&new URL(client.url).pathname===HOUSE_PATH;
+   }catch(e){}
+  }
+  if(!fromHouse)return fetch(request);
+
+  const cache=await caches.open(CACHE);
+  try{
+   const response=await fetch(request);
+   if(response&&response.ok)await cache.put(request,response.clone());
+   return response;
+  }catch(error){
+   const cached=await cache.match(request,{ignoreSearch:true});
+   if(cached)return cached;
+   if(request.mode==="navigate"){
+    const home=await cache.match(new URL("./house.html?app=house",self.registration.scope));
+    if(home)return home;
+   }
+   return Response.error();
+  }
+ })());
 });
