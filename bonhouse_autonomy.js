@@ -180,6 +180,7 @@
   }
   var ACTIONS = {
     meal: { text: "ごはんを食べて、ひと息ついた", activity: "ごはん中", hunger: 52, energy: 5, mood: 8, clean: -2, minutes: 35 },
+    snack: { text: "みんなでおやつを楽しんだ", activity: "おやつの時間", hunger: 14, energy: 2, mood: 12, clean: -1, minutes: 20 },
     sleep: { text: "ゆっくり眠って、元気を回復した", activity: "すやすや眠っている", hunger: -5, energy: 58, mood: 8, clean: -1, minutes: 180 },
     rest: { text: "ひとやすみしている", activity: "ひとやすみ中", hunger: -2, energy: 24, mood: 6, clean: 0, minutes: 45 },
     play: { text: "おもちゃで遊んでいる", activity: "あそび中", hunger: -7, energy: -9, mood: 20, clean: -2, minutes: 45 },
@@ -221,6 +222,28 @@
     var r = state.residents[id], a = ACTIONS[key];
     if (!r || !a) return;
     if (id === "hyoe" && isBabyHyoe() && ["tidy","cook","dishes","laundry","tidyCommon","shopping","museum"].indexOf(key) >= 0) return;
+    if (key === "snack") {
+      state.chores.food = Math.max(0, (Number(state.chores.food) || 0) - 2);
+      IDS.forEach(function (residentId) {
+        var member = state.residents[residentId];
+        member.room = "living";
+        var snackPosition = furnitureSpot("living", "rest", residentId);
+        member.x = snackPosition[0]; member.y = snackPosition[1]; member.walkingUntil = 0;
+        member.nextMoveAt = at + 20 * 60000 + (10 + Math.floor(Math.random() * 21)) * 60000;
+        member.activity = "みんなでおやつを楽しんでいる";
+        member.activityUntil = at + 20 * 60000;
+        member.nextActionAt = member.activityUntil + (15 + Math.floor(Math.random() * 31)) * 60000;
+        member.lastActionAt = at; member.lastUpdatedAt = at;
+        member.hunger = clamp(member.hunger + 14);
+        member.energy = clamp(member.energy + 2);
+        member.mood = clamp(member.mood + 12);
+        member.clean = clamp(member.clean - 1);
+        member.lastMealSlot = todayKey(at) + "-snack";
+      });
+      state.chores.clutter = clamp(state.chores.clutter + 1);
+      addEvent("all", "もぐボンが用意したおやつを、七人で居間に集まって楽しんだ。", "living", at);
+      return;
+    }
     if (key === "meal") {
       state.chores.food = Math.max(0, (Number(state.chores.food) || 0) - 7);
       var meal = mealName(at);
@@ -300,7 +323,11 @@
     var r = state.residents[id], d = new Date(at), h = d.getHours(), day = todayKey(at);
     var slot = mealSlot(at), slotKey = slot ? day + "-" + slot : "";
     if (id === "hyoe" && isBabyHyoe()) return "rest";
-    if (r.hunger < 43 || (slotKey && r.lastMealSlot !== slotKey && r.hunger < 96)) return "meal";
+    if (r.hunger < 43) return "meal";
+    if (slotKey && r.lastMealSlot !== slotKey && r.hunger < 96) {
+      if (slot === "snack" && state.chores.food >= 2) return "snack";
+      return "meal";
+    }
     if (r.energy < 24 || (h >= 22 || h < 5) && r.energy < 72) return "sleep";
     if (r.clean < 28) return "wash";
     if (r.mood < 24) return "rest";
