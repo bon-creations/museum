@@ -2,6 +2,11 @@
   "date": "2026-12-18",
   "entries": [
     {
+      "version": "v2055",
+      "text": "サイトバージョンを2055へ更新",
+      "href": "koushin.html"
+    },
+    {
       "version": "v2054",
       "text": "サイトバージョンを2054へ更新",
       "href": "koushin.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2048",
       "text": "Bump site version to 2048",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2047",
-      "text": "Add a separate dining room for shared meals",
       "href": "koushin.html"
     }
   ]
