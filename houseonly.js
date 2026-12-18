@@ -15,11 +15,11 @@ window.addEventListener("beforeunload",function(){});
 var deferred=null;
 function installButton(){
  var b=document.getElementById("houseInstallBtn");
- if(!b){b=document.createElement("button");b.id="houseInstallBtn";b.type="button";b.textContent="おうちをアプリに追加";b.style.cssText="position:fixed;right:16px;bottom:16px;z-index:10001;padding:12px 18px;border:2px solid #2E241C;border-radius:999px;background:#55602A;color:#FFF8EA;font:700 15px sans-serif;box-shadow:0 3px 0 rgba(46,36,28,.3);cursor:pointer";document.body.appendChild(b);}
+ if(!b){b=document.createElement("button");b.id="houseInstallBtn";b.type="button";b.textContent="おうちをアプリに追加";b.style.cssText="position:fixed;right:16px;bottom:16px;z-index:10001;padding:12px 18px;border:2px solid #2E241C;border-radius:999px;background:#55602A;color:#FFF8EA;font:700 15px sans-serif;box-shadow:0 3px 0 rgba(46,36,28,.3);cursor:pointer";document.body.appendChild(b);
  b.addEventListener("click",async function(){
   if(deferred){deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;b.remove();return}
   alert("ChromeまたはMicrosoft Edgeでこのページを開き、アドレスバー右側のインストールアイコン、またはブラウザーのメニューから「ボンたちのおうちをインストール」を選んでください。");
- });
+ });}
 }
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./house-sw.js",{scope:"./"}).catch(function(e){console.warn("おうちのオフライン準備に失敗:",e)})})}
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;installButton()});
