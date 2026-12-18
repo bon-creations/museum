@@ -41,8 +41,8 @@ function hug(){
   var st=$("hmSt");if(!st||!st.offsetParent||busy)return;
   var ids=vis();if(ids.length<2)return;
   var a=pk(ids),bb=pk(ids.filter(function(x){return x!==a})),A,B,onbu=null;
-  /* おんぶは 「ほかの ボン → ほやほやひょえ」だけ */
-  if(babyOn()&&ids.indexOf("hyoe")>=0&&Math.random()<.55){bb="hyoe";a=pk(ids.filter(function(x){return x!=="hyoe"}));onbu=[NM[a]+"ボンが ほやほやひょえを おんぶ。"+(ONBU[a]||""),"ほやほやひょえは せなかで「ボン……♡」と ごきげん"]}
+  /* おんぶは 「ほかの ボン → ひょえボン(ほやほや)」だけ */
+  if(babyOn()&&ids.indexOf("hyoe")>=0&&Math.random()<.55){bb="hyoe";a=pk(ids.filter(function(x){return x!=="hyoe"}));onbu=[NM[a]+"ボンが ひょえボン(ほやほや)を おんぶ。"+(ONBU[a]||""),"ひょえボン(ほやほや)は せなかで「ボン……♡」と ごきげん"]}
   else if(a==="hyoe"&&babyOn()){a=bb;bb="hyoe"}
   A=$("hmb-"+a);B=$("hmb-"+bb);
   var ax=A.style.left,ay=A.style.top,bx=parseFloat(B.style.left)||50,by=parseFloat(B.style.top)||80;
