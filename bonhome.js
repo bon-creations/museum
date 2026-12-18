@@ -42,6 +42,8 @@ var CSS=[
 ".hmb{position:absolute;width:21%;transform:translate(-50%,-100%);transition:left 2.8s ease-in-out,top 2.8s ease-in-out;cursor:pointer;background:none;border:0;padding:0;font:inherit;color:var(--ink,#2E241C);-webkit-tap-highlight-color:transparent}",
 ".hmb img{display:block;width:100%;height:auto;transform-origin:50% 100%;animation:hmbob 3.6s ease-in-out infinite}",
 ".hmb .nm{display:block;text-align:center;font-size:11px;font-weight:700;margin-top:-3px;text-shadow:0 0 3px #fff,0 0 3px #fff}",
+".hmb:has(.nm) .nm{padding:1px 3px;border-radius:6px}",
+".hmb .nm{white-space:nowrap}",
 ".hmb .bd{position:absolute;left:50%;top:-6px;transform:translateX(-50%);font-size:16px;line-height:1.25;background:#fff;border:2px solid #2E241C;border-radius:999px;padding:0 5px;white-space:nowrap}",
 ".hmb.away{opacity:.3}.hmb.sleepy img{filter:brightness(.82)}",
 "@keyframes hmbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}",
@@ -83,7 +85,7 @@ function buildStage(){
  var st=$("hmSt");
  R.forEach(function(r){
   var b=mk("button","hmb "+(WH[r.id]||""));b.type="button";b.id="hmb-"+r.id;b.setAttribute("data-id",r.id);
-  b.innerHTML='<img src="'+standingSrc(r.id)+'" alt="" width="302" height="440" draggable="false" style="display:block;object-fit:contain;animation-duration:'+(3.2+Math.random()*1.6).toFixed(1)+'s;animation-delay:-'+(Math.random()*3).toFixed(1)+'s"><span class="nm">'+r.nm.replace("ボン","")+'</span><span class="bd" aria-hidden="true"></span>';
+  var fav="";try{var fa=JSON.parse(localStorage.getItem("bm-oshis")||"[]");fav=(fa&&fa[0])||localStorage.getItem("bm-oshi")||""}catch(e){} b.innerHTML='<img src="'+standingSrc(r.id)+'" alt="" width="302" height="440" draggable="false" style="display:block;object-fit:contain;animation-duration:'+(3.2+Math.random()*1.6).toFixed(1)+'s;animation-delay:-'+(Math.random()*3).toFixed(1)+'s"><span class="nm">'+r.nm.replace("ボン","")+(fav===r.id?' ★':'')+'</span><span class="bd" aria-hidden="true"></span>';
   b.style.width=(21*SP[r.id][2])+"%";
   b.addEventListener("click",function(){b.style.transform="translate(-50%,-100%) scale(1.08)";setTimeout(function(){b.style.transform=""},180);if(E.go)E.go(r.id,"r")});
   st.appendChild(b);setPos(r.id,SP[r.id][0],SP[r.id][1]);
