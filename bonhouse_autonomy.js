@@ -356,6 +356,30 @@
       });
     });
     if (!chances.length) {
+      var livingGroup = IDS.filter(function (id) {
+        var resident = state.residents[id];
+        return resident.room === "living" && id !== "hyoe" &&
+          resident.activity.indexOf("眠") < 0 && resident.activity.indexOf("すや") < 0 &&
+          resident.activity.indexOf("ごはん") < 0;
+      });
+      if (livingGroup.length >= 2 && Math.random() < 0.45) {
+        var viewers = livingGroup.slice().sort(function () { return Math.random() - 0.5; }).slice(0, Math.min(4, livingGroup.length));
+        viewers.forEach(function (id) {
+          var resident = state.residents[id];
+          resident.activity = "みんなでテレビを見ている";
+          resident.activityUntil = at + 25 * 60000;
+          resident.nextActionAt = resident.activityUntil + 20 * 60000;
+          resident.lastActionAt = at;
+          resident.lastUpdatedAt = at;
+          resident.mood = clamp(resident.mood + 5);
+        });
+        for (var vi = 1; vi < viewers.length; vi++) {
+          rememberTogether(viewers[0], viewers[vi], "living", "テレビを一緒に見たこと", at);
+        }
+        state.socialLastAt = at;
+        addEvent("all", viewers.map(function (id) { return NAMES[id]; }).join("、") + "が居間に集まり、みんなでテレビを見た。", "living", at);
+        return;
+      }
       var pairs = [];
       rooms.forEach(function (room) {
         var present = IDS.filter(function (id) {
