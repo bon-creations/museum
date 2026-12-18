@@ -2,6 +2,11 @@
   "date": "2026-12-18",
   "entries": [
     {
+      "version": "v2094",
+      "text": "Bump museum version to 2094",
+      "href": "koushin.html"
+    },
+    {
       "version": "v2093",
       "text": "うむ、「BON HOME」「ボンたちのおうち」の文字見出しを取り除き、七人集合ロゴ「IMG_6742.png」をおうちの上部に掲げたぞ。アプリのバージョン表示も更新したのである。",
       "href": "house.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2087",
       "text": "Bump site version to 2087",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2086",
-      "text": "Bump site version to 2086",
       "href": "koushin.html"
     }
   ]
