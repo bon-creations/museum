@@ -481,57 +481,90 @@
   function ensureBabyCompany(at) {
     if (!isBabyHyoe() || !state || !state.residents.hyoe) return;
     var baby = state.residents.hyoe;
-    var guardian = state.residents.niko;
-    /* ほやほやひょえは居間から離れない。にこボンを基本の見守り役にする。 */
-    baby.room = "living";
-    guardian.room = "living";
-    var gp = furnitureSpot("living", "rest", "niko");
+    var dining = /ミルク|離乳食|食卓/.test(baby.activity || "");
+    var room = dining ? "dining" : "living";
+    baby.room = room;
+    var ids = IDS.filter(function (id) { return id !== "hyoe"; });
+    var currentId = baby.caregiverId;
+    var current = currentId && state.residents[currentId];
+    var rotate = !current || current.room !== room || at >= (baby.caregiverUntil || 0);
+    if (rotate) {
+      var candidates = ids.filter(function (id) {
+        var r = state.residents[id];
+        return r.room === room && r.activity.indexOf("眠") < 0 && r.activity.indexOf("すや") < 0 &&
+          r.activity.indexOf("食卓") < 0 && r.activity.indexOf("ごはん") < 0;
+      });
+      if (!candidates.length) candidates = ids.filter(function (id) { return id !== currentId; });
+      if (!candidates.length) candidates = ids;
+      currentId = pick(candidates);
+      baby.caregiverId = currentId;
+      baby.caregiverUntil = at + 45 * 60000;
+    }
+    var guardian = state.residents[currentId];
+    if (!guardian) return;
+    guardian.room = room;
+    var gp = furnitureSpot(room, "rest", currentId);
     guardian.x = gp[0]; guardian.y = gp[1]; guardian.walkingUntil = 0;
-    if (guardian.activity.indexOf("眠") < 0 && guardian.activity.indexOf("すや") < 0 &&
-        guardian.activity.indexOf("食卓") < 0 && guardian.activity.indexOf("ごはん") < 0) {
+    var sleeping = guardian.activity.indexOf("眠") >= 0 || guardian.activity.indexOf("すや") >= 0;
+    var eating = guardian.activity.indexOf("食卓") >= 0 || guardian.activity.indexOf("ごはん") >= 0;
+    if (!sleeping && !eating) {
       guardian.activity = "ほやほやひょえをそばで見守っている";
       guardian.activityUntil = Math.max(guardian.activityUntil || 0, at + STEP);
       guardian.nextActionAt = Math.max(guardian.nextActionAt || 0, at + STEP);
       guardian.nextMoveAt = Math.max(guardian.nextMoveAt || 0, at + STEP);
     }
-    /* 赤ちゃんの位置は見守り役のすぐそば。ひとりで別室へ移動しない。 */
-    baby.x = Math.max(12, Math.min(88, guardian.x + 9));
-    baby.y = Math.min(92, guardian.y + 3);
+    /* 赤ちゃんは見守り役の近くで過ごす。ずりばいも安全な範囲だけ。 */
+    var crawling = /ずりばい/.test(baby.activity || "");
+    baby.x = Math.max(10, Math.min(90, guardian.x + (crawling ? 13 : 7)));
+    baby.y = Math.min(94, guardian.y + (crawling ? 5 : 2));
   }
   function advanceBabyHyoe(at) {
     if (!isBabyHyoe() || !state || !state.residents.hyoe) return;
     var baby = state.residents.hyoe;
     if (at < (baby.activityUntil || 0)) return;
+    var caregiver = state.residents[baby.caregiverId] || state.residents.niko;
+    var caregiverName = NAMES[baby.caregiverId] || "そばにいるボン";
     var hour = new Date(at).getHours();
     var night = hour >= 21 || hour < 7;
     var text = "", activity = "", duration = 20, delta = {};
     if (baby.hunger < 58) {
-      text = "ほやほやひょえがミルクを飲んで、ほっとした";
-      activity = "ミルクを ちゅぱちゅぱ 飲んでいる";
+      if (baby.lastMealType === "milk") {
+        baby.lastMealType = "food";
+        text = "ほやほやひょえがみんなと同じダイニングで、別に用意された離乳食を食べさせてもらった";
+        activity = "みんなと同じ食卓で 離乳食を食べさせてもらっている";
+      } else {
+        baby.lastMealType = "milk";
+        text = "ほやほやひょえがみんなと同じダイニングで、ミルクを飲んでほっとした";
+        activity = "みんなと同じ食卓で ミルクを飲んでいる";
+      }
       duration = 25; delta = { hunger: 58, mood: 5 };
-    } else if (baby.energy < 58 || (night && baby.energy < 88)) {
-      text = "ほやほやひょえが毛布にくるまって、すやすや眠った";
-      activity = "毛布にくるまって すやすや眠っている";
-      duration = 90; delta = { energy: 48, mood: 4 };
+    } else if (baby.energy < 58 || (night && baby.energy < 88) ||
+      (hour >= 12 && hour < 17 && baby.energy < 82 && Math.random() < 0.22)) {
+      text = "ほやほやひょえが目をこすり、" + caregiverName + "に寝かしつけてもらった";
+      activity = "お気に入りの毛布とぬいぐるみを抱いて お昼寝している";
+      duration = 70 + Math.floor(Math.random() * 45); delta = { energy: 48, mood: 5 };
     } else if (baby.mood < 48) {
-      text = "ほやほやひょえがにこボンに抱っこされて、安心した";
-      activity = "にこボンに だっこされて甘えている";
+      text = caregiverName + "がほやほやひょえを抱っこして、ゆらゆら揺らした";
+      activity = caregiverName + "に 抱っこされて ゆらゆら甘えている";
       duration = 20; delta = { mood: 24, energy: -2 };
     } else {
       var games = [
-        ["おててを ぐーぱー して、じっと見つめている", "ほやほやひょえがおててをじっと観察した", "ぐーぱー あそび中"],
-        ["毛布をぎゅっとにぎって、もぞもぞしている", "ほやほやひょえが毛布をにぎにぎして遊んだ", "毛布を にぎにぎしている"],
-        ["腹ばいで、ずりずり前に進もうとしている", "ほやほやひょえが居間でずりばいをした", "ずりばいで ちょっと冒険中"],
-        ["にこボンの顔を見上げて、ふにゃっと笑った", "ほやほやひょえがにこボンに笑いかけた", "にこボンに にこにこしている"],
-        ["あんよをぱたぱた、声を出してごきげん", "ほやほやひょえが足をぱたぱたさせて遊んだ", "あんよを ぱたぱたしている"],
-        ["「ふにゃ、ふにゃ」と小さな声でおしゃべり", "ほやほやひょえがごきげんに喃語を話した", "ふにゃふにゃ おしゃべり中"]
+        ["ぬいぐるみをぎゅっと抱いて、ほっぺを寄せている", "ほやほやひょえがぬいぐるみを抱っこして遊んだ", "ぬいぐるみを ぎゅっと抱いている"],
+        ["お気に入りの毛布を、ちいさな手でにぎにぎしている", "ほやほやひょえが毛布をにぎにぎして遊んだ", "毛布を にぎにぎしている"],
+        ["安全な遊び場で、ゆっくりずりばいをしている", "ほやほやひょえが見守り役の近くをずりばいで探検した", "ずりばいで ゆっくり探検中"],
+        [caregiverName + "の顔を見上げて、にこにこ笑っている", "ほやほやひょえが" + caregiverName + "に笑いかけた", caregiverName + "の顔を見て にこにこ"],
+        ["あんよをぱたぱた動かして、キャッキャと笑っている", "ほやほやひょえが手足をぱたぱたさせて笑った", "手足を ぱたぱた ごきげん"],
+        [caregiverName + "の後ろを、少しだけずりばいで追いかけている", "ほやほやひょえが" + caregiverName + "の後ろを追いかけた", caregiverName + "の後ろを ちょこっと追いかけている"],
+        [caregiverName + "の膝の上で、絵本を読んでもらっている", "ほやほやひょえが" + caregiverName + "に絵本を読んでもらった", caregiverName + "の膝で 絵本を読んでもらっている"],
+        ["両手を伸ばして、抱っこしてほしそうにしている", "ほやほやひょえが両手を伸ばして抱っこをおねだりした", "両手を伸ばして 抱っこをおねだり"],
+        ["クッションに寄りかかり、毛布を抱いてくつろいでいる", "ほやほやひょえが柔らかいクッションでくつろいだ", "クッションで 毛布をぎゅっ"]
       ];
       var game = pick(games);
       activity = game[2]; text = game[1]; duration = 15 + Math.floor(Math.random() * 16);
       delta = { hunger: -2, energy: -4, mood: 8 };
-      if (Math.random() < 0.18) {
-        activity = "にこボンに だっこされて ゆらゆら";
-        text = "にこボンがほやほやひょえを抱っこして、ゆっくり揺らした";
+      if (Math.random() < 0.24) {
+        activity = caregiverName + "に 抱っこされて ゆらゆら";
+        text = caregiverName + "がほやほやひょえを抱っこして、ゆっくり揺らした";
         duration = 20; delta = { hunger: -1, energy: 2, mood: 12 };
       }
     }
@@ -543,7 +576,7 @@
     Object.keys(delta).forEach(function (key) {
       if (key === "hunger" || key === "energy" || key === "mood") baby[key] = clamp(baby[key] + delta[key]);
     });
-    addEvent("hyoe", text, "living", at);
+    addEvent("hyoe", text, /ミルク|離乳食|食卓/.test(activity) ? "dining" : "living", at);
   }
   function finishMeal(id, at) {
     var r = state.residents[id];
@@ -574,6 +607,7 @@
         r.mood = clamp(r.mood - 0.06);
         r.clean = clamp(r.clean - 0.025);
         if (id === "hyoe" && isBabyHyoe()) {
+          ensureBabyCompany(t);
           advanceBabyHyoe(t);
         } else {
           finishMeal(id, t);
