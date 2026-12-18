@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="site-version" content="20261218-2095">
+<meta name="site-version" content="20261218-2096">
 <script id="bm-auto-update">(function(){if(window.__bmAutoUpdate)return;window.__bmAutoUpdate=true;var meta=document.querySelector('meta[name="site-version"]');var m=meta&&meta.content.match(/-(\d+)$/);var local=m?Number(m[1]):0;var checking=false;function check(){if(checking||!navigator.onLine)return;checking=true;fetch("version.txt?auto_check="+Date.now(),{cache:"no-store",credentials:"same-origin"}).then(function(r){if(!r.ok)throw new Error("version check failed");return r.text()}).then(function(v){var latest=parseInt(v.trim(),10);if(Number.isFinite(latest)&&latest>local){var u=new URL(location.href);u.searchParams.set("_bmupdate",String(latest));location.replace(u.toString())}}).catch(function(){}).finally(function(){checking=false})}check();window.addEventListener("pageshow",function(e){if(e.persisted)check()});document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});})();</script>
 <meta name="site-build" content="v1729">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -654,7 +654,7 @@ var vb=document.getElementById("bcver");if(!vb){vb=document.createElement("div")
 vb.textContent="博物館のバージョン "+fm(m.content);
 vb.style.cssText="display:block;width:100%;margin:0 auto 10px;text-align:center;font:700 13px/1.5 sans-serif;color:#7a6a58;letter-spacing:.05em";
 </script>
-<script src="autoupdate.js?v=1699"></script>
+<script src="autoupdate.js?v=2096"></script>
 <script>(function(){var sa=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true||location.search.indexOf("btn=1")>=0;
 if(!sa)return;
 var b=document.createElement("button");b.type="button";b.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.3 12.7C19.7 8.3 16.1 4.8 11.8 5C8.1 5.2 5.2 8 4.9 11.5C4.5 15.5 7.7 19 12 19.1C14.5 19.2 16.6 18.1 18 16.3"/><path d="M19.6 5.2L19.2 10.3L14.4 9.5"/></svg>';b.setAttribute("title","更新");b.setAttribute("aria-label","ページを最新に更新");
