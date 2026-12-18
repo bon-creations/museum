@@ -481,19 +481,69 @@
   function ensureBabyCompany(at) {
     if (!isBabyHyoe() || !state || !state.residents.hyoe) return;
     var baby = state.residents.hyoe;
+    var guardian = state.residents.niko;
+    /* ほやほやひょえは居間から離れない。にこボンを基本の見守り役にする。 */
     baby.room = "living";
-    baby.activity = "ほやほや期・みんなのそばで過ごしている";
-    baby.activityUntil = at + STEP;
-    baby.nextActionAt = at + STEP;
-    var companions = IDS.filter(function (otherId) { return otherId !== "hyoe" && state.residents[otherId].room === "living"; });
-    if (!companions.length) {
-      var guardian = state.residents.niko;
-      guardian.room = "living";
-      var gp = furnitureSpot("living", "rest", "niko");
-      guardian.x = gp[0]; guardian.y = gp[1]; guardian.walkingUntil = 0;
+    guardian.room = "living";
+    var gp = furnitureSpot("living", "rest", "niko");
+    guardian.x = gp[0]; guardian.y = gp[1]; guardian.walkingUntil = 0;
+    if (guardian.activity.indexOf("眠") < 0 && guardian.activity.indexOf("すや") < 0 &&
+        guardian.activity.indexOf("食卓") < 0 && guardian.activity.indexOf("ごはん") < 0) {
       guardian.activity = "ほやほやひょえをそばで見守っている";
-      guardian.activityUntil = at + STEP; guardian.nextActionAt = at + STEP;
+      guardian.activityUntil = Math.max(guardian.activityUntil || 0, at + STEP);
+      guardian.nextActionAt = Math.max(guardian.nextActionAt || 0, at + STEP);
+      guardian.nextMoveAt = Math.max(guardian.nextMoveAt || 0, at + STEP);
     }
+    /* 赤ちゃんの位置は見守り役のすぐそば。ひとりで別室へ移動しない。 */
+    baby.x = Math.max(12, Math.min(88, guardian.x + 9));
+    baby.y = Math.min(92, guardian.y + 3);
+  }
+  function advanceBabyHyoe(at) {
+    if (!isBabyHyoe() || !state || !state.residents.hyoe) return;
+    var baby = state.residents.hyoe;
+    if (at < (baby.activityUntil || 0)) return;
+    var hour = new Date(at).getHours();
+    var night = hour >= 21 || hour < 7;
+    var text = "", activity = "", duration = 20, delta = {};
+    if (baby.hunger < 58) {
+      text = "ほやほやひょえがミルクを飲んで、ほっとした";
+      activity = "ミルクを ちゅぱちゅぱ 飲んでいる";
+      duration = 25; delta = { hunger: 58, mood: 5 };
+    } else if (baby.energy < 58 || (night && baby.energy < 88)) {
+      text = "ほやほやひょえが毛布にくるまって、すやすや眠った";
+      activity = "毛布にくるまって すやすや眠っている";
+      duration = 90; delta = { energy: 48, mood: 4 };
+    } else if (baby.mood < 48) {
+      text = "ほやほやひょえがにこボンに抱っこされて、安心した";
+      activity = "にこボンに だっこされて甘えている";
+      duration = 20; delta = { mood: 24, energy: -2 };
+    } else {
+      var games = [
+        ["おててを ぐーぱー して、じっと見つめている", "ほやほやひょえがおててをじっと観察した", "ぐーぱー あそび中"],
+        ["毛布をぎゅっとにぎって、もぞもぞしている", "ほやほやひょえが毛布をにぎにぎして遊んだ", "毛布を にぎにぎしている"],
+        ["腹ばいで、ずりずり前に進もうとしている", "ほやほやひょえが居間でずりばいをした", "ずりばいで ちょっと冒険中"],
+        ["にこボンの顔を見上げて、ふにゃっと笑った", "ほやほやひょえがにこボンに笑いかけた", "にこボンに にこにこしている"],
+        ["あんよをぱたぱた、声を出してごきげん", "ほやほやひょえが足をぱたぱたさせて遊んだ", "あんよを ぱたぱたしている"],
+        ["「ふにゃ、ふにゃ」と小さな声でおしゃべり", "ほやほやひょえがごきげんに喃語を話した", "ふにゃふにゃ おしゃべり中"]
+      ];
+      var game = pick(games);
+      activity = game[2]; text = game[1]; duration = 15 + Math.floor(Math.random() * 16);
+      delta = { hunger: -2, energy: -4, mood: 8 };
+      if (Math.random() < 0.18) {
+        activity = "にこボンに だっこされて ゆらゆら";
+        text = "にこボンがほやほやひょえを抱っこして、ゆっくり揺らした";
+        duration = 20; delta = { hunger: -1, energy: 2, mood: 12 };
+      }
+    }
+    baby.activity = activity;
+    baby.activityUntil = at + duration * 60000;
+    baby.nextActionAt = baby.activityUntil;
+    baby.lastActionAt = at;
+    baby.lastUpdatedAt = at;
+    Object.keys(delta).forEach(function (key) {
+      if (key === "hunger" || key === "energy" || key === "mood") baby[key] = clamp(baby[key] + delta[key]);
+    });
+    addEvent("hyoe", text, "living", at);
   }
   function finishMeal(id, at) {
     var r = state.residents[id];
@@ -523,7 +573,9 @@
         r.energy = clamp(r.energy - 0.22);
         r.mood = clamp(r.mood - 0.06);
         r.clean = clamp(r.clean - 0.025);
-        if (!(id === "hyoe" && isBabyHyoe())) {
+        if (id === "hyoe" && isBabyHyoe()) {
+          advanceBabyHyoe(t);
+        } else {
           finishMeal(id, t);
           if (t >= r.activityUntil && t >= r.nextActionAt) applyAction(id, chooseAction(id, t), t);
         }
