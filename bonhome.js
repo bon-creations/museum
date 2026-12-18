@@ -242,7 +242,7 @@ function renderToday(){
 function renderOshi(){
  var w=$("hmV-oshi");if(!w)return;
  var chosen="";try{var oa=JSON.parse(localStorage.getItem("bm-oshis")||"[]");chosen=(oa&&oa[0])||localStorage.getItem("bm-oshi")||""}catch(e){}
- var imgs={oko:"square_oko.png",niko:"square_niko.png",hyoe:"square_hyoe.png",mogu:"square_mogu.png",nemu:"square_nemu.png",tere:"square_tere.png",niji:"square_niji.png"};
+ var imgs={oko:"0BA44A76-77E2-4E38-927B-EAD0647F1BAD.png",hyoe:"49091B6C-B82E-43E5-86A7-145E4D827210.png",niko:"CA5367C3-1844-4446-B9F9-98CBF0776C62.png",mogu:"B24A2CB5-C01F-4191-B1AD-C548EED76162.png",nemu:"FF3A7520-120B-4322-A545-3B6AAFDCAB82.png",tere:"57828E1F-36CD-4815-BE35-F094416F5A73.png",niji:"D622927A-CB70-4BA6-B909-5CB731B76444.png"};
  var h='<h2>推しボン</h2><p class="hmhint">えらんだボンが、毎日の「今日の ボン」に なるぞ。</p><div class="hmoshi-grid" role="group" aria-label="推しボンを えらぶ">';
  R.forEach(function(r){h+='<button type="button" class="hmoshi-card" style="--c:'+r.c+'" data-oshi="'+r.id+'" aria-pressed="'+(chosen===r.id?'true':'false')+'"><img src="'+imgs[r.id]+'" alt="" width="76" height="76" loading="lazy"><span>'+r.nm+'</span></button>'});
  h+='</div><button type="button" class="hmoshi-clear">推しボンを 解除する</button><p class="hmhint" id="hmOshiStatus" role="status">'+(chosen&&byId(chosen)?'現在の推しボンは '+esc(byId(chosen).nm)+' である。':'まだ推しボンは選ばれておらぬぞ。')+'</p>';
