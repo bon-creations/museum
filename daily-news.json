@@ -2,6 +2,21 @@
   "date": "2026-12-18",
   "entries": [
     {
+      "version": "v2078",
+      "text": "サイトバージョンを2078へ更新",
+      "href": "koushin.html"
+    },
+    {
+      "version": "v2077",
+      "text": "サイトバージョンを2077へ更新",
+      "href": "koushin.html"
+    },
+    {
+      "version": "v2076",
+      "text": "サイトバージョンを2076へ更新",
+      "href": "koushin.html"
+    },
+    {
       "version": "v2075",
       "text": "サイトバージョンを2075へ更新",
       "href": "koushin.html"
@@ -24,21 +39,6 @@
     {
       "version": "v2071",
       "text": "Update site version to 2071",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2070",
-      "text": "Update site version to 2070",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2069",
-      "text": "Bump site version to 2069",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2068",
-      "text": "Bump site version to 2068",
       "href": "koushin.html"
     }
   ]
