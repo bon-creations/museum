@@ -24,6 +24,9 @@ function drawCalls(){
 function furniture(){
  var stage=$("hmSt");if(!stage)return;
  stage.querySelectorAll(".bh-furniture").forEach(function(x){x.remove()});
+ // 背景イラストに家具が描かれている部屋では、重ね置きの家具ボタンを作らない。
+ var illustratedRooms={living:1,kitchen:1,bath:1,genkan:1,oko:1,niko:1,hyoe:1,mogu:1,nemu:1,tere:1,niji:1};
+ if(illustratedRooms[current])return;
  var items=current==="living"?[["rug","ラグ"],["sofa","ソファ"],["table","テーブル"],["shelf","本だな"]]
  :current==="kitchen"?[["counter","ながし台"],["stove","コンロ"],["cupboard","食器だな"],["basket","かご"]]
  :current==="bath"?[["tub","ゆぶね"],["sink","洗面台"],["kago","せんたくかご"],["duck","あひるさん"]]
@@ -69,8 +72,10 @@ function layout(){
  var stage=$("hmSt");if(!stage)return;
  ensureCare();
  ids.forEach(function(id){var b=$("hmb-"+id);if(!b)return;b.style.display=isPresent(id)?"block":"none";b.classList.toggle("away",away(id)&&called.indexOf(id)<0)});
- var pos=[[22,64],[50,62],[78,64],[18,91],[39,91],[61,91],[82,91]];
- members.forEach(function(id,i){var p=pos[i]||[50,90],b=$("hmb-"+id);if(!b)return;b.style.width="18%";b.style.left=p[0]+"%";b.style.top=p[1]+"%"});
+ var illustratedRooms={living:1,kitchen:1,bath:1,genkan:1,oko:1,niko:1,hyoe:1,mogu:1,nemu:1,tere:1,niji:1};
+ var illustrated=!!illustratedRooms[current];
+ var pos=members.length===1?[[44,76]]:members.length===2?[[36,76],[52,76]]:[[4,76],[18,76],[32,76],[46,76],[60,76],[74,76],[88,76]];
+ members.forEach(function(id,i){var p=illustrated?(pos[i]||[44,76]):([[22,64],[50,62],[78,64],[18,91],[39,91],[61,91],[82,91]][i]||[50,90]),b=$("hmb-"+id);if(!b)return;b.style.width=illustrated?(id==="hyoe"&&babyOn()?"10%":"12%"):"18%";b.style.left=p[0]+"%";b.style.top=p[1]+"%"});
  stage.classList.remove("house-kitchen","house-bedroom","house-living","house-bath","house-genkan","house-niwa","house-shosai");stage.classList.add(current==="kitchen"?"house-kitchen":current==="living"?"house-living":/^(bath|genkan|niwa|shosai)$/.test(current)?"house-"+current:"house-bedroom");
  var t=$("bhRoomName");if(t)t.textContent=room(current).name;
  var note=$("bhRoomNote");if(note){if(!members.length)note.textContent="いまは だれも いないみたい。ボンを よんでみよう。";else if(current==="kitchen")note.textContent=members.indexOf("mogu")>=0?"もぐボンが 台所に 立っているよ。":"台所は ひとやすみ中。";else if(current==="living")note.textContent="居間では みんなが のんびり すごしているよ。";else if(current==="bath")note.textContent="ほかほか。おふろ・洗面所は ゆげで あったかいよ。";else if(current==="genkan")note.textContent="げんかん。でかける ボンも かえってくる ボンも、ここで ひとやすみ。";else if(current==="niwa")note.textContent="にわと縁側。ひなたぼっこに ぴったりだよ。";else if(current==="shosai")note.textContent="書斎。しずかに 本を よんだり、ものがたりを かいたり。";else note.textContent="この部屋の ボンは、いま 何をしているかな？"}
