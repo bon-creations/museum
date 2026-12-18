@@ -286,3 +286,105 @@ body:has(#ohRoom:not([hidden])) #ohRoom>.ohtimel{
     align-self:start!important;margin:0!important;
   }
 }
+
+
+/* v2067: 吹き出しをステージに近づけ、PCの行配置競合を解消 */
+body:has(#ohRoom:not([hidden])) #ohRoom {
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-auto-flow:row;
+  align-items:start!important;
+  row-gap:10px!important;
+}
+body:has(#ohRoom:not([hidden])) #ohRoom > .ohtop,
+body:has(#ohRoom:not([hidden])) #ohRoom > .ohname,
+body:has(#ohRoom:not([hidden])) #ohRoom > .ohpick,
+body:has(#ohRoom:not([hidden])) #ohRoom > .ohlv {
+  grid-column:1/-1!important;
+  grid-row:auto!important;
+}
+body:has(#ohRoom:not([hidden])) #ohRoom #ohStage {
+  position:relative!important;
+  inset:auto!important;
+  transform:none!important;
+  grid-column:1!important;
+  grid-row:5!important;
+  width:min(100%,400px,88vw)!important;
+  max-width:400px!important;
+  min-width:0!important;
+  height:auto!important;
+  aspect-ratio:1/1!important;
+  margin:0 auto!important;
+  z-index:1!important;
+  overflow:hidden!important;
+}
+body:has(#ohRoom:not([hidden])) #ohRoom #ohSay {
+  position:relative!important;
+  inset:auto!important;
+  transform:none!important;
+  grid-column:1!important;
+  grid-row:6!important;
+  width:min(100%,430px)!important;
+  max-width:430px!important;
+  min-width:0!important;
+  min-height:3.2em!important;
+  max-height:none!important;
+  margin:-16px auto 0!important;
+  padding:10px 14px!important;
+  overflow:visible!important;
+  overflow-wrap:anywhere!important;
+  z-index:5!important;
+  align-self:start!important;
+  line-height:1.55!important;
+}
+body:has(#ohRoom:not([hidden])) #ohRoom > .ohtimel {
+  position:relative!important;
+  inset:auto!important;
+  grid-column:1!important;
+  grid-row:7!important;
+  width:100%!important;
+  max-width:430px!important;
+  margin:0 auto!important;
+  z-index:1!important;
+}
+body:has(#ohRoom:not([hidden])) #ohRoom > .ohpanel {
+  grid-column:1!important;
+  grid-row:8!important;
+  width:100%!important;
+  max-width:760px!important;
+  min-width:0!important;
+  margin:0 auto!important;
+}
+@media(min-width:860px) {
+  body:has(#ohRoom:not([hidden])) #ohRoom {
+    grid-template-columns:minmax(0,430px) minmax(0,1fr)!important;
+    column-gap:24px!important;
+    row-gap:10px!important;
+  }
+  body:has(#ohRoom:not([hidden])) #ohRoom #ohStage {
+    grid-column:1!important;
+    grid-row:5!important;
+    width:min(100%,430px)!important;
+    max-width:430px!important;
+    margin:0!important;
+  }
+  body:has(#ohRoom:not([hidden])) #ohRoom #ohSay {
+    grid-column:1!important;
+    grid-row:6!important;
+    max-width:430px!important;
+    margin:-16px 0 0!important;
+  }
+  body:has(#ohRoom:not([hidden])) #ohRoom > .ohtimel {
+    grid-column:1!important;
+    grid-row:7!important;
+    max-width:430px!important;
+    margin:0!important;
+  }
+  body:has(#ohRoom:not([hidden])) #ohRoom > .ohpanel {
+    grid-column:2!important;
+    grid-row:5/8!important;
+    align-self:start!important;
+    max-width:none!important;
+    margin:0!important;
+  }
+}
