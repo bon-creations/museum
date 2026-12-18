@@ -2,7 +2,7 @@
 (function(){
 "use strict";
 function $(i){return document.getElementById(i)}
-var P=[["living","🛋 居間"],["kitchen","🍳 台所"],["bath","🛁 おふろ"],["genkan","🚪 げんかん"],["niwa","🌿 にわ・縁側"],["shosai","📚 書斎"]];
+var P=[["living","🛋 居間"],["kitchen","🍳 台所"],["dining","🍽 ダイニング"],["bath","🛁 おふろ"],["genkan","🚪 げんかん"],["niwa","🌿 にわ・縁側"],["shosai","📚 書斎"]];
 function build(){
   var room=$("ohRoom");if(!room||$("ohWhere"))return;
   var box=document.createElement("details");box.id="ohWhere";box.className="ohwhere";
