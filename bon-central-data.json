@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-19T21:50:17.268738+09:00",
+  "generated_at": "2026-12-19T21:50:54.712348+09:00",
   "site_version": "2136",
   "novels": {
     "count": 51,
     "latest": {
-      "path": "novels.html",
-      "title": "ボンの しょうせつ",
-      "updated_at": "2026-12-19T21:49:42+09:00"
+      "path": "novel_sakusha1.html",
+      "title": "ボンって なあに ① ボンが うまれた ひ｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-19T21:50:26+09:00"
     },
     "recent": [
+      {
+        "path": "novel_sakusha1.html",
+        "title": "ボンって なあに ① ボンが うまれた ひ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-19T21:50:26+09:00"
+      },
       {
         "path": "novels.html",
         "title": "ボンの しょうせつ",
         "updated_at": "2026-12-19T21:49:42+09:00"
-      },
-      {
-        "path": "novel_sakusha1.html",
-        "title": "ボンって なあに ① ボンが うまれた ひ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-19T21:49:37+09:00"
       },
       {
         "path": "novel20.html",
@@ -37,8 +37,8 @@
     ]
   },
   "archive": {
-    "version_entries": 1507,
-    "latest_version": 2135,
+    "version_entries": 1508,
+    "latest_version": 2136,
     "latest_record_date": "2026-12-18"
   }
 }
