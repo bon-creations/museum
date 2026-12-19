@@ -2,7 +2,7 @@
 <html lang="ja" data-room="home">
 <head>
 <meta charset="utf-8">
-<meta name="site-version" content="20261219-2118">
+<meta name="site-version" content="20261219-2119">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon-house-niko.png">
@@ -588,6 +588,20 @@ body:has(#ohRoom:not([hidden])) #ohRoom>#ohStage #ohImg{
 }
 </style>
 
+
+<style id="bon-room-back-button-v2119">
+body.bon-room-open #ohRoom>.ohtop{display:flex!important;position:relative!important;z-index:30!important;align-items:center!important;justify-content:flex-start!important;width:100%!important;min-height:48px!important}
+body.bon-room-open #ohRoom>#ohBack{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ position:relative!important;z-index:31!important;visibility:visible!important;opacity:1!important;
+ width:auto!important;min-width:150px!important;min-height:46px!important;padding:8px 16px!important;
+ font-size:16px!important;line-height:1.3!important;white-space:nowrap!important;
+ color:#30271f!important;background:#fff8ea!important;border:2.5px solid #30271f!important;
+ border-radius:999px!important;box-shadow:0 3px 0 rgba(46,36,28,.2)!important;
+ pointer-events:auto!important;cursor:pointer!important;
+}
+</style>
+
 </head>
 <body id="top">
 
@@ -612,7 +626,7 @@ body:has(#ohRoom:not([hidden])) #ohRoom>#ohStage #ohImg{
 <a class="back" href="index.html">← 博物館に戻る</a>
 <p class="kicker">BON HOME</p>
 <h1>ボンたちのおうち</h1>
-<p class="house-version" aria-label="アプリバージョン 2112">APP VERSION <b>VER.2118</b></p>
+<p class="house-version" aria-label="アプリバージョン 2112">APP VERSION <b>VER.2119</b></p>
 <div class="band thin" aria-hidden="true"></div>
 </header><p style="text-align:center;margin:10px auto 14px"><a href="baito.html" style="display:inline-block;padding:10px 18px;min-height:44px;border:2px solid #55602A;border-radius:999px;background:#FFF8EA;color:#30271F;font-weight:700;text-decoration:none">スタッフの バイト日誌を見る</a></p>
 
@@ -623,7 +637,7 @@ body:has(#ohRoom:not([hidden])) #ohRoom>#ohStage #ohImg{
 </section>
 
 <section id="ohRoom" hidden aria-labelledby="ohName">
-<div class="ohtop"><button type="button" id="ohBack" class="ohbtn ghost">← ほかの おへや</button><button type="button" id="ohSe" class="ohbtn ghost" aria-pressed="true">おと：ON</button></div>
+<div class="ohtop"><button type="button" id="ohBack" class="ohbtn ghost" aria-label="おへや一覧へ戻る">← おへや一覧へ</button><button type="button" id="ohSe" class="ohbtn ghost" aria-pressed="true">おと：ON</button></div>
 <h2 id="ohName" class="ohname"></h2>
 <div id="ohPick" class="ohpick" role="group" aria-label="ほかの ボン"></div>
 <div class="ohlv"><span id="ohHearts" class="ndh" aria-hidden="true"></span><span id="ohLv" class="ndl"></span><button type="button" id="ohBgm" class="ohbtn ghost" aria-pressed="false" hidden>♪ BON MEMORIA</button></div>
@@ -887,7 +901,7 @@ var propBind=function(b){b.addEventListener("click",function(){if(!cur||busy||as
 window.__propBind=propBind;
 $("ohCall").addEventListener("click",function(){if(!cur||busy)return;if(asleep){say("（すやすや…そっと しておいてあげよう）");return}var v=BonShare.visit(cur.id,"call");showGuest(v.id,6000);say("（"+v.act+"）　"+((baby&&cur.id==="hyoe")?v.text.replace(/　[^　「]+「[^」]*」$/,"　ひょえ「ボン〜♡」"):v.text));if(cur.id==="hyoe")hyoeFace("happy",2200);anim($("ohImg"),BonShare.KF.hop,{duration:900,easing:"ease-in-out"});fx(["♥","♪"],4,22);idle()});
 $("ohName").addEventListener("click",function(){if(!cur||busy||asleep)return;var f=BonShare.inst("furi",cur.id);if(!f)return;say("（なまえを よばれて "+f.act+"）　"+((baby&&cur.id==="hyoe")?BTX("close"):f.text));anim($("ohImg"),BonShare.KF[f.anim],{duration:1000,easing:"ease-in-out"})});
-$("ohBack").addEventListener("click",function(){if(location.hash)history.back();else home()});
+$("ohBack").addEventListener("click",function(ev){if(ev){ev.preventDefault();ev.stopPropagation()}try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}home()});
 function wake(){try{$("ohImg").getAnimations().forEach(function(x){x.cancel()})}catch(e){}asleep=false;if(cur&&cur.id==="hyoe")hyoeFace("surprised",1500);if(cur&&cur.id==="oko")okoFace("determined",1500);applyTime();var r=cur;if(!r)return;BS.setSel(r.id);var t=BonShare.todKind()==="morning"?BonShare.greet(r.id,"morning"):BonShare.pick(r.wake);if(baby&&r.id==="hyoe"){t=BonBaby.lineR("wake");BonBaby.touched("wake")}say(t);fx(["☀","♪"],4,22);anim($("ohImg"),[{transform:"scale(1,.95)"},{transform:"scale(1.04,1.04)"},{transform:"scale(1,1)"}],{duration:700});se("up")}
 /* actions */
 function lock(ms){busy=true;var bs=document.querySelectorAll(".ohbtns .ohbtn");for(var i=0;i<bs.length;i++)bs[i].setAttribute("aria-disabled","true");setTimeout(function(){busy=false;for(var i=0;i<bs.length;i++)bs[i].removeAttribute("aria-disabled");idle()},ms)}
@@ -957,6 +971,6 @@ document.body.insertBefore(w,document.body.firstChild);var fx=function(){var bar
 <script>(function(){document.addEventListener("contextmenu",function(e){var t=e.target;if(t&&t.closest&&t.closest("img,picture,video,canvas"))e.preventDefault()});document.addEventListener("dragstart",function(e){if(e.target&&e.target.tagName==="IMG")e.preventDefault()})})();</script>
 <script>(function(){try{var f=document.querySelector("footer");if(!f)return;var t=document.title,u=location.href.split("#")[0];var a=document.createElement("a");a.href="https://twitter.com/intent/tweet?text="+encodeURIComponent(t)+"&url="+encodeURIComponent(u);a.target="_blank";a.rel="noopener";a.textContent="Xで このページを シェア";a.style.cssText="display:block;width:max-content;max-width:90%;margin:18px auto;padding:10px 20px;border:2px solid #5E7A1E;border-radius:999px;color:#5E7A1E;background:#fff8e8;font-weight:700;text-decoration:none;text-align:center";f.parentNode.insertBefore(a,f)}catch(e){}})();</script>
 <script src="a11y.js"></script>
-<script src="housepin.js?v=1759" defer></script><script src="handemoji.js?v=1762" defer></script><script src="bonlight.js?v=1770" defer></script><script src="bonroom_life.js?v=2025"></script><script src="bonhouse_sim.js?v=2048"></script><script src="bonhouse_shared.js?v=2050"></script><script src="bonhouse_time.js?v=2026"></script><script src="bonhouse_life.js?v=2040"></script><script src="bonhouse_autonomy.js?v=2096"></script><script src="autoupdate.js?v=2118"></script>
+<script src="housepin.js?v=1759" defer></script><script src="handemoji.js?v=1762" defer></script><script src="bonlight.js?v=1770" defer></script><script src="bonroom_life.js?v=2025"></script><script src="bonhouse_sim.js?v=2048"></script><script src="bonhouse_shared.js?v=2050"></script><script src="bonhouse_time.js?v=2026"></script><script src="bonhouse_life.js?v=2040"></script><script src="bonhouse_autonomy.js?v=2096"></script><script src="autoupdate.js?v=2119"></script>
 </body>
 </html>
