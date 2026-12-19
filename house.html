@@ -2,7 +2,7 @@
 <html lang="ja" data-room="home">
 <head>
 <meta charset="utf-8">
-<meta name="site-version" content="20261219-2116">
+<meta name="site-version" content="20261219-2118">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon-house-niko.png">
@@ -563,6 +563,31 @@ body.bon-room-open #ohRoom>.ohtimel{order:3!important;margin:0 auto!important}
 body.bon-room-open #ohRoom>.ohpanel{order:4!important}
 </style>
 
+
+<style id="bon-room-stage-anchor-v2118">
+/* ボンの absolute 配置の基準を、ページではなく個室ステージに固定 */
+body.bon-room-open #ohRoom>#ohStage,
+body:has(#ohRoom:not([hidden])) #ohRoom>#ohStage{
+ position:relative!important;
+ isolation:isolate!important;
+ overflow:hidden!important;
+}
+body.bon-room-open #ohRoom>#ohStage #ohBon,
+body:has(#ohRoom:not([hidden])) #ohRoom>#ohStage #ohBon{
+ position:absolute!important;
+ left:50%!important;bottom:2%!important;top:auto!important;
+ height:92%!important;width:42%!important;max-width:42%!important;
+ display:flex!important;align-items:flex-end!important;justify-content:center!important;
+ padding:0!important;transform:translateX(-50%)!important;
+ z-index:8!important;visibility:visible!important;opacity:1!important;
+}
+body.bon-room-open #ohRoom>#ohStage #ohImg,
+body:has(#ohRoom:not([hidden])) #ohRoom>#ohStage #ohImg{
+ display:block!important;height:100%!important;width:auto!important;
+ max-width:100%!important;max-height:100%!important;object-fit:contain!important;
+}
+</style>
+
 </head>
 <body id="top">
 
@@ -587,7 +612,7 @@ body.bon-room-open #ohRoom>.ohpanel{order:4!important}
 <a class="back" href="index.html">← 博物館に戻る</a>
 <p class="kicker">BON HOME</p>
 <h1>ボンたちのおうち</h1>
-<p class="house-version" aria-label="アプリバージョン 2112">APP VERSION <b>VER.2116</b></p>
+<p class="house-version" aria-label="アプリバージョン 2112">APP VERSION <b>VER.2118</b></p>
 <div class="band thin" aria-hidden="true"></div>
 </header><p style="text-align:center;margin:10px auto 14px"><a href="baito.html" style="display:inline-block;padding:10px 18px;min-height:44px;border:2px solid #55602A;border-radius:999px;background:#FFF8EA;color:#30271F;font-weight:700;text-decoration:none">スタッフの バイト日誌を見る</a></p>
 
@@ -932,6 +957,6 @@ document.body.insertBefore(w,document.body.firstChild);var fx=function(){var bar
 <script>(function(){document.addEventListener("contextmenu",function(e){var t=e.target;if(t&&t.closest&&t.closest("img,picture,video,canvas"))e.preventDefault()});document.addEventListener("dragstart",function(e){if(e.target&&e.target.tagName==="IMG")e.preventDefault()})})();</script>
 <script>(function(){try{var f=document.querySelector("footer");if(!f)return;var t=document.title,u=location.href.split("#")[0];var a=document.createElement("a");a.href="https://twitter.com/intent/tweet?text="+encodeURIComponent(t)+"&url="+encodeURIComponent(u);a.target="_blank";a.rel="noopener";a.textContent="Xで このページを シェア";a.style.cssText="display:block;width:max-content;max-width:90%;margin:18px auto;padding:10px 20px;border:2px solid #5E7A1E;border-radius:999px;color:#5E7A1E;background:#fff8e8;font-weight:700;text-decoration:none;text-align:center";f.parentNode.insertBefore(a,f)}catch(e){}})();</script>
 <script src="a11y.js"></script>
-<script src="housepin.js?v=1759" defer></script><script src="handemoji.js?v=1762" defer></script><script src="bonlight.js?v=1770" defer></script><script src="bonroom_life.js?v=2025"></script><script src="bonhouse_sim.js?v=2048"></script><script src="bonhouse_shared.js?v=2050"></script><script src="bonhouse_time.js?v=2026"></script><script src="bonhouse_life.js?v=2040"></script><script src="bonhouse_autonomy.js?v=2096"></script><script src="autoupdate.js?v=2116"></script>
+<script src="housepin.js?v=1759" defer></script><script src="handemoji.js?v=1762" defer></script><script src="bonlight.js?v=1770" defer></script><script src="bonroom_life.js?v=2025"></script><script src="bonhouse_sim.js?v=2048"></script><script src="bonhouse_shared.js?v=2050"></script><script src="bonhouse_time.js?v=2026"></script><script src="bonhouse_life.js?v=2040"></script><script src="bonhouse_autonomy.js?v=2096"></script><script src="autoupdate.js?v=2118"></script>
 </body>
 </html>
