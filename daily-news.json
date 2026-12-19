@@ -2,6 +2,11 @@
   "date": "2026-12-19",
   "entries": [
     {
+      "version": "v2100",
+      "text": "Bump site version to 2100",
+      "href": "koushin.html"
+    },
+    {
       "version": "v2099",
       "text": "Bump site version to 2099",
       "href": "koushin.html"
