@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="site-version" content="20261219-2102">
+<meta name="site-version" content="20261219-2103">
 <script id="bm-auto-update">(function(){if(window.__bmAutoUpdate)return;window.__bmAutoUpdate=true;var meta=document.querySelector('meta[name="site-version"]');var m=meta&&meta.content.match(/-(\d+)$/);var local=m?Number(m[1]):0;var checking=false;function check(){if(checking||!navigator.onLine)return;checking=true;fetch("version.txt?auto_check="+Date.now(),{cache:"no-store",credentials:"same-origin"}).then(function(r){if(!r.ok)throw new Error("version check failed");return r.text()}).then(function(v){var latest=parseInt(v.trim(),10);if(Number.isFinite(latest)&&latest>local){var u=new URL(location.href);u.searchParams.set("_bmupdate",String(latest));location.replace(u.toString())}}).catch(function(){}).finally(function(){checking=false})}check();window.addEventListener("pageshow",function(e){if(e.persisted)check()});document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});})();</script>
 <meta name="site-build" content="v1729">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -644,7 +644,16 @@ var BASE_POOL=pool.slice();var WEATHER_LINES={
 "ねむボン":{sun:["日なたが気持ちよさそう……少しだけ、ひなたぼっこしようかな……。"],cloud:["くもり空も落ち着くね……今日はゆっくり過ごそう……ふわぁ。"],rain:["雨音を聞いていると眠くなるね……温かい飲み物を用意しようか……。"],snow:["雪景色は静かで好きだな……毛布にくるまって眺めていたいね……。"],wind:["風の音が聞こえるね……窓を閉めて、あたたかくして休もう……。"]},
 "てれボン":{sun:["日差しがきれいですね……お出かけの際は、どうか日焼けにもお気をつけください。"],cloud:["雲の形を眺めるのも素敵ですね……今日は穏やかに過ごせそうです。"],rain:["雨の日は、お部屋で本を読むのもいいですね……足元にはお気をつけください。"],snow:["雪が降る景色は、とても幻想的ですね……どうか暖かくしてお過ごしください。"],wind:["風が強いようです……飛ばされやすいものは、しまっておくと安心ですね。"]},
 "にじボン":{sun:["うむ、晴天は心を外へ誘うものだ。水分と日差しへの備えを忘れずにな。"],cloud:["曇天にも趣がある。光の移ろいを眺めるのも、博物館らしい楽しみであるぞ。"],rain:["雨音は静かな音楽である。外出の際は足元に気を配り、帰ったら温かくするのだぞ。"],snow:["雪景色は一幅の絵のごとし。うむ、眺める折には身体を冷やさぬようにな。"],wind:["風の強い日は無理な外出を控えるのも知恵である。帽子や荷物にも気を配るのだぞ。"]}};
-function applyWeather(value){var k=r[0],lines=WEATHER_LINES[k]&&WEATHER_LINES[k][value];pool=BASE_POOL.concat(lines||[]);cur=-1;if(lines&&lines.length)$("tdSay").textContent="「"+lines[0]+"」"}
+var SEASON_WEATHER_LINES={
+"おこボン":[["春の{weather}ね。桜や新芽を楽しむ余裕くらい持ちなさいよ！","夏の{weather}は油断大敵よ。水分をとって、無理せず過ごしなさい！","秋の{weather}か。木の葉の色づきも見逃すんじゃないわよ。","冬の{weather}ね。首元を冷やさないようにして、しゃきっと過ごしなさい！"],
+"にこボン":[["春の{weather}だね♪ 花や新しい葉っぱを見つけたら教えてね！","夏の{weather}だ〜！ 夏らしい景色を楽しみつつ、涼しいところで休もうね♪","秋の{weather}って、なんだかおいしいものが恋しくなるね♪","冬の{weather}だね♪ あったかい飲み物を用意して、季節を楽しもう！"]],
+"ひょえボン":[["はるの{weather}……おはなが ゆれてるね……いっしょに ながめようね……","なつの{weather}……あつかったら、すずしい おへやで やすもうね……","あきの{weather}……はっぱの いろが きれいだね……","ふゆの{weather}……あったかい もうふに くるまろうね……"]],
+"もぐボン":[["春の{weather}だね〜。旬のお野菜を使って、春らしいごはんにしようかな〜。","夏の{weather}だよ〜。冷たい麺や旬の果物がおいしい季節だね〜。","秋の{weather}だね〜。きのこやお芋で、秋のごちそうを作ろう〜。","冬の{weather}だよ〜。根菜たっぷりの煮込み料理で温まろうね〜。"]],
+"ねむボン":[["春の{weather}……花の香りがして、うとうとしてしまうね……。","夏の{weather}だね……涼しい木陰で、少しお昼寝したいな……。","秋の{weather}……落ち葉の音を聞きながら、のんびりしよう……。","冬の{weather}……毛布の中がいちばん落ち着くね……ふわぁ。"]],
+"てれボン":[["春の{weather}ですね……花の色を探しながら歩くのも素敵です。","夏の{weather}ですね……季節の光はきれいですが、どうか暑さにお気をつけください。","秋の{weather}ですね……澄んだ空気や木々の色に、季節の深まりを感じます。","冬の{weather}ですね……温かいお茶を飲みながら、静かな景色を眺めたいです。"]],
+"にじボン":[["春の{weather}であるな。芽吹きの季節は、自然の始まりを観察するによい時期である。うむ。","夏の{weather}か。強い日差しには備えが肝要。涼を取りつつ季節を味わうのだぞ。","秋の{weather}である。色づく木々は、まこと見事な自然の書物であるな。","冬の{weather}もまた趣深い。温かくして、移ろう季節を静かに眺めるがよい。うむ。"]]
+};
+function applyWeather(value){var k=r[0],lines=WEATHER_LINES[k]&&WEATHER_LINES[k][value];var seasonLines=SEASON_WEATHER_LINES[k]&&SEASON_WEATHER_LINES[k][si];var seasonLine=seasonLines?seasonLines[si].replace("{weather}",({"sun":"晴れ","cloud":"くもり","rain":"雨","snow":"雪","wind":"風"}[value]||"空模様")):"";pool=BASE_POOL.concat(lines||[]);if(value&&seasonLine)pool.push(seasonLine);cur=-1;if(value&&lines&&lines.length)$("tdSay").textContent="「"+lines[0]+"」";else if(value&&seasonLine)$("tdSay").textContent="「"+seasonLine+"」"}
 var cur=-1;function pick(){var n;do{n=Math.floor(Math.random()*pool.length)}while(pool.length>1&&n===cur);cur=n;return pool[n]}
 var HINT={"にじボン": "知っているか？ この館では、BGM「BON MEMORIA」を流せるぞ！ 左下の ♪ を押してみてくれ！", "おこボン": "ねえ、左下の♪ボタン知ってる？ 押せば「BON MEMORIA」が鳴るのよ！ 聴かないなんてもったいないわよ！", "にこボン": "左下の♪を押すとね、BGMの「BON MEMORIA」が流れるんだよ♪ 一緒に聴こうよ！", "ひょえボン": "ひだりしたの ♪ を おすと、おんがくが なるんだって……「BON MEMORIA」……きいて みて……", "もぐボン": "左下の♪を押すと、BGMが流れるんだよ〜。「BON MEMORIA」、ごはんのお供にぴったりだよ〜", "ねむボン": "左下の♪を押すと、「BON MEMORIA」が流れるよ。子守唄にもなるんだ。ふわぁ……", "てれボン": "あ、あの……左下の♪を押すと、「BON MEMORIA」が流れるんです……よ、よければ……"};function bgmOn(){try{return !!JSON.parse(localStorage.getItem("bm-bgm")).on}catch(e){return false}}
 var NHINT={"にじボン":"我輩のテーマ曲「虹彩漫談」、今日は特別に、ここでも流せるぞ！ 下のボタンを押してみるがよい！","おこボン":"にじボンの曲「虹彩漫談」、今日だけここで流せるわよ。ほら、下のボタン押しなさいよ。","にこボン":"今日はね、特別！「虹彩漫談」をここで流せるよ〜！ 下のボタンを押してね♪","ひょえボン":"きょうは とくべつ……「虹彩漫談」、ここで ながせるって……したの ボタン、おして みて……","もぐボン":"今日は特別に、「虹彩漫談」がここで流せるよ〜。ごはんのお供にどうぞ〜","ねむボン":"今日は特別。「虹彩漫談」、ここで流せるよ。ふわぁ……下のボタンをどうぞ。","てれボン":"あ、あの……今日は特別に、「虹彩漫談」がここで流せるんです……よ、よければ……"};
