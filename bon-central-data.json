@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-19T18:55:53.217053+09:00",
-  "site_version": "2129",
+  "generated_at": "2026-12-19T18:59:07.884405+09:00",
+  "site_version": "2130",
   "novels": {
     "count": 51,
     "latest": {
-      "path": "novels.html",
-      "title": "ボンの しょうせつ",
-      "updated_at": "2026-12-19T18:54:19+09:00"
+      "path": "novel_farm.html",
+      "title": "ゲームの おはなし①　もぐボンと みんなの お米づくり｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-19T18:58:58+09:00"
     },
     "recent": [
       {
-        "path": "novels.html",
-        "title": "ボンの しょうせつ",
-        "updated_at": "2026-12-19T18:54:19+09:00"
-      },
-      {
         "path": "novel_farm.html",
         "title": "ゲームの おはなし①　もぐボンと みんなの お米づくり｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-19T18:54:16+09:00"
+        "updated_at": "2026-12-19T18:58:58+09:00"
+      },
+      {
+        "path": "novels.html",
+        "title": "ボンの しょうせつ",
+        "updated_at": "2026-12-19T18:58:24+09:00"
       },
       {
         "path": "novel_zosui.html",
@@ -37,8 +37,8 @@
     ]
   },
   "archive": {
-    "version_entries": 1501,
-    "latest_version": 2129,
+    "version_entries": 1502,
+    "latest_version": 2130,
     "latest_record_date": "2026-12-18"
   }
 }
