@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="site-version" content="20261219-2099">
+<meta name="site-version" content="20261219-2100">
 <script id="bm-auto-update">(function(){if(window.__bmAutoUpdate)return;window.__bmAutoUpdate=true;var meta=document.querySelector('meta[name="site-version"]');var m=meta&&meta.content.match(/-(\d+)$/);var local=m?Number(m[1]):0;var checking=false;function check(){if(checking||!navigator.onLine)return;checking=true;fetch("version.txt?auto_check="+Date.now(),{cache:"no-store",credentials:"same-origin"}).then(function(r){if(!r.ok)throw new Error("version check failed");return r.text()}).then(function(v){var latest=parseInt(v.trim(),10);if(Number.isFinite(latest)&&latest>local){var u=new URL(location.href);u.searchParams.set("_bmupdate",String(latest));location.replace(u.toString())}}).catch(function(){}).finally(function(){checking=false})}check();window.addEventListener("pageshow",function(e){if(e.persisted)check()});document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});})();</script>
 <meta name="site-build" content="v1729">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -591,7 +591,18 @@ var wk=Math.floor((Math.floor(new Date(d.getFullYear(),d.getMonth(),d.getDate())
 var seed=wk*2654435761>>>0;function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
 var ord=[0,1,2,3,4,5,6];for(var q=6;q>0;q--){var w=Math.floor(rnd()*(q+1));var t=ord[q];ord[q]=ord[w];ord[w]=t}
 var dow=(d.getDay()+6)%7;
-var trialGuide="niji";try{var oa=JSON.parse(localStorage.getItem("bm-oshis")||"[]");trialGuide=(oa&&oa[0])||localStorage.getItem("bm-oshi")||localStorage.getItem("bp-favorite-bon")||localStorage.getItem("bm-trial-guide-once")||"niji";localStorage.removeItem("bm-trial-guide-once")}catch(e){}if(!/^(oko|niko|hyoe|mogu|nemu|tere|niji)$/.test(trialGuide))trialGuide="niji";var r=B[ord[dow]];var trialNames={"oko":"おこボン","niko":"にこボン","hyoe":"ひょえボン","mogu":"もぐボン","nemu":"ねむボン","tere":"てれボン","niji":"にじボン"};for(var bi=0;bi<B.length;bi++)if(B[bi][0]===trialNames[trialGuide]){r=B[bi];break}
+var trialGuide="niji";try{var oa=JSON.parse(localStorage.getItem("bm-oshis")||"[]");trialGuide=(oa&&oa[0])||localStorage.getItem("bm-oshi")||localStorage.getItem("bp-favorite-bon")||localStorage.getItem("bm-trial-guide-once")||"niji";localStorage.removeItem("bm-trial-guide-once")}catch(e){}if(!/^(oko|niko|hyoe|mogu|nemu|tere|niji)$/.test(trialGuide))trialGuide="niji";
+var TIME_GREET={
+oko:["まだ夜更かししてるの？ ……無理は禁物よ。","おはよう！ 朝から動くなんて、なかなかやるじゃない！","お昼ね。ちゃんと食べてる？ 空腹で勝負なんてできないわよ！","夕方ね。今日のこと、最後まで投げ出さずにいきなさいよ！"],
+niko:["こんな時間まで起きてたの？ 眠くなったら休もうね……♪","おはよう！ 今日も楽しいことをひとつ見つけようね♪","お昼だよ〜！ おいしいもの食べて、午後も楽しもう！","こんばんは♪ 今日も一日おつかれさま！"],
+hyoe:["よる ふかし……？ ボン、ここに いるよ……でも、ねむく なったら やすもうね……","おはよう……きょうも、ゆっくり いこうね……","おひるだね……ごはん、たべた？ ボンも いっしょに たべたいな……","もう 夕方だね……きょうも おつかれさま……ぎゅっ……"],
+mogu:["夜食はほどほどにね〜。あったかいお茶でも飲もうか〜。","おはよう〜！ 朝ごはん、ちゃんと食べたかな〜？","お昼だよ〜！ うち、おいしいもの用意したいな〜。","夕ごはんの時間かな〜。今日も一日おつかれさま〜。"],
+nemu:["夜は静かでいいね……ふわぁ。眠くなったら、そのまま休もう。","おはよう……まだ少し眠いけど、ゆっくり始めようね。","お昼だね……食べたら、少し休憩しようかな……。","一日おつかれさま……夜はあたたかくして過ごそうね。"],
+tere:["こ、こんばんは……遅い時間ですし、どうか無理なさらず……。","おはようございます……今日も、穏やかな一日になりますように。","お昼ですね……少し休んでから、午後を過ごしましょう。","今日も一日、おつかれさまでした……夜はゆっくりできますように。"],
+niji:["夜更けの来館とは……うむ、我輩は歓迎するが、休息も忘れるでないぞ。","うむ、おはよう！ 朝の光は、新しい一日の始まりを告げておるな。","昼であるな！ 腹ごしらえを済ませ、午後も健やかに過ごすがよい。","夕刻であるな。一日の歩みを振り返るのも、またよいものだ。"]
+};
+function greetingFor(key,hour){var slot=hour<5?0:hour<11?1:hour<16?2:3;return (TIME_GREET[key]||TIME_GREET.niji)[slot]}
+var r=B[ord[dow]];var trialNames={"oko":"おこボン","niko":"にこボン","hyoe":"ひょえボン","mogu":"もぐボン","nemu":"ねむボン","tere":"てれボン","niji":"にじボン"};for(var bi=0;bi<B.length;bi++)if(B[bi][0]===trialNames[trialGuide]){r=B[bi];break}
 var m=d.getMonth()+1,si=m>=3&&m<=5?0:m>=6&&m<=8?1:m>=9&&m<=11?2:3;var pool=r[1].concat(S[r[0]][si]);var sk=m+"/"+d.getDate();if(SPD[sk]&&SPD[sk][r[0]])pool=SPD[sk][r[0]].slice();
 var TD_EXTRA={
 "おこボン":["今日は一つ片づけたら十分よ。全部いっぺんにやろうとして、へとへとになるんじゃないわよ！","勝負に負けた日だって、そこで終わりじゃないの。次にどうするかが大事なんだから。","あんたが頑張ってるの、アタシはちゃんと見てるわ。……だから少しくらい胸を張りなさいよ。","みんなの分のお茶を用意したわ。熱いうちに飲みなさい。冷めたらもったいないでしょ！"],
@@ -603,6 +614,17 @@ var TD_EXTRA={
 "にじボン":["うむ、物事は一日にして成らぬ。小さな積み重ねこそ、後に大きな歴史となるのだ。","知識を得ることと、休息を取ること。どちらも怠ってはならぬ。頭にも余白が必要であるぞ。","迷ったときは、まず事実を並べてみるがよい。道筋は、案外そこから見えてくるものだ。うむ！","今日という一日は、二度と同じ形では訪れぬ。ゆえに、ささやかな発見も大切にしたまえ。"]
 };
 pool=pool.concat(TD_EXTRA[r[0]]||[]);
+var TIME_LINES={
+oko:[["夜は勝負を休む時間よ。明日のアタシに任せなさい！","こんな時間まで起きてるなら、温かくして寝なさいよね。"],["朝の空気って気持ちいいわね！ さあ、今日の一番乗りはアタシよ！","朝ごはんを食べてから動きなさい。体調管理も勝負のうちよ！"],["お昼はちゃんと食べた？ 午後に力が出ないなんて困るでしょ！","午後も一つずつ片づければいいのよ。焦る必要なんてないわ！"],["夕焼けって、意外ときれいなのね……。べ、別に見とれてないわよ！","今日もよくやったじゃない。……少しくらい自分を褒めなさいよ。"]],
+niko:[["夜はひそひそ声でおしゃべりしようね……みんなが寝てるから♪","今日の最後に、楽しかったことをひとつ思い出してみようよ♪"],["おはよう！ 朝って、なんだか歌いたくなっちゃうね♪","今日の予定に、楽しみをひとつ入れてみない？"],["お昼ごはんの時間だよ〜！ おいしいものを食べると元気が出るね♪","午後も笑顔でいこうね。休憩も忘れずにね！"],["夕方の空、オレンジ色でかわいいね♪ 今日も一日おつかれさま！","夜はみんなでおしゃべりしたいな。今日の出来事を聞かせてね♪"]],
+hyoe:[["しずかな よるだね……ボン、ちいさな こえで おはなし するね……","もう おそいから、あったかくしてね……ボンも そばに いるよ……"],["おはよう……きょうの おそら、どんな いろかな……","あさは ちょっと どきどきするね……でも、いっしょなら だいじょうぶ……"],["おひるごはん、ゆっくり たべようね……あわてなくて いいんだよ……","おなかが いっぱいに なったら、ちょっと やすもうね……"],["そらが くらく なってきたね……おうちに かえったら、ほっと しようね……","きょうも いっしょに いてくれて ありがとう……ボン、うれしい……"]],
+mogu:[["夜食は軽めにして、明日の朝ごはんを楽しみにしようね〜。","夜の台所は静かだね〜。明日の仕込みはもうばっちりだよ〜。"],["朝ごはんは一日の燃料だよ〜。うち、何か作ろうか〜？","朝の湯気っていいよね〜。お味噌汁の香りで目が覚めるよ〜。"],["お昼は栄養も大事だけど、おいしさも大事だよ〜。","午後のおやつ、何にしようかな〜。うちはおにぎりもいいと思うよ〜。"],["夕ごはんはみんなで食べたいね〜。今日の話も聞かせてね〜。","一日おつかれさま〜。おなかも心も満たして休もうね〜。"]],
+nemu:[["夜の静けさは、毛布みたいだね……ふわぁ。","もう遅いね……明日のために、そろそろ目を閉じようか……。"],["朝日がまぶしいね……あと五分だけ……ふわぁ。","おはよう……ゆっくり起きれば大丈夫だよ……。"],["お昼のあとは眠くなるね……少しだけ目を閉じようかな。","午後は無理せず、休みながらいこうね……ふわぁ。"],["夕方の風が涼しいね……毛布を出しておこうかな。","今日もおつかれさま……いい夢が見られますように。"]],
+tere:[["夜は言葉も静かになりますね……。穏やかな時間です。","遅い時間までおつかれさまです……どうかご自分を大切に。"],["朝の光がノートに差して……今日は何を書こうか迷います。","おはようございます……小さな楽しみが見つかる一日になりますように。"],["お昼の休憩に、一篇だけ詩を読み返してみようと思います……。","午後は、少し肩の力を抜いてもいいと思うんです……。"],["夕暮れの色を、忘れないように書き留めておきたいです……。","今日という一日にも、きっと素敵な一行がありましたね……。"]],
+niji:[["夜更けの静寂も悪くないが、休むべき時は休むのだぞ。うむ。","夜の博物館は静かであるな。展示たちも眠っておるようだ。"],["うむ、朝の光は新しい発見を連れてくる。今日も胸を張って進むがよい！","朝餉を忘れるでないぞ。知恵も体力も、まずは腹からである。"],["昼食は済ませたか？ 空腹では歴史の編纂も進まぬからな。うむ！","午後は焦らず、一つずつ取り組むがよい。積み重ねは裏切らぬぞ。"],["夕暮れは一日の記録を閉じる時刻である。今日の成果を認めてやるのだ。","今日もよく来たな。夜はゆるりと展示を巡り、心を休めるがよい。"]]
+};
+var timeSlot=h<5?0:h<11?1:h<16?2:3;
+pool=pool.concat((TIME_LINES[r[0]]||[])[timeSlot]||[]);
 var KEYN={"おこボン":"oko","にこボン":"niko","ひょえボン":"hyoe","もぐボン":"mogu","ねむボン":"nemu","てれボン":"tere","にじボン":"niji"};
 var SUF={oko:"",nemu:"",niji:"ボン",hyoe:"さん",tere:"さん",niko:"ちゃん",mogu:"しゃん"};
 var AUTH={oko:"さくしゃボン",nemu:"さくしゃボン",niji:"さくしゃボン",hyoe:"さくしゃボン",niko:"さくしゃちゃん",tere:"さくしゃさん",mogu:"さくしゃボンしゃん"};
@@ -626,8 +648,8 @@ function say(){var nm=r[0],k=MYK[nm],rr=Math.random(),h=rr<.25&&!bgmOn()&&!(wind
 var b=[r[0],say()];
 function $(i){return document.getElementById(i)}
 setNameUI();var mb=$("tdMore");if(mb)mb.addEventListener("click",function(){$("tdSay").textContent="「"+say()+"」"});var bq=$("tdBgm");if(bq)bq.addEventListener("click",function(){if(window.bmBgm){if(bmBgm.playTrack&&myKey)bmBgm.playTrack(myKey);else bmBgm.play()}bq.style.display="none"});var nj=$("tdNiji");if(nj)nj.addEventListener("click",function(){if(window.bmNiji)bmNiji.play();nj.style.display="none"});
-var lh=h,ld=d.getDate();setInterval(function(){var n=new Date();if(n.getDate()!==ld){location.reload();return}if(n.getHours()!==lh){lh=n.getHours();var e=$("tdGreet");if(e)e.textContent=HR[lh]}},30000);
-if($("tdGreet")){$("tdGreet").textContent=g;$("tdName").textContent=b[0];$("tdSay").textContent="「"+b[1]+"」";function bsKey(){var n=(document.getElementById("tdName").textContent||"").trim();for(var q=0;q<BonShare.R.length;q++)if(BonShare.R[q].nm===n)return BonShare.R[q].id;return ""}
+var lh=h,ld=d.getDate();setInterval(function(){var n=new Date();if(n.getDate()!==ld){location.reload();return}if(n.getHours()!==lh){lh=n.getHours();var e=$("tdGreet");if(e)e.textContent=greetingFor(trialGuide,lh)}},30000);
+g=greetingFor(trialGuide,h);if($("tdGreet")){$("tdGreet").textContent=g;$("tdName").textContent=b[0];$("tdSay").textContent="「"+b[1]+"」";function bsKey(){var n=(document.getElementById("tdName").textContent||"").trim();for(var q=0;q<BonShare.R.length;q++)if(BonShare.R[q].nm===n)return BonShare.R[q].id;return ""}
 try{var gk=window.BonShare&&BonShare.todKind(),gkey=gk&&bsKey();if(gk&&gkey&&Math.random()<.4)$("tdSay").textContent="「"+BonShare.greet(gkey,gk)+"」"}catch(e){}var im=$("tdImg");if(im&&IM[b[0]]){im.src=IM[b[0]];im.alt=b[0]+"の立ち絵"}var trialKey=trialGuide;var si=$("tdSupervisorImg"),tn=$("tdTrialNote");var todayCard=$("today"),sayCard=todayCard&&todayCard.querySelector(".tdsay");if(sayCard&&trialKey&&b[0]===({oko:"おこボン",niko:"にこボン",hyoe:"ひょえボン",mogu:"もぐボン",nemu:"ねむボン",tere:"てれボン",niji:"にじボン"})[trialKey])sayCard.classList.add("bon-font-"+trialKey);if(trialKey==="oko"&&b[0]==="おこボン"){if(si){si.src="td_oko.webp";si.alt="おこボン";si.style.display="block"}var todayCard=$("today");var sayCard=todayCard&&todayCard.querySelector(".tdsay");if(sayCard)sayCard.classList.add("oko-trial");if(tn){tn.textContent="おためしバイト中！ アタシが案内してあげるんだから、ちゃんとついてきなさいよね！";tn.style.display="block";tn.style.borderLeftColor="#d52d26";tn.style.background="rgba(213,45,38,.10)"}}
 $("tdDate").textContent=(d.getMonth()+1)+"月"+d.getDate()+"日";var tk=$("tdTalk");if(tk&&KEYN[b[0]]){tk.href="talk.html?with="+(KEYN[b[0]]==="niji"?"rain":KEYN[b[0]]);tk.textContent=b[0]+"と おしゃべりする"}}
 })();</script>
