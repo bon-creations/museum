@@ -142,6 +142,34 @@ function check(force){
    if(pending&&!active()){var p=pending;pending=0;reload(p)}
   }).catch(function(){});
 }
+
+/* 手動更新: 公開版の確認、Service Workerの更新、キャッシュを迂回した再読込を順に実行 */
+window.BM_FORCE_UPDATE=function(onStatus){
+ if(busy)return;
+ busy=true;
+ function say(s){if(typeof onStatus==="function")onStatus(s)}
+ if(!navigator.onLine){busy=false;say("通信できません");return}
+ say("公開版を確認中…");
+ var page=new URL(location.href);page.searchParams.set("__bm_manual_probe",String(Date.now()));
+ Promise.all([
+  workers(),
+  fetch("./version.txt?manual_update="+Date.now(),{cache:"no-store",credentials:"same-origin"}).then(function(r){if(!r.ok)throw Error("version check failed");return r.text()})
+ ]).then(function(results){
+  var latest=num(results[1]);if(!latest)throw Error("version is empty");
+  say("最新版を読み込み中…");
+  return fetch(page.href,{cache:"no-store",credentials:"same-origin"}).then(function(r){
+   if(!r.ok)throw Error("page refresh failed");
+   return r.text();
+  }).then(function(){return latest});
+ }).then(function(latest){
+  say("更新を反映しています…");
+  var next=new URL(location.href);
+  next.searchParams.set("__bm_refresh",String(latest));
+  next.searchParams.set("__bm_time",String(Date.now()));
+  setTimeout(function(){location.replace(next.href)},350);
+ }).catch(function(){busy=false;say("更新できませんでした")});
+};
+
 window.BM_CHECK_UPDATE=function(){check(true)};
 /* 手動更新はボタン自身のonclickからアプリ外枠を再読込する */
 window.addEventListener("load",function(){check(true)});
