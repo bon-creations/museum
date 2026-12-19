@@ -2,9 +2,6 @@
 if(!/sukimono/.test(location.pathname))return;
 var M={
 "sukimono.html":["hh_09_4.webp","ボン♪　すきなもの、いっぱい。"],
-"sukimono_sengoku.html":["hh_tanoshi.webp","ボン！　たのしかった！"],
-"sukimono_ethnic.html":["hh_09_3.webp","ボン？　これ、なあに？"],
-"sukimono_kenko.html":["hh_hokko.webp","ほっこり……"],
 "sukimono_zatsu.html":["hh_09_1.webp","ボン！　じょうず！"]};
 var f=location.pathname.split("/").pop()||"sukimono.html";var d=M[f];if(!d)return;
 function add(){var m=document.querySelector("main")||document.body;if(document.getElementById("shh"))return;
