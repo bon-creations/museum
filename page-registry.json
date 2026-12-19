@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "page_count": 111,
+  "page_count": 112,
   "pages": [
     {
       "path": "aisatsu.html",
@@ -135,6 +135,11 @@
     {
       "path": "letter.html",
       "url": "https://bon-creations.github.io/museum/letter.html",
+      "category": "museum"
+    },
+    {
+      "path": "mahjong/index.html",
+      "url": "https://bon-creations.github.io/museum/mahjong/index.html",
       "category": "museum"
     },
     {
