@@ -10,7 +10,8 @@ var BANNERS=[
  {id:"house",img:"bn_house.webp",w:1200,h:675,alt:"ボンたちのおうち。2階建ての家の中で、7人のボンがくつろいでいるバナー",href:"house.html?m=r"},
  {id:"bonpedia",img:"bn_bonpedia.webp",w:1200,h:675,alt:"Bonpedia。ボン界の記録庫。書庫で、にじボンが開いた百科事典を案内しているバナー",href:"bonpedia.html"},
  {id:"wallpaper",img:"bn_wallpaper.webp",w:1200,h:676,alt:"壁紙・アイコン。ボンたちの壁紙とアイコンを飾る、ギャラリー風のバナー",href:"wallpaper.html"},
- {id:"music",img:"bn_music.webp",w:1200,h:676,alt:"ミュージック。ステージの上で、7人のボンが歌ったり音楽を聴いたりしているバナー",href:"music.html"}
+ {id:"music",img:"bn_music.webp",w:1200,h:676,alt:"ミュージック。ステージの上で、7人のボンが歌ったり音楽を聴いたりしているバナー",href:"music.html"},
+ {id:"bon-plush",img:"33717026-8F2F-47D3-8C3A-1855988F843C.png",w:1536,h:864,alt:"七人のボンぬいぐるみが虹色の「I hope it will come true.」の文字を囲むイメージ",href:"creators.html#cgoal"}
 ];
 var box=document.getElementById("bmBanners");if(!box)return;
 var d=new Date(),t=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);
