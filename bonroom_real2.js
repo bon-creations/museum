@@ -11,7 +11,7 @@ function L(x1,y1,x2,y2,s,w){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2
 function sh(x,y,rx){return E(x,y,rx,1.1,'#000',.16)}
 var CSS=[
 ".hmst .bhr2{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}",
- "#ohStage.room-image-active{background-repeat:no-repeat!important;background-position:center!important;background-size:100% 100%!important}","#ohStage.room-image-active .ohwin,#ohStage.room-image-active .ohfloor,#ohStage.room-image-active .ohprop,#ohStage.room-image-active>.bhd{display:none!important}",
+ "#ohStage.room-image-active{background-repeat:no-repeat!important;background-position:center!important;background-size:100% 100%!important}","#ohStage.room-image-active .ohwin,#ohStage.room-image-active .ohfloor,#ohStage.room-image-active .ohprop,#ohStage.room-image-active>.bhd,#ohStage.room-image-active .bhp,#ohStage.room-image-active .bhpf{display:none!important}",
 ".hmst.house-bath,.hmst.house-genkan,.hmst.house-niwa,.hmst.house-shosai{background:#d8c9a8!important}",
 ".hmst.house-bath::before,.hmst.house-genkan::before,.hmst.house-niwa::before,.hmst.house-niwa::after,.hmst.house-shosai::before{display:none!important}",
 ".hmst.house-bath .bh-furniture,.hmst.house-genkan .bh-furniture,.hmst.house-niwa .bh-furniture,.hmst.house-shosai .bh-furniture{font-size:0!important;border-radius:10px!important}",
