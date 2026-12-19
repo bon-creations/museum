@@ -26,7 +26,7 @@ var CSS=[
 ".ohtab[hidden],.ohpn[data-hmx]{display:none!important}",
 "#hmNav{display:flex!important;position:relative;top:auto;bottom:auto;inset:auto;z-index:30;max-width:640px;margin:0 auto 12px;padding:0 10px;gap:6px;flex-wrap:wrap;justify-content:center;background:transparent}",
 "#hmNav[hidden]{display:none!important}",
-"#hmNav button{flex:1 1 84px;max-width:none;min-height:48px;font:inherit;font-size:13px;font-weight:700;border:2.5px solid var(--ink,#2E241C);border-radius:12px;background:var(--card,#FFF8EA);color:var(--ink,#2E241C);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;-webkit-tap-highlight-color:transparent}",
+"#hmNav button{flex:1 1 64px;max-width:none;min-height:48px;font:inherit;font-size:13px;font-weight:700;border:2.5px solid var(--ink,#2E241C);border-radius:12px;background:var(--card,#FFF8EA);color:var(--ink,#2E241C);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;-webkit-tap-highlight-color:transparent}",
 "#hmNav button .i2{font-size:19px}",
 "#hmNav button[aria-selected=true]{background:var(--ochre-soft,#F6D98B);box-shadow:inset 0 -3px 0 rgba(46,36,28,.25)}",
 "body:has(#ohRoom:not([hidden])) #hmNav{display:none}",
