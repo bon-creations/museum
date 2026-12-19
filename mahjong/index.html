@@ -176,6 +176,7 @@ function clearHint(){hintIds=[]}
 function choose(id){
  if(finished)return;
  var t=tiles[id];if(!t||!isFree(t))return;
+ startTimer();
  clearHint();
  if(selected===null){selected=id;message.textContent=t.face.name+"を選んだぞ。もう1枚、同じ絵柄を選ぼう。";draw();return}
  if(selected===id){selected=null;message.textContent="選択をとりけしたぞ。";draw();return}
@@ -228,7 +229,6 @@ undoBtn.addEventListener("click",undo);
 level.addEventListener("change",newGame);
 window.addEventListener("resize",draw);
 newGame();
-board.addEventListener("click",startTimer,{once:true});
 })();
 </script>
 </body>
