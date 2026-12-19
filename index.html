@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="site-version" content="20261218-2098">
+<meta name="site-version" content="20261219-2099">
 <script id="bm-auto-update">(function(){if(window.__bmAutoUpdate)return;window.__bmAutoUpdate=true;var meta=document.querySelector('meta[name="site-version"]');var m=meta&&meta.content.match(/-(\d+)$/);var local=m?Number(m[1]):0;var checking=false;function check(){if(checking||!navigator.onLine)return;checking=true;fetch("version.txt?auto_check="+Date.now(),{cache:"no-store",credentials:"same-origin"}).then(function(r){if(!r.ok)throw new Error("version check failed");return r.text()}).then(function(v){var latest=parseInt(v.trim(),10);if(Number.isFinite(latest)&&latest>local){var u=new URL(location.href);u.searchParams.set("_bmupdate",String(latest));location.replace(u.toString())}}).catch(function(){}).finally(function(){checking=false})}check();window.addEventListener("pageshow",function(e){if(e.persisted)check()});document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});})();</script>
 <meta name="site-build" content="v1729">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -400,7 +400,32 @@ header>*{position:relative}
 <section aria-labelledby="sd2" id="today">
 <h2 id="sd2" data-new="2026-11-03"><svg class="i fl" width="24" height="24" aria-hidden="true"><use href="#flower"/></svg><span class="t">今日の ボン</span></h2>
 <div class="sheet plain">
-<style id="td-stack">.tdsay{flex-direction:column!important;align-items:stretch!important}.tdsay .tdportraits{max-width:none!important;width:100%;justify-content:center;gap:10px}.tdsay .tdportraits #tdImg{height:170px!important;max-width:60%!important}.tdsay .tdportraits .tdsupervisor{width:auto;max-height:110px}.tdsay .say-body{width:100%}.tdsay .tdtrial-note,.tdsay .tdbubble{max-width:100%!important;width:auto!important}</style><div class="say tdsay"><div class="tdportraits"><img id="tdImg" class="tdimg" alt="" height="190" style="height:190px;width:auto;max-width:48%"><img id="tdSupervisorImg" class="tdsupervisor" alt="" style="display:none"></div><div class="say-body">
+<style id="td-stack">.tdsay{flex-direction:column!important;align-items:stretch!important}.tdsay .tdportraits{max-width:none!important;width:100%;justify-content:center;gap:10px}.tdsay .tdportraits #tdImg{height:170px!important;max-width:60%!important}.tdsay .tdportraits .tdsupervisor{width:auto;max-height:110px}.tdsay .say-body{width:100%}.tdsay .tdtrial-note,.tdsay .tdbubble{max-width:100%!important;width:auto!important}</style>
+<style id="td-polish">
+#today .tdsay{display:flex;gap:18px;align-items:center;padding:16px;border:2px solid var(--ochre-soft,#EAD9B2);border-radius:16px;background:linear-gradient(145deg,var(--card,#FFF8EA),rgba(234,217,178,.28));box-shadow:0 4px 14px rgba(46,36,28,.07)}
+#today .tdsay .tdportraits{flex:0 0 34%;width:34%;min-width:0;min-height:190px;display:flex;align-items:center;justify-content:center;padding:10px;border-radius:14px;background:radial-gradient(ellipse at 50% 75%,rgba(224,210,174,.55),transparent 72%);border:1px solid var(--ochre-soft,#EAD9B2)}
+#today .tdsay .tdportraits #tdImg{display:block;height:220px!important;max-height:250px;width:auto;max-width:100%!important;object-fit:contain;filter:drop-shadow(0 4px 3px rgba(46,36,28,.12))}
+#today .tdsay .say-body{flex:1;min-width:0}
+#today #tdName{display:inline-flex;align-items:center;min-height:32px;padding:3px 14px;border-radius:999px;font-size:15px;letter-spacing:.04em}
+#today .tdintro{margin:5px 0 12px;font-size:13px;line-height:1.65;color:var(--mute,#5B4C3E)}
+#today #tdGreet{font-size:14px;font-weight:700;color:var(--khaki,#55602A)}
+#today .tdbubble{position:relative;margin:7px 0 12px!important;padding:15px 17px!important;border:1.5px solid var(--ochre-soft,#EAD9B2);border-radius:14px;background:#fffdf6;color:var(--ink,#2E241C);font-size:17px;line-height:1.95;overflow-wrap:anywhere;box-shadow:0 2px 0 rgba(85,96,42,.08)}
+#today .tdbubble:before{content:"";position:absolute;left:18px;top:-7px;width:12px;height:12px;background:#fffdf6;border-left:1.5px solid var(--ochre-soft,#EAD9B2);border-top:1.5px solid var(--ochre-soft,#EAD9B2);transform:rotate(45deg)}
+#today #tdMore{width:100%;font-weight:700;letter-spacing:.02em}
+#today .tags{margin-top:12px;gap:7px}
+#today .tdact{margin-top:12px;gap:9px}
+#today .tdact>.go{border-radius:12px}
+@media(max-width:679px){
+ #today .tdsay{gap:8px;padding:12px}
+ #today .tdsay .tdportraits{width:100%;flex:0 0 auto;min-height:0;padding:4px 8px}
+ #today .tdsay .tdportraits #tdImg{height:145px!important;max-height:155px}
+ #today .tdsay .tdportraits .tdsupervisor{max-height:100px}
+ #today .tdsay .say-body{width:100%}
+ #today .tdbubble{font-size:16px;padding:13px 14px!important}
+}
+@media(min-width:900px){#today .sheet.plain{padding:20px}#today .tdsay{max-width:900px;margin:0 auto}}
+@media(prefers-reduced-motion:no-preference){#today .tdsay .tdportraits #tdImg{transition:transform .2s ease}#today .tdsay .tdportraits:hover #tdImg{transform:translateY(-3px)}}
+</style><div class="say tdsay"><div class="tdportraits"><img id="tdImg" class="tdimg" alt="" height="190" style="height:190px;width:auto;max-width:48%"><img id="tdSupervisorImg" class="tdsupervisor" alt="" style="display:none"></div><div class="say-body">
 <p><span class="tag on" id="tdName">にじボン</span></p>
 <p class="tdintro" id="tdIntro"></p><p id="tdTrialNote" class="tdtrial-note" style="display:none"></p><p id="tdGreet" class="small" style="margin:0 0 6px">うむ！ よく来たな！</p>
 <p id="tdSay" class="tdbubble"></p><div class="tdmore-wrap" style="margin:8px 0 2px"><button type="button" class="go" style="margin:0;min-height:46px" id="tdMore">他のひとことを聞く</button></div>
@@ -568,6 +593,16 @@ var ord=[0,1,2,3,4,5,6];for(var q=6;q>0;q--){var w=Math.floor(rnd()*(q+1));var t
 var dow=(d.getDay()+6)%7;
 var trialGuide="niji";try{var oa=JSON.parse(localStorage.getItem("bm-oshis")||"[]");trialGuide=(oa&&oa[0])||localStorage.getItem("bm-oshi")||localStorage.getItem("bp-favorite-bon")||localStorage.getItem("bm-trial-guide-once")||"niji";localStorage.removeItem("bm-trial-guide-once")}catch(e){}if(!/^(oko|niko|hyoe|mogu|nemu|tere|niji)$/.test(trialGuide))trialGuide="niji";var r=B[ord[dow]];var trialNames={"oko":"おこボン","niko":"にこボン","hyoe":"ひょえボン","mogu":"もぐボン","nemu":"ねむボン","tere":"てれボン","niji":"にじボン"};for(var bi=0;bi<B.length;bi++)if(B[bi][0]===trialNames[trialGuide]){r=B[bi];break}
 var m=d.getMonth()+1,si=m>=3&&m<=5?0:m>=6&&m<=8?1:m>=9&&m<=11?2:3;var pool=r[1].concat(S[r[0]][si]);var sk=m+"/"+d.getDate();if(SPD[sk]&&SPD[sk][r[0]])pool=SPD[sk][r[0]].slice();
+var TD_EXTRA={
+"おこボン":["今日は一つ片づけたら十分よ。全部いっぺんにやろうとして、へとへとになるんじゃないわよ！","勝負に負けた日だって、そこで終わりじゃないの。次にどうするかが大事なんだから。","あんたが頑張ってるの、アタシはちゃんと見てるわ。……だから少しくらい胸を張りなさいよ。","みんなの分のお茶を用意したわ。熱いうちに飲みなさい。冷めたらもったいないでしょ！"],
+"にこボン":["今日はね、小さな「できた！」を見つけてみようよ♪ ひとつ見つかるだけで、気分が明るくなるよ！","楽しいことは、あとで思い出しても笑顔になれるんだよ♪ 今日の宝物をひとつ見つけよう！","うまくいかないときは、いったん深呼吸！ それから、もう一回やってみようね♪","みんなで食べるおやつって、どうしてあんなにおいしいんだろうね♪"],
+"ひょえボン":["きょうはね、ゆっくり あるいても いいんだよ……ボンも、となりに いるからね……","できたことが ちいさくても、だいじな ことなんだって……ボン、ちゃんと おぼえてるよ……","あわわ……むずかしいときは、ひとやすみ しようね……ぷにも、そう いってるよ……","きょうの そら、どんな いろかな……ボン、いっしょに みてみたいな……"],
+"もぐボン":["おなかがすくと、考えごとも進まないんだよ〜。まずはお茶と、おいしいものを少しね〜。","うまくできた日も、そうじゃない日も、ごはんはちゃんと食べようね〜。","今日は台所をきれいにしたんだ〜。道具がぴかぴかだと、料理も楽しいんだよ〜。","おにぎりはね、手のひらでころんと形を整えるのが大事なんだ〜。気持ちも一緒に詰めるんだよ〜。"],
+"ねむボン":["急がなくても、朝はちゃんと来るよ……ふわぁ。今はひと息つこう。","眠いときは、眠いって言っていいんだよ。休むのも、ちゃんとした予定だからね……。","窓から入る風が気持ちいいね……。このまま少し、ぼんやりしていたいな。","今日は枕を干したんだ。夜になったら、きっといい夢が見られるよ……ふわぁ。"],
+"てれボン":["あ、あの……今日は、できたことを一つだけノートに書いてみませんか……。小さなことでも、きっと素敵です。","言葉にするのが難しい気持ちも、無理に急がなくていいと思うんです……。","お気に入りの本を一ページだけ読む時間って、なんだか落ち着きますね……。","誰かの優しさに気づいたら、心の中でそっと「ありがとう」と言いたくなります……。"],
+"にじボン":["うむ、物事は一日にして成らぬ。小さな積み重ねこそ、後に大きな歴史となるのだ。","知識を得ることと、休息を取ること。どちらも怠ってはならぬ。頭にも余白が必要であるぞ。","迷ったときは、まず事実を並べてみるがよい。道筋は、案外そこから見えてくるものだ。うむ！","今日という一日は、二度と同じ形では訪れぬ。ゆえに、ささやかな発見も大切にしたまえ。"]
+};
+pool=pool.concat(TD_EXTRA[r[0]]||[]);
 var KEYN={"おこボン":"oko","にこボン":"niko","ひょえボン":"hyoe","もぐボン":"mogu","ねむボン":"nemu","てれボン":"tere","にじボン":"niji"};
 var SUF={oko:"",nemu:"",niji:"ボン",hyoe:"さん",tere:"さん",niko:"ちゃん",mogu:"しゃん"};
 var AUTH={oko:"さくしゃボン",nemu:"さくしゃボン",niji:"さくしゃボン",hyoe:"さくしゃボン",niko:"さくしゃちゃん",tere:"さくしゃさん",mogu:"さくしゃボンしゃん"};
