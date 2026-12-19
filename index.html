@@ -742,7 +742,7 @@ var vb=document.getElementById("bcver");if(!vb){vb=document.createElement("div")
 vb.textContent="博物館のバージョン "+fm(m.content);
 vb.style.cssText="display:block;width:100%;margin:0 auto 10px;text-align:center;font:700 13px/1.5 sans-serif;color:#7a6a58;letter-spacing:.05em";
 </script>
-<script src="autoupdate.js?v=2096"></script>
+<script src="autoupdate.js?v=2108"></script>
 <script>(function(){var sa=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true||location.search.indexOf("btn=1")>=0;
 if(!sa)return;
 var b=document.createElement("button");b.type="button";b.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.3 12.7C19.7 8.3 16.1 4.8 11.8 5C8.1 5.2 5.2 8 4.9 11.5C4.5 15.5 7.7 19 12 19.1C14.5 19.2 16.6 18.1 18 16.3"/><path d="M19.6 5.2L19.2 10.3L14.4 9.5"/></svg>';b.setAttribute("title","更新");b.setAttribute("aria-label","ページを最新に更新");
@@ -757,32 +757,10 @@ w.style.justifyContent="space-between";w.appendChild(sb);
 w.appendChild(t);
 function run(){
  if(b.disabled||t.disabled)return;
+ function finish(message){b.disabled=t.disabled=false;b.textContent=t.textContent=message;setTimeout(function(){b.textContent=t.textContent="更新"},2200)}
  b.textContent=t.textContent="更新を確認中…";b.disabled=t.disabled=true;
- var current=document.querySelector('meta[name="site-version"]');
- var currentText=current?current.content:"";
- function finish(message){
-   b.disabled=t.disabled=false;
-   b.textContent=t.textContent=message;
-   setTimeout(function(){b.textContent=t.textContent="更新"},1800);
- }
- if(typeof window.BM_CHECK_UPDATE==="function"){
-   window.BM_CHECK_UPDATE();
-   setTimeout(function(){
-     if(document.getElementById("bm-auto-update"))return;
-     finish("確認しました");
-   },8500);
-   return;
- }
- fetch("version.txt?manual_update="+Date.now(),{cache:"no-store"})
-  .then(function(r){if(!r.ok)throw Error("version check failed");return r.text()})
-  .then(function(v){
-    var a=String(v).trim().split("-"),n=Number(a[a.length-1])||0;
-    var b0=String(currentText).trim().split("-"),c=Number(b0[b0.length-1])||0;
-    if(n>c){
-      var u=new URL(location.href);u.searchParams.set("_bm_refresh",String(Date.now()));location.replace(u.href);
-    }else finish("最新版です");
-  })
-  .catch(function(){finish("確認できません")});
+ if(typeof window.BM_FORCE_UPDATE==="function"){window.BM_FORCE_UPDATE(finish);return}
+ var u=new URL(location.href);u.searchParams.set("__bm_refresh",String(Date.now()));location.replace(u.href);
 }
 b.addEventListener("click",run);t.addEventListener("click",run);
 document.body.insertBefore(w,document.body.firstChild);var fx=function(){var bar=document.getElementById("bmcopylink");if(!bar)return;var need=bar.getBoundingClientRect().bottom+4-(w.getBoundingClientRect().top+(window.pageYOffset||0)-(parseFloat(w.style.marginTop)||0));w.style.marginTop=Math.max(0,need)+"px"};[100,500,1200,2500].forEach(function(t){setTimeout(fx,t)});window.addEventListener("resize",fx);})();</script>
