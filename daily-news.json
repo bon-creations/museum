@@ -1,44 +1,9 @@
 {
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "entries": [
     {
-      "version": "v2139",
-      "text": "Bump museum version",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2138",
-      "text": "サイトバージョンを更新",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2137",
-      "text": "サイトバージョンを2137に更新",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2136",
-      "text": "サイト版数を更新",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2135",
-      "text": "サイト版数を更新",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2134",
-      "text": "サイト版数を更新",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2133",
-      "text": "サイトバージョンを更新",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2132",
-      "text": "サイト更新番号を2132へ更新",
+      "version": "v2140",
+      "text": "Bump museum site version to 2140",
       "href": "koushin.html"
     }
   ]
