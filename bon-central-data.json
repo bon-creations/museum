@@ -1,23 +1,28 @@
 {
-  "generated_at": "2026-12-19T21:44:42.320770+09:00",
-  "site_version": "2135",
+  "generated_at": "2026-12-19T21:50:17.268738+09:00",
+  "site_version": "2136",
   "novels": {
     "count": 51,
     "latest": {
-      "path": "novel20.html",
-      "title": "ひょえボンの はじめての おつかい｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-19T20:02:58+09:00"
+      "path": "novels.html",
+      "title": "ボンの しょうせつ",
+      "updated_at": "2026-12-19T21:49:42+09:00"
     },
     "recent": [
+      {
+        "path": "novels.html",
+        "title": "ボンの しょうせつ",
+        "updated_at": "2026-12-19T21:49:42+09:00"
+      },
+      {
+        "path": "novel_sakusha1.html",
+        "title": "ボンって なあに ① ボンが うまれた ひ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-19T21:49:37+09:00"
+      },
       {
         "path": "novel20.html",
         "title": "ひょえボンの はじめての おつかい｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-19T20:02:58+09:00"
-      },
-      {
-        "path": "novels.html",
-        "title": "ボンの しょうせつ",
-        "updated_at": "2026-12-19T20:02:52+09:00"
       },
       {
         "path": "novel_pi_yo.html",
@@ -28,11 +33,6 @@
         "path": "novel_punihoppe.html",
         "title": "第7話　ひょえボンの ぷにぷに ほっぺ｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-19T19:32:32+09:00"
-      },
-      {
-        "path": "novel_farm.html",
-        "title": "ゲームの おはなし①　もぐボンと みんなの お米づくり｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-19T18:58:58+09:00"
       }
     ]
   },
