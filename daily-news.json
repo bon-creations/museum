@@ -2,6 +2,16 @@
   "date": "2026-12-19",
   "entries": [
     {
+      "version": "v2116",
+      "text": "Bump museum version for discontinued pages cleanup",
+      "href": "koushin.html"
+    },
+    {
+      "version": "v2115",
+      "text": "サイト版数を2115へ更新",
+      "href": "koushin.html"
+    },
+    {
       "version": "v2114",
       "text": "サイトバージョン更新",
       "href": "koushin.html"
@@ -29,16 +39,6 @@
     {
       "version": "v2109",
       "text": "サイトバージョンを2109に更新",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2108",
-      "text": "サイトバージョンを2108に更新",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2107",
-      "text": "うむ、ゲーム展示の一覧と検索を整理したぞ。展示内容を見直し、博物館の案内を整えたのである。",
       "href": "koushin.html"
     }
   ]
