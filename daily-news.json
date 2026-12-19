@@ -2,6 +2,11 @@
   "date": "2026-12-19",
   "entries": [
     {
+      "version": "v2119",
+      "text": "サイト版数を2119へ更新",
+      "href": "koushin.html"
+    },
+    {
       "version": "v2118",
       "text": "サイト版数を2118へ更新",
       "href": "koushin.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2112",
       "text": "サイト版数を2112へ更新",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2111",
-      "text": "サイトバージョンを2111に更新",
       "href": "koushin.html"
     }
   ]
