@@ -691,7 +691,7 @@
       tere: "てれボンの個室.jpg",
       niji: "にじボンの個室.jpg"
     };
-    var roomBackground = room === "hyoe" && isBabyHyoe() ? "ひょえボン(ほやほや)ボンのお部屋.jpg" : roomBackgrounds[room];
+    var roomBackground = room === "hyoe" && isBabyHyoe() ? "ほやほやひょえボンのお部屋.jpg" : roomBackgrounds[room];
     if (roomBackground) {
       stage.style.backgroundImage = 'url("' + encodeURI(roomBackground) + '?v=2049")';
       stage.style.backgroundSize = "cover";
