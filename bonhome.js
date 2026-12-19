@@ -18,14 +18,15 @@ function standingSrc(id){var files={oko:"IMG_6686.png",niko:"IMG_6687.png",mogu:
 function awayOf(id){try{return BonReno.away(id)}catch(e){return false}}
 function mina(id){try{return BonMina.now(id,BS.tod4())}catch(e){return null}}
 function hour(){return new Date().getHours()}
-var VIEWS=[["home","🏠","ホーム"],["oshi","⭐","推しボン"],["today","📅","きょう"],["care","🍙","おせわ"],["memo","📖","おもいで"]];
+var VIEWS=[["care","🍙","おせわ"],["home","🏠","ホーム"],["oshi","⭐","推しボン"],["today","📅","きょう"],["memo","📖","おもいで"]];
 
 /* ---------- CSS ---------- */
 var CSS=[
 ".ohtabs{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:1fr}",
 ".ohtab[hidden],.ohpn[data-hmx]{display:none!important}",
-"#hmNav{display:none!important}",
-"#hmNav button{flex:1;max-width:110px;min-height:48px;font:inherit;font-size:13px;font-weight:700;border:2.5px solid var(--ink,#2E241C);border-radius:12px;background:var(--card,#FFF8EA);color:var(--ink,#2E241C);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;-webkit-tap-highlight-color:transparent}",
+"#hmNav{display:flex!important;position:relative;top:auto;bottom:auto;inset:auto;z-index:30;max-width:640px;margin:0 auto 12px;padding:0 10px;gap:6px;flex-wrap:wrap;justify-content:center;background:transparent}",
+"#hmNav[hidden]{display:none!important}",
+"#hmNav button{flex:1 1 84px;max-width:none;min-height:48px;font:inherit;font-size:13px;font-weight:700;border:2.5px solid var(--ink,#2E241C);border-radius:12px;background:var(--card,#FFF8EA);color:var(--ink,#2E241C);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;-webkit-tap-highlight-color:transparent}",
 "#hmNav button .i2{font-size:19px}",
 "#hmNav button[aria-selected=true]{background:var(--ochre-soft,#F6D98B);box-shadow:inset 0 -3px 0 rgba(46,36,28,.25)}",
 "body:has(#ohRoom:not([hidden])) #hmNav{display:none}",
@@ -389,8 +390,8 @@ function buildNav(){
  if($("hmNav"))return;
  var nav=mk("nav");nav.id="hmNav";nav.setAttribute("aria-label","おへやの メニュー");
  VIEWS.forEach(function(v){var b=mk("button","",'<span class="i2" aria-hidden="true">'+v[1]+'</span><span>'+v[2]+'</span>');b.type="button";b.id="hmN-"+v[0];b.setAttribute("aria-selected","false");b.addEventListener("click",function(){showView(v[0])});nav.appendChild(b)});
- document.body.appendChild(nav);
  var anchor=$("ohSel");
+ if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(nav,anchor);else document.body.appendChild(nav);
  ["oshi","today","care","memo"].forEach(function(k){var s=mk("section","hmv");s.id="hmV-"+k;s.hidden=true;anchor.parentNode.insertBefore(s,anchor.nextSibling)})}
 
 /* ---------- ぷにごっこ(ひょえボンの おへや) ---------- */
@@ -502,7 +503,7 @@ function simulateAwayLife(){
 function afterHome(){if(!$("hmNav"))return;var m=location.hash.match(/^#v-(oshi|today|care|memo)$/),k=m?m[1]:(V!=="home"&&!location.hash?V:"home");if(location.hash&&!m)k="home";showView(k,true)}
 window.BonHome={
  init:function(o){E=o||{};var st=mk("style");st.textContent=CSS;document.head.appendChild(st);var awayNotes=simulateAwayLife();buildNav();buildStage();awayNotes.forEach(addLog);
-  var m=location.hash.match(/^#v-(oshi|today|care|memo)$/);var sel=$("ohSel");if(sel&&!sel.hidden||m)showView(m?m[1]:"home",true);
+  var m=location.hash.match(/^#v-(oshi|today|care|memo)$/);var sel=$("ohSel");if(sel&&!sel.hidden||m)showView(m?m[1]:"care",true);
   document.addEventListener("visibilitychange",function(){if(!document.hidden&&V==="home")stageTick()});
   window.addEventListener("hashchange",function(){var mm=location.hash.match(/^#v-(oshi|today|care|memo)$/);if(mm&&$("ohRoom")&&$("ohRoom").hidden)showView(mm[1],true)})},
  onShow:function(id,mode){stopStage();var n=$("hmNav");if(n)n.hidden=true;VIEWS.forEach(function(v){var s=$("hmV-"+v[0]);if(s)s.hidden=true});var im=$("ohImg");var files={oko:"IMG_6686.png?v=2019",niko:"IMG_6687.png?v=2019",mogu:"IMG_6688.png?v=2019",nemu:"IMG_6696.png?v=2019",tere:"IMG_6695.png?v=2019",niji:"IMG_6698.png?v=2019"};if(im){im.hidden=false;im.style.display="";if(id==="hyoe")im.src=isBaby()?"hyoe_baby_01_basic.png?v=2019":"hyoe_normal_01_basic.png?v=2019";else if(files[id])im.src=files[id];im.alt=(byId(id)||{}).nm||""}tabs(id,mode)},
