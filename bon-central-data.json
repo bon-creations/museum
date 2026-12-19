@@ -1,14 +1,24 @@
 {
-  "generated_at": "2026-12-19T18:20:23.432899+09:00",
-  "site_version": "2127",
+  "generated_at": "2026-12-19T18:45:02.754880+09:00",
+  "site_version": "2128",
   "novels": {
     "count": 51,
     "latest": {
-      "path": "novel_funya.html",
-      "title": "ふにゃ ふにゃ の いちにち｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-19T18:18:48+09:00"
+      "path": "novels.html",
+      "title": "ボンの しょうせつ",
+      "updated_at": "2026-12-19T18:44:57+09:00"
     },
     "recent": [
+      {
+        "path": "novels.html",
+        "title": "ボンの しょうせつ",
+        "updated_at": "2026-12-19T18:44:57+09:00"
+      },
+      {
+        "path": "novel_zosui.html",
+        "title": "ほやほや雑炊の はじまり｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-19T18:44:13+09:00"
+      },
       {
         "path": "novel_funya.html",
         "title": "ふにゃ ふにゃ の いちにち｜ボンちゃんの小さな博物館",
@@ -23,22 +33,12 @@
         "path": "novel1b.html",
         "title": "ひょえボンの はじめての おはよう｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-19T10:19:38+09:00"
-      },
-      {
-        "path": "novel.html",
-        "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-19T10:19:33+09:00"
-      },
-      {
-        "path": "novels.html",
-        "title": "ボンの しょうせつ",
-        "updated_at": "2026-12-18T20:58:27+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1499,
-    "latest_version": 2127,
+    "version_entries": 1500,
+    "latest_version": 2128,
     "latest_record_date": "2026-12-18"
   }
 }
