@@ -2,6 +2,11 @@
   "date": "2026-12-19",
   "entries": [
     {
+      "version": "v2120",
+      "text": "サイト更新番号を2120に更新",
+      "href": "koushin.html"
+    },
+    {
       "version": "v2119",
       "text": "サイト版数を2119へ更新",
       "href": "koushin.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2113",
       "text": "博物館の更新番号を更新",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2112",
-      "text": "サイト版数を2112へ更新",
       "href": "koushin.html"
     }
   ]
