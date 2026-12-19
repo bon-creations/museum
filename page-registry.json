@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "page_count": 114,
+  "page_count": 111,
   "pages": [
     {
       "path": "aisatsu.html",
@@ -515,21 +515,6 @@
     {
       "path": "sukimono.html",
       "url": "https://bon-creations.github.io/museum/sukimono.html",
-      "category": "museum"
-    },
-    {
-      "path": "sukimono_ethnic.html",
-      "url": "https://bon-creations.github.io/museum/sukimono_ethnic.html",
-      "category": "museum"
-    },
-    {
-      "path": "sukimono_kenko.html",
-      "url": "https://bon-creations.github.io/museum/sukimono_kenko.html",
-      "category": "museum"
-    },
-    {
-      "path": "sukimono_sengoku.html",
-      "url": "https://bon-creations.github.io/museum/sukimono_sengoku.html",
       "category": "museum"
     },
     {
