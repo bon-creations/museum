@@ -9,6 +9,7 @@ from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+import unicodedata
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "asset-audit-report.json"
@@ -69,7 +70,7 @@ def resolve_ref(source: Path, raw: str) -> Path | None:
     parsed = urlsplit(raw)
     if parsed.scheme or parsed.netloc:
         return None
-    path_text = unquote(parsed.path)
+    path_text = unicodedata.normalize("NFD", unquote(parsed.path))
     if not path_text:
         return None
     if path_text.startswith("/"):
