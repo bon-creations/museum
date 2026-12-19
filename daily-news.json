@@ -2,6 +2,11 @@
   "date": "2026-12-19",
   "entries": [
     {
+      "version": "v2136",
+      "text": "サイト版数を更新",
+      "href": "koushin.html"
+    },
+    {
       "version": "v2135",
       "text": "サイト版数を更新",
       "href": "koushin.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2129",
       "text": "サイト更新番号を2129に更新",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2128",
-      "text": "小説「ほやほや雑炊の はじまり」を改稿",
       "href": "koushin.html"
     }
   ]
