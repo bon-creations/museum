@@ -339,13 +339,13 @@ function sceneFor(st){var m=(st.className||"").match(/rm-([a-z]+)/);return m?m[1
 function buildP(){
  var st=document.getElementById("ohStage");if(!st)return false;
  var id=sceneFor(st);if(!id||!PR[id])return false;
- var images={oko:"%E3%81%8A%E3%81%93%E3%83%9B%E3%82%99%E3%83%B3%E3%81%AE%E5%80%8B%E5%AE%A4.jpg",niko:"%E3%81%AB%E3%81%93%E3%83%9B%E3%82%99%E3%83%B3%E3%81%AE%E5%80%8B%E5%AE%A4.jpg",hyoe:"%E3%81%AD%E3%82%80%E3%83%9B%E3%82%99%E3%83%B3%E3%81%AE%E5%80%8B%E5%AE%A4.jpg",mogu:"%E3%82%82%E3%81%8F%E3%82%99%E3%83%9B%E3%82%99%E3%83%B3%E3%81%AE%E5%80%8B%E5%AE%A4.jpg",nemu:"%E3%81%B2%E3%82%87%E3%81%88%E3%83%9B%E3%82%99%E3%83%B3%E3%81%AE%E5%80%8B%E5%AE%A4.jpg",tere:"%E3%81%A6%E3%82%8C%E3%83%9B%E3%82%99%E3%83%B3%E3%81%AE%E5%80%8B%E5%AE%A4.jpg",niji:"%E3%81%AB%E3%81%97%E3%82%99%E3%83%9B%E3%82%99%E3%83%B3%E3%81%AE%E5%80%8B%E5%AE%A4.jpg"};
+ var images={oko:"%E3%81%8A%E3%81%93%E3%83%9B%E3%82%99%E3%83%B3%E3%81%AE%E5%80%8B%E5%AE%A4.jpg",niko:"%E3%81%AB%E3%81%93%E3%83%9B%E3%82%99%E3%83%B3%E3%81%AE%E5%80%8B%E5%AE%A4.jpg",hyoe:"%E3%81%B2%E3%82%87%E3%81%88%E3%83%9B%E3%82%99%E3%83%B3%E3%81%AE%E5%80%8B%E5%AE%A4.jpg",mogu:"%E3%82%82%E3%81%8F%E3%82%99%E3%83%9B%E3%82%99%E3%83%B3%E3%81%AE%E5%80%8B%E5%AE%A4.jpg",nemu:"%E3%81%AD%E3%82%80%E3%83%9B%E3%82%99%E3%83%B3%E3%81%AE%E5%80%8B%E5%AE%A4.jpg",tere:"%E3%81%A6%E3%82%8C%E3%83%9B%E3%82%99%E3%83%B3%E3%81%AE%E5%80%8B%E5%AE%A4.jpg",niji:"%E3%81%AB%E3%81%97%E3%82%99%E3%83%9B%E3%82%99%E3%83%B3%E3%81%AE%E5%80%8B%E5%AE%A4.jpg"};
  var image=images[id]||"";try{if(id==="hyoe"&&window.BonBaby&&BonBaby.saved())image="%E3%81%BB%E3%82%84%E3%81%BB%E3%82%84%E3%81%B2%E3%82%87%E3%81%88%E3%83%9B%E3%82%99%E3%83%B3%E3%81%AE%E3%81%8A%E9%83%A8%E5%B1%8B.jpg"}catch(e){}
  var old=st.querySelector(".bhd"),currentImage=st.getAttribute("data-room-image")||"";
  if(image){
   if(currentImage===image)return true;
   if(old)old.remove();
-  st.classList.add("room-image-active");st.style.backgroundImage='url("'+image+'?v=2101")';st.style.backgroundSize="cover";st.style.backgroundPosition="center center";st.style.backgroundRepeat="no-repeat";st.setAttribute("data-room-image",image);
+  st.classList.add("room-image-active");st.style.backgroundImage='url("'+image+'?v=2143")';st.style.backgroundSize="cover";st.style.backgroundPosition="center center";st.style.backgroundRepeat="no-repeat";st.setAttribute("data-room-image",image);
   if(!document.getElementById("bhr2Css")){var cs=document.createElement("style");cs.id="bhr2Css";cs.textContent=CSS;document.head.appendChild(cs)}
   return true;
  }
