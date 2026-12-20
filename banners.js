@@ -3,6 +3,8 @@
    from/to は 表示する 期間(YYYY-MM-DD、どちらも 省略できる)。 */
 (function(){"use strict";
 var BANNERS=[
+ {id:"hyoe-hoppe",img:"hyoe-hoppe-banner.webp",w:1200,h:675,alt:"ひょえボンが鏡の前で自分のほっぺをむにっと伸ばしているイラスト。ボンのほっぺの記事へ",href:"https://bon-creations.github.io/bonpedia/bp_g3-hoppe.html"},
+ {id:"nanabon",img:"nanabon-logo.webp",w:1200,h:675,alt:"架空アニメ企画『ななぼん！～ボンたちのいろどりライフ～』のロゴ。特設サイトへ",href:"nanabon.html"},
  {id:"charasong",img:"bn_charasong.webp",w:1200,h:675,alt:"ボンたちの キャラソン。8人のボンが それぞれの うたを うたっているバナー",href:"music.html#allsongs"},
  {id:"funya",img:"bn_funya.webp?v=1848",w:1200,h:675,alt:"ふにゃ ふにゃ の いちにち。ほやほやひょえの「ふにゃ」に、6人のボンがびっくりしているバナー",href:"novel_funya.html"},
  {id:"stamp",img:"bn_stamp.webp",w:1200,h:675,alt:"ボンちゃん LINEスタンプ。LINE STOREで発売中。スマホのトーク画面とカメラロール風のスタンプ一覧のバナー",href:"tenji.html#t-line"},
