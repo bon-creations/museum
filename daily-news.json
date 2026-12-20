@@ -2,6 +2,11 @@
   "date": "2026-12-20",
   "entries": [
     {
+      "version": "v2157",
+      "text": "博物館の更新番号を2157に更新",
+      "href": "koushin.html"
+    },
+    {
       "version": "v2156",
       "text": "Bump museum site version to 2156",
       "href": "koushin.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2150",
       "text": "Bump museum site version to 2150",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2149",
-      "text": "Bump museum version to 2149",
       "href": "koushin.html"
     }
   ]
