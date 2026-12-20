@@ -107,6 +107,17 @@ footer .disclaimer{font-size:10px;color:#a995a1;margin-top:16px}
 .site-head nav{width:100%;flex:1 1 100%;justify-content:center}
 @media(max-width:760px){.site-head .head-inner{align-items:center;flex-direction:row}.site-head nav{width:100%;flex:1 1 100%;justify-content:flex-start}}
 
+
+.character-sheet-section{margin-top:28px;padding:22px;background:#fffafc;border:1px solid var(--line);border-radius:22px}
+.character-sheet-section>h3{margin:0 0 6px;color:#a84d7a;font-size:20px}
+.character-sheet-section>p{margin:0 0 16px;color:#806b79;font-size:14px}
+.character-sheet-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.character-sheet{margin:0;min-width:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.character-sheet img{display:block;width:100%;height:auto}
+.character-sheet figcaption{padding:10px 14px;text-align:center;font-weight:800;color:#80566c}
+.character-sheet-section .sheet-note{margin:12px 0 0;font-size:12px;color:#9b8792}
+@media(max-width:680px){.character-sheet-grid{grid-template-columns:1fr}.character-sheet-section{padding:14px}}
+
 </style>
 </head>
 <body>
@@ -140,7 +151,17 @@ footer .disclaimer{font-size:10px;color:#a995a1;margin-top:16px}
 <article class="char tere"><div class="portrait" style="--i:5" role="img" aria-label="てれボン"></div><h3>てれボン</h3><div class="mood">はずかしがるきもち</div><p>少し恥ずかしがり屋。詩や小さな表現に、心の中の思いをそっと込める。</p></article>
 <article class="char niji"><div class="portrait" style="--i:6" role="img" aria-label="にじボン"></div><h3>にじボン</h3><div class="mood">いろどるきもち</div><p>みんなを見守る、知的で頼れる存在。ひょえボンを見つけた大切なボン。</p></article>
 </div>
+
 <p class="note-line">※キャラクターの髪色・瞳の色は、BON CREATIONSの設定に準拠しています。</p>
+<div class="character-sheet-section">
+<h3>キャラクター設定画</h3>
+<p>ボンたちの姿や表情、衣装を紹介する設定資料です。</p>
+<div class="character-sheet-grid">
+<figure class="character-sheet"><img src="nanabon-character-okobon.webp" alt="おこボンの立ち絵・三面図・表情集をまとめたキャラクター設定画" loading="lazy"><figcaption>おこボン</figcaption></figure>
+<figure class="character-sheet"><img src="nanabon-character-hyoebon-hoyahoya.webp" alt="ひょえボンのほやほや期の立ち絵・三面図・表情集をまとめたキャラクター設定画" loading="lazy"><figcaption>ひょえボン（ほやほや期）</figcaption></figure>
+</div>
+<p class="sheet-note">※設定画は順次追加予定です。</p>
+</div>
 </section>
 <section class="section" id="episode">
 <h2 class="section-title"><span class="flower">✿</span>ひょえボンの成長記録</h2>
