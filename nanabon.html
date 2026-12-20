@@ -101,11 +101,16 @@ footer .disclaimer{font-size:10px;color:#a995a1;margin-top:16px}
 .episode-shot figcaption b{display:block;color:#b94e82;font-size:15px;margin-bottom:3px}
 @media(max-width:760px){.episode-gallery{grid-template-columns:1fr}}
 
+
+/* The main visual already carries the title logo, so keep the header navigation-only. */
+.site-head .head-inner{justify-content:center}
+.site-head nav{width:100%;flex:1 1 100%;justify-content:center}
+@media(max-width:760px){.site-head .head-inner{align-items:center;flex-direction:row}.site-head nav{width:100%;flex:1 1 100%;justify-content:flex-start}}
+
 </style>
 </head>
 <body>
 <header class="site-head"><div class="head-inner">
-<a class="brand" href="nanabon.html" aria-label="ななぼん！トップ"><img src="nanabon-logo.webp" alt="ななぼん！～ボンたちのいろどりライフ～ ロゴ"></a>
 <nav aria-label="ページ内メニュー"><a href="#story">あらすじ</a><a href="#characters">キャラクター</a><a href="#house">ボンたちのおうち</a><a href="#episode">各話のあらすじ</a><a href="#news">おしらせ</a><a href="index.html">博物館へ戻る</a><button class="share-btn" type="button" id="nanabonShare">↗ シェア</button><span class="share-status" id="shareStatus" aria-live="polite"></span></nav>
 </div></header>
 <section class="hero"><div class="hero-inner">
