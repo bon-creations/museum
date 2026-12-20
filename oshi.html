@@ -19,13 +19,13 @@
 <script>
 (function(){"use strict";
 var BON=[
-{id:"oko",name:"おこボン",img:"0BA44A76-77E2-4E38-927B-EAD0647F1BAD.png",color:"#C8402F",intro:"強気で負けず嫌い。照れ屋な一面もある。",line:"アタシを選んでくれたの？ ふーん……見る目あるじゃない！"},
-{id:"niko",name:"にこボン",img:"CA5367C3-1844-4446-B9F9-98CBF0776C62.png",color:"#E0A21F",intro:"明るく前向き。みんなを笑顔にする。",line:"えへへ、選んでくれてありがとう♪ いっしょに楽しもうね！"},
-{id:"hyoe",name:"ひょえボン",img:"49091B6C-B82E-43E5-86A7-145E4D827210.png",color:"#2F3B7C",intro:"こわがりだけれど、やさしくて健気。",line:"ボンを……選んでくれたの？ えへへ……うれしいな。"},
-{id:"mogu",name:"もぐボン",img:"B24A2CB5-C01F-4191-B1AD-C548EED76162.png",color:"#3F7B4C",intro:"おいしいものが大好きで、おっとりしている。",line:"うちを選んでくれたんだね〜。一緒においしいもの食べようね〜。"},
-{id:"nemu",name:"ねむボン",img:"FF3A7520-120B-4322-A545-3B6AAFDCAB82.png",color:"#7A4DB0",intro:"のんびり屋で、夢と眠りを愛している。",line:"僕を選んでくれたんだね……ふわぁ。ここでゆっくりしよう……。"},
-{id:"tere",name:"てれボン",img:"57828E1F-36CD-4815-BE35-F094416F5A73.png",color:"#D4527F",intro:"恥ずかしがり屋で、丁寧で思いやりがある。",line:"わ、私を選んでくださったんですね……ありがとうございます。"},
-{id:"niji",name:"にじボン",img:"D622927A-CB70-4BA6-B909-5CB731B76444.png",color:"#7D7D7D",intro:"誇り高く知的。博物館の副館長を務める。",line:"うむ！ 我輩を選ぶとは、なかなか見どころがあるではないか！"}
+{id:"oko",name:"おこボン",img:"IMG_6686.png",color:"#C8402F",intro:"強気で負けず嫌い。照れ屋な一面もある。",line:"アタシを選んでくれたの？ ふーん……見る目あるじゃない！"},
+{id:"niko",name:"にこボン",img:"IMG_6687.png",color:"#E0A21F",intro:"明るく前向き。みんなを笑顔にする。",line:"えへへ、選んでくれてありがとう♪ いっしょに楽しもうね！"},
+{id:"hyoe",name:"ひょえボン",img:"hyoe_normal_01_basic.png",color:"#2F3B7C",intro:"こわがりだけれど、やさしくて健気。",line:"ボンを……選んでくれたの？ えへへ……うれしいな。"},
+{id:"mogu",name:"もぐボン",img:"IMG_6688.png",color:"#3F7B4C",intro:"おいしいものが大好きで、おっとりしている。",line:"うちを選んでくれたんだね〜。一緒においしいもの食べようね〜。"},
+{id:"nemu",name:"ねむボン",img:"IMG_6696.png",color:"#7A4DB0",intro:"のんびり屋で、夢と眠りを愛している。",line:"僕を選んでくれたんだね……ふわぁ。ここでゆっくりしよう……。"},
+{id:"tere",name:"てれボン",img:"IMG_6695.png",color:"#D4527F",intro:"恥ずかしがり屋で、丁寧で思いやりがある。",line:"わ、私を選んでくださったんですね……ありがとうございます。"},
+{id:"niji",name:"にじボン",img:"IMG_6698.png",color:"#7D7D7D",intro:"誇り高く知的。博物館の副館長を務める。",line:"うむ！ 我輩を選ぶとは、なかなか見どころがあるではないか！"}
 ];
 var valid=BON.map(function(x){return x.id});
 function read(){try{var a=JSON.parse(localStorage.getItem("bm-oshis")||"[]");if(!Array.isArray(a))a=[];a=a.filter(function(x,i){return valid.indexOf(x)>=0&&a.indexOf(x)===i});if(!a.length){var old=localStorage.getItem("bm-oshi")||localStorage.getItem("bp-favorite-bon");if(valid.indexOf(old)>=0)a=[old]}return a}catch(e){return []}}
@@ -35,7 +35,7 @@ function person(id){return BON.filter(function(x){return x.id===id})[0]}
 function confirmChange(message){return window.confirm(message+"\n変更してよい？")}
 function chooseMain(id){var b=person(id);if(!confirmChange(b.name+"をメイン推しに変更します。"))return;if(main&&main!==id&&subs.indexOf(main)<0)subs.unshift(main);subs=subs.filter(function(x){return x!==id});main=id;if(!persist())return;render();quote.innerHTML="<b>"+b.name+"</b>"+b.line;status.textContent=b.name+"をメイン推しに設定したよ。"}
 function toggleSub(id){var b=person(id),was=subs.indexOf(id)>=0;if(!confirmChange(b.name+(was?"をサブ推しから外します。":"をサブ推しに追加します。")))return;if(was)subs=subs.filter(function(x){return x!==id});else if(id!==main)subs.push(id);if(!persist())return;render();quote.innerHTML="<b>"+b.name+"</b>"+(was?"サブ推しから外れたよ。":"サブ推しに加わったよ！");status.textContent="推しボンの設定を更新したよ。"}
-function renderMain(){if(!main){mainCard.innerHTML='<div class="empty">メイン推しはまだ選ばれていないよ。下から選んでね。</div>';return}var b=person(main);mainCard.style.borderColor=b.color;mainCard.innerHTML='<img src="'+b.img+'" alt="'+b.name+'"><h3>'+b.name+'</h3><p>'+b.intro+'</p><div class="actions"><button type="button" class="primary" id="changeMain">メインを変更</button></div>';document.getElementById("changeMain").addEventListener("click",function(){quote.innerHTML="<b>"+b.name+"</b>"+b.line})}
+function renderMain(){if(!main){mainCard.innerHTML='<div class="empty">メイン推しはまだ選ばれていないよ。下から選んでね。</div>';return}var b=person(main);mainCard.style.borderColor=b.color;mainCard.innerHTML='<img src="'+b.img+'" alt="'+b.name+'"><h3>'+b.name+'</h3><p>'+b.intro+'</p><div class="actions"><button type="button" class="primary" disabled>メイン推しに設定中</button></div>';}
 function render(){renderMain();list.textContent="";BON.forEach(function(b){var isMain=main===b.id,isSub=subs.indexOf(b.id)>=0,card=document.createElement("article");card.className="bon";card.style.setProperty("--c",b.color);var img=document.createElement("img");img.src=b.img;img.alt=b.name;img.loading="lazy";var h=document.createElement("h3");h.textContent=b.name;var p=document.createElement("p");p.textContent=b.intro;var actions=document.createElement("div");actions.className="actions";var mainBtn=document.createElement("button");mainBtn.type="button";mainBtn.textContent=isMain?"メイン推し":"メインにする";mainBtn.setAttribute("aria-pressed",isMain?"true":"false");mainBtn.addEventListener("click",function(){if(!isMain)chooseMain(b.id)});actions.appendChild(mainBtn);var subBtn=document.createElement("button");subBtn.type="button";subBtn.textContent=isSub?"サブ推し解除":"サブに追加";subBtn.setAttribute("aria-pressed",isSub?"true":"false");subBtn.disabled=isMain;subBtn.addEventListener("click",function(){toggleSub(b.id)});actions.appendChild(subBtn);card.appendChild(img);card.appendChild(h);card.appendChild(p);card.appendChild(actions);list.appendChild(card)});if(!subs.length){var e=document.createElement("div");e.className="empty";e.textContent="サブ推しはまだいないよ。気になるボンを追加してね。";list.appendChild(e)}}
 render();if(main){var b=person(main);quote.innerHTML="<b>"+b.name+"</b>"+b.line}
 })();
