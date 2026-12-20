@@ -2,6 +2,11 @@
   "date": "2026-12-20",
   "entries": [
     {
+      "version": "v2152",
+      "text": "Bump museum site version to 2152",
+      "href": "koushin.html"
+    },
+    {
       "version": "v2151",
       "text": "Bump museum site version to 2151",
       "href": "koushin.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2145",
       "text": "Bump museum version for novel wording correction",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2144",
-      "text": "polish Tere's BON HOME care dialogue",
       "href": "koushin.html"
     }
   ]
