@@ -2,6 +2,11 @@
   "date": "2026-12-20",
   "entries": [
     {
+      "version": "v2164",
+      "text": "ななぼん！第3話・第4話の場面カットを追加",
+      "href": "koushin.html"
+    },
+    {
       "version": "v2163",
       "text": "Bump museum version to 2163",
       "href": "koushin.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2157",
       "text": "博物館の更新番号を2157に更新",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2156",
-      "text": "Bump museum site version to 2156",
       "href": "koushin.html"
     }
   ]
