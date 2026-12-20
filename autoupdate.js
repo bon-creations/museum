@@ -143,21 +143,22 @@ function check(force){
   }).catch(function(){});
 }
 
-/* 手動更新: 公開版の確認、Service Workerの更新、キャッシュを迂回した再読込を順に実行 */
+/* 手動更新: 公開版を検証してから、キャッシュを迂回したURLへ移動する */
 window.BM_FORCE_UPDATE=function(onStatus){
  if(busy)return;
  busy=true;
  function say(s){if(typeof onStatus==="function")onStatus(s)}
- if(!navigator.onLine){busy=false;say("通信できません");return}
- say("公開版を確認中…");
+ function fail(){busy=false;say("更新を取得できません。通信を確認して再試行してください")}
+ if(!navigator.onLine){fail();return}
  var stamp=Date.now(),page=new URL(location.href),latest=0;
  page.searchParams.set("__bm_manual_probe",String(stamp));
+ say("公開版を確認中…");
  Promise.all([
   workers(),
   fetch("./version.txt?manual_update="+stamp,{cache:"no-store",credentials:"same-origin"}).then(function(r){if(!r.ok)throw Error("version check failed");return r.text()})
  ]).then(function(results){
   latest=num(results[1]);if(!latest)throw Error("version is empty");
-  say("最新ページを取得中…");
+  say("最新ページを確認中…");
   return fetch(page.href,{cache:"no-store",credentials:"same-origin"}).then(function(r){
    if(!r.ok)throw Error("page refresh failed");
    return r.text();
@@ -166,20 +167,20 @@ window.BM_FORCE_UPDATE=function(onStatus){
    if(!m)m=html.match(/<meta\s+content=["']([^"']+)["']\s+name=["']site-version["']/i);
    var published=m?num(m[1]):0;
    if(!published||published<latest)throw Error("published page is not ready");
-   return html;
+   return published;
   });
- }).then(function(html){
-  say("新しいページを反映中…");
-  try{localStorage.setItem("bm-ver",String(latest));localStorage.removeItem("bm-auto-reload-version")}catch(e){}
-  document.open();
-  document.write(html);
-  document.close();
- }).catch(function(){
-  busy=false;
-  say("更新を取得できません。通信を確認して再試行してください");
- });
+ }).then(function(published){
+  say("最新版 v"+published+" を読み込んでおる…");
+  try{localStorage.setItem(VK,String(published));localStorage.removeItem(RK)}catch(e){}
+  var target=new URL(location.href);
+  target.searchParams.delete("__bm_manual_probe");
+  target.searchParams.delete("__bm_probe");
+  target.searchParams.delete("__bm_build_probe");
+  target.searchParams.set("__bm_refresh",String(published));
+  target.searchParams.set("__bm_time",String(Date.now()));
+  location.replace(target.href);
+ }).catch(fail);
 };
-
 window.BM_CHECK_UPDATE=function(){check(true)};
 /* 手動更新はボタン自身のonclickからアプリ外枠を再読込する */
 window.addEventListener("load",function(){check(true)});
