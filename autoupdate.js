@@ -150,24 +150,34 @@ window.BM_FORCE_UPDATE=function(onStatus){
  function say(s){if(typeof onStatus==="function")onStatus(s)}
  if(!navigator.onLine){busy=false;say("通信できません");return}
  say("公開版を確認中…");
- var page=new URL(location.href);page.searchParams.set("__bm_manual_probe",String(Date.now()));
+ var stamp=Date.now(),page=new URL(location.href);
+ page.searchParams.set("__bm_manual_probe",String(stamp));
  Promise.all([
   workers(),
-  fetch("./version.txt?manual_update="+Date.now(),{cache:"no-store",credentials:"same-origin"}).then(function(r){if(!r.ok)throw Error("version check failed");return r.text()})
+  fetch("./version.txt?manual_update="+stamp,{cache:"no-store",credentials:"same-origin"}).then(function(r){if(!r.ok)throw Error("version check failed");return r.text()})
  ]).then(function(results){
   var latest=num(results[1]);if(!latest)throw Error("version is empty");
-  say("最新版を読み込み中…");
+  say("最新ページを取得中…");
   return fetch(page.href,{cache:"no-store",credentials:"same-origin"}).then(function(r){
    if(!r.ok)throw Error("page refresh failed");
    return r.text();
-  }).then(function(){return latest});
- }).then(function(latest){
-  say("更新を反映しています…");
-  var next=new URL(location.href);
-  next.searchParams.set("__bm_refresh",String(latest));
-  next.searchParams.set("__bm_time",String(Date.now()));
-  setTimeout(function(){location.replace(next.href)},350);
- }).catch(function(){busy=false;say("更新できませんでした")});
+  }).then(function(html){
+   var m=html.match(/<meta\\s+name=["']site-version["']\\s+content=["']([^"']+)["']/i);
+   if(!m)m=html.match(/<meta\\s+content=["']([^"']+)["']\\s+name=["']site-version["']/i);
+   var published=m?num(m[1]):0;
+   if(!published||published<latest)throw Error("published page is not ready");
+   return html;
+  });
+ }).then(function(html){
+  say("新しいページを反映中…");
+  try{localStorage.setItem("bm-ver",String(latest));localStorage.removeItem("bm-auto-reload-version")}catch(e){}
+  document.open();
+  document.write(html);
+  document.close();
+ }).catch(function(){
+  busy=false;
+  say("更新を取得できません。通信を確認して再試行してください");
+ });
 };
 
 window.BM_CHECK_UPDATE=function(){check(true)};
