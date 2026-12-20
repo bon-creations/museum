@@ -2,6 +2,11 @@
   "date": "2026-12-20",
   "entries": [
     {
+      "version": "v2150",
+      "text": "Bump museum site version to 2150",
+      "href": "koushin.html"
+    },
+    {
       "version": "v2149",
       "text": "Bump museum version to 2149",
       "href": "koushin.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2143",
       "text": "うむ、BON HOMEの上部メニューをスマートフォン向けに調整し、画像点検で日本語ファイル名の表記ゆれを正しく扱うようにしたぞ。",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2142",
-      "text": "うむ、BON HOMEの個室画像とお世話画面を調整したぞ。ひょえとねむの部屋画像を正しい色に合わせ、お世話を先頭にして上部から切り替えられるようにしたのである。",
       "href": "koushin.html"
     }
   ]
