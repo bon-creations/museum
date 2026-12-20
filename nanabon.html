@@ -50,7 +50,7 @@ main{max-width:1120px;margin:auto;padding:32px 18px 60px}
 .lead-copy strong{color:#d34e91}
 .note-line{font-size:12px;color:#927d8c}
 .world-card{min-height:210px;border-radius:22px;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:linear-gradient(145deg,#779bcb,#8f87c8 48%,#d68aaf);position:relative;overflow:hidden}
-.world-card:before{content:"BON HOUSE";position:absolute;top:25px;left:24px;font-size:clamp(22px,4vw,36px);font-weight:900;letter-spacing:.08em;color:#fff9}
+.world-card:before{content:"BON HOUSE";position:absolute;top:25px;left:24px;font-size:clamp(22px,4vw,36px);font-weight:900;letter-spacing:.08em;color:#fff9}.world-card .house-promo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42}.world-card p{z-index:2;text-shadow:0 2px 8px #493c50}
 .world-card:after{content:"⌂";position:absolute;right:25px;top:12px;font-size:110px;color:#fff4}
 .world-card p{position:relative;z-index:1;margin:0;font-weight:700}
 .character-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -66,7 +66,7 @@ main{max-width:1120px;margin:auto;padding:32px 18px 60px}
 .episode-label{display:inline-block;border-radius:999px;background:#eaf1ff;color:#547bc1;padding:4px 12px;font-size:12px;font-weight:900}
 .episode h3{font-size:23px;margin:8px 0;color:#577ac1}.episode p{margin:0 0 12px}
 .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.feature{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.feature{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}.feature-art{display:block;width:100%;height:150px;object-fit:contain;background:#fff8fb;border-radius:12px;margin:0 0 12px}
 .feature b{display:block;color:#b95385;margin-bottom:6px}.feature p{font-size:13px;margin:0}
 .news{list-style:none;padding:0;margin:0}.news li{padding:12px 0;border-bottom:1px dashed #edcfdd}.news time{font-size:12px;color:#9a7f8f;margin-right:10px}
 footer{text-align:center;padding:28px 18px 40px;background:#fff;border-top:1px solid var(--line);color:#8d7585;font-size:12px}
@@ -146,7 +146,7 @@ footer .disclaimer{font-size:10px;color:#a995a1;margin-top:16px}
 <h2 class="section-title"><span class="flower">✿</span>あらすじ</h2>
 <div class="intro-grid">
 <div class="panel"><p class="lead-copy">ここは、ふしぎでやさしい世界<strong>「ボン界」</strong>。<br>それぞれ異なる気持ちから生まれた七人のボンたちは、「ボンたちのおうち」でいっしょに暮らしています。</p><p>にぎやかな毎日には、小さな発見や、思いがけない出来事がいっぱい。ときにはけんかをしたり、誰かが泣いてしまったりするけれど、みんなで過ごすうちに、少しずつ相手の気持ちを知っていきます。</p><p class="note-line">これは、七人のボンたちが「いっしょにくらす」物語。</p></div>
-<div class="world-card" id="house"><p>おかえりなさい。<br>今日も、ボンたちのおうちでは<br>にぎやかな一日が始まります。</p></div>
+<div class="world-card" id="house"><img class="house-promo" src="promo_house.png" alt="ボンたちのおうちの紹介ビジュアル" loading="lazy"><p>おかえりなさい。<br>今日も、ボンたちのおうちでは<br>にぎやかな一日が始まります。</p></div>
 </div>
 </section>
 <section class="section" id="characters">
@@ -193,9 +193,9 @@ footer .disclaimer{font-size:10px;color:#a995a1;margin-top:16px}
 <section class="section">
 <h2 class="section-title"><span class="flower">✿</span>この作品のみどころ</h2>
 <div class="feature-grid">
-<div class="feature"><b>七人七色の気持ち</b><p>それぞれ違う個性を持つボンたち。ちがうからこそ生まれる、にぎやかな毎日。</p></div>
-<div class="feature"><b>おうちで過ごす日常</b><p>食卓を囲んだり、遊んだり、お昼寝したり。何気ない時間が物語になります。</p></div>
-<div class="feature"><b>小さな成長と出会い</b><p>ひょえボンの成長を通して、安心できる場所や仲間とのつながりを描きます。</p></div>
+<div class="feature"><img class="feature-art" src="bn_fureai.webp" alt="ボンたちとふれあう様子" loading="lazy"><b>七人七色の気持ち</b><p>それぞれ違う個性を持つボンたち。ちがうからこそ生まれる、にぎやかな毎日。</p></div>
+<div class="feature"><img class="feature-art" src="oh_food_onigiri.webp" alt="ボンたちのおうちで楽しめるごはん" loading="lazy"><b>おうちで過ごす日常</b><p>食卓を囲んだり、遊んだり、お昼寝したり。何気ない時間が物語になります。</p></div>
+<div class="feature"><img class="feature-art" src="oh_prop_teddy.webp" alt="ボンたちのおうちにあるぬいぐるみ" loading="lazy"><b>小さな成長と出会い</b><p>ひょえボンの成長を通して、安心できる場所や仲間とのつながりを描きます。</p></div>
 </div>
 </section>
 <section class="section wallpaper-section" id="wallpaper">
