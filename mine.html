@@ -333,10 +333,7 @@ draw()})</script>
 </div>
 <div class="hubpanel" id="hubp-kaeru" role="tabpanel" aria-labelledby="hubt-kaeru">
 
-<section aria-labelledby="kr2"><h2 id="kr2"><svg class="i fl" width="24" height="24" aria-hidden="true"><use href="#star"/></svg><span class="t">好きな ボン</span></h2>
-<div class="sheet plain"><p>好きなボンを いくつでも えらんでくれ。トップに出たり、おしゃべりや おてがみで 一番にえらばれたりするぞ。いちばん先に えらんだボンは、博物館やボンペディアの案内役にも なるよ。</p>
-<div id="krOshi" style="display:flex;flex-wrap:wrap;gap:8px"></div>
-<p class="small" id="krOshiMsg" role="status" style="margin-top:8px"></p><p class="small">テーマ色を 好きなボンに あわせたいときは、右上の ⚙ の「テーマ色」で「好きなボンと 同期」を オンにしてくれ。</p></div></section>
+
 <section aria-labelledby="kr3"><h2 id="kr3"><svg class="i fl" width="24" height="24" aria-hidden="true"><use href="#leaf"/></svg><span class="t">表示の オンオフ</span></h2>
 <div class="sheet plain"><p>いらないものは かくせるぞ。変えたら、ページを開きなおすと きいてくるのだ。</p>
 <div style="display:grid;gap:4px">
@@ -469,12 +466,7 @@ I.addEventListener("input",function(){P.textContent=(I.value||"○○")+"ボン"
 function g(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function set(k,v){try{if(v===null||v===""||v===undefined)localStorage.removeItem(k);else localStorage.setItem(k,v);return true}catch(e){return false}}
 function msg(t){M.textContent=t}
-/* おしの ボン(複数) */
-var OS=[["oko","おこボン"],["niko","にこボン"],["hyoe","ひょえボン"],["mogu","もぐボン"],["nemu","ねむボン"],["tere","てれボン"],["niji","にじボン"]];
-var O=document.getElementById("krOshi"),OM=document.getElementById("krOshiMsg");var oshis=[];try{oshis=JSON.parse(g("bm-oshis")||"[]")||[]}catch(e){oshis=[]}
-function saveOshi(){try{if(window.bmAccent)setTimeout(bmAccent.apply,0)}catch(e){}if(oshis.length){set("bm-oshis",JSON.stringify(oshis));set("bm-oshi",oshis[0])}else{set("bm-oshis",null);set("bm-oshi",null)}}
-function paintO(){O.textContent="";OS.forEach(function(x){var on=oshis.indexOf(x[0])>=0;var b=document.createElement("button");b.type="button";b.className="go";b.textContent=(on?"✓ ":"")+x[1];b.setAttribute("aria-pressed",on?"true":"false");b.style.cssText="font:inherit;cursor:pointer;border:"+(on?"0":"2px solid #55602A")+";background:"+(on?"#7A2434":"#FFF8EA")+";color:"+(on?"#fff":"#2E241C");b.addEventListener("click",function(){var i=oshis.indexOf(x[0]);if(i>=0)oshis.splice(i,1);else oshis.push(x[0]);saveOshi();window.dispatchEvent(new Event("bm:oshi-change"));OM.textContent=oshis.length?"えらんだ ボン: "+oshis.map(function(k){return OS.filter(function(y){return y[0]===k})[0][1]}).join("、"):"おしの ボンを やめたよ。";paintO()});O.appendChild(b)});var none=document.createElement("button");none.type="button";none.className="go";none.textContent="設定しない";none.setAttribute("aria-pressed",oshis.length?"false":"true");none.style.cssText="font:inherit;cursor:pointer;border:2px solid #8B806B;background:"+(oshis.length?"#FFF8EA":"#EAD9B2")+";color:#2E241C";none.addEventListener("click",function(){oshis=[];saveOshi();window.dispatchEvent(new Event("bm:oshi-change"));OM.textContent="推しボンを 設定しない状態にしたよ。";paintO()});O.appendChild(none)}
-paintO();
+/* 推しボンの選択は oshi.html に移設。保存データ bm-oshis / bm-oshi は互換維持。 */
 /* 表示のオンオフ */
 var T=[["krBgm","bm-nobgm"],["krStill","bm-still"],["krFx","bm-nofx"],["krNew","bm-hidenew"]];
 T.forEach(function(p){var el=document.getElementById(p[0]);if(!el)return;el.checked=g(p[1])==="1";el.addEventListener("change",function(){set(p[1],el.checked?"1":null);msg("表示を かえたよ。ページを開きなおすと きいてくるよ。")})});
