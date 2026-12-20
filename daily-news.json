@@ -2,6 +2,11 @@
   "date": "2026-12-20",
   "entries": [
     {
+      "version": "v2146",
+      "text": "Bump museum site version",
+      "href": "koushin.html"
+    },
+    {
       "version": "v2145",
       "text": "Bump museum version for novel wording correction",
       "href": "koushin.html"
