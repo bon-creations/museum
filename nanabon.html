@@ -26,10 +26,10 @@ a{color:inherit;text-decoration:none}
 .brand small{display:block;font-size:10px;color:#8d7182;letter-spacing:.08em;margin-top:5px}
 nav{display:flex;gap:clamp(8px,2vw,24px);flex-wrap:wrap;justify-content:flex-end;font-size:13px;font-weight:700}
 nav a{padding:7px 4px;border-bottom:2px solid transparent}nav a:hover{color:#d94f91;border-color:#f4a8c8}
-.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#d9efff 0%,#fff0f7 46%,#fff7d9 100%);padding:58px 18px 52px;text-align:center}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#d9efff 0%,#fff0f7 46%,#fff7d9 100%);padding:28px 18px 38px;text-align:center}
 .hero:before{content:"";position:absolute;inset:0;background:url("hero_bg.webp") center/cover;opacity:.18;mix-blend-mode:multiply}
 .hero:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 10% 20%,#fff9 0 3px,transparent 4px),radial-gradient(circle at 85% 25%,#fff9 0 4px,transparent 5px),radial-gradient(circle at 22% 78%,#fff9 0 3px,transparent 4px);background-size:70px 70px}
-.hero-inner{position:relative;z-index:1;max-width:1000px;margin:auto}
+.hero-inner{position:relative;z-index:1;max-width:1000px;margin:auto}.hero-visual{width:min(100%,960px);aspect-ratio:16/9;margin:0 auto 18px;border:5px solid #fff;border-radius:24px;box-shadow:0 10px 28px #875c8428;background-image:url("nanabon-visuals.webp");background-size:100% auto;background-position:center top;background-repeat:no-repeat}.hero .logo{margin:4px 0 0;font-size:clamp(48px,9vw,88px)}
 .eyebrow{display:inline-block;background:#fff;border:2px solid #f3c4d9;border-radius:999px;padding:3px 16px;color:#bd5685;font-size:12px;font-weight:900;letter-spacing:.12em}
 .logo{margin:14px 0 0;font-size:clamp(58px,12vw,116px);font-weight:900;letter-spacing:.03em;line-height:1.1;color:#e75e9d;text-shadow:0 4px #fff,0 8px 0 #f7c5d9,0 12px 24px #b66a9630}
 .logo span:nth-child(2){color:#f3b63f}.logo span:nth-child(3){color:#8e75d7}.logo span:nth-child(4){color:#69b98b}.logo span:nth-child(5){color:#ef729b}
@@ -56,11 +56,11 @@ main{max-width:1120px;margin:auto;padding:32px 18px 60px}
 .character-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .char{--c:#aaa;background:#fff;border:1px solid color-mix(in srgb,var(--c) 35%,white);border-radius:20px;padding:16px 14px;text-align:center;position:relative;overflow:hidden;box-shadow:0 5px 16px #704a5b0c}
 .char:before{content:"";position:absolute;inset:0 0 auto;height:6px;background:var(--c)}
-.char .orb{width:58px;height:58px;margin:5px auto 10px;border-radius:50%;background:radial-gradient(circle at 35% 28%,white 0 8%,color-mix(in srgb,var(--c) 65%,white) 9% 28%,var(--c) 70%);border:4px solid #fff;box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 45%,white);display:grid;place-items:center;color:#fff;font-weight:900;font-size:14px;text-shadow:0 1px 3px #3335}
+.char .portrait{width:100%;aspect-ratio:68/90;margin:4px auto 12px;border-radius:14px;background-image:url("nanabon-visuals.webp");background-size:700% auto;background-position:calc(var(--i)* -16.6667%) 100%;background-repeat:no-repeat;box-shadow:0 3px 10px #704a5b18}
 .char h3{margin:0;color:var(--c);font-size:18px}.char .mood{font-size:12px;color:#8e7889;font-weight:700;margin:1px 0 8px}.char p{margin:0;font-size:13px}
-.oko{--c:#e45d59}.hyoe{--c:#548bd8}.niko{--c:#ed83b5}.mogu{--c:#83ad59}.nemu{--c:#e6b943}.tere{--c:#9974c8}.niji{--c:#a6a0b4}
+.oko{--c:#e45d59}.hyoe{--c:#548bd8}.niko{--c:#e6b943}.mogu{--c:#83ad59}.nemu{--c:#9974c8}.tere{--c:#ed83b5}.niji{--c:#a6a0b4}
 .hyoe-feature{display:grid;grid-template-columns:.8fr 1.2fr;gap:18px;align-items:stretch}
-.hyoe-art{min-height:240px;border-radius:22px;background:linear-gradient(145deg,#c7dcff,#f0e9ff 55%,#fff0f7);display:grid;place-items:center;position:relative;overflow:hidden}
+.hyoe-art{min-height:240px;border-radius:22px;background-image:url("nanabon-visuals.webp");background-size:700% auto;background-position:16.6667% 100%;background-repeat:no-repeat;display:grid;place-items:center;position:relative;overflow:hidden}
 .hyoe-art .baby{font-size:90px;filter:drop-shadow(0 8px 4px #5e5a8a22)}
 .hyoe-art:after{content:"ひょえ…";position:absolute;right:18px;top:14px;background:#fff;border:2px solid #8a9fdf;border-radius:22px;padding:4px 14px;color:#6383c6;font-weight:900;transform:rotate(5deg)}
 .episode-label{display:inline-block;border-radius:999px;background:#eaf1ff;color:#547bc1;padding:4px 12px;font-size:12px;font-weight:900}
@@ -100,20 +100,20 @@ footer .disclaimer{font-size:10px;color:#a995a1;margin-top:16px}
 <section class="section" id="characters">
 <h2 class="section-title"><span class="flower">✿</span>メインキャラクター <small style="font-size:13px;color:#a18a98">7人のボンたち</small></h2>
 <div class="character-grid">
-<article class="char oko"><div class="orb">BON</div><h3>おこボン</h3><div class="mood">おこるきもち</div><p>まっすぐで負けずぎらい。怒りの奥には、大切にしたい思いがある。</p></article>
-<article class="char hyoe"><div class="orb">BON</div><h3>ひょえボン</h3><div class="mood">おどろくきもち</div><p>びっくりしやすく、ちょっぴりこわがり。ほやほやのころは、まだまだ甘えんぼ。</p></article>
-<article class="char niko"><div class="orb">BON</div><h3>にこボン</h3><div class="mood">笑うきもち</div><p>明るくて、みんなを笑顔にするのが大好き。やさしい空気を運んでくれる。</p></article>
-<article class="char mogu"><div class="orb">BON</div><h3>もぐボン</h3><div class="mood">たべるきもち</div><p>食べることが大好き。おいしいものを見つけると、心までぽかぽか。</p></article>
-<article class="char nemu"><div class="orb">BON</div><h3>ねむボン</h3><div class="mood">ねむるきもち</div><p>のんびり屋さんで、眠ることが大好き。ふわふわの時間を大切にしている。</p></article>
-<article class="char tere"><div class="orb">BON</div><h3>てれボン</h3><div class="mood">はずかしがるきもち</div><p>少し恥ずかしがり屋。詩や小さな表現に、心の中の思いをそっと込める。</p></article>
-<article class="char niji"><div class="orb">BON</div><h3>にじボン</h3><div class="mood">いろどるきもち</div><p>みんなを見守る、知的で頼れる存在。ひょえボンを見つけた大切なボン。</p></article>
+<article class="char oko"><div class="portrait" style="--i:0" role="img" aria-label="おこボン"></div><h3>おこボン</h3><div class="mood">おこるきもち</div><p>まっすぐで負けずぎらい。怒りの奥には、大切にしたい思いがある。</p></article>
+<article class="char hyoe"><div class="portrait" style="--i:1" role="img" aria-label="ひょえボン"></div><h3>ひょえボン</h3><div class="mood">おどろくきもち</div><p>びっくりしやすく、ちょっぴりこわがり。ほやほやのころは、まだまだ甘えんぼ。</p></article>
+<article class="char niko"><div class="portrait" style="--i:2" role="img" aria-label="にこボン"></div><h3>にこボン</h3><div class="mood">笑うきもち</div><p>明るくて、みんなを笑顔にするのが大好き。やさしい空気を運んでくれる。</p></article>
+<article class="char mogu"><div class="portrait" style="--i:3" role="img" aria-label="もぐボン"></div><h3>もぐボン</h3><div class="mood">たべるきもち</div><p>食べることが大好き。おいしいものを見つけると、心までぽかぽか。</p></article>
+<article class="char nemu"><div class="portrait" style="--i:4" role="img" aria-label="ねむボン"></div><h3>ねむボン</h3><div class="mood">ねむるきもち</div><p>のんびり屋さんで、眠ることが大好き。ふわふわの時間を大切にしている。</p></article>
+<article class="char tere"><div class="portrait" style="--i:5" role="img" aria-label="てれボン"></div><h3>てれボン</h3><div class="mood">はずかしがるきもち</div><p>少し恥ずかしがり屋。詩や小さな表現に、心の中の思いをそっと込める。</p></article>
+<article class="char niji"><div class="portrait" style="--i:6" role="img" aria-label="にじボン"></div><h3>にじボン</h3><div class="mood">いろどるきもち</div><p>みんなを見守る、知的で頼れる存在。ひょえボンを見つけた大切なボン。</p></article>
 </div>
 <p class="note-line">※キャラクターの髪色・瞳の色は、BON CREATIONSの設定に準拠しています。</p>
 </section>
 <section class="section" id="episode">
 <h2 class="section-title"><span class="flower">✿</span>ひょえボンの成長記録</h2>
 <div class="hyoe-feature">
-<div class="hyoe-art" aria-label="ほやほやのひょえボンをイメージしたイラスト"><div class="baby">🍼</div></div>
+<div class="hyoe-art" role="img" aria-label="青い髪のひょえボンのイラスト"></div>
 <div class="panel episode"><span class="episode-label">STORY SERIES</span><h3>ななぼん！～ひょえボンの成長記録～</h3><p>ひとりで生まれ、知らない世界をさまよっていた、ほやほやのひょえボン。そんなひょえボンを見つけたのは、にじボンでした。</p><p>初めて出会う誰か、初めて過ごすおうち、初めて知るあたたかさ。ひょえボンが少しずつ安心できる場所を見つけていく、もうひとつの物語です。</p><span class="episode-label">第1話「はじめてのおうち」</span></div>
 </div>
 </section>
