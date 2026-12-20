@@ -150,13 +150,13 @@ window.BM_FORCE_UPDATE=function(onStatus){
  function say(s){if(typeof onStatus==="function")onStatus(s)}
  if(!navigator.onLine){busy=false;say("通信できません");return}
  say("公開版を確認中…");
- var stamp=Date.now(),page=new URL(location.href);
+ var stamp=Date.now(),page=new URL(location.href),latest=0;
  page.searchParams.set("__bm_manual_probe",String(stamp));
  Promise.all([
   workers(),
   fetch("./version.txt?manual_update="+stamp,{cache:"no-store",credentials:"same-origin"}).then(function(r){if(!r.ok)throw Error("version check failed");return r.text()})
  ]).then(function(results){
-  var latest=num(results[1]);if(!latest)throw Error("version is empty");
+  latest=num(results[1]);if(!latest)throw Error("version is empty");
   say("最新ページを取得中…");
   return fetch(page.href,{cache:"no-store",credentials:"same-origin"}).then(function(r){
    if(!r.ok)throw Error("page refresh failed");
