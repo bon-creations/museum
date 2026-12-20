@@ -4,7 +4,7 @@
 (function(){"use strict";
 var BANNERS=[
  {id:"hyoe-hoppe",img:"hyoe-hoppe-banner.webp",w:1200,h:675,alt:"ひょえボンが鏡の前で自分のほっぺをむにっと伸ばしているイラスト。ボンのほっぺの記事へ",href:"https://bon-creations.github.io/bonpedia/bp_g3-hoppe.html"},
- {id:"nanabon",img:"nanabon-logo.webp",w:1200,h:675,alt:"架空アニメ企画『ななぼん！～ボンたちのいろどりライフ～』のロゴ。特設サイトへ",href:"nanabon.html"},
+ {id:"nanabon",img:"nanabon-logo.webp",w:1200,h:675,alt:"架空アニメ企画『ななぼん！～ボンたちのいろどりライフ～』のロゴ。実際のアニメ化予定はありません。特設サイトへ",href:"nanabon.html"},
  {id:"charasong",img:"bn_charasong.webp",w:1200,h:675,alt:"ボンたちの キャラソン。8人のボンが それぞれの うたを うたっているバナー",href:"music.html#allsongs"},
  {id:"funya",img:"bn_funya.webp?v=1848",w:1200,h:675,alt:"ふにゃ ふにゃ の いちにち。ほやほやひょえの「ふにゃ」に、6人のボンがびっくりしているバナー",href:"novel_funya.html"},
  {id:"stamp",img:"bn_stamp.webp",w:1200,h:675,alt:"ボンちゃん LINEスタンプ。LINE STOREで発売中。スマホのトーク画面とカメラロール風のスタンプ一覧のバナー",href:"tenji.html#t-line"},
@@ -19,6 +19,6 @@ var ok=BANNERS.filter(function(b){return !((b.from&&t<b.from)||(b.to&&t>b.to))})
 if(ok.length)(function(b){
  var a=document.createElement("a");a.href=b.href;a.className="bmbn";a.setAttribute("data-bn",b.id);
  var i=document.createElement("img");i.src=b.img;i.alt=b.alt;i.width=b.w;i.height=b.h;i.loading="lazy";
- a.appendChild(i);box.appendChild(a)})(ok[Math.floor(Math.random()*ok.length)]);
+ a.appendChild(i);if(b.id==="nanabon"){var n=document.createElement("span");n.textContent="架空アニメ企画です。実際のアニメ化予定はありません。";n.style.cssText="display:block;padding:9px 12px;background:#fff0f7;color:#87345f;text-align:center;font-size:14px;font-weight:800;line-height:1.5;border:1px solid #edb5d0;border-radius:0 0 12px 12px";a.appendChild(n);a.setAttribute("aria-label","架空アニメ企画『ななぼん！』。実際のアニメ化予定はありません。特設サイトを見る")}box.appendChild(a)})(ok[Math.floor(Math.random()*ok.length)]);
 if(!box.children.length)box.hidden=true;
 })();
