@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="site-version" content="20261220-2149">
+<meta name="site-version" content="20261220-2151">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fff5fa">
 <meta name="description" content="七つの気持ちから生まれた七人のボンたち。『ななぼん！』架空アニメ公式サイト風ページ。">
@@ -74,6 +74,25 @@ footer .footer-logo{font-size:28px;font-weight:900;color:#dc6a9e}
 footer .disclaimer{font-size:10px;color:#a995a1;margin-top:16px}
 @media(max-width:760px){.head-inner{align-items:flex-start;flex-direction:column}.head-inner nav{justify-content:flex-start;gap:4px 14px}.intro-grid,.hyoe-feature{grid-template-columns:1fr}.character-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.feature-grid{grid-template-columns:1fr}.hero{padding:20px 16px 34px}.main-visual{border-width:4px;border-radius:16px}.hero-logo{width:min(92%,460px)}.panel{padding:18px}}
 @media(min-width:761px) and (max-width:980px){.character-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Responsive header logo sizing: prevent the logo image from forcing a desktop-width layout on phones. */
+.site-head .head-inner{width:100%;max-width:1120px;min-width:0}
+.site-head .brand{display:flex;align-items:center;flex:0 0 190px;width:190px;max-width:42vw;min-width:0;line-height:1}
+.site-head .brand img{display:block;width:100%;max-width:100%;height:auto;max-height:62px;object-fit:contain}
+.site-head .brand small{display:none}
+.site-head nav{min-width:0;max-width:100%;flex:1 1 auto}
+.hero,.hero-inner,main,footer{width:100%;max-width:100%}
+.hero-inner,main{margin-left:auto;margin-right:auto}
+.main-visual,.hero-logo{display:block;max-width:100%;height:auto}
+@media(max-width:760px){
+ .site-head .head-inner{width:100%;padding:8px 12px;gap:8px}
+ .site-head .brand{flex-basis:150px;width:150px;max-width:42vw}
+ .site-head .brand img{max-height:52px}
+ .site-head nav{width:100%;flex:1 1 100%;justify-content:flex-start;gap:3px 10px;font-size:12px}
+ .site-head nav a{padding:4px 2px}
+ .site-head .share-btn{padding:5px 10px;font-size:12px}
+}
+
 </style>
 </head>
 <body>
