@@ -162,8 +162,8 @@ window.BM_FORCE_UPDATE=function(onStatus){
    if(!r.ok)throw Error("page refresh failed");
    return r.text();
   }).then(function(html){
-   var m=html.match(/<meta\\s+name=["']site-version["']\\s+content=["']([^"']+)["']/i);
-   if(!m)m=html.match(/<meta\\s+content=["']([^"']+)["']\\s+name=["']site-version["']/i);
+   var m=html.match(/<meta\s+name=["']site-version["']\s+content=["']([^"']+)["']/i);
+   if(!m)m=html.match(/<meta\s+content=["']([^"']+)["']\s+name=["']site-version["']/i);
    var published=m?num(m[1]):0;
    if(!published||published<latest)throw Error("published page is not ready");
    return html;
