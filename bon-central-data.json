@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-21T17:46:24.380491+09:00",
-  "site_version": "2226",
+  "generated_at": "2026-12-21T17:47:34.785010+09:00",
+  "site_version": "2227",
   "novels": {
     "count": 52,
     "latest": {
-      "path": "novel_punihoppe.html",
-      "title": "第7話　ひょえボンの ぷにぷに ほっぺ｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-21T17:33:38+09:00"
+      "path": "novel_moshimo2.html",
+      "title": "もしものおはなし②　もしも 7人が ほやほや返りしたら｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-21T17:46:57+09:00"
     },
     "recent": [
+      {
+        "path": "novel_moshimo2.html",
+        "title": "もしものおはなし②　もしも 7人が ほやほや返りしたら｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-21T17:46:57+09:00"
+      },
       {
         "path": "novel_punihoppe.html",
         "title": "第7話　ひょえボンの ぷにぷに ほっぺ｜ボンちゃんの小さな博物館",
@@ -18,11 +23,6 @@
         "path": "novel_puni.html",
         "title": "ぷにの いちにち｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-21T17:29:25+09:00"
-      },
-      {
-        "path": "novel_moshimo2.html",
-        "title": "もしものおはなし②　もしも 7人が ほやほや返りしたら｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-21T17:26:59+09:00"
       },
       {
         "path": "novel_moshimo5.html",
@@ -37,8 +37,8 @@
     ]
   },
   "archive": {
-    "version_entries": 1597,
-    "latest_version": 2226,
+    "version_entries": 1598,
+    "latest_version": 2227,
     "latest_record_date": "2026-12-21"
   }
 }
