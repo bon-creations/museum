@@ -5,14 +5,14 @@ try{if(localStorage.getItem("bm-nobgm")==="1")return}catch(e){}
 if(window.bmBgm)return;
 window.bmSet=window.bmSet||{items:[],add:function(f,o){this.items.push({f:f,o:o||9});this.items.sort(function(a,b){return a.o-b.o});if(this.draw)this.draw()}};
 
-var TR={memoria:{t:"BON MEMORIA",f:"bgm.mp3",n:"BON MEMORIA"},oko:{t:"紅彩烈火",f:"theme_oko.mp3",n:"おこ"},niko:{t:"陽彩爛漫",f:"theme_niko.mp3",n:"にこ"},hyoe:{t:"儚彩小夜",f:"theme_hyoe.mp3",n:"ひょえ"},mogu:{t:"豊彩饗宴",f:"theme_mogu.mp3",n:"もぐ"},nemu:{t:"夢彩揺籠",f:"theme_nemu.mp3",n:"ねむ"},tere:{t:"桃彩詩篇",f:"theme_tere.mp3",n:"てれ"},niji:{t:"虹彩漫談",f:"world_prism_v2.mp3",n:"にじ"},daily:{t:"ボンの日常",f:"bon_daily.mp3",n:"ボンハウス"}};
+var TR={memoria:{t:"BON MEMORIA",f:"bgm.mp3",n:"BON MEMORIA"},oko:{t:"紅彩烈火",f:"theme_oko.mp3",n:"おこ"},niko:{t:"陽彩爛漫",f:"theme_niko.mp3",n:"にこ"},hyoe:{t:"儚彩小夜",f:"theme_hyoe.mp3",n:"ひょえ"},mogu:{t:"豊彩饗宴",f:"theme_mogu.mp3",n:"もぐ"},nemu:{t:"夢彩揺籠",f:"theme_nemu.mp3",n:"ねむ"},tere:{t:"桃彩詩篇",f:"theme_tere.mp3",n:"てれ"},niji:{t:"虹彩漫談",f:"world_prism_v2.mp3",n:"にじ"},daily:{t:"ボンの日常",f:"bon_daily.mp3",n:"ボンハウス"},life:{t:"ボンボンライフ",f:"bgm_bonbonlife.mp3",n:"ボンボンライフ"}};
 var K="bm-bgm",a=new Audio();a.loop=true;a.preload="none";a.volume=(typeof ld().v==="number")?ld().v:.6;
 function ld(){try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return{}}}
 var st=ld();
 function favs(){var x=[];try{x=JSON.parse(localStorage.getItem("bm-oshis")||"[]")||[]}catch(e){}return x.filter(function(k){return TR[k]&&k!=="memoria"})}
 var syncPick=(function(){var f=favs();return f.length?f[Math.floor(Math.random()*f.length)]:"memoria"})();
 var HOUSE=/\/(bonhome\/|house\.html)/.test(location.pathname);
-function curKey(){if(HOUSE)return "daily";var k=st.src||"memoria";if(k==="sync")return syncPick;return TR[k]?k:"memoria"}
+function curKey(){if(HOUSE)return st.hs==="life"?"life":"daily";var k=st.src||"memoria";if(k==="sync")return syncPick;return TR[k]?k:"memoria"}
 var cur=curKey();a.src=TR[cur].f;
 function sv(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
 var css=document.createElement("style");
@@ -48,6 +48,17 @@ document.addEventListener("ended",function(e){if(e.target!==a&&yl){yl=false;go()
 /* ページを開いたときは鳴らさない(流すのは「BON MEMORIAを流す」を押したときだけ) */
 if(st.on){st.on=false;sv()}
 function playTrack(k){if(!TR[k]){go();return}if(k!==cur){var w=!a.paused;a.pause();cur=k;a.src=TR[k].f;try{a.load()}catch(e){}}go()}
+
+if(HOUSE){(function(){var box=document.createElement("div");box.style.cssText="position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:9998;display:flex;flex-direction:column;gap:6px;align-items:flex-start;font:700 13px/1.2 -apple-system,'Zen Maru Gothic',sans-serif";
+var pn=document.createElement("div");pn.style.cssText="display:none;flex-direction:column;gap:6px;padding:10px;border-radius:14px;background:rgba(40,30,70,.9);color:#fff";
+var tg=document.createElement("button");tg.type="button";tg.textContent="♪ BGM";tg.setAttribute("aria-label","BGMのメニュー");tg.style.cssText="padding:10px 14px;border-radius:999px;border:2px solid rgba(255,255,255,.85);background:rgba(40,30,70,.85);color:#fff;font:inherit;cursor:pointer";
+tg.addEventListener("click",function(){pn.style.display=pn.style.display==="none"?"flex":"none"});
+var cs=[["daily","ボンの日常"],["life","ボンボンライフ"]].map(function(p){var c=document.createElement("button");c.type="button";c.textContent=p[1];c.style.cssText="padding:8px 12px;border-radius:999px;border:2px solid rgba(255,255,255,.6);color:#fff;font:inherit;cursor:pointer";
+c.addEventListener("click",function(){st.hs=p[0];sv();pickSrc("x");mark()});pn.appendChild(c);return c});
+function mark(){cs.forEach(function(c,i){var on=(st.hs==="life")===(i===1);c.style.background=on?"#e0506a":"transparent";c.setAttribute("aria-pressed",on?"true":"false")})}mark();
+var pb=document.createElement("button");pb.type="button";function pu(){pb.textContent=a.paused?"▶ ながす":"■ とめる"}pu();pb.addEventListener("click",function(){a.paused?go():stop()});a.addEventListener("play",pu);a.addEventListener("pause",pu);
+pb.style.cssText="position:static;padding:8px 12px;border-radius:999px;border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;font:inherit;cursor:pointer";
+pn.appendChild(pb);box.appendChild(pn);box.appendChild(tg);document.body.appendChild(box)})()}
 window.bmBgm={play:go,stop:stop,on:function(){return !a.paused},current:function(){return cur},playTrack:playTrack};
 function pickSrc(x){st.src=x;sv();var nk=curKey();if(nk===cur){ui();return}var was=!a.paused;a.pause();cur=nk;a.src=TR[cur].f;try{a.load()}catch(e){}ui();if(was)go()}
 bmSet.add(function(d){var l=document.createElement("div");l.className="lb";l.textContent="BGM";d.appendChild(l);
