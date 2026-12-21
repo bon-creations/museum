@@ -1,14 +1,29 @@
 {
-  "generated_at": "2026-12-22T07:20:27.431402+09:00",
-  "site_version": "2314",
+  "generated_at": "2026-12-22T07:21:09.323299+09:00",
+  "site_version": "2315",
   "novels": {
     "count": 53,
     "latest": {
-      "path": "novel_sakusha0.html",
-      "title": "ボンって なあに ⓪ さくしゃボンが うまれた よる｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-22T07:19:19+09:00"
+      "path": "novel_funya.html",
+      "title": "ふにゃ ふにゃ の いちにち｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-22T07:20:31+09:00"
     },
     "recent": [
+      {
+        "path": "novel_funya.html",
+        "title": "ふにゃ ふにゃ の いちにち｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-22T07:20:31+09:00"
+      },
+      {
+        "path": "novel_zosui.html",
+        "title": "ほやほや雑炊の はじまり｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-22T07:20:31+09:00"
+      },
+      {
+        "path": "novels.html",
+        "title": "ボンの しょうせつ",
+        "updated_at": "2026-12-22T07:20:31+09:00"
+      },
       {
         "path": "novel_sakusha0.html",
         "title": "ボンって なあに ⓪ さくしゃボンが うまれた よる｜ボンちゃんの小さな博物館",
@@ -18,27 +33,12 @@
         "path": "novel_sakusha1.html",
         "title": "ボンって なあに ① ボンが うまれた ひ｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-22T07:19:19+09:00"
-      },
-      {
-        "path": "novel8.html",
-        "title": "ひょえボンの はじめての ならわし｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-22T07:17:48+09:00"
-      },
-      {
-        "path": "novel_bondail.html",
-        "title": "夢の つづき、ボンダイルへ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-22T07:17:48+09:00"
-      },
-      {
-        "path": "novel_hensyu.html",
-        "title": "我輩は副編集長である｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-22T07:17:48+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1685,
-    "latest_version": 2314,
+    "version_entries": 1686,
+    "latest_version": 2315,
     "latest_record_date": "2026-12-21"
   }
 }
