@@ -13,7 +13,7 @@ document.body.insertBefore(panel,document.querySelector('script[src="koneta.js"]
 var style=document.createElement("style");
 style.textContent='#hubp-advanced .adv-opt{display:block;width:100%;text-align:left;font:inherit;font-size:16px;line-height:1.6;padding:12px 14px;margin:8px 0 0;min-height:48px;color:var(--ink);background:var(--card);border:2px solid var(--khaki);border-radius:8px;cursor:pointer}#hubp-advanced .adv-opt:disabled{opacity:1;cursor:default}#hubp-advanced .adv-opt.correct{background:#E5EBD8;border-color:#526A32}#hubp-advanced .adv-opt.wrong{background:#F3DDDA;border-color:#96344A}#hubp-advanced .adv-source{display:inline-block;margin-top:8px;color:var(--vermilion);font-weight:700}#hubp-advanced .adv-score{font-size:42px;line-height:1.2;color:var(--vermilion);font-weight:700}#hubp-advanced .adv-review{border-top:1px dashed var(--ochre);padding-top:10px;margin-top:8px}';
 document.head.appendChild(style);
-var base="https://bon-creations.github.io/museum/";
+var base="https://bon-creations.github.io/bonpedia/";
 var questions=[
 {category:"生態・身体",q:"ボンという種族の身体的な特徴として、Bonpediaに記されている基本の姿は？",o:["三頭身","二頭身","四頭身","頭身は個体ごとに大きく異なる"],a:1,e:"ボンの外見は基本的に二頭身。これは種族の特徴として説明されている。",p:"bp_g3-bon.html",n:"ボン(種族)"},
 {category:"生態・身体",q:"Bonpediaによると、新しいボンが生まれる時期は？",o:["春だけ","満月の夜だけ","一年中いつでも","誕生日の前後だけ"],a:2,e:"新しいボンは一年中いつでも生まれる。誕生日の飾りつけは、いつ始めても間に合うのだ。",p:"bp_g3-bon.html",n:"ボン(種族)"},
