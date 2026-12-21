@@ -2,6 +2,11 @@
   "date": "2026-12-21",
   "entries": [
     {
+      "version": "v2202",
+      "text": "うむ、我輩が 記す。小説②の 第13章を、さくしゃボンの 「わたし」の 語りに 直したのである。",
+      "href": "novel_sakusha2.html"
+    },
+    {
       "version": "v2201",
       "text": "うむ、我輩が 記す。小説②③④を 点検したのである。②の ねむの 「ぼく」を 「僕」に そろえ、にこの 呼び方を 「おこちゃん」に 直した。③④は 直すところが なかったぞ。",
       "href": "novel_sakusha2.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2195",
       "text": "サイトバージョンを更新",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2194",
-      "text": "Bump site version to 2194",
       "href": "koushin.html"
     }
   ]
