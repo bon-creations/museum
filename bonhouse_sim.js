@@ -14,11 +14,12 @@ function residentState(id){try{var s=window.BonHouseAutonomy&&BonHouseAutonomy.g
 function activity(id){
  if(away(id))return "おでかけ中";
  var r=residentState(id);
+ if(id==="hyoe"&&baby()){var BA={kitchen:"ミルクを まっている",dining:"だっこで ミルク",bath:"ぽかぽか おふろ",niwa:"おひさまで ごろん",shosai:"だっこで うとうと",genkan:"だっこで おさんぽ"};var h=new Date().getHours();return "🍼 "+((r&&BA[r.room])||(h>=21||h<6?"ざぶとんで ねんね":"ざぶとんで ごろごろ"))}
  if(r){var room=ROOM_LABELS[r.room]||"おうち";return room+"・"+(r.activity||"のんびり")}
  try{var m=BonMina.now(id,BonShare.tod4());if(m)return (m.ico?m.ico+" ":"")+m.text}catch(e){}
  return "おうちで のんびり";
 }
-function condition(id){var r=residentState(id);if(!r)return "";var low=Math.min(Number(r.hunger)||0,Number(r.energy)||0,Number(r.mood)||0,Number(r.clean)||0);return low<25?"お手伝いが必要":low<50?"少しおつかれ":"元気に暮らし中"}
+function condition(id){var r=residentState(id);if(!r)return "";if(id==="hyoe"&&baby()){return Math.min(Number(r.hunger)||0,Number(r.energy)||0)<38?"ミルクの じかん":"ほやほや げんき"}var low=Math.min(Number(r.hunger)||0,Number(r.energy)||0,Number(r.mood)||0,Number(r.clean)||0);return low<25?"お手伝いが必要":low<50?"少しおつかれ":"元気に暮らし中"}
 function latest(){
  var all=[];
  if(!window.BonDiary)return all;
