@@ -87,7 +87,7 @@ var GREET={
  night:{oko:["…おやボン。ちゃんと ねなさいよ","おやボン。…アタシも ねるわよ"],niko:["おやボン！ またね、あした あそぼ！","おやボン！ いい ゆめ みてね！"],hyoe:["おやボン。今日も一緒に過ごせてうれしかったよ","おやボン。また明日、ゆっくりお話ししようね"],nemu:["おやボン…すぴー","おやボン…ふあ…おやすみ…"],mogu:["おやボン〜。いい ゆめ みてね〜","おやボン〜。おなか いっぱいで ねむいね〜"],tere:["お、おやボン…です。おやすみなさい…","あの…おやボン、です…"],niji:["おやボン。よい夢を 見るのだぞ","おやボン。明日も 虹は かかるぞ"]}
 };
 function babyOn(){try{return window.BonBaby&&BonBaby.saved()}catch(e){return false}}
-var BABBLE=["ボン！","ボン…♡","ボン？","ボン〜","ボン！？","ボン…"];
+var BABBLE=["ボン！","ボン…♡","ボン？","ボン〜","ボン！？","ひょえ！？","ボン…"];
 function babyize(k,t){if(k!=="hyoe"||!babyOn()||typeof t!=="string")return t;var m=t.match(/^(（[^）]*）\s*)/);return (m?m[1]:"")+BABBLE[Math.floor(Math.random()*BABBLE.length)]}
 function todKind(){var H=new Date().getHours();return H>=5&&H<10?"morning":(H>=19||H<5)?"night":""}
 
