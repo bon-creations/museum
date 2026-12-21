@@ -15,7 +15,7 @@ function activity(id){
  if(away(id))return "おでかけ中";
  var r=residentState(id);
  if(id==="hyoe"&&baby()){var BA={kitchen:"ミルクを まっている",dining:"だっこで ミルク",bath:"ぽかぽか おふろ",niwa:"おひさまで ごろん",shosai:"だっこで うとうと",genkan:"だっこで おさんぽ"};var h=new Date().getHours();return "🍼 "+((r&&BA[r.room])||(h>=21||h<6?"ざぶとんで ねんね":"ざぶとんで ごろごろ"))}
- if(r){var room=ROOM_LABELS[r.room]||"おうち";return room+"・"+(r.activity||"のんびり")}
+ if(r){var room=(r.room==="hyoe"&&baby())?"ほやほやひょえの おへや":(ROOM_LABELS[r.room]||"おうち");return room+"・"+(r.activity||"のんびり")}
  try{var m=BonMina.now(id,BonShare.tod4());if(m)return (m.ico?m.ico+" ":"")+m.text}catch(e){}
  return "おうちで のんびり";
 }

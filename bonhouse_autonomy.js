@@ -1088,7 +1088,7 @@
       else {
         personalView = id;
         var roomName = document.getElementById("bhRoomName");
-        if (roomName) roomName.textContent = ROOMS[id];
+        if (roomName) roomName.textContent = (id === "hyoe" && isBabyHyoe()) ? "ほやほやひょえの おへや" : ROOMS[id];
         render();
       }
       return true;
@@ -1100,7 +1100,7 @@
       else {
         personalView = id;
         var name = document.getElementById("bhRoomName");
-        if (name) name.textContent = ROOMS[id] || "個室";
+        if (name) name.textContent = (id === "hyoe" && isBabyHyoe()) ? "ほやほやひょえの おへや" : (ROOMS[id] || "個室");
         render();
       }
     }
