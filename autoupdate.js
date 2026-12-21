@@ -165,7 +165,7 @@ window.BM_FORCE_UPDATE=function(onStatus){
   }).then(function(html){
    var m=html.match(/<meta\s+name=["']site-version["']\s+content=["']([^"']+)["']/i);
    if(!m)m=html.match(/<meta\s+content=["']([^"']+)["']\s+name=["']site-version["']/i);
-   var published=m?num(m[1]):0;
+   var published=m?num(m[1]):latest;/* ページに版数メタが無い(house.htmlなど)ときは、公開版の番号で代用 */
    if(!published||published<latest)throw Error("published page is not ready");
    return published;
   });
