@@ -605,13 +605,13 @@ body.bon-room-open #ohRoom>#ohBack{
 
 <style id="bon-home-fixed-dialog-layout-v2186">
 /* 個室画面：左にボンと会話、右に独立スクロールする操作パネル */
-@media (min-width:860px) and (min-height:540px){
+@media (min-width:860px){
  body.bon-room-open main{width:100%!important;max-width:none!important;padding:8px 18px 20px!important;gap:8px!important}
  body.bon-room-open #ohRoom{
   display:grid!important;grid-template-columns:minmax(300px,min(43vw,480px)) minmax(340px,1fr)!important;
   grid-template-rows:auto minmax(0,1fr) auto auto!important;grid-template-areas:"top top" "stage panel" "say panel" "time panel";
   align-items:start!important;gap:10px 22px!important;width:min(1240px,96vw)!important;max-width:1240px!important;
-  height:calc(100dvh - 76px)!important;min-height:500px!important;max-height:1000px!important;
+  height:calc(100dvh - 76px)!important;min-height:min(500px,calc(100dvh - 100px))!important;max-height:1000px!important;
   margin:0 auto!important;padding:8px 0 12px!important;overflow:hidden!important;
  }
  body.bon-room-open #ohRoom>.ohtop{grid-area:top!important;display:flex!important;width:100%!important;margin:0!important}
