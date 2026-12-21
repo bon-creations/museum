@@ -36,8 +36,12 @@ function openBon(id){
  var stage=$("hmb-"+id);if(stage)stage.click();
 }
 function openRoom(id){
- try{if(window.BonHouseAutonomy&&BonHouseAutonomy.openRoom)BonHouseAutonomy.openRoom(id)}catch(e){}
- var st=$("hmSt");if(st)st.scrollIntoView({behavior:"smooth",block:"center"});
+ var ok=false;
+ try{if(window.BonHouseAutonomy&&BonHouseAutonomy.openRoom)ok=BonHouseAutonomy.openRoom(id)}catch(e){}
+ /* 自律生活の状態が読めなくても、部屋のタブを直接おして入れるようにする */
+ try{var tab=document.querySelector('#bhRooms [data-room="'+id+'"]');if(tab&&!tab.classList.contains("on"))tab.click()}catch(e){}
+ var go=function(){var st=$("hmSt");if(!st)return;var y=st.getBoundingClientRect().top+(window.pageYOffset||0)-90;window.scrollTo({top:Math.max(0,y),behavior:"smooth"})};
+ go();setTimeout(go,350);
 }
 function build(){
  var sel=$("ohSel");
