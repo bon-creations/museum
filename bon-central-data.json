@@ -1,44 +1,44 @@
 {
-  "generated_at": "2026-12-22T06:56:15.783710+09:00",
-  "site_version": "2304",
+  "generated_at": "2026-12-22T06:58:07.471751+09:00",
+  "site_version": "2305",
   "novels": {
     "count": 52,
     "latest": {
-      "path": "novel1b.html",
-      "title": "ひょえボンの はじめての おはよう｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-22T06:55:02+09:00"
+      "path": "novel.html",
+      "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-22T06:57:23+09:00"
     },
     "recent": [
       {
+        "path": "novel.html",
+        "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-22T06:57:23+09:00"
+      },
+      {
+        "path": "novel10.html",
+        "title": "ひょえと みのボン｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-22T06:57:23+09:00"
+      },
+      {
+        "path": "novel11.html",
+        "title": "ひょえボンの はじめての ようちえん｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-22T06:57:23+09:00"
+      },
+      {
         "path": "novel1b.html",
         "title": "ひょえボンの はじめての おはよう｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-22T06:55:02+09:00"
+        "updated_at": "2026-12-22T06:57:23+09:00"
       },
       {
-        "path": "novels.html",
-        "title": "ボンの しょうせつ",
-        "updated_at": "2026-12-22T06:55:02+09:00"
-      },
-      {
-        "path": "novel_punihoppe.html",
-        "title": "第7話　ひょえボンの ぷにぷに ほっぺ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-22T06:53:59+09:00"
-      },
-      {
-        "path": "novel7.html",
-        "title": "ひょえボンの ちいさな日々｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-22T06:52:52+09:00"
-      },
-      {
-        "path": "novel9.html",
-        "title": "ひょえボンの せいちょう の しるし｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-22T06:51:40+09:00"
+        "path": "novel2.html",
+        "title": "ひょえボンの はじめての お赤飯｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-22T06:57:23+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1675,
-    "latest_version": 2304,
+    "version_entries": 1676,
+    "latest_version": 2305,
     "latest_record_date": "2026-12-21"
   }
 }
