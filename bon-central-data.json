@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-21T16:52:23.665687+09:00",
-  "site_version": "2206",
+  "generated_at": "2026-12-21T16:53:18.609837+09:00",
+  "site_version": "2207",
   "novels": {
     "count": 52,
     "latest": {
@@ -37,8 +37,8 @@
     ]
   },
   "archive": {
-    "version_entries": 1578,
-    "latest_version": 2206,
+    "version_entries": 1579,
+    "latest_version": 2207,
     "latest_record_date": "2026-12-21"
   }
 }
