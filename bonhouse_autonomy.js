@@ -989,6 +989,7 @@
     var weatherNode = document.getElementById("bhaWeather");
     if (weatherNode) { var d=new Date(), m=d.getMonth()+1, season=m===12||m<=2?"冬":m<=5?"春":m<=8?"夏":"秋"; var skies=["晴れ","うすぐもり","風のある日","雨あがり"]; var sky=skies[(d.getDate()+m*3)%skies.length]; weatherNode.textContent=season+"の "+sky+"。"+(sky==="雨あがり"?"縁側に、しっとりした風が吹いている。":"窓の外を眺めながら、それぞれの時間を過ごしている。"); }
     renderStage();
+    renderProfiles();
     renderNeeds();
     renderHousework();
   }
