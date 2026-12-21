@@ -1,44 +1,44 @@
 {
-  "generated_at": "2026-12-22T07:17:29.151396+09:00",
-  "site_version": "2311",
+  "generated_at": "2026-12-22T07:18:44.140672+09:00",
+  "site_version": "2312",
   "novels": {
-    "count": 52,
+    "count": 53,
     "latest": {
-      "path": "novel_hensyu.html",
-      "title": "我輩は副編集長である｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-22T07:13:41+09:00"
+      "path": "novel8.html",
+      "title": "ひょえボンの はじめての ならわし｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-22T07:17:48+09:00"
     },
     "recent": [
       {
+        "path": "novel8.html",
+        "title": "ひょえボンの はじめての ならわし｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-22T07:17:48+09:00"
+      },
+      {
+        "path": "novel_bondail.html",
+        "title": "夢の つづき、ボンダイルへ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-22T07:17:48+09:00"
+      },
+      {
         "path": "novel_hensyu.html",
         "title": "我輩は副編集長である｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-22T07:13:41+09:00"
+        "updated_at": "2026-12-22T07:17:48+09:00"
       },
       {
         "path": "novel_niji.html",
         "title": "番外編　我輩は副館長である｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-22T07:13:41+09:00"
+        "updated_at": "2026-12-22T07:17:48+09:00"
       },
       {
-        "path": "novels.html",
-        "title": "ボンの しょうせつ",
-        "updated_at": "2026-12-22T07:13:41+09:00"
-      },
-      {
-        "path": "novel.html",
-        "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-22T07:08:53+09:00"
-      },
-      {
-        "path": "novel1b.html",
-        "title": "ひょえボンの はじめての おはよう｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-22T07:08:53+09:00"
+        "path": "novel_sakusha4.html",
+        "title": "ボンって なあに ④ ボンの にとうしんと ころころ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-22T07:17:48+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1682,
-    "latest_version": 2311,
+    "version_entries": 1683,
+    "latest_version": 2312,
     "latest_record_date": "2026-12-21"
   }
 }
