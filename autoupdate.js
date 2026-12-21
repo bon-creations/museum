@@ -123,13 +123,9 @@ function check(force){
       history.replaceState(null,"",clean.href);
      }
     }else{
-     probePublishedVersion().then(function(published){
-      if(published>=n){
-       var marker=new URL(location.href).searchParams.get("__bon_update");
-       if(marker!==String(n)){reload(n);return}
-        var retry=new URL(location.href);retry.searchParams.delete("__bon_update");retry.searchParams.delete("__bon_time");history.replaceState(null,"",retry.href);
-       }
-     }).catch(function(){});
+     /* 公開版の番号(version.txt)が、いま開いているページより新しい: 確認を待たずに更新する。同じ番号での再試行は3回まで */
+     var marker=new URL(location.href).searchParams.get("__bon_update"),tk="bm-au-try-"+n,tries=get(tk);
+     if(marker!==String(n)||tries<3){put(tk,tries+1);reload(n)}
      return;
     }
    }else{
