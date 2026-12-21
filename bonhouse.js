@@ -245,7 +245,7 @@ function enhance(){
  R.forEach(function(r){var b=el("button","bh-face");b.type="button";b.dataset.bon=r.id;b.setAttribute("aria-label",r.nm+"の部屋へ");var src=$("hmb-"+r.id),face=src&&src.cloneNode(true);
   if(face){face.removeAttribute("id");face.querySelectorAll("[id]").forEach(function(n){n.removeAttribute("id")});face.classList.add("bh-avatar-face");face.setAttribute("aria-hidden","true");face.style.cssText+=";position:relative!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;width:42px!important;height:42px!important;display:block!important;margin:0 auto!important;transform:none!important;pointer-events:none!important";}
   else face=el("span","bh-face-fallback",r.nm.slice(0,1));
-  b.appendChild(face);b.appendChild(el("span","bh-face-name",N[r.id]));b.appendChild(el("span","bh-face-status","おうち"));b.addEventListener("click",function(){choose(r.id);if(window.BonHouseAutonomy)window.BonHouseAutonomy.openBon(r.id);else syncRoomTabs()});faces.appendChild(b)
+  b.appendChild(face);b.appendChild(el("span","bh-face-name",N[r.id]));b.appendChild(el("span","bh-face-status","おうち"));b.addEventListener("click",function(){var hb=$("hmb-"+r.id);if(hb){hb.click();return}choose(r.id);if(window.BonHouseAutonomy)window.BonHouseAutonomy.openBon(r.id);else syncRoomTabs()});faces.appendChild(b)
  });panel.appendChild(faces);
  var day=el("div","bh-day");day.id="bhDay";panel.appendChild(day);
  var title=el("h4","bh-room-name","みんなの居間");title.id="bhRoomName";panel.appendChild(title);
