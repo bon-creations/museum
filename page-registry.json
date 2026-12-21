@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "page_count": 113,
+  "page_count": 114,
   "pages": [
     {
       "path": "aisatsu.html",
@@ -55,6 +55,11 @@
     {
       "path": "creators.html",
       "url": "https://bon-creations.github.io/museum/creators.html",
+      "category": "museum"
+    },
+    {
+      "path": "diagnostics.html",
+      "url": "https://bon-creations.github.io/museum/diagnostics.html",
       "category": "museum"
     },
     {
