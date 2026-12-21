@@ -558,7 +558,7 @@ document.addEventListener("pointerup",function(e){var p=pd;pd=null;if(!p||e.poin
  if(Math.hypot(e.clientX-p.x,e.clientY-p.y)>10||Math.abs((window.pageYOffset||0)-p.sy)>6||Date.now()-p.t>700)return;
  var b=p.b,t0=Date.now();
  setTimeout(function(){if(seen>=t0-50)return;if(!document.contains(b)||b.disabled)return;try{b.click()}catch(x){}},350)},true);
-var box=null;function say(m){try{if(!box){box=document.createElement("div");box.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:2147483000;background:#7A2434;color:#fff;font:12px/1.5 sans-serif;padding:8px 10px;border-radius:10px;max-height:30vh;overflow:auto";box.addEventListener("click",function(){box.remove();box=null});document.body.appendChild(box)}box.textContent="えらー(タップで けす): "+m}catch(x){}}
+var box=null;function say(m){return;try{if(!box){box=document.createElement("div");box.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:2147483000;background:#7A2434;color:#fff;font:12px/1.5 sans-serif;padding:8px 10px;border-radius:10px;max-height:30vh;overflow:auto";box.addEventListener("click",function(){box.remove();box=null});document.body.appendChild(box)}box.textContent="えらー(タップで けす): "+m}catch(x){}}
 window.addEventListener("error",function(e){say((e.message||"error")+" "+String(e.filename||"").split("/").pop()+":"+(e.lineno||""))});
 window.addEventListener("unhandledrejection",function(e){say("promise: "+(e.reason&&e.reason.message||e.reason))});
 }catch(e){}})();

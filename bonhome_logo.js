@@ -39,6 +39,11 @@ function scan(){document.querySelectorAll(".hmb .bd").forEach(fix)}
 var mo=new MutationObserver(function(){scan()});
 function start(){scan();mo.observe(document.body,{childList:true,subtree:true,characterData:true})}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start()})();
+(function(){var RE=/[\u2600-\u27BF\u2B50\u{1F000}-\u{1FAFF}\uFE0F]+\s?/gu,busy=0;
+function clean(){var l=document.getElementById("hmLog");if(!l||busy)return;busy=1;var w=document.createTreeWalker(l,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){if(RE.test(n.nodeValue)){RE.lastIndex=0;n.nodeValue=n.nodeValue.replace(RE,"")}RE.lastIndex=0}busy=0}
+function start(){clean();new MutationObserver(clean).observe(document.body,{childList:true,subtree:true,characterData:true})}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start()})();
+
 
 
 
