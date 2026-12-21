@@ -15,7 +15,7 @@ B.crying=false;B.tCry=0;B.tF=0;B.lastFood="";
 var step0=B.step;
 B.step=function(env){var now=Date.now();
  if(now-env.lastSay()<5500)return step0.call(B,env);
- var lone=now-B.t>60000,hungry=now-B.hungryAt>270000;
+ var lone=now-B.t>30000,hungry=now-B.hungryAt>270000;
  /* 一度 泣き出したら、すぐには 泣き止まない。おなかが すいて いる ときは ミルクが ひつよう。さびしくて 泣いた ときは 3かい やさしく して あげる まで ぐずぐず */
  if(!B.crying&&(lone||hungry)){B.crying=true;B.calm=0;B.cause=hungry?"h":"l";B.tCry=0}
  if(B.crying){if(hungry)B.cause="h";
