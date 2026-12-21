@@ -361,7 +361,7 @@ function careNeedText(id){
 function renderCare(){
  var w=$("hmV-care");if(!w)return;
  var baby=isBaby();
- var h='<div class="hmcare-head"><div><span class="eyebrow">BON HOUSE / CARE TIME</span><h2>おせわモード</h2><p>ボンたちの毎日に、きみも参加しよう。お世話を閉じても、ボンたちの生活は続くぞ。</p></div><span class="hmcare-count">7 BONS</span></div>';
+ var h='<div class="hmcare-head"><div><span class="eyebrow">BON HOUSE / CARE TIME</span><h2>おせわモード</h2><p>ボンたちの毎日に、お主も参加しよう。お世話を閉じても、ボンたちの生活は続くぞ。</p></div><span class="hmcare-count">7 BONS</span></div>';
  h+='<div class="hmcare-group"><b>みんなで過ごす</b><p>7人で居間に集まり、いっしょにおしゃべりする。ひょえボン(ほやほや)も、見守り役のボンと一緒に参加するぞ。</p><button type="button" data-care-all="talk">7人でおしゃべりする</button></div>';
  h+='<div class="hmcare-section-title"><b>ひとりずつ おせわ</b><span>7人のようす</span></div><div class="hmcare-grid">';
  R.forEach(function(r){
