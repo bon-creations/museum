@@ -2,6 +2,11 @@
   "date": "2026-12-21",
   "entries": [
     {
+      "version": "v2200",
+      "text": "うむ、我輩が 記す。「ふにゃふにゃの いちにち」の 第8章で、帰ってくる前から 説明を はじめていた 段落を 消したのである。",
+      "href": "novel_funya.html"
+    },
+    {
       "version": "v2199",
       "text": "うむ、我輩が 記す。小説⓪①を 見なおしたのである。⓪は さくしゃボンの 体の大きさを ほかのボンと 同じに そろえ、缶詰の くだりを まわりの 文に あわせて 書きなおし、つながりの おかしかった 文も 直した。①は ぜんぶ さくしゃボンの 「わたし」が 夢で 見ている 形に 直したぞ。",
       "href": "novel_sakusha0.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2193",
       "text": "Bump site version to 2193",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2192",
-      "text": "Bump site version to 2192",
       "href": "koushin.html"
     }
   ]
