@@ -18,7 +18,7 @@ function standingSrc(id){var files={oko:"IMG_6686.png",niko:"IMG_6687.png",mogu:
 function awayOf(id){try{return BonReno.away(id)}catch(e){return false}}
 function mina(id){try{return BonMina.now(id,BS.tod4())}catch(e){return null}}
 function hour(){return new Date().getHours()}
-var VIEWS=[["care","🍙","おせわ"],["home","🏠","ホーム"],["oshi","⭐","推しボン"],["today","📅","きょう"]];
+var VIEWS=[["care","🍙","おせわ"],["home","🏠","居間"],["oshi","⭐","推しボン"],["today","📅","きょう"]];
 
 /* ---------- CSS ---------- */
 var CSS=[

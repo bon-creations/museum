@@ -15,10 +15,12 @@ function home(e){
 function build(){
   if($("hmLogo"))return;
   var main=document.querySelector("main");if(!main)return;
-  var a=document.createElement("a");a.id="hmLogo";a.href="#";a.setAttribute("aria-label","ホームへ もどる");
+  var a=document.createElement("a");a.id="hmLogo";a.href="#";a.setAttribute("aria-label","居間へ もどる");
   a.innerHTML='<img src="bc_logo_s.webp" alt="" width="34" height="34"><span><small>BON CREATIONS</small>ボンたちのおうち</span>';
   a.addEventListener("click",home);
   main.insertBefore(a,main.firstChild);
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",build);else build();
 })();
+(function(){var st=document.createElement("style");st.textContent="#hmN-care{display:none!important}html.oh-only #hmN-oshi{display:none!important}";document.head.appendChild(st)})();
+
