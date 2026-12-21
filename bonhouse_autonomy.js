@@ -14,6 +14,15 @@
     genkan: "げんかん", laundry: "洗濯・洗面所", pantry: "食品庫", niwa: "にわ・縁側", shosai: "書斎・本だな",
     oko: "おこ個室", niko: "にこ個室", hyoe: "ひょえ個室",
     mogu: "もぐ個室", nemu: "ねむ個室", tere: "てれ個室", niji: "にじ個室"
+  }; 
+  var PERSONALITIES = {
+    oko: { trait:"きちんとしていたい", favorite:"居間を整えること", room:"living", morning:["tidy","wash","read"], day:["tidy","play","talk"], evening:["read","tidy","rest"] },
+    niko: { trait:"みんなと過ごすのが好き", favorite:"おしゃべりと身じたく", room:"living", morning:["talk","wash","garden"], day:["talk","play","garden"], evening:["talk","read","wash"] },
+    hyoe: { trait:"遊びと甘えんぼの時間", favorite:"ぬいぐるみとお昼寝", room:"living", morning:["play","rest"], day:["play","garden","rest"], evening:["rest","sleep"] },
+    mogu: { trait:"食べることと料理が好き", favorite:"台所でお料理", room:"kitchen", morning:["cook","meal","tidy"], day:["cook","shopping","dishes"], evening:["cook","meal","snack"] },
+    nemu: { trait:"自分のペースでゆったり", favorite:"お昼寝と静かな読書", room:"shosai", morning:["sleep","read","rest"], day:["rest","read","sleep"], evening:["sleep","read","rest"] },
+    tere: { trait:"景色や小さな発見が好き", favorite:"縁側で季節を眺めること", room:"niwa", morning:["garden","read","wash"], day:["garden","play","read"], evening:["garden","rest","read"] },
+    niji: { trait:"知識を集めるのが好き", favorite:"書斎と博物館", room:"shosai", morning:["read","garden","wash"], day:["read","museum","talk"], evening:["read","talk","rest"] }
   };
   var KEY = "bon-house-world-v2";
   var BACKUP_KEY = "bon-house-world-v2-backup";
@@ -56,7 +65,7 @@
   function freshState(now) {
     var residents = {};
     IDS.forEach(function (id) { residents[id] = freshResident(id, now); });
-    return { schema: 2, updatedAt: now, residents: residents, day: todayKey(now), events: [], socialLastAt: 0, chores: { dishes: 0, laundry: 0, clutter: 0, lastLaundryDay: todayKey(now), laundryStage: "basket", laundryNextAt: 0, dishesNextAt: 0, tidyNextAt: 0, food: 21, cans: 0, shoppingNextAt: 0, museumNextAt: now + (24 + Math.floor(Math.random() * 48)) * 60 * 60000, museumReturnAt: 0, choreTurn: 0, lastChoreAt: 0 } };
+    return { schema: 2, bonds: {}, updatedAt: now, residents: residents, day: todayKey(now), events: [], socialLastAt: 0, chores: { dishes: 0, laundry: 0, clutter: 0, lastLaundryDay: todayKey(now), laundryStage: "basket", laundryNextAt: 0, dishesNextAt: 0, tidyNextAt: 0, food: 21, cans: 0, shoppingNextAt: 0, museumNextAt: now + (24 + Math.floor(Math.random() * 48)) * 60 * 60000, museumReturnAt: 0, choreTurn: 0, lastChoreAt: 0 } };
   }
   function validRoom(room) { return Object.prototype.hasOwnProperty.call(ROOMS, room); }
   function normalizeResident(id, raw, now) {
@@ -98,6 +107,7 @@
       state = freshState(now);
       IDS.forEach(function (id) { state.residents[id] = normalizeResident(id, parsed.residents[id], now); });
       state.events = Array.isArray(parsed.events) ? parsed.events.slice(-120) : [];
+      state.bonds = parsed.bonds && typeof parsed.bonds === "object" ? parsed.bonds : {};
       state.updatedAt = Number(parsed.updatedAt) || now;
       state.day = parsed.day || todayKey(state.updatedAt);
       state.socialLastAt = Number(parsed.socialLastAt) || 0;
@@ -342,6 +352,11 @@
       if ((state.chores.laundry >= 8 || state.chores.laundryStage !== "basket") && at >= (state.chores.laundryNextAt || 0)) return "laundry";
       if (state.chores.clutter >= 8 && at >= (state.chores.tidyNextAt || 0)) return "tidyCommon";
     }
+    var persona = PERSONALITIES[id];
+    if (persona && Math.random() < 0.48) {
+      var routine = h >= 5 && h < 11 ? persona.morning : h >= 11 && h < 18 ? persona.day : persona.evening;
+      if (routine && routine.length) return pick(routine);
+    }
     var choices;
     if (h >= 5 && h < 9) {
       choices = ["wash", "garden", "read", "tidy", "talk", "rest"];
@@ -475,6 +490,9 @@
       r.memories.push({ at: at, text: memories[index], with: index === 0 ? second : first });
       if (r.memories.length > 20) r.memories.splice(0, r.memories.length - 20);
     });
+    state.bonds = state.bonds || {};
+    var pair = [first, second].sort().join(":");
+    state.bonds[pair] = Math.min(100, (Number(state.bonds[pair]) || 35) + 3);
     try {
       if (window.BonExtra && typeof window.BonExtra.rel === "function") {
         window.BonExtra.rel(first, second, topic + "（" + ROOMS[room] + "）");
@@ -833,6 +851,10 @@
     var intro = document.createElement("p"); intro.className = "bha-intro";
     intro.textContent = "七人はそれぞれの部屋で、自分の時間を過ごしている。生活状態は自動で変化し、この端末に保存される。";
     var residents = document.createElement("div"); residents.className = "bha-residents";
+    var profileTitle = document.createElement("h4"); profileTitle.textContent = "七人の個性とお気に入り";
+    var profiles = document.createElement("div"); profiles.className = "bha-profiles";
+    var bondTitle = document.createElement("h4"); bondTitle.textContent = "仲良しの記録";
+    var bonds = document.createElement("div"); bonds.className = "bha-bonds";
     var h = document.createElement("h4"); h.textContent = "いまの生活状態";
     var weatherTitle = document.createElement("h4"); weatherTitle.textContent = "きょうの空模様";
     var weather = document.createElement("p"); weather.className = "bha-weather"; weather.id = "bhaWeather";
@@ -849,7 +871,7 @@
     importButton.addEventListener("click", function () { input.click(); });
     input.addEventListener("change", importBackup);
     tools.appendChild(exportButton); tools.appendChild(importButton); tools.appendChild(input);
-    panel.appendChild(title); panel.appendChild(intro); panel.appendChild(weatherTitle); panel.appendChild(weather); panel.appendChild(h); panel.appendChild(residents);
+    panel.appendChild(title); panel.appendChild(intro); panel.appendChild(weatherTitle); panel.appendChild(weather); panel.appendChild(profileTitle); panel.appendChild(profiles); panel.appendChild(bondTitle); panel.appendChild(bonds); panel.appendChild(h); panel.appendChild(residents);
     panel.appendChild(houseTitle); panel.appendChild(housework);
     panel.appendChild(eventTitle); panel.appendChild(events); panel.appendChild(tools); panel.appendChild(status);
     panel.querySelector(".bha-events");
@@ -881,6 +903,7 @@
       "#bhAutonomyPanel h3{margin:0 0 5px;font-size:19px;color:var(--khaki,#55602A)}#bhAutonomyPanel h4{margin:14px 0 7px;font-size:14px;color:var(--khaki,#55602A)}" +
       ".bha-intro,.bha-status{margin:4px 0;font-size:12px;line-height:1.6;color:var(--mute,#5B4C3E)}" +
       ".bha-residents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}" +
+      ".bha-profiles,.bha-bonds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.bha-profile,.bha-bond{padding:8px;border:1px solid var(--ochre,#B07A3C);border-radius:9px;background:var(--bg,#F1E4CC);font-size:11px;line-height:1.55}.bha-profile b,.bha-bond b{display:block;font-size:12px;color:var(--khaki,#55602A)}.bha-profile span,.bha-bond span{display:block;color:var(--mute,#5B4C3E)}" +
       ".bha-housework{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.bha-housework div{padding:8px;border:1px solid var(--ochre,#B07A3C);border-radius:9px;background:var(--bg,#F1E4CC);font-size:12px;line-height:1.6}.bha-housework b{display:block;font-size:13px;color:var(--khaki,#55602A)}" +
       ".bha-memory{margin:6px 0 0;padding-top:5px;border-top:1px dashed var(--ochre-soft,#EAD9B2);font-size:10px;line-height:1.5;color:var(--mute,#5B4C3E)}" +
       ".bha-resident{min-width:0;padding:9px;border:1px solid var(--ochre,#B07A3C);border-radius:10px;background:var(--bg,#F1E4CC)}" +
@@ -935,6 +958,31 @@
     var items = [["食器", state.chores.dishes, "洗い物"], ["洗濯", state.chores.laundry, stages[state.chores.laundryStage] || "洗濯待ち"], ["居間", state.chores.clutter, "片付け"], ["冷蔵庫", state.chores.food, "food"], ["缶詰", state.chores.cans, "cans"]];
     host.textContent = "";
     items.forEach(function (item) { var card=document.createElement("div"), title=document.createElement("b"), detail=document.createElement("span"); title.textContent=item[0]; detail.textContent=item[2]==="food" ? "食料 "+Math.round(item[1])+"/28（7以下で買い出し）" : item[2]==="cans" ? "おみやげ "+Math.round(item[1])+"個" : item[2]+"・たまり具合 "+Math.round(item[1])+"%"; card.appendChild(title); card.appendChild(detail); host.appendChild(card); });
+  }
+  function renderProfiles() {
+    if (!panel) return;
+    var host = panel.querySelector(".bha-profiles");
+    if (host) {
+      host.textContent = "";
+      IDS.forEach(function(id) {
+        var p = PERSONALITIES[id], card = document.createElement("div"), name = document.createElement("b"), trait = document.createElement("span"), favorite = document.createElement("span");
+        card.className = "bha-profile"; name.textContent = NAMES[id]; trait.textContent = p.trait; favorite.textContent = "お気に入り："+p.favorite;
+        card.appendChild(name); card.appendChild(trait); card.appendChild(favorite); host.appendChild(card);
+      });
+    }
+    var bondsHost = panel.querySelector(".bha-bonds");
+    if (bondsHost) {
+      bondsHost.textContent = "";
+      var pairs = Object.keys(state.bonds || {}).sort(function(a,b){return (state.bonds[b]||0)-(state.bonds[a]||0);}).slice(0,8);
+      if (!pairs.length) { var empty=document.createElement("p"); empty.className="bha-intro"; empty.textContent="一緒に過ごすと、少しずつ仲良しの記録が増えていく。"; bondsHost.appendChild(empty); }
+      pairs.forEach(function(pair) {
+        var ids=pair.split(":"), card=document.createElement("div"), name=document.createElement("b"), detail=document.createElement("span"), score=document.createElement("progress");
+        card.className="bha-bond"; name.textContent=(NAMES[ids[0]]||"ボン")+" ＆ "+(NAMES[ids[1]]||"ボン");
+        var value=Math.max(0,Math.min(100,Number(state.bonds[pair])||0)); detail.textContent=value>=80?"とっても仲良し":value>=55?"仲良し":"交流を重ねている";
+        score.max=100; score.value=value; score.setAttribute("aria-label","親しさ "+value);
+        card.appendChild(name); card.appendChild(detail); card.appendChild(score); bondsHost.appendChild(card);
+      });
+    }
   }
   function render() {
     if (!state) return;
@@ -994,7 +1042,7 @@
       r.lastActionAt=now; r.lastUpdatedAt=now;
       addEvent(id,text,targetRoom,now);
     });
-    if(valid.length>1) { rememberTogether(valid[0],valid[1],targetRoom,text,now); var pair=valid.slice(0,2).sort().join(":"); state.bonds[pair]=Math.min(100,(Number(state.bonds[pair])||40)+4); }
+    if(valid.length>1) { rememberTogether(valid[0],valid[1],targetRoom,text,now); }
     ensureBabyCompany(now);
     state.socialLastAt=now; save(true); render(); return true;
   }
