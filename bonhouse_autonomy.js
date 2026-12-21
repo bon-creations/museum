@@ -47,7 +47,7 @@
     return {
       id: id, room: id === "mogu" ? "kitchen" : "living",
       x: position.x, y: position.y, nextMoveAt: now + (8 + Math.floor(Math.random() * 18)) * 60000, walkingUntil: 0,
-      hunger: 82, energy: 82, mood: 78, clean: 90,
+      hunger: 82, energy: 82, mood: 78, clean: 90, hydration: 88,
       activity: "のんびり過ごしている", activityUntil: now,
       nextActionAt: now + Math.floor(Math.random() * 25 + 15) * 60000,
       lastMealDay: "", lastMealSlot: "", lastActionAt: now, lastUpdatedAt: now, memories: []
@@ -63,7 +63,7 @@
     var base = freshResident(id, now);
     if (!raw || typeof raw !== "object") return base;
     base.room = validRoom(raw.room) ? raw.room : base.room;
-    ["hunger", "energy", "mood", "clean"].forEach(function (k) {
+    ["hunger", "energy", "mood", "clean", "hydration"].forEach(function (k) {
       if (Number.isFinite(Number(raw[k]))) base[k] = clamp(raw[k]);
     });
     base.activity = typeof raw.activity === "string" ? raw.activity.slice(0, 50) : base.activity;
@@ -181,6 +181,7 @@
   }
   var ACTIONS = {
     meal: { text: "ごはんを食べて、ひと息ついた", activity: "ごはん中", hunger: 52, energy: 5, mood: 8, clean: -2, minutes: 35 },
+    drink: { text: "お水やお茶を飲んで、のどをうるおした", activity: "水分補給中", hunger: 0, energy: 2, mood: 3, clean: 0, hydration: 62, minutes: 5 },
     snack: { text: "みんなでおやつを楽しんだ", activity: "おやつの時間", hunger: 14, energy: 2, mood: 12, clean: -1, minutes: 20 },
     sleep: { text: "ゆっくり眠って、元気を回復した", activity: "すやすや眠っている", hunger: -5, energy: 58, mood: 8, clean: -1, minutes: 180 },
     rest: { text: "ひとやすみしている", activity: "ひとやすみ中", hunger: -2, energy: 24, mood: 6, clean: 0, minutes: 45 },
@@ -291,7 +292,7 @@
     r.nextActionAt = r.activityUntil + (20 + Math.floor(Math.random() * 55)) * 60000;
     r.lastActionAt = at;
     r.lastUpdatedAt = at;
-    ["hunger", "energy", "mood", "clean"].forEach(function (k) { r[k] = clamp(r[k] + (a[k] || 0)); });
+    ["hunger", "energy", "mood", "clean", "hydration"].forEach(function (k) { r[k] = clamp(r[k] + (a[k] || 0)); });
     if (key === "play") state.chores.clutter = clamp(state.chores.clutter + 2);
     if (key === "dishes") { state.chores.dishes = clamp(state.chores.dishes - 8); state.chores.dishesNextAt = at + 30 * 60000; advanceChoreTurn(id, at); }
     if (key === "laundry") {
@@ -324,6 +325,7 @@
     var r = state.residents[id], d = new Date(at), h = d.getHours(), day = todayKey(at);
     var slot = mealSlot(at), slotKey = slot ? day + "-" + slot : "";
     if (id === "hyoe" && isBabyHyoe()) return "rest";
+    if (r.hydration < 28) return "drink";
     if (r.hunger < 43) return "meal";
     if (slotKey && r.lastMealSlot !== slotKey && r.hunger < 96) {
       if (slot === "snack" && state.chores.food >= 2) return "snack";
@@ -626,6 +628,7 @@
         r.energy = clamp(r.energy - 0.22);
         r.mood = clamp(r.mood - 0.06);
         r.clean = clamp(r.clean - 0.025);
+        r.hydration = clamp((Number(r.hydration) || 80) - 0.16);
         if (id === "hyoe" && isBabyHyoe()) {
           ensureBabyCompany(t);
           advanceBabyHyoe(t);
@@ -791,7 +794,7 @@
       var name = document.createElement("b"); name.textContent = NAMES[id];
       var activity = document.createElement("span"); activity.textContent = ROOMS[r.room] + "・" + r.activity;
       top.appendChild(name); top.appendChild(activity); card.appendChild(top);
-      [["hunger", "おなか"], ["energy", "元気"], ["mood", "ごきげん"], ["clean", "身ぎれい"]].forEach(function (field) {
+      [["hunger", "おなか"], ["energy", "元気"], ["mood", "ごきげん"], ["clean", "身ぎれい"], ["hydration", "水分"]].forEach(function (field) {
         var line = document.createElement("div"), label = document.createElement("span"), bar = document.createElement("progress");
         line.className = "bha-meter"; label.textContent = field[1]; bar.max = 100; bar.value = r[field[0]];
         bar.setAttribute("aria-label", NAMES[id] + "の" + field[1]);
@@ -828,6 +831,8 @@
     intro.textContent = "七人はそれぞれの部屋で、自分の時間を過ごしている。生活状態は自動で変化し、この端末に保存される。";
     var residents = document.createElement("div"); residents.className = "bha-residents";
     var h = document.createElement("h4"); h.textContent = "いまの生活状態";
+    var weatherTitle = document.createElement("h4"); weatherTitle.textContent = "きょうの空模様";
+    var weather = document.createElement("p"); weather.className = "bha-weather"; weather.id = "bhaWeather";
     var houseTitle = document.createElement("h4"); houseTitle.textContent = "おうちの家事";
     var housework = document.createElement("div"); housework.className = "bha-housework";
     var eventTitle = document.createElement("h4"); eventTitle.textContent = "最近の暮らし";
@@ -841,7 +846,7 @@
     importButton.addEventListener("click", function () { input.click(); });
     input.addEventListener("change", importBackup);
     tools.appendChild(exportButton); tools.appendChild(importButton); tools.appendChild(input);
-    panel.appendChild(title); panel.appendChild(intro); panel.appendChild(h); panel.appendChild(residents);
+    panel.appendChild(title); panel.appendChild(intro); panel.appendChild(weatherTitle); panel.appendChild(weather); panel.appendChild(h); panel.appendChild(residents);
     panel.appendChild(houseTitle); panel.appendChild(housework);
     panel.appendChild(eventTitle); panel.appendChild(events); panel.appendChild(tools); panel.appendChild(status);
     panel.querySelector(".bha-events");
@@ -930,6 +935,8 @@
   }
   function render() {
     if (!state) return;
+    var weatherNode = document.getElementById("bhaWeather");
+    if (weatherNode) { var d=new Date(), m=d.getMonth()+1, season=m===12||m<=2?"冬":m<=5?"春":m<=8?"夏":"秋"; var skies=["晴れ","うすぐもり","風のある日","雨あがり"]; var sky=skies[(d.getDate()+m*3)%skies.length]; weatherNode.textContent=season+"の "+sky+"。"+(sky==="雨あがり"?"縁側に、しっとりした風が吹いている。":"窓の外を眺めながら、それぞれの時間を過ごしている。"); }
     renderStage();
     renderNeeds();
     renderHousework();
@@ -938,6 +945,7 @@
     if (!state || !state.residents[id]) return false;
     var now = Date.now(), r = state.residents[id];
     if (key === "bath") key = "wash";
+    if (key === "water") key = "drink";
     if (id === "hyoe" && isBabyHyoe() && ["tidy","cook","dishes","laundry","tidyCommon","shopping","museum"].indexOf(key) >= 0) return false;
     var action = ACTIONS[key];
     advance(now);
@@ -959,7 +967,7 @@
       r.activity = action.activity; r.activityUntil = now + action.minutes * 60000;
       r.nextMoveAt = r.activityUntil + 20 * 60000; r.nextActionAt = r.activityUntil + 20 * 60000;
       r.lastActionAt = now; r.lastUpdatedAt = now;
-      ["hunger","energy","mood","clean"].forEach(function(k){r[k]=clamp(r[k]+(action[k]||0));});
+      ["hunger","energy","mood","clean","hydration"].forEach(function(k){r[k]=clamp(r[k]+(action[k]||0));});
       if(key==="play") state.chores.clutter=clamp(state.chores.clutter+1);
       addEvent(id, action.text, r.room, now);
     }
@@ -972,6 +980,7 @@
     if(!valid.length)return false;
     advance(now);
     var targetRoom = isBabyHyoe() && valid.indexOf("hyoe") >= 0 ? "living" : (validRoom(room) ? room : "living");
+    state.bonds = state.bonds || {};
     valid.forEach(function(id){
       var r=state.residents[id], pos=furnitureSpot(targetRoom,"talk",id);
       r.room=targetRoom; r.x=pos[0]; r.y=pos[1]; r.walkingUntil=now+120000;
@@ -982,7 +991,7 @@
       r.lastActionAt=now; r.lastUpdatedAt=now;
       addEvent(id,text,targetRoom,now);
     });
-    if(valid.length>1) rememberTogether(valid[0],valid[1],targetRoom,text,now);
+    if(valid.length>1) { rememberTogether(valid[0],valid[1],targetRoom,text,now); var pair=valid.slice(0,2).sort().join(":"); state.bonds[pair]=Math.min(100,(Number(state.bonds[pair])||40)+4); }
     ensureBabyCompany(now);
     state.socialLastAt=now; save(true); render(); return true;
   }
