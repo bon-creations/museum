@@ -26,7 +26,7 @@ function furniture(){
  var stage=$("hmSt");if(!stage)return;
  stage.querySelectorAll(".bh-furniture").forEach(function(x){x.remove()});
  // 背景イラストに家具が描かれている部屋では、重ね置きの家具ボタンを作らない。
- var illustratedRooms={living:1,kitchen:1,dining:1,laundry:1,pantry:1,bath:1,genkan:1,oko:1,niko:1,hyoe:1,mogu:1,nemu:1,tere:1,niji:1};
+ var illustratedRooms={living:1,kitchen:1,dining:1,laundry:1,pantry:1,oko:1,niko:1,hyoe:1,mogu:1,nemu:1,tere:1,niji:1};
  if(illustratedRooms[current])return;
  var items=current==="living"?[["rug","ラグ"],["sofa","ソファ"],["table","テーブル"],["shelf","本だな"]]
  :current==="kitchen"?[["counter","ながし台"],["stove","コンロ"],["cupboard","食器だな"],["basket","かご"]]
