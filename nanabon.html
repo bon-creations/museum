@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="site-version" content="20261220-2164">
+<meta name="site-version" content="20261221-2174">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fff5fa">
 <meta name="description" content="七つの気持ちから生まれた七人のボンたち。『ななぼん！』架空アニメ公式サイト風ページ。">
@@ -56,7 +56,7 @@ main{max-width:1120px;margin:auto;padding:32px 18px 60px}
 .character-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .char{--c:#aaa;background:#fff;border:1px solid color-mix(in srgb,var(--c) 35%,white);border-radius:20px;padding:16px 14px;text-align:center;position:relative;overflow:hidden;box-shadow:0 5px 16px #704a5b0c}
 .char:before{content:"";position:absolute;inset:0 0 auto;height:6px;background:var(--c)}
-.char .portrait{width:100%;aspect-ratio:68/90;margin:4px auto 12px;border-radius:14px;background-image:url("nanabon-visuals.webp");background-size:700% auto;background-position:calc(var(--i)* -16.6667%) 100%;background-repeat:no-repeat;box-shadow:0 3px 10px #704a5b18}
+.char .portrait{display:block;width:100%;aspect-ratio:68/90;margin:4px auto 12px;border-radius:14px;object-fit:contain;background:#fff8fb;box-shadow:0 3px 10px #704a5b18}
 .char h3{margin:0;color:var(--c);font-size:18px}.char .mood{font-size:12px;color:#8e7889;font-weight:700;margin:1px 0 8px}.char p{margin:0;font-size:13px}
 .oko{--c:#e45d59}.hyoe{--c:#548bd8}.niko{--c:#e6b943}.mogu{--c:#83ad59}.nemu{--c:#9974c8}.tere{--c:#ed83b5}.niji{--c:#a6a0b4}
 .hyoe-feature{display:grid;grid-template-columns:.8fr 1.2fr;gap:18px;align-items:stretch}
@@ -153,13 +153,13 @@ footer .disclaimer{font-size:10px;color:#a995a1;margin-top:16px}
 <section class="section" id="characters">
 <h2 class="section-title"><span class="flower">✿</span>メインキャラクター <small style="font-size:13px;color:#a18a98">7人のボンたち</small></h2>
 <div class="character-grid">
-<article class="char oko"><div class="portrait" style="--i:0" role="img" aria-label="おこボン"></div><h3>おこボン</h3><div class="mood">おこるきもち</div><p>まっすぐで負けずぎらい。強気な言葉の裏には、仲間を大切に思う気持ちが隠れている。一人称は「アタシ」。</p></article>
-<article class="char hyoe"><div class="portrait" style="--i:1" role="img" aria-label="ひょえボン"></div><h3>ひょえボン</h3><div class="mood">おどろくきもち</div><p>びっくりしやすく、ちょっぴりこわがり。ほやほや期はまだ言葉を話さず、「ふにゃ、ふにゃ」「ひょえ！？」などの声や表情で気持ちを伝える。</p></article>
-<article class="char niko"><div class="portrait" style="--i:2" role="img" aria-label="にこボン"></div><h3>にこボン</h3><div class="mood">笑うきもち</div><p>いつもにこにこ、みんなを元気にするムードメーカー。歌ったり遊んだり、楽しいことが大好き。一人称は「わたし」。</p></article>
-<article class="char mogu"><div class="portrait" style="--i:3" role="img" aria-label="もぐボン"></div><h3>もぐボン</h3><div class="mood">たべるきもち</div><p>食べることも、おいしいものを見つけることも大好き。料理をするときはエプロンを着ける。一人称は「うち」。</p></article>
-<article class="char nemu"><div class="portrait" style="--i:4" role="img" aria-label="ねむボン"></div><h3>ねむボン</h3><div class="mood">ねむるきもち</div><p>とってもねむたがり。ふかふかのクッションや枕が大好きで、いつでもどこでもすやすや。夢の中ではひらめくことも。一人称は「僕」。</p></article>
-<article class="char tere"><div class="portrait" style="--i:5" role="img" aria-label="てれボン"></div><h3>てれボン</h3><div class="mood">はずかしがるきもち</div><p>ちょっぴり恥ずかしがり屋で、すぐに照れてしまう。やさしく思いやりがあり、みんなのことを気にかけている。一人称は「私」。</p></article>
-<article class="char niji"><div class="portrait" style="--i:6" role="img" aria-label="にじボン"></div><h3>にじボン</h3><div class="mood">いろどるきもち</div><p>みんなをつなぐ、知的で頼れる橋渡し役。気持ちを整え、楽しい発見やイベントを広げるのが得意。ひょえボンを見つけた。一人称は「我輩」。</p></article>
+<article class="char oko"><img class="portrait" src="nanabon-character-okobon.webp" alt="おこボンの立ち絵" loading="lazy"><h3>おこボン</h3><div class="mood">おこるきもち</div><p>まっすぐで負けずぎらい。強気な言葉の裏には、仲間を大切に思う気持ちが隠れている。一人称は「アタシ」。</p></article>
+<article class="char hyoe"><img class="portrait" src="nanabon-character-hyoebon-nobinobi.webp" alt="ひょえボンの立ち絵" loading="lazy"><h3>ひょえボン</h3><div class="mood">おどろくきもち</div><p>びっくりしやすく、ちょっぴりこわがり。ほやほや期はまだ言葉を話さず、「ふにゃ、ふにゃ」「ひょえ！？」などの声や表情で気持ちを伝える。</p></article>
+<article class="char niko"><img class="portrait" src="nanabon-character-nikobon.webp" alt="にこボンの立ち絵" loading="lazy"><h3>にこボン</h3><div class="mood">笑うきもち</div><p>いつもにこにこ、みんなを元気にするムードメーカー。歌ったり遊んだり、楽しいことが大好き。一人称は「わたし」。</p></article>
+<article class="char mogu"><img class="portrait" src="nanabon-character-mogubon.webp" alt="もぐボンの立ち絵" loading="lazy"><h3>もぐボン</h3><div class="mood">たべるきもち</div><p>食べることも、おいしいものを見つけることも大好き。料理をするときはエプロンを着ける。一人称は「うち」。</p></article>
+<article class="char nemu"><img class="portrait" src="nanabon-character-nemubon.webp" alt="ねむボンの立ち絵" loading="lazy"><h3>ねむボン</h3><div class="mood">ねむるきもち</div><p>とってもねむたがり。ふかふかのクッションや枕が大好きで、いつでもどこでもすやすや。夢の中ではひらめくことも。一人称は「僕」。</p></article>
+<article class="char tere"><img class="portrait" src="nanabon-character-terebon.webp" alt="てれボンの立ち絵" loading="lazy"><h3>てれボン</h3><div class="mood">はずかしがるきもち</div><p>ちょっぴり恥ずかしがり屋で、すぐに照れてしまう。やさしく思いやりがあり、みんなのことを気にかけている。一人称は「私」。</p></article>
+<article class="char niji"><img class="portrait" src="nanabon-character-nijibon.webp" alt="にじボンの立ち絵" loading="lazy"><h3>にじボン</h3><div class="mood">いろどるきもち</div><p>みんなをつなぐ、知的で頼れる橋渡し役。気持ちを整え、楽しい発見やイベントを広げるのが得意。ひょえボンを見つけた。一人称は「我輩」。</p></article>
 </div>
 
 <p class="note-line">※キャラクターの髪色・瞳の色は、BON CREATIONSの設定に準拠しています。</p>
@@ -170,14 +170,14 @@ footer .disclaimer{font-size:10px;color:#a995a1;margin-top:16px}
 <p>ボンたちの姿や表情、衣装を紹介する設定資料です。</p>
 <div class="character-sheet-grid">
 <figure class="character-sheet"><img src="nanabon-character-okobon.webp" alt="おこボンの立ち絵・三面図・表情集をまとめたキャラクター設定画" loading="lazy"><figcaption>おこボン</figcaption></figure>
-<figure class="character-sheet"><img src="nanabon-character-hyoebon-hoyahoya.webp" alt="ひょえボンのほやほや期の立ち絵・三面図・表情集をまとめたキャラクター設定画" loading="lazy"><figcaption>ひょえボン（ほやほや期）</figcaption></figure>
+<figure class="character-sheet"><img src="nanabon-character-hyoebon-hoyahoya.webp" alt="ひょえボンのほやほや期の設定画" loading="lazy"><figcaption>ひょえボン（ほやほや期）</figcaption></figure><figure class="character-sheet"><img src="nanabon-character-hyoebon-nobinobi.webp" alt="ひょえボンののびのび期の設定画" loading="lazy"><figcaption>ひょえボン（のびのび期）</figcaption></figure>
 <figure class="character-sheet"><img src="nanabon-character-nikobon.webp" alt="にこボンの黄色い髪と黄色い瞳、衣装、表情をまとめたキャラクター設定画" loading="lazy"><figcaption>にこボン</figcaption></figure>
 <figure class="character-sheet"><img src="nanabon-character-mogubon.webp" alt="もぐボンの緑色の髪と衣装、料理中のエプロン姿をまとめたキャラクター設定画" loading="lazy"><figcaption>もぐボン</figcaption></figure>
 <figure class="character-sheet"><img src="nanabon-character-nemubon.webp" alt="ねむボンの紫色の髪と衣装、眠そうな表情をまとめたキャラクター設定画" loading="lazy"><figcaption>ねむボン</figcaption></figure>
 <figure class="character-sheet"><img src="nanabon-character-terebon.webp" alt="てれボンのピンク色の髪と衣装、照れた表情をまとめたキャラクター設定画" loading="lazy"><figcaption>てれボン</figcaption></figure>
 <figure class="character-sheet"><img src="nanabon-character-nijibon.webp" alt="にじボンの白髪と銀色の瞳、虹色の衣装をまとめたキャラクター設定画" loading="lazy"><figcaption>にじボン</figcaption></figure>
 </div>
-<p class="sheet-note">※ひょえボンは、ほやほや期の設定画を掲載しています。各キャラクターのデザインはBON CREATIONSの正式設定を基準にしています。</p>
+<p class="sheet-note">※ひょえボンは、ほやほや期とのびのび期の二段階を掲載しています。各キャラクターのデザインはBON CREATIONSの正式設定を基準にしています。</p>
 
 </details>
 </section>
