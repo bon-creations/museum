@@ -1,44 +1,44 @@
 {
-  "generated_at": "2026-12-21T17:26:45.415761+09:00",
-  "site_version": "2218",
+  "generated_at": "2026-12-21T17:27:39.716628+09:00",
+  "site_version": "2219",
   "novels": {
     "count": 52,
     "latest": {
       "path": "novel_moshimo2.html",
       "title": "もしものおはなし②　もしも 7人が ほやほや返りしたら｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-21T17:26:07+09:00"
+      "updated_at": "2026-12-21T17:26:59+09:00"
     },
     "recent": [
       {
         "path": "novel_moshimo2.html",
         "title": "もしものおはなし②　もしも 7人が ほやほや返りしたら｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-21T17:26:07+09:00"
+        "updated_at": "2026-12-21T17:26:59+09:00"
       },
       {
         "path": "novel_moshimo5.html",
         "title": "もしものおはなし⑤　もしも 7人が おとなに なったら｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-21T17:26:07+09:00"
+        "updated_at": "2026-12-21T17:26:59+09:00"
       },
       {
         "path": "novel_puni.html",
         "title": "ぷにの いちにち｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-21T17:26:07+09:00"
+        "updated_at": "2026-12-21T17:26:59+09:00"
       },
       {
         "path": "novel_punihoppe.html",
         "title": "第7話　ひょえボンの ぷにぷに ほっぺ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-21T17:26:07+09:00"
+        "updated_at": "2026-12-21T17:26:59+09:00"
       },
       {
         "path": "novel_tekuteku.html",
         "title": "てくてくな 日々｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-21T17:26:07+09:00"
+        "updated_at": "2026-12-21T17:26:59+09:00"
       }
     ]
   },
   "archive": {
     "version_entries": 1590,
-    "latest_version": 2218,
+    "latest_version": 2219,
     "latest_record_date": "2026-12-21"
   }
 }
