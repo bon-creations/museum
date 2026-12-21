@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-21T22:44:19.008177+09:00",
-  "site_version": "2285",
+  "generated_at": "2026-12-22T06:16:10.253716+09:00",
+  "site_version": "2286",
   "novels": {
     "count": 52,
     "latest": {
-      "path": "novel16.html",
-      "title": "ひょえボンの はじめての のびのび｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-21T21:17:40+09:00"
+      "path": "novel.html",
+      "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-22T06:15:24+09:00"
     },
     "recent": [
+      {
+        "path": "novel.html",
+        "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-22T06:15:24+09:00"
+      },
       {
         "path": "novel16.html",
         "title": "ひょえボンの はじめての のびのび｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel_moshimo5.html",
         "title": "もしものおはなし⑤　もしも 7人が おとなに なったら｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-21T17:59:07+09:00"
-      },
-      {
-        "path": "novel_moshimo2.html",
-        "title": "もしものおはなし②　もしも 7人が ほやほや返りしたら｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-21T17:46:57+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1656,
-    "latest_version": 2285,
+    "version_entries": 1657,
+    "latest_version": 2286,
     "latest_record_date": "2026-12-21"
   }
 }
