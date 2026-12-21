@@ -2,6 +2,11 @@
   "date": "2026-12-21",
   "entries": [
     {
+      "version": "v2201",
+      "text": "うむ、我輩が 記す。小説②③④を 点検したのである。②の ねむの 「ぼく」を 「僕」に そろえ、にこの 呼び方を 「おこちゃん」に 直した。③④は 直すところが なかったぞ。",
+      "href": "novel_sakusha2.html"
+    },
+    {
       "version": "v2200",
       "text": "うむ、我輩が 記す。「ふにゃふにゃの いちにち」の 第8章で、帰ってくる前から 説明を はじめていた 段落を 消したのである。",
       "href": "novel_funya.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2194",
       "text": "Bump site version to 2194",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2193",
-      "text": "Bump site version to 2193",
       "href": "koushin.html"
     }
   ]
