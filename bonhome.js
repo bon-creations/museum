@@ -145,6 +145,7 @@ function buildStage(){
  st.appendChild(mk("div","dim"));
  st.querySelector(".dim").setAttribute("aria-hidden","true");
  stageTick();
+ setInterval(function(){if(!document.hidden)stageTick()},4000);
 }
 function todCls(){var t=BS.tod4();var s=$("hmSt");if(!s)return;["morning","day","evening","night"].forEach(function(x){s.classList.remove("t-"+x)});s.classList.add("t-"+t)}
 function houseFace(id,m){
@@ -234,6 +235,18 @@ function hyoeFace(m){
  if(!HF.bag.length||HF.bag[0].indexOf(pre)!==0)HF.bag=SF.map(function(x){return pre+x+".png"}).sort(function(){return Math.random()-.5});
  HF.cur=HF.bag.pop();HF.until=now+40000;return HF.cur;
 }
+var wasCry=false;
+function babyHungry(){var st=null;try{st=window.BonHouseAutonomy&&window.BonHouseAutonomy.getState&&window.BonHouseAutonomy.getState()}catch(e){}var r=st&&st.residents&&st.residents.hyoe;return !!(isBaby()&&r&&Number(r.hunger)<58)}
+function bottleUi(){
+ var st=$("hmSt");if(!st)return;var hungry=babyHungry(),bt=$("hmBottle");
+ if(hungry&&!bt){bt=mk("button","hmbottle","🍼");bt.id="hmBottle";bt.type="button";bt.setAttribute("aria-label","ひょえボンに ミルクを あげる");bt.style.cssText="position:absolute;right:8px;bottom:8px;z-index:40;width:52px;height:52px;border-radius:50%;border:2px solid #2E241C;background:#FFF8EA;font-size:26px;box-shadow:0 3px 8px rgba(0,0,0,.3);animation:bhTrem .5s linear infinite";
+  bt.addEventListener("click",function(e){e.stopPropagation();var ok=false;try{ok=window.BonHouseAutonomy.giveBabyMilk()}catch(x){}if(ok){holdUntil=Date.now()+20000;bhAnim("hyoe","bh-grip",1600);addLog("🍼 ひょえボンは ごくごく ミルクを のんで、にこにこ ごきげん");stageTick()}});st.appendChild(bt)}
+ if(!hungry&&bt)bt.remove();
+ if(hungry&&!wasCry){try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}try{if(navigator.setAppBadge)navigator.setAppBadge(1)}catch(e){}addLog("😭 ひょえボンが おなかが すいて ないている！ 🍼を タップして ミルクを あげてね")}
+ if(!hungry&&wasCry){try{if(navigator.clearAppBadge)navigator.clearAppBadge()}catch(e){}}
+ wasCry=hungry;
+ var hb=$("hmb-hyoe");if(hb&&hungry){var bd=hb.querySelector(".bd");if(bd){bd.textContent="😭";bd.style.display=""}}
+}
 function stageTick(){
  todCls();var night=BS.tod4()==="night";
  R.forEach(function(r){
@@ -247,6 +260,7 @@ function stageTick(){
   b.classList.toggle("sleepy",night&&(r.id==="nemu"||hour()>=23||hour()<5));
   var ar=[];if(m)ar.push(m.text);b.setAttribute("aria-label",r.nm+"の おへやへ"+(a?"（おでかけ中）":m?"（"+m.text+"）":""));
  });
+ bottleUi();
 }
 function addLog(t){if(!t)return;t=fix(t);if(logL.length&&logL[logL.length-1]===t)return;logL.push(t);if(logL.length>3)logL.shift();var l=$("hmLog");if(!l)return;l.innerHTML=logL.map(function(x){return"<div>"+esc(x)+"</div>"}).join("")}
 function ambient(){

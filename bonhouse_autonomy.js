@@ -557,7 +557,7 @@
     var caregiverName = NAMES[baby.caregiverId] || "そばにいるボン";
     var hour = new Date(at).getHours();
     var night = hour >= 21 || hour < 7;
-    if (baby.energy < 72 && baby.energy >= 58 && Math.random() < 0.35) { baby.activity = "ねむくて 目をごしごし、ふにゃふにゃ"; baby.activityUntil = at + 10 * 60000; baby.nextActionAt = baby.activityUntil; addEvent("hyoe", "ひょえボン(ほやほや)があくびをして、眠そうに甘えた", "living", at); return; }
+    if (baby.energy < 72 && baby.energy >= 58 && Math.random() < 0.35) { baby.activity = "ねむくて ぐずぐず ふにゃふにゃ 泣いている"; baby.activityUntil = at + 10 * 60000; baby.nextActionAt = baby.activityUntil; addEvent("hyoe", "ひょえボン(ほやほや)があくびをして、眠そうに甘えた", "living", at); return; }
     var text = "", activity = "", duration = 20, delta = {};
     if (baby.energy < 58 || (night && baby.energy < 88) ||
       (hour >= 12 && hour < 17 && baby.energy < 82 && Math.random() < 0.22)) {
@@ -644,8 +644,9 @@
       if (state.chores.lastLaundryDay !== day) { state.chores.laundry = clamp(state.chores.laundry + 4); state.chores.clutter = clamp(state.chores.clutter + 1); state.chores.lastLaundryDay = day; }
       IDS.forEach(function (id) {
         var r = state.residents[id];
-        r.hunger = clamp(r.hunger - 0.38);
-        r.energy = clamp(r.energy - 0.22);
+        var _bb = id === "hyoe" && isBabyHyoe();
+        r.hunger = clamp(r.hunger - (_bb ? 0.62 : 0.38));
+        r.energy = clamp(r.energy - (_bb ? 0.31 : 0.22));
         r.mood = clamp(r.mood - 0.06);
         r.clean = clamp(r.clean - 0.025);
         r.hydration = clamp((Number(r.hydration) || 80) - 0.16);
