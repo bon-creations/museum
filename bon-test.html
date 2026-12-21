@@ -282,7 +282,7 @@ h2{font-size:20px;margin-bottom:12px}
 
 <section aria-labelledby="qz0">
 <h2 id="qz0"><svg class="i fl" width="24" height="24" aria-hidden="true"><use href="#star"/></svg><span class="t">クイズ</span></h2>
-<div class="gl-lead zintro"><p>ボンたちの ずかんから、10もん。ぜんぶ せいかい できるかな？ 4つの なかから えらんでくれ。</p><p class="small">いちばん いい てんすうは、この端末のブラウザの中だけに保存されるぞ。</p></div>
+<div class="gl-lead zintro"><p>ボンたちの ずかんから、25もん。ぜんぶ せいかい できるかな？ 4つの なかから えらんでくれ。</p><p class="small">いちばん いい てんすうは、この端末のブラウザの中だけに保存されるぞ。</p></div>
 <div class="sheet" style="gap:12px" id="qzBox"><p class="qzn" id="qzNo"></p><p class="qzq" id="qzQ" aria-live="polite"></p><div class="qzo" id="qzO"></div><p class="qzf" id="qzF" role="status"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="go" id="qzNext" style="display:none;font-size:16px;padding:10px 18px;cursor:pointer">つぎへ</button><a class="go" id="qzShare" href="#" target="_blank" rel="noopener" style="display:none;font-size:16px;padding:10px 18px;text-align:center">Xで てんすうを シェア</a><button type="button" class="go" id="qzAgain" style="display:none;font-size:16px;padding:10px 18px;cursor:pointer">もういちど</button></div><p class="small" id="qzBest"></p></div>
 </section>
 <div class="band" aria-hidden="true"></div>
@@ -374,14 +374,14 @@ function best(){var o=J();$("qzBest").textContent=o.plays?("いちばん いい 
 function show(){var q=qs[i];$("qzNo").textContent=(i+1)+" / 25もん　いま "+sc+"もん せいかい";$("qzQ").textContent=q.q;$("qzF").textContent="";var xx=$("qzX");if(xx)xx.innerHTML="";$("qzNext").style.display="none";$("qzAgain").style.display="none";$("qzShare").style.display="none";
 var b=$("qzO");b.textContent="";q.o.forEach(function(x){var e=document.createElement("button");e.type="button";e.textContent=x;e.onclick=function(){pick(e,x)};b.appendChild(e)})}
 function pick(e,x){var q=qs[i],ok=x===q.a;if(ok)sc++;[].forEach.call($("qzO").children,function(c){c.disabled=true;if(c.textContent===q.a)c.className="ok";else if(c===e)c.className="ng"});
-var x=ex(q);if(!ok)wrong.push({q:q.q,a:q.a,x:x});$("qzF").innerHTML=(ok?"<b>せいかい！</b> ":"<b>ざんねん！</b> こたえは"+esc2(qa(q.a))+"だよ。 ")+esc2(x.e)+' <a href="'+x.h+'">'+x.t+" ▶</a>";$("qzNo").textContent=(i+1)+" / 10もん　いま "+sc+"もん せいかい";
+var x=ex(q);if(!ok)wrong.push({q:q.q,a:q.a,x:x});$("qzF").innerHTML=(ok?"<b>せいかい！</b> ":"<b>ざんねん！</b> こたえは"+esc2(qa(q.a))+"だよ。 ")+esc2(x.e)+' <a href="'+x.h+'">'+x.t+" ▶</a>";$("qzNo").textContent=(i+1)+" / 25もん　いま "+sc+"もん せいかい";
 $("qzNext").style.display="";$("qzNext").textContent=i===9?"けっかを みる":"つぎへ";$("qzNext").focus()}
 function fin(){var o=J();o.plays=(o.plays||0)+1;if(sc>(o.best||0))o.best=sc;if(sc===25)o.perfect=(o.perfect||0)+1;sv(o);
-$("qzNo").textContent="けっか";$("qzO").textContent="";$("qzQ").textContent="10もん中 "+sc+"もん せいかい！";
+$("qzNo").textContent="けっか";$("qzO").textContent="";$("qzQ").textContent="25もん中 "+sc+"もん せいかい！";
 var cm=sc===25?"まんてん！ ボン界博士と 呼んでも よかろう！":sc>=20?"よくできました！ ボン界のことを よく しっているね。":sc>=13?"いいかんじ！ ずかんを よむと、もっと ボン界が わかるよ。":"ここから ボン界を しっていこう。ずかんを よむと、きっと たのしいよ。";
 $("qzF").textContent=cm;
 var xx=$("qzX");if(!xx){xx=document.createElement("div");xx.id="qzX";$("qzF").parentNode.insertBefore(xx,$("qzF").nextSibling)}
-var h='<p style="margin:6px 0"><b>せいかい数</b> '+sc+' / 25　<b>とくてん</b> '+(sc*4)+' てん　<b>せいかい率</b> '+(sc*4)+'%</p><p style="margin:6px 0"><b>いちばん いい とくてん</b> '+((J().best||0)*10)+' てん</p><p style="margin:6px 0"><a class="go" href="zukan.html" style="font-size:16px;padding:9px 16px">ずかんへ いく</a></p>';
+var h='<p style="margin:6px 0"><b>せいかい数</b> '+sc+' / 25　<b>とくてん</b> '+(sc*4)+' てん　<b>せいかい率</b> '+(sc*4)+'%</p><p style="margin:6px 0"><b>いちばん いい とくてん</b> '+((J().best||0)*4)+' てん</p><p style="margin:6px 0"><a class="go" href="zukan.html" style="font-size:16px;padding:9px 16px">ずかんへ いく</a></p>';
 h+='<h3 style="margin:14px 0 6px">まちがえた もんだい(ふくしゅう)</h3>';
 if(!wrong.length)h+='<p>ぜんぶ せいかい！ ふくしゅうする もんだいは ないよ。</p>';else{h+='<ul style="padding-left:1.2em;line-height:1.8">';wrong.forEach(function(w){h+="<li><b>"+esc2(w.q)+"</b><br>こたえ：" +esc2(qa(w.a))+" "+esc2(w.x.e)+' <a href="'+w.x.h+'">'+w.x.t+" ▶</a></li>"})}
 if(wrong.length)h+="</ul>";xx.innerHTML=h;
