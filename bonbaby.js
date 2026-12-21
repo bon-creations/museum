@@ -38,10 +38,10 @@ var B=window.BonBaby={AUTO:1e15,t:0,lastE:"",lastB:-1,tE:0,tV:0,tNeed:0,hungryAt
   /* おなか・ねむけ・あまえたい気持ちが、それぞれ別の時計で育つ */
   if(now-B.tNeed>55000){
    if(now-B.hungryAt>120000){
-    B.tNeed=now;env.say2("（おなかを ちいさな てで ぽんぽん。こちらを みあげた）　ふにゃ、ふにゃ","lean",1450);return"";
+    B.tNeed=now;env.say2(pk(["（おなかを ちいさな てで ぽんぽん。こちらを みあげた）　ふにゃ、ふにゃ","（おなかが ぐぅ〜。しょんぼり して）　ふにゃ……","（そわそわ。おなかを おさえて）　ふにゃ、ふにゃ〜","（めを うるうる させて こっちを みた）　ふにゃぁ……"]),"lean",1450);return"";
    }
    if(now-B.hungryAt>80000){
-    B.tNeed=now;env.say2("（おくちを もぐもぐ。ごはんの ほうを ちらちら みている）　ふにゃ、ふにゃ","gaze",1300);return"";
+    B.tNeed=now;env.say2(pk(["（おくちを もぐもぐ。ごはんの ほうを ちらちら みている）　ふにゃ、ふにゃ","（くちを ぱくぱく。ミルクを まっている）　ふにゃ〜","（ゆびを ちゅぱちゅぱ しながら ちらっと みた）　ふにゃ……","（においを すんすん。おなかが すいたみたい）　ふにゃ、ふにゃ"]),"gaze",1300);return"";
    }
    if(now-B.sleepyAt>420000||(env.night()&&now-B.sleepyAt>300000)){
     B.tNeed=now;env.say2("（めを こすって、あくびを ひとつ。毛布を ぎゅっ）　……ボン……","slow",1500);return"";
