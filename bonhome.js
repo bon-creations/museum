@@ -232,7 +232,7 @@ function stageTick(){
 function addLog(t){if(!t)return;t=fix(t);if(logL.length&&logL[logL.length-1]===t)return;logL.push(t);if(logL.length>3)logL.shift();var l=$("hmLog");if(!l)return;l.innerHTML=logL.map(function(x){return"<div>"+esc(x)+"</div>"}).join("")}
 function ambient(){
  var ids=R.filter(function(r){return !awayOf(r.id)}).map(function(r){return r.id}),id=pk(ids),r=byId(id);if(!r)return;
- if(id==="hyoe"&&isBaby()){addLog("🍼 ひょえボンは あまえんぼうの ひ。だっこが ほしそうに こっちを みている");return}
+ if(id==="hyoe"&&isBaby()){addLog(pk(["🍼 ひょえボンは あまえんぼうの ひ。だっこが ほしそうに こっちを みている","🍼 ひょえボンは ものおとに びっくり！ ぴょん、と はねて ぴたっと かたまった","🍼 ひょえボンは 首を こてん、と かしげて こっちを じーっと みている","🍼 ひょえボンは すりすり、と そばに よりそって きた","🍼 ひょえボンは おへやの すみっこで ちいさく まるくなっている","🍼 ひょえボンが ぷるぷる ふるえている。おなか すいたのかな？"]));return}
  var m=mina(id);if(m)addLog(m.ico+" "+r.nm+"は "+m.text);
 }
 function wander(){
@@ -433,7 +433,7 @@ var TCH=[
  {a:"nose",lb:"てに のせる",p:["ぷに！","ぷにゅ"],y:["てのひらに、ちょこん。ぷに、かるいね","のせるよ。ぷに、おちない？ …だいじょうぶ"]},
  {a:"taka",lb:"たかい たかい",p:["ぷにゅ〜！","ぷに〜〜！"],y:["たかい たかーい。ぷに、とんだ つもり？","ぷに、おそらだよ。ボン、おっきく なったみたい"]}];
 var BHY={h:["ボン！（ぷにに あーん って してる）","ボン〜♡ ぷに、おいちい？"],f:["ボン！ボン！（ぷにを ぱたぱた）","ボン〜♡（ぷにと きゃっきゃっ）"],s:["ボン……（ぷにを ぽんぽん。うとうと…）","ボン〜……ぷに、ねんね…"]};
-var TCHB=["ぷに…ボン、ぎゅってしたい…","ぷに、ボンと いっしょ…ね…","ぷに…ぷに…。ボン、さみしく ない…"];
+var TCHB=["ぷに…ボン、ぎゅってしたい…","ぷに、ボンと いっしょ…ね…","ぷに…ぷに…。ボン、さみしく ない…","ぷに…（すりすり）ボン、ここ…","ぷに！（ぴょん、って なって かたまった）…ボン、びっくり…"];
 function ensurePuni(){
  var tabs=document.querySelector(".ohtabs"),panel=document.querySelector(".ohpanel");if(!tabs||!panel||$("hpTab"))return;
  var t=mk("button","ohtab","ぷにごっこ");t.type="button";t.id="hpTab";t.setAttribute("role","tab");t.setAttribute("data-t","puni");t.setAttribute("aria-selected","false");t.hidden=true;

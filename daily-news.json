@@ -2,6 +2,11 @@
   "date": "2026-12-21",
   "entries": [
     {
+      "version": "v2198",
+      "text": "うむ、我輩が 記す。BON HOMEの ほやほや ひょえボンが、小動物みたいな しぐさを するように なったのである。びっくりして ぴょんと はねて かたまったり、首を かしげたり、すりすり よりそったり、すみっこで まるまったり、ぷるぷる ふるえたり…。見守って やるのだぞ。",
+      "href": "bonhome/index.html"
+    },
+    {
       "version": "v2197",
       "text": "うむ、我輩が 記す。BON HOMEの お世話の 画面で、おなかが すいた ボンたちが「ぷるぷる」する ように なったのである。おこは 平気な ふり、にこは すりすり、ひょえは すみっこで まるく…と、ボンごとに ようすが ちがうぞ。",
       "href": "bonhome/index.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2191",
       "text": "Bump site version to 2191",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2190",
-      "text": "Bump site version to 2190",
       "href": "koushin.html"
     }
   ]
