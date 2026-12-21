@@ -139,7 +139,7 @@ function buildStage(){
   var b=mk("button","hmb "+(WH[r.id]||""));b.type="button";b.id="hmb-"+r.id;b.setAttribute("data-id",r.id);
   var fav="";try{var fa=JSON.parse(localStorage.getItem("bm-oshis")||"[]");fav=(fa&&fa[0])||localStorage.getItem("bm-oshi")||""}catch(e){} b.innerHTML='<img src="'+standingSrc(r.id)+'" alt="" width="302" height="440" draggable="false" style="display:block;object-fit:contain;animation-duration:'+(3.2+Math.random()*1.6).toFixed(1)+'s;animation-delay:-'+(Math.random()*3).toFixed(1)+'s"><span class="nm">'+r.nm.replace("ボン","")+(fav===r.id?' ★':'')+'</span><span class="bd" aria-hidden="true"></span>';
   b.style.width=(21*SP[r.id][2])+"%";
-  b.addEventListener("click",function(){b.style.transform="translate(-50%,-100%) scale(1.08)";setTimeout(function(){b.style.transform=""},180);if(E.go)E.go(r.id,"r")});
+  b.addEventListener("click",function(){if(r.id==="hyoe"&&isBaby()&&lonelyAtTouch){holdUntil=Date.now()+25000;lastTouch=Date.now();bhAnim("hyoe","bh-rub",1800);addLog("🍼 だっこすると、ひょえボンは ひっく、と しゃくりあげて なきやんだ");stageTick();return}b.style.transform="translate(-50%,-100%) scale(1.08)";setTimeout(function(){b.style.transform=""},180);if(E.go)E.go(r.id,"r")});
   st.appendChild(b);setPos(r.id,SP[r.id][0],SP[r.id][1]);
  });
  st.appendChild(mk("div","dim"));
@@ -217,15 +217,18 @@ function houseFace(id,m){
  return "";
 }
 function hungryOf(id){var st=null;try{st=window.BonHouseAutonomy&&window.BonHouseAutonomy.getState&&window.BonHouseAutonomy.getState()}catch(e){}var r=st&&st.residents&&st.residents[id];return !!(r&&Number(r.hunger)<38)}
-function bhAnim(id,cls,ms){var b=$("hmb-"+id);if(!b||NOFX)return;b.classList.remove("bh-hop","bh-tilt","bh-rub");void b.offsetWidth;b.classList.add(cls);setTimeout(function(){b.classList.remove(cls)},ms||1400)}
-var HF={bag:[],cur:"",until:0},lastTouch=Date.now(),lonelyLog=0;
-["pointerdown","keydown","touchstart"].forEach(function(e){document.addEventListener(e,function(){lastTouch=Date.now()},{passive:true})});
+function bhAnim(id,cls,ms){var b=$("hmb-"+id);if(!b||NOFX)return;b.classList.remove("bh-hop","bh-tilt","bh-rub","bh-roll","bh-grip");void b.offsetWidth;b.classList.add(cls);setTimeout(function(){b.classList.remove(cls)},ms||1400)}
+var HF={bag:[],cur:"",until:0},lastTouch=Date.now(),lonelyLog=0,holdUntil=0,lonelyAtTouch=false;
+["pointerdown","keydown","touchstart"].forEach(function(e){document.addEventListener(e,function(){lonelyAtTouch=hyoeLonely();lastTouch=Date.now()},{passive:true,capture:true})});
 function hyoeLonely(){var st=null;try{st=window.BonHouseAutonomy&&window.BonHouseAutonomy.getState&&window.BonHouseAutonomy.getState()}catch(e){}var r=st&&st.residents&&st.residents.hyoe;return Date.now()-lastTouch>2*60000||!!(r&&Number(r.loneliness)>=80)}
 function hyoeFace(m){
  var pre=isBaby()?"hyoe_baby_":"hyoe_normal_",SF=isBaby()?["01_basic","02_happy","03_crying","04_hyoe_face","05_surprised","06_dizzy","07_sleepy","08_puzzled","09_munching","10_excited","11_panicked","12_shy","13_relaxed","14_wink"]:["01_basic","02_happy","03_crying","04_hyoe_face","05_surprised","06_dizzy","07_sleepy","08_puzzled","09_munching","10_excited"];
  var t=((m&&m.text)||"")+" "+(moodOf("hyoe")||""),K=[[/泣|かなしい|悲し|涙|しょんぼり/,"03_crying"],[/びっくり|おどろ|驚/,"05_surprised"],[/ねむ|眠|おひるね|おやすみ|うとうと|ねんね/,"07_sleepy"],[/ごはん|ミルク|食べ|もぐ|おやつ/,"09_munching"],[/はずかし|恥ずかし|照/,"12_shy"],[/首をかし|なんだろ|ふしぎ/,"08_puzzled"],[/うれし|にこにこ|ごきげん|あそ|楽し/,"02_happy"]];
  for(var i=0;i<K.length;i++){if(K[i][0].test(t)&&SF.indexOf(K[i][1])>=0)return pre+K[i][1]+".png"}
- if(hyoeLonely()){if(Date.now()-lonelyLog>5*60000){lonelyLog=Date.now();try{addLog("😢 ひょえボンは ひとりぼっちで さびしくて、ふにゃふにゃ ないている…")}catch(e){}}return pre+"03_crying.png"}
+ if(Date.now()<holdUntil)return pre+"02_happy.png";
+ if(hyoeLonely()){var _n=new Date().getHours(),_night=_n>=21||_n<7;
+  if(_night){if(Date.now()-lonelyLog>5*60000){lonelyLog=Date.now();lastTouch=Date.now();var _c=pk(["oko","niko","mogu","nemu","tere","niji"]),_cn=byId(_c);try{addLog("🌙 "+(_cn?_cn.nm:"だれか")+"が よなかに そっと だっこして、ひょえボンを ねんね させた")}catch(e){}}return pre+"07_sleepy.png"}
+  if(Date.now()-lonelyLog>5*60000){lonelyLog=Date.now();try{addLog("😢 ひょえボンは ひとりぼっちで さびしくて、ふにゃふにゃ ないている…")}catch(e){}}return pre+"03_crying.png"}
  var now=Date.now();
  if(HF.cur&&now<HF.until&&HF.cur.indexOf(pre)===0)return HF.cur;
  if(!HF.bag.length||HF.bag[0].indexOf(pre)!==0)HF.bag=SF.map(function(x){return pre+x+".png"}).sort(function(){return Math.random()-.5});
@@ -248,7 +251,7 @@ function stageTick(){
 function addLog(t){if(!t)return;t=fix(t);if(logL.length&&logL[logL.length-1]===t)return;logL.push(t);if(logL.length>3)logL.shift();var l=$("hmLog");if(!l)return;l.innerHTML=logL.map(function(x){return"<div>"+esc(x)+"</div>"}).join("")}
 function ambient(){
  var ids=R.filter(function(r){return !awayOf(r.id)}).map(function(r){return r.id}),id=pk(ids),r=byId(id);if(!r)return;
- if(id==="hyoe"&&isBaby()){var _l=pk(["🍼 ひょえボンは あまえんぼうの ひ。だっこが ほしそうに こっちを みている","🍼 ひょえボンは ものおとに びっくり！ ぴょん、と はねて ぴたっと かたまった","🍼 ひょえボンは 首を こてん、と かしげて こっちを じーっと みている","🍼 ひょえボンは すりすり、と そばに よりそって きた","🍼 ひょえボンは おへやの すみっこで ちいさく まるくなっている","🍼 ひょえボンが ぷるぷる ふるえている。おなか すいたのかな？"]);addLog(_l);if(/ぴょん/.test(_l))bhAnim("hyoe","bh-hop",1500);else if(/かしげ/.test(_l))bhAnim("hyoe","bh-tilt",1800);else if(/すりすり/.test(_l))bhAnim("hyoe","bh-rub",1800);return}
+ if(id==="hyoe"&&isBaby()){var _l=pk(["🍼 ひょえボンは あまえんぼうの ひ。だっこが ほしそうに こっちを みている","🍼 ひょえボンは ものおとに びっくり！ ぴょん、と はねて ぴたっと かたまった","🍼 ひょえボンは 首を こてん、と かしげて こっちを じーっと みている","🍼 ひょえボンは すりすり、と そばに よりそって きた","🍼 ひょえボンは おへやの すみっこで ちいさく まるくなっている","🍼 ひょえボンが ぷるぷる ふるえている。おなか すいたのかな？","🍼 ひょえボンが ころん、と ねがえりを うった。じぶんでも びっくり！","🍼 ひょえボンが ちいさな てで ゆびを きゅっと にぎっている"]);addLog(_l);if(/ぴょん/.test(_l))bhAnim("hyoe","bh-hop",1500);else if(/かしげ/.test(_l))bhAnim("hyoe","bh-tilt",1800);else if(/すりすり/.test(_l))bhAnim("hyoe","bh-rub",1800);else if(/ねがえり/.test(_l))bhAnim("hyoe","bh-roll",1800);else if(/にぎっ/.test(_l))bhAnim("hyoe","bh-grip",1600);return}
  var m=mina(id);if(m)addLog(m.ico+" "+r.nm+"は "+m.text);
 }
 function wander(){

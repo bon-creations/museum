@@ -2,7 +2,7 @@
 <html lang="ja" data-room="home">
 <head>
 <meta charset="utf-8">
-<meta name="site-version" content="20261221-2209">
+<meta name="site-version" content="20261221-2210">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <base href="../">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -630,11 +630,14 @@ body.bon-room-open #ohRoom>#ohBack{
 @keyframes bhTrem{0%,100%{translate:0 0}20%{translate:-1.5px 0}40%{translate:1.5px -1px}60%{translate:-1px 0}80%{translate:1px 1px}}
 @keyframes bhHop{0%{translate:0 0}25%{translate:0 -14px}45%{translate:0 0}60%,100%{translate:0 0}}
 @keyframes bhTilt{0%,100%{rotate:0deg}30%,70%{rotate:-9deg}}
+@keyframes bhRoll{0%,100%{rotate:0deg}50%{rotate:-90deg}70%{rotate:-90deg}}@keyframes bhGrip{0%,100%{scale:1}30%,60%{scale:1.07}}
 @keyframes bhRub{0%,100%{translate:0 0}25%{translate:-6px 0}50%{translate:6px 0}75%{translate:-4px 0}}
 #hmSt .hmb.bh-hungry img{animation:bhTrem .35s linear infinite}
 #hmSt .hmb.bh-hop img{animation:bhHop 1.4s ease-out 1}
 #hmSt .hmb.bh-tilt img{animation:bhTilt 1.8s ease-in-out 1}
 #hmSt .hmb.bh-rub img{animation:bhRub 1.6s ease-in-out 1}
+#hmSt .hmb.bh-roll img{animation:bhRoll 1.8s ease-in-out 1}
+#hmSt .hmb.bh-grip img{animation:bhGrip 1.6s ease-in-out 1}
 @media (prefers-reduced-motion:reduce){#hmSt .hmb.bh-hungry img,#hmSt .hmb.bh-hop img,#hmSt .hmb.bh-tilt img,#hmSt .hmb.bh-rub img{animation:none}}
 </style>
 <style id="bon-home-ui-v2204">.bm-ticket.bh-fold > :not(.tk-h){display:none}.bm-ticket.bh-fold .tk-h{cursor:pointer}.bm-ticket.bh-fold .tk-h::after{content:"▼";margin-left:8px;font-size:.8em}</style>
