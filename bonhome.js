@@ -220,7 +220,7 @@ function hungryOf(id){var st=null;try{st=window.BonHouseAutonomy&&window.BonHous
 function bhAnim(id,cls,ms){var b=$("hmb-"+id);if(!b||NOFX)return;b.classList.remove("bh-hop","bh-tilt","bh-rub");void b.offsetWidth;b.classList.add(cls);setTimeout(function(){b.classList.remove(cls)},ms||1400)}
 var HF={bag:[],cur:"",until:0},lastTouch=Date.now(),lonelyLog=0;
 ["pointerdown","keydown","touchstart"].forEach(function(e){document.addEventListener(e,function(){lastTouch=Date.now()},{passive:true})});
-function hyoeLonely(){var st=null;try{st=window.BonHouseAutonomy&&window.BonHouseAutonomy.getState&&window.BonHouseAutonomy.getState()}catch(e){}var r=st&&st.residents&&st.residents.hyoe;return Date.now()-lastTouch>8*60000||!!(r&&Number(r.loneliness)>=80)}
+function hyoeLonely(){var st=null;try{st=window.BonHouseAutonomy&&window.BonHouseAutonomy.getState&&window.BonHouseAutonomy.getState()}catch(e){}var r=st&&st.residents&&st.residents.hyoe;return Date.now()-lastTouch>2*60000||!!(r&&Number(r.loneliness)>=80)}
 function hyoeFace(m){
  var pre=isBaby()?"hyoe_baby_":"hyoe_normal_",SF=isBaby()?["01_basic","02_happy","03_crying","04_hyoe_face","05_surprised","06_dizzy","07_sleepy","08_puzzled","09_munching","10_excited","11_panicked","12_shy","13_relaxed","14_wink"]:["01_basic","02_happy","03_crying","04_hyoe_face","05_surprised","06_dizzy","07_sleepy","08_puzzled","09_munching","10_excited"];
  var t=((m&&m.text)||"")+" "+(moodOf("hyoe")||""),K=[[/泣|かなしい|悲し|涙|しょんぼり/,"03_crying"],[/びっくり|おどろ|驚/,"05_surprised"],[/ねむ|眠|おひるね|おやすみ|うとうと|ねんね/,"07_sleepy"],[/ごはん|ミルク|食べ|もぐ|おやつ/,"09_munching"],[/はずかし|恥ずかし|照/,"12_shy"],[/首をかし|なんだろ|ふしぎ/,"08_puzzled"],[/うれし|にこにこ|ごきげん|あそ|楽し/,"02_happy"]];
