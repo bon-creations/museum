@@ -318,7 +318,7 @@ function careNeedText(id){
  var st=null;try{st=window.BonHouseAutonomy&&window.BonHouseAutonomy.getState&&window.BonHouseAutonomy.getState()}catch(e){}
  var r=st&&st.residents&&st.residents[id],bits=[];
  if(r){
-  if(Number(r.hunger)<38)bits.push("おなかがすいた");
+  if(Number(r.hunger)<38){var PR={oko:"おなかがすいて ぷるぷる（ぷいっと 平気なふり）",niko:"おなかがすいて ぷるぷる…すりすり よってくる",hyoe:"おなかがすいて ぷるぷる…すみっこで まるくなっている",mogu:"おなかがすいて ぷるぷる…くんくん においを さがしている",nemu:"おなかがすいて ぷるぷる…うとうと ふらふら",tere:"おなかがすいて ぷるぷる…そっと かくれている",niji:"おなかがすいて ぷるぷる（威厳は たもっている つもり）"};bits.push(PR[id]||"おなかがすいて ぷるぷる")}
   if(Number(r.energy)<32)bits.push("ねむそう");
   if(Number(r.mood)<36)bits.push("ちょっと しょんぼり");
   if(!bits.length)bits.push("げんきに すごしている");
