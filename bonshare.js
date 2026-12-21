@@ -86,6 +86,9 @@ var GREET={
  morning:{oko:["…おはボン。アタシ、もう おきてたわよ","おはボン。ちゃんと おきたの？ …アタシは おきてたけど"],niko:["おはボン！ きょうも いい日に なるよ！","おはボン！ きょうは なにして あそぶ？"],hyoe:["おはボン。よく眠れた？","おはボン。今日も一緒に楽しいことを見つけようね"],nemu:["おはボン…ふあ…まだ ねむい…","ん…おはボン…もうちょっと…"],mogu:["おはボン〜。おなか すいたね〜","おはボン〜。きょうの ごはん、なにかな〜"],tere:["お、おはボン…ございます…","あ、おはボン…です。きょうも よろしく、おねがいします…"],niji:["おはボン。うむ、よい朝である","おはボン。今日も 世界を 観察しようぞ"]},
  night:{oko:["…おやボン。ちゃんと ねなさいよ","おやボン。…アタシも ねるわよ"],niko:["おやボン！ またね、あした あそぼ！","おやボン！ いい ゆめ みてね！"],hyoe:["おやボン。今日も一緒に過ごせてうれしかったよ","おやボン。また明日、ゆっくりお話ししようね"],nemu:["おやボン…すぴー","おやボン…ふあ…おやすみ…"],mogu:["おやボン〜。いい ゆめ みてね〜","おやボン〜。おなか いっぱいで ねむいね〜"],tere:["お、おやボン…です。おやすみなさい…","あの…おやボン、です…"],niji:["おやボン。よい夢を 見るのだぞ","おやボン。明日も 虹は かかるぞ"]}
 };
+function babyOn(){try{return window.BonBaby&&BonBaby.saved()}catch(e){return false}}
+var BABBLE=["ふにゃ、ふにゃ","ふにゃあ…","ぷぁ〜","んくぅ…","ふにゃ〜","ひょえ！？"];
+function babyize(k,t){if(k!=="hyoe"||!babyOn()||typeof t!=="string")return t;var m=t.match(/^(（[^）]*）\s*)/);return (m?m[1]:"")+BABBLE[Math.floor(Math.random()*BABBLE.length)]}
 function todKind(){var H=new Date().getHours();return H>=5&&H<10?"morning":(H>=19||H<5)?"night":""}
 
 /* ボンの本能(データ化)。cat: A=生まれつきの本能 / B=身体の反応 / C=ボン界の習慣。設定にある本能だけを使う。 */
@@ -192,7 +195,7 @@ window.BonShare={WALK:WALK,APPR:APPR,
  INST:INST,INSTCAT:INSTCAT,KF:KF,tod4:tod4,
  /* 自発行動: 時間帯に合う本能から、直近に出たものを避けて1つ選ぶ */
  spont:function(k){var t=tod4(),c=INST.filter(function(x){return (!x.when||x.when.indexOf(t)>=0)&&(!x.stage||x.stage===STAGE[k])&&recentI.indexOf(x.id)<0&&x.L[k]});if(!c.length){recentI=[];return null}var x=pick(c);recentI.push(x.id);if(recentI.length>4)recentI.shift();return{id:x.id,cat:x.cat,name:x.name,anim:x.anim,act:x.act,text:x.L[k]}},
- WORDS:WORDS,GREET:GREET,todKind:todKind,greet:function(k,kind){var g=GREET[kind||todKind()];return g&&g[k]?pick(g[k]):""},thanks:function(k){return GREET.thanks[k]?pick(GREET.thanks[k]):""},R:R,byId:byId,pick:pick,lv:lv,LV:LV,ACT:ACT,
+ WORDS:WORDS,GREET:GREET,todKind:todKind,greet:function(k,kind){var g=GREET[kind||todKind()];return g&&g[k]?babyize(k,pick(g[k])):""},thanks:function(k){return GREET.thanks[k]?babyize(k,pick(GREET.thanks[k])):""},R:R,byId:byId,pick:pick,lv:lv,LV:LV,ACT:ACT,
  getSel:function(){var s=ls(KS);return byId(s)?s:""},
  setSel:function(k){if(byId(k))ss(KS,k)},
  nade:function(k){var d=jp(K,{});return (d&&typeof d[k]==="number")?d[k]:0},
@@ -215,6 +218,6 @@ window.BonShare={WALK:WALK,APPR:APPR,
   if(!up&&(a==="tsun"||a==="hug")&&Math.random()<.4)t="ボン！？ "+t;
   if(!up&&(a==="nade"||a==="hug"||a==="gyu"||a==="hand"||a==="feed")&&Math.random()<.25)t=this.thanks(k);
   if(a==="sleep"&&todKind()==="night"&&Math.random()<.7)t=this.greet(k,"night");
-  return{text:t,up:up,level:lv(this.nade(k)),n:this.count(k,a)}}
+  t=babyize(k,t);return{text:t,up:up,level:lv(this.nade(k)),n:this.count(k,a)}}
 };
 })();

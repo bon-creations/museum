@@ -1,4 +1,4 @@
-/* bonhouse_nav.js v2064: 食品庫・洗濯洗面所も含む、おうちの移動メニュー */
+/* bonhouse_nav.js v2257: 食品庫・洗濯洗面所も含む、おうちの移動メニュー */
 (function(){
 "use strict";
 function $(i){return document.getElementById(i)}
@@ -20,5 +20,6 @@ function go(id){
     if(n++<20)setTimeout(t,150)})();
 }
 var css=document.createElement("style");css.textContent=".ohwhere{margin:6px 0 8px;border:2px solid var(--khaki,#55602A);border-radius:12px;background:var(--card,#FFF8EA);padding:4px 10px}.ohwhere summary{cursor:pointer;font-weight:700;padding:6px 0}.ohwb{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:4px 0 8px}.ohwb .ohbtn{min-height:44px;padding:6px 4px;font-size:13px}";document.head.appendChild(css);
+css.textContent+="body:has(#ohRoom:not([hidden])) #ohRoom>#ohWhere{grid-row:7!important;grid-column:1/-1!important}body:has(#ohRoom:not([hidden])) #ohRoom>.ohtimel{grid-row:8!important}";
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",build);else build();
 })();
