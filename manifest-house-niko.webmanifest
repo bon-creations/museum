@@ -1,10 +1,10 @@
 {
- "id": "house.html",
+ "id": "./house.html?app=house",
  "name": "ボンたちのおうち",
  "short_name": "ボンたちのおうち",
  "description": "ボンたちと いっしょに くらす おうち",
  "lang": "ja",
- "start_url": "house.html?app=house",
+ "start_url": "./house.html?app=house",
  "scope": "./",
  "display": "standalone",
  "background_color": "#F1E4CC",
