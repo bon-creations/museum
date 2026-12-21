@@ -521,24 +521,23 @@
   function advanceBabyHyoe(at) {
     if (!isBabyHyoe() || !state || !state.residents.hyoe) return;
     var baby = state.residents.hyoe;
+    if (baby.hunger < 58) {
+      if (baby.activity !== "おなかがすいて泣いている") {
+        baby.activity = "おなかがすいて泣いている";
+        baby.room = "living";
+        baby.activityUntil = at + STEP;
+        baby.nextActionAt = baby.activityUntil;
+        addEvent("hyoe", "ひょえボン(ほやほや)がお腹を空かせて泣き始めた。ミルクを待っている", "living", at);
+      }
+      return;
+    }
     if (at < (baby.activityUntil || 0)) return;
     var caregiver = state.residents[baby.caregiverId] || state.residents.niko;
     var caregiverName = NAMES[baby.caregiverId] || "そばにいるボン";
     var hour = new Date(at).getHours();
     var night = hour >= 21 || hour < 7;
     var text = "", activity = "", duration = 20, delta = {};
-    if (baby.hunger < 58) {
-      if (baby.lastMealType === "milk") {
-        baby.lastMealType = "food";
-        text = "ひょえボン(ほやほや)がみんなと同じダイニングで、別に用意された離乳食を食べさせてもらった";
-        activity = "みんなと同じ食卓で 離乳食を食べさせてもらっている";
-      } else {
-        baby.lastMealType = "milk";
-        text = "ひょえボン(ほやほや)がみんなと同じダイニングで、ミルクを飲んでほっとした";
-        activity = "みんなと同じ食卓で ミルクを飲んでいる";
-      }
-      duration = 25; delta = { hunger: 58, mood: 5 };
-    } else if (baby.energy < 58 || (night && baby.energy < 88) ||
+    if (baby.energy < 58 || (night && baby.energy < 88) ||
       (hour >= 12 && hour < 17 && baby.energy < 82 && Math.random() < 0.22)) {
       text = "ひょえボン(ほやほや)が目をこすり、" + caregiverName + "に寝かしつけてもらった";
       activity = "お気に入りの毛布とぬいぐるみを抱いて お昼寝している";
@@ -577,6 +576,27 @@
       if (key === "hunger" || key === "energy" || key === "mood") baby[key] = clamp(baby[key] + delta[key]);
     });
     addEvent("hyoe", text, /ミルク|離乳食|食卓/.test(activity) ? "dining" : "living", at);
+  }
+  function giveBabyMilk() {
+    if (!state || !isBabyHyoe() || !state.residents.hyoe) return false;
+    var now = Date.now();
+    advance(now);
+    var baby = state.residents.hyoe;
+    if (baby.hunger >= 58) return false;
+    baby.hunger = clamp(baby.hunger + 65);
+    baby.mood = clamp(baby.mood + 18);
+    baby.room = "dining";
+    baby.activity = "みんなと同じ食卓で ミルクを飲んでいる";
+    baby.activityUntil = now + 25 * 60000;
+    baby.nextActionAt = baby.activityUntil;
+    baby.lastMealType = "milk";
+    baby.lastActionAt = now;
+    baby.lastUpdatedAt = now;
+    addEvent("hyoe", "ひょえボン(ほやほや)がミルクを飲み、泣き止んでほっとした", "dining", now);
+    ensureBabyCompany(now);
+    save(true);
+    render();
+    return true;
   }
   function finishMeal(id, at) {
     var r = state.residents[id];
@@ -995,6 +1015,7 @@
   window.BonHouseAutonomy = {
     tick: tick,
     care: care,
+    giveBabyMilk: giveBabyMilk,
     socialize: socialize,
     getState: function () { return state; },
     save: function () { save(true); },
