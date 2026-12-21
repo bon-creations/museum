@@ -8,12 +8,12 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#55602A">
 <meta name="apple-mobile-web-app-title" content="ボンちゃんの博物館">
-<meta name="description" content="ボン診断と、ボンクイズ。">
+<meta name="description" content="ボン診断、ボンクイズ、16タイプ性格診断。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ボンちゃんの小さな博物館">
-<meta property="og:title" content="BON TEST｜ボンの診断とクイズ｜ボンちゃんの小さな博物館">
+<meta property="og:title" content="BON TEST｜ボンの診断・クイズ・16タイプ性格診断｜ボンちゃんの小さな博物館">
 <meta property="og:description" content="ボン診断と、ボンクイズ。">
-<meta property="og:url" content="https://bon-creations.github.io/museum/shindan.html">
+<meta property="og:url" content="https://bon-creations.github.io/museum/bon-test.html">
 <meta property="og:image" content="https://bon-creations.github.io/museum/ogp_shindan.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -262,7 +262,7 @@ h2{font-size:20px;margin-bottom:12px}
 <h1>BON TEST｜ボンの診断とクイズ</h1>
 <div class="band thin" aria-hidden="true"></div>
 </header><div class="njg" style="display:flex;gap:10px;align-items:center;margin:10px auto 14px;max-width:760px;padding:8px 12px;border:2px solid #55602A;border-radius:12px;background:#FFF8EA;color:#2E241C;font-size:14px;line-height:1.7"><img src="icon_round_niji.png" alt="にじボン" width="48" height="48" style="flex:none;width:48px;height:48px;border-radius:50%;border:2px solid #55602A;background:#fff"><p style="margin:0"><b>にじボン</b>「ボンクイズの 会場だな。出題も 採点も、副館長の 我輩が 務める。全問 正解を 目ざすがよい！」</p></div>
-<nav class="hubtabs" aria-label="ページのきりかえ" role="tablist"><button type="button" role="tab" data-hub="shindan" id="hubt-shindan">ボン診断</button><button type="button" role="tab" data-hub="quiz" id="hubt-quiz">ボンクイズ</button><button type="button" role="tab" data-hub="oshi" id="hubt-oshi">推しボン診断</button></nav>
+<nav class="hubtabs" aria-label="ページのきりかえ" role="tablist"><button type="button" role="tab" data-hub="shindan" id="hubt-shindan">ボン診断</button><button type="button" role="tab" data-hub="quiz" id="hubt-quiz">ボンクイズ</button><button type="button" role="tab" data-hub="oshi" id="hubt-oshi">推しボン診断</button><button type="button" role="tab" data-hub="type16" id="hubt-type16">BON TYPE 16</button></nav>
 <div class="hubpanel" id="hubp-shindan" role="tabpanel" aria-labelledby="hubt-shindan">
 
 
@@ -400,5 +400,54 @@ var el=document.getElementById(h);if(el){var p=el.closest(".hubpanel");if(p){sho
 T.forEach(function(b){b.addEventListener("click",function(){var k=b.getAttribute("data-hub");try{history.replaceState(null,"",k===T[0].getAttribute("data-hub")?location.pathname+location.search:"#"+k)}catch(e){}show(k)})});
 window.addEventListener("hashchange",function(){route(true)});route(false)})();</script>
 <script src="https://bon-creations.github.io/bonpedia/oshi-diagnosis.js?v=1847"></script>
-</body>
+<script>
+(function(){
+var nav=document.querySelector(".hubtabs");
+if(!nav||document.getElementById("hubp-type16"))return;
+var tab=document.getElementById("hubt-type16");
+var panel=document.createElement("div");panel.className="hubpanel";panel.id="hubp-type16";panel.setAttribute("role","tabpanel");panel.setAttribute("aria-labelledby","hubt-type16");panel.hidden=true;
+panel.innerHTML='<section aria-labelledby="type16-title"><h2 id="type16-title"><span class="t">BON TYPE 16｜16タイプ性格診断</span></h2><div class="gl-lead zintro"><p>12の質問に答えて、あなたの考え方や行動の傾向を探ってみよう。4つの軸を組み合わせた、BON CREATIONS独自の16タイプ診断だ。</p><p class="small">MBTI公式の検査ではなく、気軽に楽しむためのオリジナル診断です。性格を決めつけたり、能力を判定したりするものではありません。</p></div><div class="sheet" id="t16-start" style="gap:12px"><p>迷ったら、普段の自分に近いほうを選んでくれ。正解・不正解はないぞ。</p><button type="button" class="go" id="t16-begin">診断をはじめる</button></div><div class="sheet" id="t16-quiz" style="display:none;gap:12px"><p class="qzn" id="t16-count"></p><p class="qzq" id="t16-question"></p><div class="qzo" id="t16-options"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="fbtn" id="t16-back">ひとつ戻る</button><button type="button" class="fbtn" id="t16-reset">最初から</button></div></div><div class="sheet" id="t16-result" style="display:none;gap:12px" aria-live="polite"></div></section>';
+document.body.insertBefore(panel,document.querySelector('script[src="https://bon-creations.github.io/bonpedia/oshi-diagnosis.js?v=1847"]'));
+var style=document.createElement("style");style.textContent="#hubp-type16 .t16type{font-size:clamp(30px,8vw,44px);line-height:1.2;color:var(--vermilion);letter-spacing:.08em;margin:4px 0}#hubp-type16 .t16axis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#hubp-type16 .t16axis span{background:var(--ochre-soft);border:1.5px dashed var(--khaki);padding:8px;border-radius:6px;text-align:center}#hubp-type16 .t16desc{margin:0;line-height:1.9}#hubp-type16 .t16small{font-size:14px;color:var(--mute)}";document.head.appendChild(style);
+var questions=[
+["休日の過ごし方は？",["人と会ったり出かけたりして元気になる","ひとりで好きなことをして回復する"],"EI"],
+["考えを整理するときは？",["誰かに話しながらまとめる","頭の中やノートでじっくりまとめる"],"EI"],
+["初めての集まりでは？",["自分から話しかけることが多い","まず周りの様子を見ている"],"EI"],
+["新しいことを覚えるなら？",["具体例や手順を見て理解したい","全体像や可能性から理解したい"],"SN"],
+["説明を聞くとき気になるのは？",["事実や実際に起きたこと","背景にある意味やつながり"],"SN"],
+["アイデアを考えるときは？",["現実的にできる方法を探す","まだない可能性を広げてみる"],"SN"],
+["誰かの相談を受けたら？",["原因や解決策を整理して伝える","気持ちを受け止めて寄り添う"],"TF"],
+["意見がぶつかったとき大切なのは？",["筋が通っているか、公平か","相手がどう感じるか、関係性"],"TF"],
+["決断するときは？",["基準を決めて合理的に選ぶ","人への影響や自分の納得感を考える"],"TF"],
+["旅行の計画は？",["先に予定を決めておきたい","その場の気分で寄り道したい"],"JP"],
+["締め切りがある作業は？",["早めに段取りを組んで進める","直前の集中力で仕上げることが多い"],"JP"],
+["予定変更が起きたら？",["できれば予定どおりに進めたい","状況に合わせて柔軟に変えたい"],"JP"]
+];
+var types={
+"ISTJ":["堅実な記録係","小さな約束も大切にし、物事を着実に積み上げるタイプ。確かな手順と経験を頼りに、みんなの土台を支える。","丁寧さ・責任感","慎重になりすぎて、変化に戸惑うことも。","ねむボン"],
+"ISFJ":["やさしい守り手","身近な人の変化によく気づき、さりげなく支えるタイプ。安心できる居場所を整えることが得意。","気配り・継続力","自分の希望を後回しにしがち。","にこボン"],
+"INFJ":["静かな理想家","目の前の出来事の奥にある意味を考え、よりよい未来を思い描くタイプ。静かな情熱を秘めている。","洞察力・信念","考えを抱え込みすぎることも。","にじボン"],
+"INTJ":["設計する探究者","複雑なことを整理し、先を見通して道筋を組み立てるタイプ。独自の視点で改善策を考える。","戦略性・独立心","効率を優先しすぎることも。","にじボン"],
+"ISTP":["冷静な職人","まず観察し、試しながら仕組みを理解するタイプ。必要なときに手際よく問題を解決する。","分析力・実践力","興味のない説明は退屈に感じやすい。","おこボン"],
+"ISFP":["感性豊かな表現者","好きなものや心地よさを大切にし、自分らしい形で表現するタイプ。細かな美しさにも気づく。","感受性・柔軟さ","自分の考えを言葉にするのに時間がかかることも。","てれボン"],
+"INFP":["夢を育てる物語人","大切にしたい価値観を胸に、想像力で世界を広げるタイプ。人や物語の可能性を信じている。","想像力・共感性","理想と現実の差に疲れることも。","ひょえボン"],
+"INTP":["知的な研究者","「なぜ？」を追いかけ、独自の理屈で物事を理解するタイプ。自由に考えられる時間を好む。","探究心・論理性","考え続けて行動が遅れることも。","にじボン"],
+"ESTP":["行動派のチャレンジャー","まず動いて経験から学ぶタイプ。変化のある場面でも、その場で判断して進んでいく。","決断力・対応力","勢いで先に進みすぎることも。","おこボン"],
+"ESFP":["陽気なムードメーカー","その場の楽しさを見つけ、人と喜びを分かち合うタイプ。今この瞬間を鮮やかに味わう。","親しみやすさ・表現力","先の細かな計画は後回しになりがち。","にこボン"],
+"ENFP":["ひらめきの冒険家","面白そうな可能性を見つけると心が弾むタイプ。人やアイデアをつなぎ、新しい流れを生み出す。","発想力・好奇心","興味が次々に移ることも。","ひょえボン"],
+"ENTP":["発想する論客","常識を別の角度から眺め、議論や試行錯誤を楽しむタイプ。新しい仕組みを考えるのが得意。","機転・創造性","議論が熱くなりすぎることも。","おこボン"],
+"ESTJ":["頼れるまとめ役","目標や役割をはっきりさせ、みんなで前に進むための段取りを整えるタイプ。","実行力・組織力","自分の方法にこだわりすぎることも。","おこボン"],
+"ESFJ":["あたたかな世話役","人とのつながりを大切にし、みんなが過ごしやすい雰囲気をつくるタイプ。","協調性・面倒見","周囲の期待を背負いすぎることも。","もぐボン"],
+"ENFJ":["心をつなぐ案内人","相手の良さを見つけ、励ましながら一緒に進むタイプ。人の輪にあたたかな方向性を与える。","共感力・牽引力","人の問題まで抱え込みがち。","にこボン"],
+"ENTJ":["未来を切り開く指揮者","大きな目標を掲げ、必要な手段を考えて実行するタイプ。決断し、全体を動かす力を持つ。","計画性・推進力","急ぎすぎて周囲を置いていくことも。","にじボン"]
+};
+var answers=[],start=document.getElementById("t16-start"),quiz=document.getElementById("t16-quiz"),result=document.getElementById("t16-result"),count=document.getElementById("t16-count"),q=document.getElementById("t16-question"),opts=document.getElementById("t16-options");
+function begin(){answers=[];start.style.display="none";result.style.display="none";quiz.style.display="flex";draw()}
+function draw(){var n=answers.length;count.textContent="QUESTION "+(n+1)+" / "+questions.length;q.textContent=questions[n][0];opts.innerHTML="";questions[n][1].forEach(function(label,i){var b=document.createElement("button");b.type="button";b.textContent=label;b.addEventListener("click",function(){answers.push(i);if(answers.length===questions.length)finish();else draw()});opts.appendChild(b)})}
+function finish(){quiz.style.display="none";var scores={E:0,I:0,S:0,N:0,T:0,F:0,J:0,P:0};questions.forEach(function(item,i){var axis=item[2],first=axis[0],second=axis[1];scores[answers[i]===0?first:second]++});var code=(scores.E>=scores.I?"E":"I")+(scores.S>=scores.N?"S":"N")+(scores.T>=scores.F?"T":"F")+(scores.J>=scores.P?"J":"P");var d=types[code];result.style.display="flex";result.innerHTML='<p class="qzn">あなたの診断結果</p><div class="t16type">'+code+'</div><h3 style="margin:0;font-size:23px">'+d[0]+'</h3><p class="t16desc">'+d[1]+'</p><div class="t16axis"><span>'+code[0]+'｜'+(code[0]==="E"?"外向":"内向")+'</span><span>'+code[1]+'｜'+(code[1]==="S"?"感覚":"直観")+'</span><span>'+code[2]+'｜'+(code[2]==="T"?"思考":"感情")+'</span><span>'+code[3]+'｜'+(code[3]==="J"?"判断":"知覚")+'</span></div><p><b>得意なところ：</b>'+d[2]+'</p><p><b>気をつけたいところ：</b>'+d[3]+'</p><p><b>相性のよいボン：</b>'+d[4]+'</p><p class="t16small">この結果は回答時の傾向をもとにした目安です。状況や気分によって変わることもあります。</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="go" id="t16-again">もう一度診断する</button><button type="button" class="fbtn" id="t16-share">結果をコピー</button></div>';document.getElementById("t16-again").onclick=begin;document.getElementById("t16-share").onclick=function(){var txt="BON TYPE 16："+code+"「"+d[0]+"」\\n"+d[1]+"\\nBON CREATIONS";if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){document.getElementById("t16-share").textContent="コピーしました"})}else{var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");document.getElementById("t16-share").textContent="コピーしました"}catch(e){}ta.remove()}}}
+document.getElementById("t16-begin").onclick=begin;document.getElementById("t16-back").onclick=function(){if(answers.length){answers.pop();draw()}};document.getElementById("t16-reset").onclick=begin;
+tab.addEventListener("click",function(){document.querySelectorAll(".hubpanel").forEach(function(p){p.hidden=p!==panel});document.querySelectorAll(".hubtabs [data-hub]").forEach(function(b){var on=b===tab;b.classList.toggle("on",on);b.setAttribute("aria-selected",on?"true":"false")});try{history.replaceState(null,"",location.pathname+location.search+"#type16")}catch(e){}});
+if(location.hash==="#type16"){tab.click()}
+})();
+</script></body>
 </html>
