@@ -37,10 +37,10 @@ var B=window.BonBaby={AUTO:1e15,t:0,lastE:"",lastB:-1,tE:0,tV:0,tNeed:0,hungryAt
  step:function(env){var now=Date.now();if(now-B.t>B.AUTO)return"end";if(now-env.lastSay()<5500)return"";
   /* おなか・ねむけ・あまえたい気持ちが、それぞれ別の時計で育つ */
   if(now-B.tNeed>55000){
-   if(now-B.hungryAt>300000){
+   if(now-B.hungryAt>120000){
     B.tNeed=now;env.say2("（おなかを ちいさな てで ぽんぽん。こちらを みあげた）　ふにゃ、ふにゃ","lean",1450);return"";
    }
-   if(now-B.hungryAt>180000){
+   if(now-B.hungryAt>80000){
     B.tNeed=now;env.say2("（おくちを もぐもぐ。ごはんの ほうを ちらちら みている）　ふにゃ、ふにゃ","gaze",1300);return"";
    }
    if(now-B.sleepyAt>420000||(env.night()&&now-B.sleepyAt>300000)){
