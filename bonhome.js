@@ -18,7 +18,7 @@ function standingSrc(id){var files={oko:"IMG_6686.png",niko:"IMG_6687.png",mogu:
 function awayOf(id){try{return BonReno.away(id)}catch(e){return false}}
 function mina(id){try{return BonMina.now(id,BS.tod4())}catch(e){return null}}
 function hour(){return new Date().getHours()}
-var VIEWS=[["care","🍙","おせわ"],["home","🏠","ホーム"],["oshi","⭐","推しボン"],["today","📅","きょう"],["memo","📖","おもいで"]];
+var VIEWS=[["care","🍙","おせわ"],["home","🏠","ホーム"],["oshi","⭐","推しボン"],["today","📅","きょう"]];
 
 /* ---------- CSS ---------- */
 var CSS=[
@@ -412,7 +412,7 @@ function bindGo(w){
 
 /* ---------- 画面の きりかえ ---------- */
 function showView(k,quiet){
- if(!$("hmNav"))return;V=k;
+ if(!$("hmNav"))return;if(k==="memo")k="care";V=k;
  var sel=$("ohSel");
  VIEWS.forEach(function(v){var s=$("hmV-"+v[0]);if(s)s.hidden=v[0]!==k||v[0]==="home";var b=$("hmN-"+v[0]);if(b)b.setAttribute("aria-selected",v[0]===k?"true":"false")});
  if(sel)sel.hidden=k!=="home";
@@ -425,7 +425,7 @@ function buildNav(){
  VIEWS.forEach(function(v){var b=mk("button","",'<span class="i2" aria-hidden="true">'+v[1]+'</span><span>'+v[2]+'</span>');b.type="button";b.id="hmN-"+v[0];b.setAttribute("aria-selected","false");b.addEventListener("click",function(){showView(v[0])});nav.appendChild(b)});
  var anchor=$("ohSel");
  if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(nav,anchor);else document.body.appendChild(nav);
- ["oshi","today","care","memo"].forEach(function(k){var s=mk("section","hmv");s.id="hmV-"+k;s.hidden=true;anchor.parentNode.insertBefore(s,anchor.nextSibling)})}
+ ["oshi","today","care"].forEach(function(k){var s=mk("section","hmv");s.id="hmV-"+k;s.hidden=true;anchor.parentNode.insertBefore(s,anchor.nextSibling)})}
 
 /* ---------- ぷにごっこ(ひょえボンの おへや) ---------- */
 var PST=[["ちびぷに",0,.78],["ぷに",15,.92],["おおきぷに",50,1.05],["ふわぷに",120,1.15]];
@@ -533,12 +533,12 @@ function simulateAwayLife(){
 }
 
 /* ---------- 公開 ---------- */
-function afterHome(){if(!$("hmNav"))return;var m=location.hash.match(/^#v-(oshi|today|care|memo)$/),k=m?m[1]:(V!=="home"&&!location.hash?V:"home");if(location.hash&&!m)k="home";showView(k,true)}
+function afterHome(){if(!$("hmNav"))return;var m=location.hash.match(/^#v-(oshi|today|care)$/),k=m?m[1]:(V!=="home"&&!location.hash?V:"home");if(location.hash&&!m)k="home";showView(k,true)}
 window.BonHome={
  init:function(o){E=o||{};var st=mk("style");st.textContent=CSS;document.head.appendChild(st);var awayNotes=simulateAwayLife();buildNav();buildStage();awayNotes.forEach(addLog);
-  var m=location.hash.match(/^#v-(oshi|today|care|memo)$/);var sel=$("ohSel");if(sel&&!sel.hidden||m)showView(m?m[1]:"care",true);
+  var m=location.hash.match(/^#v-(oshi|today|care)$/);var sel=$("ohSel");if(sel&&!sel.hidden||m)showView(m?m[1]:"care",true);
   document.addEventListener("visibilitychange",function(){if(!document.hidden&&V==="home")stageTick()});
-  window.addEventListener("hashchange",function(){var mm=location.hash.match(/^#v-(oshi|today|care|memo)$/);if(mm&&$("ohRoom")&&$("ohRoom").hidden)showView(mm[1],true)})},
+  window.addEventListener("hashchange",function(){var mm=location.hash.match(/^#v-(oshi|today|care)$/);if(mm&&$("ohRoom")&&$("ohRoom").hidden)showView(mm[1],true)})},
  onShow:function(id,mode){stopStage();var n=$("hmNav");if(n)n.hidden=true;VIEWS.forEach(function(v){var s=$("hmV-"+v[0]);if(s)s.hidden=true});var im=$("ohImg");var files={oko:"IMG_6686.png?v=2019",niko:"IMG_6687.png?v=2019",mogu:"IMG_6688.png?v=2019",nemu:"IMG_6696.png?v=2019",tere:"IMG_6695.png?v=2019",niji:"IMG_6698.png?v=2019"};if(im){im.hidden=false;im.style.display="";if(id==="hyoe")im.src=isBaby()?"hyoe_baby_01_basic.png?v=2019":"hyoe_normal_01_basic.png?v=2019";else if(files[id])im.src=files[id];im.alt=(byId(id)||{}).nm||""}tabs(id,mode)},
  afterHome:function(){var n=$("hmNav");if(n)n.hidden=false;afterHome()}
 };
