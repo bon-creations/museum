@@ -557,7 +557,7 @@
     var caregiverName = NAMES[baby.caregiverId] || "そばにいるボン";
     var hour = new Date(at).getHours();
     var night = hour >= 21 || hour < 7;
-    if (baby.energy < 72 && baby.energy >= 58 && Math.random() < 0.35) { baby.activity = "ねむくて ぐずぐず ぐすぐす 泣いている"; baby.activityUntil = at + 10 * 60000; baby.nextActionAt = baby.activityUntil; addEvent("hyoe", "ひょえボン(ほやほや)があくびをして、眠そうに甘えた", "living", at); return; }
+    if (baby.energy < 72 && baby.energy >= 58 && Math.random() < 0.35) { baby.activity = "ねむくて ぐずぐず ボン… 泣いている"; baby.activityUntil = at + 10 * 60000; baby.nextActionAt = baby.activityUntil; addEvent("hyoe", "ひょえボン(ほやほや)があくびをして、眠そうに甘えた", "living", at); return; }
     var text = "", activity = "", duration = 20, delta = {};
     if (baby.energy < 58 || (night && baby.energy < 88) ||
       (hour >= 12 && hour < 17 && baby.energy < 82 && Math.random() < 0.22)) {
