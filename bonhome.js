@@ -566,3 +566,20 @@ document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&
  var s0=sig(),cls=(b.className||"").toString().slice(0,24),tx=(b.textContent||"").trim().slice(0,10);
  setTimeout(function(){var s1=sig();if(s0===s1){var st="";try{st="state="+(window.BonHouseAutonomy&&BonHouseAutonomy.getState&&BonHouseAutonomy.getState()?"ok":"NONE")}catch(x){st="state=err"}say("おしたけど かわらない: ["+cls+"] "+tx+" / "+st+" / "+s1+" / "+(navigator.standalone?"app":"web"))}},900)},true);
 }catch(e){}})();
+
+/* v2242: おせわ中(部屋の画面)は、ボンと セリフを 上に はりつけて、ずっと 見えるままにする */
+(function(){try{
+var st=document.createElement("style");st.id="ohStickyCss";
+st.textContent="@media(max-width:859px){body:has(#ohRoom:not([hidden])) #ohRoom{--ohstk:118px;--ohsw:min(24dvh,160px)}"+
+"body:has(#ohRoom:not([hidden])) #ohRoom>.ohstage{position:sticky!important;top:var(--ohstk)!important;z-index:40!important;width:var(--ohsw)!important;min-width:0!important}"+
+"body:has(#ohRoom:not([hidden])) #ohRoom>.ohsay{position:sticky!important;top:calc(var(--ohstk) + var(--ohsw) + 10px)!important;z-index:41!important;min-height:0!important;max-height:17dvh;overflow:auto;box-shadow:0 4px 0 rgba(46,36,28,.18)}}";
+document.head.appendChild(st);
+function fit(){try{var r=document.getElementById("ohRoom");if(!r||r.hidden)return;var m=0;var cand=[].slice.call(document.body.children);[].slice.call(document.body.children).forEach(function(e){[].push.apply(cand,e.children)});cand.forEach(function(e){if(r.contains(e))return;var c=getComputedStyle(e);if((c.position==="fixed"||c.position==="sticky")&&c.display!=="none"){var q=e.getBoundingClientRect();if(q.top<=70&&q.height<200&&q.height>10&&q.bottom>m)m=q.bottom}});if(m>0)r.style.setProperty("--ohstk",Math.round(m+4)+"px");
+ var narrow=window.innerWidth<860,S=document.getElementById("ohStage"),Y=document.getElementById("ohSay"),stk=(m>0?Math.round(m+4):118),sw=Math.round(Math.min(window.innerHeight*.24,160));
+ /* ほかの CSS に まけないよう、インラインで !important を つける */
+ function put(el,o){if(!el)return;Object.keys(o).forEach(function(k){if(narrow){el.style.setProperty(k,o[k],"important")}else{el.style.removeProperty(k)}})}
+ put(S,{position:"sticky",top:stk+"px","z-index":"40",width:sw+"px","min-width":"0","max-width":"none",height:"auto","margin":"0 auto"});
+ put(Y,{position:"sticky",top:(stk+sw+10)+"px","z-index":"41","min-height":"0","max-height":Math.round(window.innerHeight*.17)+"px",overflow:"auto"});
+}catch(e){}}
+setInterval(fit,700);window.addEventListener("resize",fit);window.addEventListener("scroll",fit,{passive:true});
+}catch(e){}})();
