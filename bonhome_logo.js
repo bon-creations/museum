@@ -30,7 +30,7 @@ b.innerHTML='<span class="i2" aria-hidden="true">'+ic+'</span><span>'+lb+'</span
 var n=0;(function t(){if(!upd()&&n++<20)setTimeout(t,150)})();
 window.addEventListener("bm:oshi-change",function(){setTimeout(upd,50)});window.addEventListener("storage",upd);
 document.addEventListener("click",function(){setTimeout(upd,80)},true)})();
-(function(){var st=document.createElement("style");st.textContent=".hmb{width:14.5%!important}.hmb .bd{font-size:11px!important;font-weight:700;padding:1px 6px!important;top:-4px!important}";document.head.appendChild(st);
+(function(){var st=document.createElement("style");st.textContent=".hmb{width:14.5%!important}.hmb .bd{display:none!important}";document.head.appendChild(st);
 var M={"☀️":"あさ","✨":"きらきら","🌙":"ねむい","🌸":"ほっこり","🍙":"おなか","🍳":"りょうり","🍵":"おちゃ","🎤":"うた","🎵":"ふんふん","🎸":"ギター","🎹":"ピアノ","👀":"じー","👋":"やあ","💃":"ダンス","💢":"むっ","💤":"すやぁ","💪":"がんば","📓":"メモ","📖":"よみもの","📚":"ほん","📝":"かきもの","📺":"テレビ","🔭":"ほし","🖼️":"え","😊":"にこ","😋":"おいし","😌":"ほっ","😪":"うとうと","😳":"あわわ","🛋️":"ごろん","🤔":"うーん","🧸":"ぬいぐるみ","🧼":"きれい","🪴":"はちうえ","🍼":"ミルク","😭":"ふにゃ","😢":"しょぼん","🚶":"おでかけ","💬":"おしゃべり","♪":"ふんふん","♡":"すき","★":"やった","⭐":"やった","🏠":"おうち","💡":"ひらめき","❤️":"すき","💕":"すき","😴":"ぐぅ","🥱":"ふぁ〜","😡":"むっ","😠":"むっ","😆":"わーい","😄":"わーい","😁":"わーい","🥺":"うるうる","😅":"あはは","🤤":"じゅる","🍡":"おやつ","🍪":"おやつ","🧁":"おやつ","☕":"おちゃ","🎮":"ゲーム","🧹":"そうじ","🧺":"せんたく","🛁":"おふろ","🍚":"ごはん","🍱":"ごはん","🥣":"ごはん","💭":"……","❓":"？","❗":"！","❔":"？","❕":"！"};
 function fix(bd){var t=bd.textContent;if(!t||bd.__fx===t)return;var k=t.trim().replace(/\ufe0f/g,"");var out=M[t.trim()]||M[k]||M[k+"\ufe0f"];
 if(!out&&/^[^\u3040-\u30ff\u4e00-\u9fffA-Za-z0-9]+$/.test(t.trim())&&t.trim().length<=6&&/[^\u0000-\u00ff]/.test(t))out="…";
