@@ -11,7 +11,8 @@ function ld(){try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return
 var st=ld();
 function favs(){var x=[];try{x=JSON.parse(localStorage.getItem("bm-oshis")||"[]")||[]}catch(e){}return x.filter(function(k){return TR[k]&&k!=="memoria"})}
 var syncPick=(function(){var f=favs();return f.length?f[Math.floor(Math.random()*f.length)]:"memoria"})();
-function curKey(){var k=st.src||"memoria";if(k==="sync")return syncPick;return TR[k]?k:"memoria"}
+var HOUSE=/\/(bonhome\/|house\.html)/.test(location.pathname);
+function curKey(){if(HOUSE)return "daily";var k=st.src||"memoria";if(k==="sync")return syncPick;return TR[k]?k:"memoria"}
 var cur=curKey();a.src=TR[cur].f;
 function sv(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
 var css=document.createElement("style");
@@ -52,6 +53,6 @@ function pickSrc(x){st.src=x;sv();var nk=curKey();if(nk===cur){ui();return}var w
 bmSet.add(function(d){var l=document.createElement("div");l.className="lb";l.textContent="BGM";d.appendChild(l);
 var w=document.createElement("div");w.style.cssText="display:flex;flex-wrap:wrap;gap:6px;margin:4px 0";
 [["memoria","BON MEMORIA"],["daily","ボンの日常"],["oko","おこ"],["niko","にこ"],["hyoe","ひょえ"],["mogu","もぐ"],["nemu","ねむ"],["tere","てれ"],["niji","にじ"],["sync","好きなボンと 同期"]].forEach(function(p){var c=document.createElement("button");c.type="button";c.className="sb";c.textContent=p[1];var on=(st.src||"memoria")===p[0];c.setAttribute("aria-pressed",on?"true":"false");c.addEventListener("click",function(){pickSrc(p[0]);[].forEach.call(w.children,function(x,i){x.setAttribute("aria-pressed",x===c?"true":"false")})});w.appendChild(c)});
-d.appendChild(w);var h=document.createElement("div");h.style.cssText="font-size:12px;opacity:.8";h.textContent="「好きなボンと 同期」は、好きなボンの テーマ曲を 流すよ(いくつか えらんでいたら ひらくたびに ランダム。曲が まだ ない ボンだけの ときは BON MEMORIA)。";d.appendChild(h);
+if(!HOUSE)d.appendChild(w);var h=document.createElement("div");h.style.cssText="font-size:12px;opacity:.8";h.textContent="「好きなボンと 同期」は、好きなボンの テーマ曲を 流すよ(いくつか えらんでいたら ひらくたびに ランダム。曲が まだ ない ボンだけの ときは BON MEMORIA)。";if(!HOUSE)d.appendChild(h);
 d.appendChild(b);d.appendChild(v);d.appendChild(g)},1);
 })();
