@@ -751,7 +751,7 @@
       stage.style.backgroundPosition = "center";
       stage.style.backgroundRepeat = "no-repeat";
       stage.style.backgroundColor = "#F1E4CC";
-      stage.querySelectorAll(".bh-furniture").forEach(function (item) { item.remove(); });
+      if (!/^(niwa|shosai|bath|genkan)$/.test(room)) stage.querySelectorAll(".bh-furniture").forEach(function (item) { item.remove(); });
     } else {
       stage.style.backgroundImage = "";
       stage.style.backgroundSize = "";
