@@ -19,7 +19,7 @@ var s=document.createElement("style");s.textContent="#ohPinBox{margin:14px auto 
 document.head.appendChild(s);
 var row=box.querySelector("#ohPinRow"),msg=box.querySelector("#ohPinMsg");
 function apply(){var m=document.querySelector('link[rel="manifest"]'),a=document.querySelector('link[rel="apple-touch-icon"]');
-if(m)m.href="manifest-house-"+cur+".webmanifest";if(a)a.href="apple-touch-icon-house-"+cur+".png";
+var bh=/\/bonhome\//.test(location.pathname),ic=document.querySelector('link[rel="icon"]');if(m)m.href=(bh?"bonhome/manifest-":"manifest-house-")+cur+".webmanifest";if(a)a.href="apple-touch-icon-house-"+cur+".png";if(bh&&ic)ic.href="icons/house-"+cur+"-192.png";
 [].forEach.call(row.children,function(b){b.setAttribute("aria-pressed",b.dataset.i===cur?"true":"false")})}
 IDS.forEach(function(i){var b=document.createElement("button");b.type="button";b.dataset.i=i;b.title=NM[i]+"ボン";b.setAttribute("aria-label",NM[i]+"ボンの アイコン");b.style.backgroundImage="url(icons/house-"+i+"-192.png)";
 b.onclick=function(){cur=i;try{localStorage.setItem("ohPinIcon",i)}catch(e){}apply()};row.appendChild(b)});
