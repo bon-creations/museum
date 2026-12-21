@@ -94,6 +94,18 @@ function todKind(){var H=new Date().getHours();return H>=5&&H<10?"morning":(H>=1
 /* ボンの本能(データ化)。cat: A=生まれつきの本能 / B=身体の反応 / C=ボン界の習慣。設定にある本能だけを使う。 */
 var INSTCAT={A:"生まれつきの本能",B:"身体の反応",C:"ボン界の習慣"};
 var INST=[
+ {id:"hy_mado",cat:"C",name:"まどを みあげる",anim:"tilt",when:"morning,day",act:"まどの そとを ぼんやり みている",L:{hyoe:"あ…くも、ぷにぷに してる…。ボン、あの くも すき"}},
+ {id:"hy_kutsu",cat:"C",name:"くつを ぬぐ",anim:"squish",when:"evening",act:"くつを そろえて ぬいでいる",L:{hyoe:"くつ、そろえて…。ボンの くつ、ちょっと ちいさく なった…？"}},
+ {id:"hy_hizashi",cat:"C",name:"ひなたに すわる",anim:"slow",when:"day",act:"ひなたで ちいさく のびをしている",L:{hyoe:"ぽかぽか…。ひなたって、おふとんみたい…ボン"}},
+ {id:"hy_oto",cat:"C",name:"おとに みみを すます",anim:"tilt",when:"",act:"ふっと みみを すませている",L:{hyoe:"…あ、いま、だれか よんだ…？ ボン、きこえた気が…"}},
+ {id:"hy_mimi",cat:"C",name:"ふくの そでを いじる",anim:"lean",when:"",act:"ふくの そでを ちょんちょん さわっている",L:{hyoe:"そで、ながい…。ボン、おおきく なるのかな…"}},
+ {id:"hy_yume",cat:"C",name:"ゆめを おもいだす",anim:"slow",when:"morning",act:"ねぼけまなこで なにかを おもいだしている",L:{hyoe:"ゆめでね、ボン、おにぎりと おいかけっこ してた…ひょえ…"}},
+ {id:"hy_tonari",cat:"C",name:"そばに よってくる",anim:"lean",when:"",act:"いつのまにか すぐ となりに きている",L:{hyoe:"あ、ここ、おちつく…。ボン、ここに いても いい？"}},
+ {id:"hy_hoshi",cat:"C",name:"よぞらを みる",anim:"tilt",when:"night",act:"まどから よぞらを みあげている",L:{hyoe:"おほしさま、いっぱい…。ひとつ、ボンの かな…"}},
+ {id:"hy_kutsushita",cat:"C",name:"ほこりを みつける",anim:"gaze",when:"",act:"ひかりの なかの ほこりを じーっと みている",L:{hyoe:"きらきら…ひょえ。あれ、ほしの かけら かな…"}},
+ {id:"hy_onaka",cat:"C",name:"おなかを さする",anim:"squish",when:"evening",act:"おなかを そっと さすっている",L:{hyoe:"ボン、おなか すいたかも…。でも、まだ がまん、できる…"}},
+ {id:"hy_hiza",cat:"C",name:"ひざを かかえる",anim:"squish",when:"night",act:"ひざを かかえて ちいさく なっている",L:{hyoe:"ちょっと さみしい…。でも、みんな いるって、しってる…ボン"}},
+ {id:"hy_nikoni",cat:"C",name:"にこに てを ふる",anim:"hop",when:"day",act:"とおくの だれかに てを ふっている",L:{hyoe:"にこちゃんー！ …きづいて くれたかな…えへへ"}},
  {id:"jii",cat:"A",name:"じーっ",anim:"gaze",when:"",act:"じーっと こちらを みている",L:{oko:"…なによ。じろじろ みないでよ。べつに、みてたわけじゃないけど",niko:"じーっ。…あ、きづいた？ えへへ",hyoe:"じーっ…。ボンのこと、みてる…？",nemu:"…じーっ…ふあ…",mogu:"じーっ…それ、おいしそう〜",tere:"…あ、あの…みて、ません…！",niji:"…ふむ。じーっと 観察しておったぞ"}},
  {id:"furi",cat:"A",name:"ふりむく",anim:"turn",when:"",act:"こちらに きづいて ふりむいた",L:{oko:"ボン？ …な、なによ。よんでないでしょ",niko:"ボン？ あ、きた！ なになに？",hyoe:"ボン？ …！（ふりむいて、ほっと している）",nemu:"ボン？ ん…？ なぁに…",mogu:"ボン？ あ〜、きたの〜？",tere:"ボン？ あっ…は、はい…！",niji:"ボン？ おお、来たか"}},
  {id:"pyoko",cat:"B",name:"足先が ぴょこぴょこ",anim:"hop",when:"morning,day",act:"うれしくて 足先が ぴょこぴょこ うごいている",L:{oko:"べ、べつに うれしくて うごいてるんじゃ ないわよ！",niko:"あはは、あしが かってに ぴょこぴょこ！",hyoe:"ぴょこぴょこ…。うれしいと、あし、うごいちゃう…",nemu:"ふあ…あし、ぴょこ…",mogu:"ぴょこぴょこ〜",tere:"あ…あしが…。はずかしい、です…",niji:"むむ…足が 勝手に 動くのである"}},
