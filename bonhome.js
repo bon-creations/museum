@@ -262,7 +262,8 @@ function stageTick(){
  });
  bottleUi();
 }
-function addLog(t){if(!t)return;t=fix(t);if(logL.length&&logL[logL.length-1]===t)return;logL.push(t);if(logL.length>3)logL.shift();var l=$("hmLog");if(!l)return;l.innerHTML=logL.map(function(x){return"<div>"+esc(x)+"</div>"}).join("")}
+function noEmo(t){return String(t).replace(/[\u2600-\u27BF\u2B50\u{1F000}-\u{1FAFF}\uFE0F]+\s?/gu,"")}
+function addLog(t){if(!t)return;t=noEmo(fix(t));if(!t)return;if(logL.length&&logL[logL.length-1]===t)return;logL.push(t);if(logL.length>3)logL.shift();var l=$("hmLog");if(!l)return;l.innerHTML=logL.map(function(x){return"<div>"+esc(x)+"</div>"}).join("")}
 function ambient(){
  var ids=R.filter(function(r){return !awayOf(r.id)}).map(function(r){return r.id}),id=pk(ids),r=byId(id);if(!r)return;
  if(id==="hyoe"&&isBaby()){var _l=pk(["🍼 ひょえボンは あまえんぼうの ひ。だっこが ほしそうに こっちを みている","🍼 ひょえボンは ものおとに びっくり！ ぴょん、と はねて ぴたっと かたまった","🍼 ひょえボンは 首を こてん、と かしげて こっちを じーっと みている","🍼 ひょえボンは すりすり、と そばに よりそって きた","🍼 ひょえボンは おへやの すみっこで ちいさく まるくなっている","🍼 ひょえボンが ぷるぷる ふるえている。おなか すいたのかな？","🍼 ひょえボンが ころん、と ねがえりを うった。じぶんでも びっくり！","🍼 ひょえボンが ちいさな てで ゆびを きゅっと にぎっている"]);addLog(_l);if(/ぴょん/.test(_l))bhAnim("hyoe","bh-hop",1500);else if(/かしげ/.test(_l))bhAnim("hyoe","bh-tilt",1800);else if(/すりすり/.test(_l))bhAnim("hyoe","bh-rub",1800);else if(/ねがえり/.test(_l))bhAnim("hyoe","bh-roll",1800);else if(/にぎっ/.test(_l))bhAnim("hyoe","bh-grip",1600);return}
@@ -371,7 +372,7 @@ function renderCare(){
  R.forEach(function(r){
   var m=mina(r.id),mo=moodOf(r.id),a=awayOf(r.id);
   var need=careNeedText(r.id);
-  var status=a?"🚶 おでかけ中":need|| (m?m.ico+" "+esc(m.text):mo?esc(mo):"");
+  var status=a?"おでかけ中":noEmo(need|| (m?esc(m.text):mo?esc(mo):""));
   if(r.id==="hyoe"&&baby)status="🍼 ほやほや期・見守り中";
   h+='<div class="hmc" style="--c:'+r.c+'"><div class="row"><img class="th" src="oh_card_'+r.id+'.webp" alt="" width="46" height="46" loading="lazy"><div><b>'+r.nm+'</b><div class="sm">'+esc(status)+'</div></div></div><div class="acts"><button type="button" data-gop="gohan:'+r.id+'">'+(r.id==="hyoe"&&baby?"ミルク・離乳食":"ごはん・おやつ")+'</button><button type="button" class="g" data-go="'+r.id+'">おへや</button><button type="button" class="g" data-gof="'+r.id+'">ふれあい</button>';
   if(r.id==="hyoe")h+='<button type="button" class="g" data-baby-mode="'+(baby?"normal":"baby")+'">'+(baby?"通常ひょえに戻す":"ひょえボン(ほやほや)に切替")+'</button>';
