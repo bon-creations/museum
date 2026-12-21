@@ -2,7 +2,7 @@
 <html lang="ja" data-room="home">
 <head>
 <meta charset="utf-8">
-<meta name="site-version" content="20261221-2202">
+<meta name="site-version" content="20261221-2203">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <base href="../">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -625,6 +625,17 @@ body.bon-room-open #ohRoom>#ohBack{
  body.bon-room-open #ohRoom>.ohpick,body.bon-room-open #ohRoom>.ohlv,body.bon-room-open #ohRoom>.ohname{display:none!important}
  body.bon-room-open #ohRoom>#ohMode,body.bon-room-open #ohRoom>#ohHist,body.bon-room-open #ohRoom>.ohdiary,body.bon-room-open #ohRoom>.ohrel{grid-column:1/-1!important;width:100%!important;max-width:none!important}
 }
+</style>
+<style id="bon-home-anim-v2203">
+@keyframes bhTrem{0%,100%{translate:0 0}20%{translate:-1.5px 0}40%{translate:1.5px -1px}60%{translate:-1px 0}80%{translate:1px 1px}}
+@keyframes bhHop{0%{translate:0 0}25%{translate:0 -14px}45%{translate:0 0}60%,100%{translate:0 0}}
+@keyframes bhTilt{0%,100%{rotate:0deg}30%,70%{rotate:-9deg}}
+@keyframes bhRub{0%,100%{translate:0 0}25%{translate:-6px 0}50%{translate:6px 0}75%{translate:-4px 0}}
+#hmSt .hmb.bh-hungry img{animation:bhTrem .35s linear infinite}
+#hmSt .hmb.bh-hop img{animation:bhHop 1.4s ease-out 1}
+#hmSt .hmb.bh-tilt img{animation:bhTilt 1.8s ease-in-out 1}
+#hmSt .hmb.bh-rub img{animation:bhRub 1.6s ease-in-out 1}
+@media (prefers-reduced-motion:reduce){#hmSt .hmb.bh-hungry img,#hmSt .hmb.bh-hop img,#hmSt .hmb.bh-tilt img,#hmSt .hmb.bh-rub img{animation:none}}
 </style>
 </head>
 <body id="top">

@@ -216,6 +216,8 @@ function houseFace(id,m){
  }
  return "";
 }
+function hungryOf(id){var st=null;try{st=window.BonHouseAutonomy&&window.BonHouseAutonomy.getState&&window.BonHouseAutonomy.getState()}catch(e){}var r=st&&st.residents&&st.residents[id];return !!(r&&Number(r.hunger)<38)}
+function bhAnim(id,cls,ms){var b=$("hmb-"+id);if(!b||NOFX)return;b.classList.remove("bh-hop","bh-tilt","bh-rub");void b.offsetWidth;b.classList.add(cls);setTimeout(function(){b.classList.remove(cls)},ms||1400)}
 function stageTick(){
  todCls();var night=BS.tod4()==="night";
  R.forEach(function(r){
@@ -225,6 +227,7 @@ function stageTick(){
   if(a)ic="🚶";
   bd.textContent=ic;bd.style.display=ic?"":"none";
   b.classList.toggle("away",!!a);
+  b.classList.toggle("bh-hungry",!a&&hungryOf(r.id));
   b.classList.toggle("sleepy",night&&(r.id==="nemu"||hour()>=23||hour()<5));
   var ar=[];if(m)ar.push(m.text);b.setAttribute("aria-label",r.nm+"の おへやへ"+(a?"（おでかけ中）":m?"（"+m.text+"）":""));
  });
@@ -232,7 +235,7 @@ function stageTick(){
 function addLog(t){if(!t)return;t=fix(t);if(logL.length&&logL[logL.length-1]===t)return;logL.push(t);if(logL.length>3)logL.shift();var l=$("hmLog");if(!l)return;l.innerHTML=logL.map(function(x){return"<div>"+esc(x)+"</div>"}).join("")}
 function ambient(){
  var ids=R.filter(function(r){return !awayOf(r.id)}).map(function(r){return r.id}),id=pk(ids),r=byId(id);if(!r)return;
- if(id==="hyoe"&&isBaby()){addLog(pk(["🍼 ひょえボンは あまえんぼうの ひ。だっこが ほしそうに こっちを みている","🍼 ひょえボンは ものおとに びっくり！ ぴょん、と はねて ぴたっと かたまった","🍼 ひょえボンは 首を こてん、と かしげて こっちを じーっと みている","🍼 ひょえボンは すりすり、と そばに よりそって きた","🍼 ひょえボンは おへやの すみっこで ちいさく まるくなっている","🍼 ひょえボンが ぷるぷる ふるえている。おなか すいたのかな？"]));return}
+ if(id==="hyoe"&&isBaby()){var _l=pk(["🍼 ひょえボンは あまえんぼうの ひ。だっこが ほしそうに こっちを みている","🍼 ひょえボンは ものおとに びっくり！ ぴょん、と はねて ぴたっと かたまった","🍼 ひょえボンは 首を こてん、と かしげて こっちを じーっと みている","🍼 ひょえボンは すりすり、と そばに よりそって きた","🍼 ひょえボンは おへやの すみっこで ちいさく まるくなっている","🍼 ひょえボンが ぷるぷる ふるえている。おなか すいたのかな？"]);addLog(_l);if(/ぴょん/.test(_l))bhAnim("hyoe","bh-hop",1500);else if(/かしげ/.test(_l))bhAnim("hyoe","bh-tilt",1800);else if(/すりすり/.test(_l))bhAnim("hyoe","bh-rub",1800);return}
  var m=mina(id);if(m)addLog(m.ico+" "+r.nm+"は "+m.text);
 }
 function wander(){
