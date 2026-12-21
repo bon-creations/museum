@@ -46,6 +46,31 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 function clean(){var l=document.getElementById("hmLog");if(!l||busy)return;busy=1;var w=document.createTreeWalker(l,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){if(RE.test(n.nodeValue)){RE.lastIndex=0;n.nodeValue=n.nodeValue.replace(RE,"")}RE.lastIndex=0}busy=0}
 function start(){clean();new MutationObserver(clean).observe(document.body,{childList:true,subtree:true,characterData:true})}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start()})();
+(function(){var cv=document.createElement("canvas"),cx=cv.getContext("2d",{willReadFrequently:true}),redo=0;
+function opaque(img,x,y){try{var r=img.getBoundingClientRect();if(!r.width||!img.naturalWidth)return true;var u=(x-r.left)/r.width,v=(y-r.top)/r.height;if(u<0||u>1||v<0||v>1)return false;
+var fit=getComputedStyle(img).objectFit;cv.width=1;cv.height=1;cx.clearRect(0,0,1,1);var nw=img.naturalWidth,nh=img.naturalHeight,sx=Math.min(nw-1,Math.floor(u*nw)),sy=Math.min(nh-1,Math.floor(v*nh));
+cx.drawImage(img,sx,sy,1,1,0,0,1,1);return cx.getImageData(0,0,1,1).data[3]>40}catch(e){return true}}
+document.addEventListener("click",function(e){if(redo||!e.isTrusted)return;var hb=e.target&&e.target.closest&&e.target.closest(".hmb");if(!hb)return;
+var els=document.elementsFromPoint(e.clientX,e.clientY),pick=null;
+for(var i=0;i<els.length;i++){var h=els[i].closest&&els[i].closest(".hmb");if(!h||h.offsetParent===null)continue;var im=h.querySelector("img");if(!im||opaque(im,e.clientX,e.clientY)){pick=h;break}}
+if(pick&&pick!==hb){e.stopPropagation();e.preventDefault();redo=1;try{pick.click()}finally{redo=0}}},true)})();
+(function(){function bb(){try{return window.BonBaby&&BonBaby.saved()}catch(e){return false}}
+function upd(){var r=document.getElementById("ohRoom");if(!r||r.hidden)return;var on=/^#hyoe/.test(location.hash)||(document.getElementById("ohName")&&/ひょえ/.test(document.getElementById("ohName").textContent));
+var b=document.getElementById("hmBabyTgl");if(!on){if(b&&!b.hidden)b.hidden=true;return}
+if(!b){b=document.createElement("button");b.type="button";b.id="hmBabyTgl";b.style.cssText="display:block;margin:8px auto;padding:10px 14px;min-height:44px;border:2px solid #55602A;border-radius:12px;background:#FFF8EA;color:#2E241C;font:inherit;font-weight:700;cursor:pointer";
+b.addEventListener("click",function(){try{if(bb()){BonBaby.save(false)}else{BonBaby.save(true);if(BonBaby.start)BonBaby.start()}}catch(e){}location.reload()});
+var a=document.getElementById("bhRoomLife")||document.getElementById("ohSay");if(a&&a.parentNode)a.parentNode.insertBefore(b,a.nextSibling);else r.appendChild(b)}
+var tx=bb()?"ひょえボンを つうじょうに もどす":"ひょえボンを ほやほやに する";if(b.hidden)b.hidden=false;if(b.textContent!==tx)b.textContent=tx}
+var mo=new MutationObserver(function(){upd()});
+function start(){upd();mo.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});window.addEventListener("hashchange",upd)}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start()})();
+(function(){var C={oko:["#E0463C","#FFEAE7"],niko:["#F2B92C","#FFF7D9"],hyoe:["#3F7BE0","#E4EEFF"],mogu:["#3FA764","#E5F6EA"],nemu:["#8B5CC4","#EEE6FA"],tere:["#EE7FA8","#FFE9F1"],niji:["#8E6BD8","#FFE9F2"]};
+function paint(){var r=document.getElementById("ohRoom"),s=document.getElementById("ohSay");if(!s)return;var m=/^#(oko|niko|hyoe|mogu|nemu|tere|niji)/.exec(location.hash),c=m&&C[m[1]];
+if(r&&!r.hidden&&c){s.style.setProperty("border-color",c[0],"important");s.style.setProperty("background",c[1],"important");s.style.setProperty("color","#2E241C","important")}else{s.style.removeProperty("border-color");s.style.removeProperty("background");s.style.removeProperty("color")}}
+var mo=new MutationObserver(paint);function start(){paint();mo.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});window.addEventListener("hashchange",paint)}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start()})();
+
+
 
 
 

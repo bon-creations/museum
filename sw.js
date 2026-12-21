@@ -1,5 +1,5 @@
 /* 戦略のメガリス: オフライン用 Service Worker */
-const VER='tact-v10';
+const VER='tact-v11';
 const CORE=['./','index.html','manifest-oko.webmanifest'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VER).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VER).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
