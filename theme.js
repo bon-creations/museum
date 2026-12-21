@@ -458,3 +458,4 @@ st.textContent='html body a.go,html body a.go *,html body .go,html body .go *,ht
 'html[data-bm-accwhite] body a.go,html[data-bm-accwhite] body a.go *,html[data-bm-accwhite] body .go,html[data-bm-accwhite] body .go *,html[data-bm-accwhite] body a.btn,html[data-bm-accwhite] body .btn{color:#1E1A13!important}'+
 'html body [style*="color:transparent"],html body [style*="background-clip"],html body [style*="-webkit-text-fill-color"]{text-shadow:none!important}';
 (document.head||document.documentElement).appendChild(st)})();
+;(function(){try{var s=document.createElement("style");s.textContent="body:has(#bmNotice) #bmgreet{bottom:232px!important}";document.head.appendChild(s)}catch(e){}})();
