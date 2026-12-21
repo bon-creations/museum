@@ -131,11 +131,12 @@ footer .disclaimer{font-size:10px;color:#a995a1;margin-top:16px}
 @media(max-width:680px){.wallpaper-section{padding:14px}.wallpaper-card{grid-template-columns:1fr;gap:12px}.wallpaper-copy{text-align:center}}
 
 .character-sheet-section{margin-top:28px;padding:18px 22px;background:#fffafc;border:1px solid var(--line);border-radius:22px}.character-sheet-section>summary{cursor:pointer;list-style:none;margin:0;color:#a84d7a;font-size:20px;font-weight:900}.character-sheet-section>summary::-webkit-details-marker{display:none}.character-sheet-section>summary:after{content:"＋";float:right;color:#b94e82}.character-sheet-section[open]>summary:after{content:"−"}.character-sheet-section>p{margin:8px 0 16px;color:#806b79;font-size:14px}.character-sheet-section .sheet-note{margin:12px 0 0;font-size:12px;color:#9b8792}
-.ep-novel{display:inline-block;margin-top:4px;font-weight:700;color:var(--pink,#c0508c);text-decoration:none}.ep-novel:hover{text-decoration:underline}</style>
+.ep-novel{display:inline-block;margin-top:4px;font-weight:700;color:var(--pink,#c0508c);text-decoration:none}.ep-novel:hover{text-decoration:underline}.rl-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.rl-box{background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:0 4px 0 var(--line)}.rl-box b{display:block;font-size:.72rem;letter-spacing:.12em;color:var(--pink);margin-bottom:2px}.rl-box span{font-size:.95rem}.rl-cast{display:flex;align-items:center;gap:10px}.rl-cast img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--c,#aaa);background:#fff}.rl-cast small{display:block;opacity:.7;font-size:.72rem}.rl-list{list-style:none;margin:0;padding:0}.rl-list li{display:flex;gap:10px;align-items:baseline;padding:10px 4px;border-bottom:1px dashed var(--line)}.rl-list em{font-style:normal;font-weight:700;color:var(--pink);min-width:3.2em}.rl-list .soon{opacity:.55}.rl-pv{aspect-ratio:16/9;border-radius:18px;background:linear-gradient(135deg,#ffe3ef,#dfeaff);display:grid;place-items:center;text-align:center;border:2px solid var(--line);overflow:hidden;position:relative}.rl-pv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}.rl-pv div{position:relative;font-weight:700;line-height:1.8}.rl-goods{display:grid;gap:10px;grid-template-columns:repeat(2,1fr)}.rl-goods figure{margin:0;background:#fff;border:2px solid var(--line);border-radius:18px;padding:10px;text-align:center}.rl-goods img{width:100%;height:110px;object-fit:contain}.rl-goods figcaption{font-size:.82rem;margin-top:4px}.rl-note{font-size:.75rem;opacity:.7;margin-top:8px}
+</style>
 </head>
 <body>
 <header class="site-head"><div class="head-inner">
-<nav aria-label="ページ内メニュー"><a href="#story">あらすじ</a><a href="#characters">キャラクター</a><a href="#house">ボンたちのおうち</a><a href="#episode">各話のあらすじ</a><a href="#news">おしらせ</a><a href="index.html">博物館へ戻る</a><button class="share-btn" type="button" id="nanabonShare">↗ シェア</button><span class="share-status" id="shareStatus" aria-live="polite"></span></nav>
+<nav aria-label="ページ内メニュー"><a href="#story">あらすじ</a><a href="#characters">キャラクター</a><a href="#house">ボンたちのおうち</a><a href="#episode">各話のあらすじ</a><a href="#onair">放送・PV</a><a href="#subtitle">サブタイ</a><a href="#staffcast">スタッフ</a><a href="#goods">グッズ</a><a href="#news">おしらせ</a><a href="index.html">博物館へ戻る</a><button class="share-btn" type="button" id="nanabonShare">↗ シェア</button><span class="share-status" id="shareStatus" aria-live="polite"></span></nav>
 </div></header>
 <section class="hero"><div class="hero-inner">
 <img class="main-visual" src="nanabon-main-visual.webp" alt="ひょえボンを中央に、隣でにこボンが髪をなで、反対側ににじボン、後ろにおこボン・てれボン・もぐボン・ねむボンが並ぶメインビジュアル" fetchpriority="high"><span class="eyebrow">TV ANIME SPECIAL SITE</span><div style="text-align:center;font-size:.8rem;margin:6px 0;opacity:.8">※ BON CREATIONSの「架空のアニメ風 創作サイト」です</div>
@@ -215,6 +216,26 @@ footer .disclaimer{font-size:10px;color:#a995a1;margin-top:16px}
 <a href="nanabon_phone_wallpaper.webp" target="_blank" rel="noopener"><img src="nanabon_phone_wallpaper.webp" alt="ななぼん！スマートフォン用壁紙" loading="lazy"></a>
 <div class="wallpaper-copy"><h3>ななぼん！スマホ壁紙</h3><p>ボンたちといつでもいっしょ。スマートフォン用の壁紙を公開中！</p><a class="wallpaper-link" href="nanabon_phone_wallpaper.webp" download>壁紙を保存する ↓</a></div>
 </div>
+</section>
+<section class="section" id="onair">
+<h2 class="section-title"><span class="flower">✿</span>放送・PV</h2>
+<div class="rl-grid"><div class="rl-box"><b>ON AIR</b><span>放送予定なし<br>（架空のアニメです）</span></div><div class="rl-box"><b>配信</b><span>博物館で公開中</span></div><div class="rl-box"><b>話数</b><span>第1話〜第4話</span></div></div>
+<div class="rl-pv" style="margin-top:12px"><img src="nanabon-main-visual.webp" alt="" loading="lazy"><div>PV<br>制作中……のつもり<br><small>（架空PVです）</small></div></div>
+</section>
+<section class="section" id="subtitle">
+<h2 class="section-title"><span class="flower">✿</span>各話サブタイトル</h2>
+<ul class="rl-list"><li><em>第1話</em><a href="novel.html">はじめてのおうち</a></li><li><em>第2話</em><a href="novel5.html">はじめてのおふろ</a></li><li><em>第3話</em><a href="novel_zosui.html">ひょえボンとほやほやぞうすい</a></li><li><em>第4話</em><a href="novel_punihoppe.html">ひょえボンのほっぺ</a></li><li class="soon"><em>第5話</em>次回をおたのしみに</li></ul>
+</section>
+<section class="section" id="staffcast">
+<h2 class="section-title"><span class="flower">✿</span>スタッフ・キャスト</h2>
+<div class="rl-grid"><div class="rl-box"><b>原作</b><span>BON CREATIONS</span></div><div class="rl-box"><b>キャラクター原案</b><span>BON CREATIONS</span></div><div class="rl-box"><b>アニメーション制作</b><span>未定</span></div><div class="rl-box"><b>主題歌</b><span>未定</span></div></div>
+<div class="rl-grid" style="margin-top:12px"><div class="rl-box rl-cast" style="--c:var(--oko,#aaa)"><img src="nanabon-character-okobon.webp" alt="" loading="lazy"><div><b style="margin:0">おこボン</b><small>CV：未定</small></div></div><div class="rl-box rl-cast" style="--c:var(--hyoe,#aaa)"><img src="nanabon-character-hyoebon-nobinobi.webp" alt="" loading="lazy"><div><b style="margin:0">ひょえボン</b><small>CV：未定</small></div></div><div class="rl-box rl-cast" style="--c:var(--niko,#aaa)"><img src="nanabon-character-nikobon.webp" alt="" loading="lazy"><div><b style="margin:0">にこボン</b><small>CV：未定</small></div></div><div class="rl-box rl-cast" style="--c:var(--mogu,#aaa)"><img src="nanabon-character-mogubon.webp" alt="" loading="lazy"><div><b style="margin:0">もぐボン</b><small>CV：未定</small></div></div><div class="rl-box rl-cast" style="--c:var(--nemu,#aaa)"><img src="nanabon-character-nemubon.webp" alt="" loading="lazy"><div><b style="margin:0">ねむボン</b><small>CV：未定</small></div></div><div class="rl-box rl-cast" style="--c:var(--tere,#aaa)"><img src="nanabon-character-terebon.webp" alt="" loading="lazy"><div><b style="margin:0">てれボン</b><small>CV：未定</small></div></div><div class="rl-box rl-cast" style="--c:var(--niji,#aaa)"><img src="nanabon-character-nijibon.webp" alt="" loading="lazy"><div><b style="margin:0">にじボン</b><small>CV：未定</small></div></div></div>
+<p class="rl-note">※すべて架空の表記です。</p>
+</section>
+<section class="section" id="goods">
+<h2 class="section-title"><span class="flower">✿</span>グッズ（架空）</h2>
+<div class="rl-goods"><figure><img src="nanabon-character-okobon.webp" alt="" loading="lazy"><figcaption>アクリルスタンド</figcaption></figure><figure><img src="nanabon-character-nikobon.webp" alt="" loading="lazy"><figcaption>ぬいぐるみマスコット</figcaption></figure><figure><img src="nanabon-character-hyoebon-hoyahoya.webp" alt="" loading="lazy"><figcaption>ほやほやクッション</figcaption></figure><figure><img src="nanabon-character-nemubon.webp" alt="" loading="lazy"><figcaption>ふかふか枕</figcaption></figure></div>
+<p class="rl-note">※実際には販売していません。スマホ壁紙は下のコーナーで配っています。</p>
 </section>
 <section class="section" id="news">
 <h2 class="section-title"><span class="flower">✿</span>おしらせ</h2>
