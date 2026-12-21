@@ -1,44 +1,44 @@
 {
-  "generated_at": "2026-12-22T07:07:43.425154+09:00",
-  "site_version": "2309",
+  "generated_at": "2026-12-22T07:09:35.039976+09:00",
+  "site_version": "2310",
   "novels": {
     "count": 52,
     "latest": {
-      "path": "novel2.html",
-      "title": "ひょえボンの はじめての お赤飯｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-22T07:07:04+09:00"
+      "path": "novel.html",
+      "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-22T07:08:53+09:00"
     },
     "recent": [
       {
-        "path": "novel2.html",
-        "title": "ひょえボンの はじめての お赤飯｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-22T07:07:04+09:00"
-      },
-      {
-        "path": "novels.html",
-        "title": "ボンの しょうせつ",
-        "updated_at": "2026-12-22T07:07:04+09:00"
+        "path": "novel.html",
+        "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-22T07:08:53+09:00"
       },
       {
         "path": "novel1b.html",
         "title": "ひょえボンの はじめての おはよう｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-22T07:04:59+09:00"
+        "updated_at": "2026-12-22T07:08:53+09:00"
       },
       {
-        "path": "novel.html",
-        "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-22T07:01:13+09:00"
+        "path": "novel2.html",
+        "title": "ひょえボンの はじめての お赤飯｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-22T07:08:53+09:00"
       },
       {
-        "path": "novel10.html",
-        "title": "ひょえと みのボン｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-22T07:01:13+09:00"
+        "path": "novel5.html",
+        "title": "ひょえボンの はじめての おふろ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-22T07:08:53+09:00"
+      },
+      {
+        "path": "novel6.html",
+        "title": "ひょえボンの はじめての ほんのう｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-22T07:08:53+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1680,
-    "latest_version": 2309,
+    "version_entries": 1681,
+    "latest_version": 2310,
     "latest_record_date": "2026-12-21"
   }
 }
