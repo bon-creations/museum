@@ -36,3 +36,12 @@
 .hmst.house-shosai .bh-bshelf{left:1%;top:6%;width:38%;height:62%}
 .hmst.house-shosai .bh-slamp{left:71%;top:27%;width:13%;height:52%}
 .hmst.house-shosai .bh-zabuton{left:82%;top:50%;width:16%;height:28%}
+/* おふろ・玄関の絵に合わせたタップ場所 */
+.hmst.house-bath .bh-tub{left:8%;top:50%;width:44%;height:28%}
+.hmst.house-bath .bh-sink{left:84%;top:40%;width:16%;height:24%}
+.hmst.house-bath .bh-kago{left:70%;top:56%;width:10%;height:24%}
+.hmst.house-bath .bh-duck{left:39%;top:66%;width:16%;height:16%}
+.hmst.house-genkan .bh-shoes{left:16%;top:48%;width:24%;height:40%}
+.hmst.house-genkan .bh-umbrella{left:89%;top:42%;width:10%;height:42%}
+.hmst.house-genkan .bh-rack{left:72%;top:22%;width:22%;height:28%}
+.hmst.house-genkan .bh-bag{left:76%;top:52%;width:17%;height:22%}
