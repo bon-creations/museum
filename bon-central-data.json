@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-21T17:56:41.897070+09:00",
-  "site_version": "2231",
+  "generated_at": "2026-12-21T17:59:55.710283+09:00",
+  "site_version": "2232",
   "novels": {
     "count": 52,
     "latest": {
-      "path": "novel_moshimo2.html",
-      "title": "もしものおはなし②　もしも 7人が ほやほや返りしたら｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-21T17:46:57+09:00"
+      "path": "novel_moshimo5.html",
+      "title": "もしものおはなし⑤　もしも 7人が おとなに なったら｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-21T17:59:07+09:00"
     },
     "recent": [
+      {
+        "path": "novel_moshimo5.html",
+        "title": "もしものおはなし⑤　もしも 7人が おとなに なったら｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-21T17:59:07+09:00"
+      },
       {
         "path": "novel_moshimo2.html",
         "title": "もしものおはなし②　もしも 7人が ほやほや返りしたら｜ボンちゃんの小さな博物館",
@@ -25,11 +30,6 @@
         "updated_at": "2026-12-21T17:29:25+09:00"
       },
       {
-        "path": "novel_moshimo5.html",
-        "title": "もしものおはなし⑤　もしも 7人が おとなに なったら｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-21T17:26:59+09:00"
-      },
-      {
         "path": "novel_tekuteku.html",
         "title": "てくてくな 日々｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-21T17:26:59+09:00"
@@ -37,8 +37,8 @@
     ]
   },
   "archive": {
-    "version_entries": 1602,
-    "latest_version": 2231,
+    "version_entries": 1603,
+    "latest_version": 2232,
     "latest_record_date": "2026-12-21"
   }
 }
