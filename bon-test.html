@@ -261,7 +261,7 @@ h2{font-size:20px;margin-bottom:12px}
 <p class="kicker">BON TEST</p>
 <h1>BON TEST｜ボンの診断とクイズ</h1>
 <div class="band thin" aria-hidden="true"></div>
-</header><div class="njg" style="display:flex;gap:10px;align-items:center;margin:10px auto 14px;max-width:760px;padding:8px 12px;border:2px solid #55602A;border-radius:12px;background:#FFF8EA;color:#2E241C;font-size:14px;line-height:1.7"><img src="icon_round_niji.png" alt="にじボン" width="48" height="48" style="flex:none;width:48px;height:48px;border-radius:50%;border:2px solid #55602A;background:#fff"><p style="margin:0"><b>にじボン</b>「ボンクイズの 会場だな。出題も 採点も、副館長の 我輩が 務める。全問 正解を 目ざすがよい！」</p></div>
+</header><div class="njg" style="display:flex;gap:10px;align-items:center;margin:10px auto 14px;max-width:760px;padding:8px 12px;border:2px solid #55602A;border-radius:12px;background:#FFF8EA;color:#2E241C;font-size:14px;line-height:1.7"><img src="icon_round_niji.png" alt="にじボン" width="48" height="48" style="flex:none;width:48px;height:48px;border-radius:50%;border:2px solid #55602A;background:#fff"><p style="margin:0"><b>にじボン</b>「ボン界入門の 会場だな。出題も 採点も、副館長の 我輩が 務める。全問 正解を 目ざすがよい！」</p></div>
 <nav class="hubtabs" aria-label="ページのきりかえ" role="tablist"><button type="button" role="tab" data-hub="shindan" id="hubt-shindan">ボン診断</button><button type="button" role="tab" data-hub="quiz" id="hubt-quiz">ボンクイズ</button><button type="button" role="tab" data-hub="oshi" id="hubt-oshi">推しボン診断</button><button type="button" role="tab" data-hub="type16" id="hubt-type16">BON TYPE 16</button></nav>
 <div class="hubpanel" id="hubp-shindan" role="tabpanel" aria-labelledby="hubt-shindan">
 
@@ -360,7 +360,7 @@ var P={"一人称": ["アタシ", "わたし", "ボン", "うち", "僕", "私",
 function J(){try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return{}}}
 function sv(o){try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}}
 function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
-function mk(){var all=Q.map(function(q){var pool=sh(P[q[2]].filter(function(x){return x!==q[1]&&!(x==="あたし"&&q[1]==="アタシ")&&!(x==="アタシ"&&q[1]==="あたし")})).slice(0,3);return{q:q[0],a:q[1],cat:q[2],o:sh(pool.concat([q[1]]))}}).concat(F.map(function(f,fi){return{q:f[0],a:f[1],f:fi,o:sh(f[2].concat([f[1]]))}}));return sh(all).slice(0,10)}
+function mk(){var all=Q.map(function(q){var pool=sh(P[q[2]].filter(function(x){return x!==q[1]&&!(x==="あたし"&&q[1]==="アタシ")&&!(x==="アタシ"&&q[1]==="あたし")})).slice(0,3);return{q:q[0],a:q[1],cat:q[2],o:sh(pool.concat([q[1]]))}}).concat(F.map(function(f,fi){return{q:f[0],a:f[1],f:fi,o:sh(f[2].concat([f[1]]))}}));return sh(all).slice(0,25)}
 var NM={"おこ":"oko","にこ":"niko","ひょえ":"hyoe","もぐ":"mogu","ねむ":"nemu","てれ":"tere","にじ":"rain","みの":"mino"};
 var FX=[["ひょえボンの はじめての ともだちは、みのボンだよ。","mino"],["ひょえボンが ねんどで つくった ましゅこっとは、ぷにだよ。","oheya.html?tab=puni#hyoe"],["ぷにの 顔は、○△○ の 形だよ。","oheya.html?tab=puni#hyoe"],["ひょえボンが ねんどで つくった コーギーは、こぎだよ。","hyoe"],["ひょえボンが いろはちゃんに あげた くじらは、くじにゃんだよ。","hyoe"]];
 var CT={"一人称":"の 一人称は","すきなもの":"の すきなものは","バイト":"の バイトは","口ぐせ":"の 口ぐせは","たからもの":"の たからものは"};
@@ -370,23 +370,23 @@ var h=id.indexOf(".html")>0?id:"zukan.html"+(id?"#"+id:"");return{e:e,h:h,t:id.i
 function esc2(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 var wrong=[];function qa(a){return a.charAt(0)==="「"?a:"「"+a+"」"}
 var qs,i,sc,$=function(x){return document.getElementById(x)};
-function best(){var o=J();$("qzBest").textContent=o.plays?("いちばん いい てんすう："+(o.best||0)+" / 10 ("+((o.best||0)*10)+"てん)・"+o.plays+"かい ちょうせん"):""}
-function show(){var q=qs[i];$("qzNo").textContent=(i+1)+" / 10もん　いま "+sc+"もん せいかい";$("qzQ").textContent=q.q;$("qzF").textContent="";var xx=$("qzX");if(xx)xx.innerHTML="";$("qzNext").style.display="none";$("qzAgain").style.display="none";$("qzShare").style.display="none";
+function best(){var o=J();$("qzBest").textContent=o.plays?("いちばん いい てんすう："+(o.best||0)+" / 25 ("+((o.best||0)*4)+"てん)・"+o.plays+"かい ちょうせん"):""}
+function show(){var q=qs[i];$("qzNo").textContent=(i+1)+" / 25もん　いま "+sc+"もん せいかい";$("qzQ").textContent=q.q;$("qzF").textContent="";var xx=$("qzX");if(xx)xx.innerHTML="";$("qzNext").style.display="none";$("qzAgain").style.display="none";$("qzShare").style.display="none";
 var b=$("qzO");b.textContent="";q.o.forEach(function(x){var e=document.createElement("button");e.type="button";e.textContent=x;e.onclick=function(){pick(e,x)};b.appendChild(e)})}
 function pick(e,x){var q=qs[i],ok=x===q.a;if(ok)sc++;[].forEach.call($("qzO").children,function(c){c.disabled=true;if(c.textContent===q.a)c.className="ok";else if(c===e)c.className="ng"});
 var x=ex(q);if(!ok)wrong.push({q:q.q,a:q.a,x:x});$("qzF").innerHTML=(ok?"<b>せいかい！</b> ":"<b>ざんねん！</b> こたえは"+esc2(qa(q.a))+"だよ。 ")+esc2(x.e)+' <a href="'+x.h+'">'+x.t+" ▶</a>";$("qzNo").textContent=(i+1)+" / 10もん　いま "+sc+"もん せいかい";
 $("qzNext").style.display="";$("qzNext").textContent=i===9?"けっかを みる":"つぎへ";$("qzNext").focus()}
-function fin(){var o=J();o.plays=(o.plays||0)+1;if(sc>(o.best||0))o.best=sc;if(sc===10)o.perfect=(o.perfect||0)+1;sv(o);
+function fin(){var o=J();o.plays=(o.plays||0)+1;if(sc>(o.best||0))o.best=sc;if(sc===25)o.perfect=(o.perfect||0)+1;sv(o);
 $("qzNo").textContent="けっか";$("qzO").textContent="";$("qzQ").textContent="10もん中 "+sc+"もん せいかい！";
-var cm=sc===10?"まんてん！ ボンたちのことを ぜんぶ しってるね！":sc>=7?"よくできました！ ボンのこと、よく しってるね。":sc>=4?"いいかんじ！ ずかんを よむと、もっと ボンのことが わかるよ。":"ここから ボンたちを しっていこう。ずかんを よむと、きっと たのしいよ。";
+var cm=sc===25?"まんてん！ ボン界博士と 呼んでも よかろう！":sc>=20?"よくできました！ ボン界のことを よく しっているね。":sc>=13?"いいかんじ！ ずかんを よむと、もっと ボン界が わかるよ。":"ここから ボン界を しっていこう。ずかんを よむと、きっと たのしいよ。";
 $("qzF").textContent=cm;
 var xx=$("qzX");if(!xx){xx=document.createElement("div");xx.id="qzX";$("qzF").parentNode.insertBefore(xx,$("qzF").nextSibling)}
-var h='<p style="margin:6px 0"><b>せいかい数</b> '+sc+' / 10　<b>とくてん</b> '+(sc*10)+' てん　<b>せいかい率</b> '+(sc*10)+'%</p><p style="margin:6px 0"><b>いちばん いい とくてん</b> '+((J().best||0)*10)+' てん</p><p style="margin:6px 0"><a class="go" href="zukan.html" style="font-size:16px;padding:9px 16px">ずかんへ いく</a></p>';
+var h='<p style="margin:6px 0"><b>せいかい数</b> '+sc+' / 25　<b>とくてん</b> '+(sc*4)+' てん　<b>せいかい率</b> '+(sc*4)+'%</p><p style="margin:6px 0"><b>いちばん いい とくてん</b> '+((J().best||0)*10)+' てん</p><p style="margin:6px 0"><a class="go" href="zukan.html" style="font-size:16px;padding:9px 16px">ずかんへ いく</a></p>';
 h+='<h3 style="margin:14px 0 6px">まちがえた もんだい(ふくしゅう)</h3>';
 if(!wrong.length)h+='<p>ぜんぶ せいかい！ ふくしゅうする もんだいは ないよ。</p>';else{h+='<ul style="padding-left:1.2em;line-height:1.8">';wrong.forEach(function(w){h+="<li><b>"+esc2(w.q)+"</b><br>こたえ：" +esc2(qa(w.a))+" "+esc2(w.x.e)+' <a href="'+w.x.h+'">'+w.x.t+" ▶</a></li>"})}
 if(wrong.length)h+="</ul>";xx.innerHTML=h;
-$("qzNext").style.display="none";$("qzAgain").style.display="";var sa=$("qzShare"),u=location.href.split("#")[0].split("?")[0];sa.href="https://twitter.com/intent/tweet?text="+encodeURIComponent("ボンクイズ 10もん中 "+sc+"もん せいかい！"+(sc===10?" まんてん！":""))+"&url="+encodeURIComponent(u)+"&hashtags=BONCREATIONS";sa.style.display="";best()}
-$("qzNext").onclick=function(){i++;if(i>=10)fin();else show()};
+$("qzNext").style.display="none";$("qzAgain").style.display="";var sa=$("qzShare"),u=location.href.split("#")[0].split("?")[0];sa.href="https://twitter.com/intent/tweet?text="+encodeURIComponent("ボン界入門 25もん中 "+sc+"もん せいかい！"+(sc===25?" まんてん！":""))+"&url="+encodeURIComponent(u)+"&hashtags=BONCREATIONS";sa.style.display="";best()}
+$("qzNext").onclick=function(){i++;if(i>=25)fin();else show()};
 $("qzAgain").onclick=function(){qs=mk();i=0;sc=0;wrong=[];show()};
 qs=mk();i=0;sc=0;show();best();
 })();
@@ -449,5 +449,5 @@ document.getElementById("t16-begin").onclick=begin;document.getElementById("t16-
 tab.addEventListener("click",function(){document.querySelectorAll(".hubpanel").forEach(function(p){p.hidden=p!==panel});document.querySelectorAll(".hubtabs [data-hub]").forEach(function(b){var on=b===tab;b.classList.toggle("on",on);b.setAttribute("aria-selected",on?"true":"false")});try{history.replaceState(null,"",location.pathname+location.search+"#type16")}catch(e){}});
 if(location.hash==="#type16"){tab.click()}
 })();
-</script><script src="bonpedia-advanced-quiz.js?v=2181"></script></body>
+</script><script src="bonpedia-advanced-quiz.js?v=2182"></script></body>
 </html>
