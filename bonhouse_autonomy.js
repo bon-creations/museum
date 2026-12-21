@@ -734,6 +734,7 @@
       laundry: "洗濯・洗面所.jpg",
       genkan: "玄関.jpg",
       niwa: "庭・縁側.jpg",
+      shosai: "書斎・本だな.jpg",
       pantry: "食品庫.jpg",
       oko: "おこボンの個室.jpg",
       niko: "にこボンの個室.jpg",

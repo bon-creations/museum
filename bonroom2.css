@@ -31,3 +31,8 @@
 .hmst.house-niwa .bh-flower{left:62%;top:46%;width:24%;height:30%}
 .hmst.house-niwa .bh-laundry{left:62%;top:14%;width:26%;height:30%}
 .hmst.house-niwa .bh-lantern{left:86%;top:34%;width:13%;height:52%}
+/* 書斎・本だなの絵に合わせたタップ場所 */
+.hmst.house-shosai .bh-wdesk{left:28%;top:55%;width:46%;height:28%}
+.hmst.house-shosai .bh-bshelf{left:1%;top:6%;width:38%;height:62%}
+.hmst.house-shosai .bh-slamp{left:71%;top:27%;width:13%;height:52%}
+.hmst.house-shosai .bh-zabuton{left:82%;top:50%;width:16%;height:28%}
