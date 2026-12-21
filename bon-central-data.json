@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-21T21:08:21.828579+09:00",
-  "site_version": "2246",
+  "generated_at": "2026-12-21T21:11:30.049994+09:00",
+  "site_version": "2247",
   "novels": {
     "count": 52,
     "latest": {
-      "path": "novel_tekuteku.html",
-      "title": "てくてくな 日々｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-21T21:07:38+09:00"
+      "path": "novel_puni.html",
+      "title": "ぷにの いちにち｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-21T21:10:52+09:00"
     },
     "recent": [
+      {
+        "path": "novel_puni.html",
+        "title": "ぷにの いちにち｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-21T21:10:52+09:00"
+      },
       {
         "path": "novel_tekuteku.html",
         "title": "てくてくな 日々｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel_punihoppe.html",
         "title": "第7話　ひょえボンの ぷにぷに ほっぺ｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-21T17:33:38+09:00"
-      },
-      {
-        "path": "novel_puni.html",
-        "title": "ぷにの いちにち｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-21T17:29:25+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1617,
-    "latest_version": 2246,
+    "version_entries": 1618,
+    "latest_version": 2247,
     "latest_record_date": "2026-12-21"
   }
 }
