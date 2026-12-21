@@ -19,12 +19,13 @@ box.innerHTML='<button type="button" id="ohPin">📱 ホームに おく</button
 var s=document.createElement("style");s.textContent="#ohPinBox{margin:14px auto 6px;text-align:center;max-width:460px}#ohPin{padding:10px 16px;min-height:44px;border-radius:999px;border:2px solid #e0b070;background:#fff7e6;color:#6a4a1a;font:700 14px sans-serif}#ohPinSel{margin-top:8px;padding:10px;border-radius:12px;background:#fff7e6;color:#6a4a1a;font:13px/1.6 sans-serif}#ohPinSel p{margin:4px 0}#ohPinRow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}#ohPinRow button{width:52px;height:52px;padding:0;border:3px solid transparent;border-radius:14px;background:#fff center/cover no-repeat;cursor:pointer}#ohPinRow button[aria-pressed=true]{border-color:#e07a30;box-shadow:0 0 0 2px #ffd9a8}";
 document.head.appendChild(s);
 var row=box.querySelector("#ohPinRow"),msg=box.querySelector("#ohPinMsg");
-function apply(){var m=document.querySelector('link[rel="manifest"]'),a=document.querySelector('link[rel="apple-touch-icon"]');
+function sync(){try{if(window.bmOshi&&bmOshi.chosen()){var o=bmOshi.first();if(IDS.indexOf(o)>=0)cur=o}}catch(e){}}
+function apply(){sync();var m=document.querySelector('link[rel="manifest"]'),a=document.querySelector('link[rel="apple-touch-icon"]');
 var bh=/\/bonhome\//.test(location.pathname),ic=document.querySelector('link[rel="icon"]');if(m)m.href=(bh?"bonhome/manifest-":"manifest-house-")+cur+".webmanifest";if(a)a.href="apple-touch-icon-house-"+cur+".png";if(bh&&ic)ic.href="icons/house-"+cur+"-192.png";
 [].forEach.call(row.children,function(b){b.setAttribute("aria-pressed",b.dataset.i===cur?"true":"false")})}
 IDS.forEach(function(i){var b=document.createElement("button");b.type="button";b.dataset.i=i;b.title=NM[i]+"ボン";b.setAttribute("aria-label",NM[i]+"ボンの アイコン");b.style.backgroundImage="url(icons/house-"+i+"-192.png)";
-b.onclick=function(){cur=i;try{localStorage.setItem("ohPinIcon",i)}catch(e){}apply()};row.appendChild(b)});
-apply();
+b.onclick=function(){cur=i;try{localStorage.setItem("ohPinIcon",i);localStorage.setItem("bm-oshi",i);localStorage.setItem("bm-oshis",JSON.stringify([i]))}catch(e){}try{dispatchEvent(new Event("bm:oshi-change"))}catch(e){}apply()};row.appendChild(b)});
+apply();addEventListener("bm:oshi-change",apply);addEventListener("storage",apply);addEventListener("pageshow",apply);addEventListener("focus",apply);setTimeout(apply,1500);
 addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e});
 box.querySelector("#ohPin").onclick=function(){var sel=box.querySelector("#ohPinSel");
 var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
