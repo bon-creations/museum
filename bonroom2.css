@@ -4,23 +4,30 @@
 .hmst.house-bath{background:linear-gradient(#e9f6f7 0 58%,#bfe3e6 58% 100%)}
 .hmst.house-bath::before{content:"";position:absolute;inset:0 0 42% 0;background:repeating-linear-gradient(90deg,transparent 0 22px,rgba(255,255,255,.5) 22px 24px),repeating-linear-gradient(0deg,transparent 0 22px,rgba(255,255,255,.5) 22px 24px);pointer-events:none}
 .hmst.house-genkan{background:linear-gradient(#f2e3c8 0 62%,#b79a73 62% 100%)}
-.hmst.house-genkan::before{content:"🚪";position:absolute;right:4%;top:6%;font-size:64px;opacity:.75;pointer-events:none}
 .hmst.house-niwa{background:linear-gradient(#bfe3f6 0 38%,#a9d27c 38% 64%,#c9a26b 64% 100%)}
-.hmst.house-niwa::before{content:"☀️";position:absolute;left:6%;top:4%;font-size:40px;pointer-events:none}
-.hmst.house-niwa::after{content:"🌳";position:absolute;right:3%;top:14%;font-size:60px;pointer-events:none;z-index:0}
 .hmst.house-shosai{background:linear-gradient(#e3cfb0 0 66%,#8a6a45 66% 100%)}
-.hmst.house-shosai::before{content:"📚 📚 📚";position:absolute;left:5%;top:6%;font-size:30px;letter-spacing:6px;opacity:.85;pointer-events:none}
 .hmst.t-night.house-niwa{background:linear-gradient(#26305a 0 38%,#3f5a38 38% 64%,#5b4630 64% 100%)}
 .hmst.t-evening.house-niwa{background:linear-gradient(#f2b57d 0 38%,#9fb56a 38% 64%,#b08a58 64% 100%)}
 .hmst.house-bath .bh-furniture,.hmst.house-genkan .bh-furniture,.hmst.house-niwa .bh-furniture,.hmst.house-shosai .bh-furniture{position:absolute;background:none!important;border:0!important;box-shadow:none!important;filter:none!important;display:flex;align-items:flex-end;justify-content:center;font-size:44px;line-height:1;padding:0;cursor:pointer;z-index:1}
 .hmst.house-bath .bh-furniture:before,.hmst.house-genkan .bh-furniture:before,.hmst.house-niwa .bh-furniture:before,.hmst.house-shosai .bh-furniture:before{display:block!important;position:static!important;background:none!important;border:0!important;width:auto!important;height:auto!important;transform:none!important}
 .hmst .bh-furniture:after{display:none!important}
 .hmst.house-bath .bh-furniture.used,.hmst.house-genkan .bh-furniture.used,.hmst.house-niwa .bh-furniture.used,.hmst.house-shosai .bh-furniture.used{transform:scale(1.15)}
-.bh-tub:before{content:"🛁"}.bh-sink:before{content:"🪥"}.bh-kago:before{content:"🧺"}.bh-duck:before{content:"🦆"}
-.bh-shoes:before{content:"👟"}.bh-umbrella:before{content:"☂️"}.bh-rack:before{content:"🧥"}.bh-bag:before{content:"🎒"}
-.bh-engawa:before{content:"🍵"}.bh-flower:before{content:"🌷"}.bh-laundry:before{content:"👕"}.bh-lantern:before{content:"🏮"}
-.bh-wdesk:before{content:"✒️"}.bh-bshelf:before{content:"📖"}.bh-slamp:before{content:"💡"}.bh-zabuton:before{content:"🟫"}
+
+
+
+
 .hmst.house-bath .bh-tub{left:6%;top:42%;font-size:84px}.hmst.house-bath .bh-sink{left:70%;top:22%;font-size:52px}.hmst.house-bath .bh-kago{left:80%;top:56%}.hmst.house-bath .bh-duck{left:30%;top:30%;font-size:34px}
 .hmst.house-genkan .bh-shoes{left:8%;top:68%}.hmst.house-genkan .bh-umbrella{left:72%;top:40%}.hmst.house-genkan .bh-rack{left:46%;top:14%}.hmst.house-genkan .bh-bag{left:30%;top:56%}
 .hmst.house-niwa .bh-engawa{left:6%;top:50%;font-size:56px}.hmst.house-niwa .bh-flower{left:62%;top:44%}.hmst.house-niwa .bh-laundry{left:36%;top:22%}.hmst.house-niwa .bh-lantern{left:84%;top:62%}
 .hmst.house-shosai .bh-wdesk{left:6%;top:50%;font-size:52px}.hmst.house-shosai .bh-bshelf{left:70%;top:30%;font-size:56px}.hmst.house-shosai .bh-slamp{left:46%;top:20%}.hmst.house-shosai .bh-zabuton{left:40%;top:72%}
+
+/* 絵文字の小物は使わない: 絵の上に透明なタップ場所だけ置く */
+.hmst.house-bath .bh-furniture,.hmst.house-genkan .bh-furniture,.hmst.house-niwa .bh-furniture,.hmst.house-shosai .bh-furniture{font-size:0!important;width:16%;height:22%;border-radius:10px!important}
+.hmst.house-bath .bh-furniture:before,.hmst.house-genkan .bh-furniture:before,.hmst.house-niwa .bh-furniture:before,.hmst.house-shosai .bh-furniture:before{display:none!important;content:none!important}
+.hmst.house-bath .bh-tub{width:34%;height:40%}.hmst.house-niwa .bh-engawa{width:30%;height:34%}
+.hmst.house-bath .bh-furniture.used,.hmst.house-genkan .bh-furniture.used,.hmst.house-niwa .bh-furniture.used,.hmst.house-shosai .bh-furniture.used{transform:none!important;background:rgba(255,240,190,.34)!important}
+/* 庭・縁側の絵に合わせたタップ場所 */
+.hmst.house-niwa .bh-engawa{left:7%;top:56%;width:28%;height:30%}
+.hmst.house-niwa .bh-flower{left:62%;top:46%;width:24%;height:30%}
+.hmst.house-niwa .bh-laundry{left:62%;top:14%;width:26%;height:30%}
+.hmst.house-niwa .bh-lantern{left:86%;top:34%;width:13%;height:52%}
