@@ -2,6 +2,11 @@
   "date": "2026-12-22",
   "entries": [
     {
+      "version": "v2337",
+      "text": "うむ、我輩が 記す。ボンペディアの「掲示板」へ、トップの メニューと 全展示から 行けるように したぞ。",
+      "href": "https://bon-creations.github.io/bonpedia/bp_bbs.html"
+    },
+    {
       "version": "v2336",
       "text": "うむ、我輩が 記す。「ぞうすい」の おはなしに、ちいさな 場面を 書き足したぞ。",
       "href": "novel_zosui.html"
@@ -35,11 +40,6 @@
       "version": "v2330",
       "text": "うむ、我輩が 記す。ボンたちのおうちの「にわ・縁側」に 絵を いれ、絵文字の 小物は なくしたぞ。",
       "href": "house.html"
-    },
-    {
-      "version": "v2329",
-      "text": "うむ、我輩が 記す。小説ページの「あんない」を、「ボンって なあに」の 下に 移したぞ。",
-      "href": "novels.html"
     }
   ]
 }
