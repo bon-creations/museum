@@ -2,7 +2,7 @@
 <html lang="ja" data-room="home">
 <head>
 <meta charset="utf-8">
-<meta name="site-version" content="20261219-2119">
+<meta name="site-version" content="20261221-2186">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon-house-niko.png">
@@ -602,6 +602,29 @@ body.bon-room-open #ohRoom>#ohBack{
 }
 </style>
 
+
+<style id="bon-home-fixed-dialog-layout-v2186">
+/* 個室画面：左にボンと会話、右に独立スクロールする操作パネル */
+@media (min-width:860px) and (min-height:540px){
+ body.bon-room-open main{width:100%!important;max-width:none!important;padding:8px 18px 20px!important;gap:8px!important}
+ body.bon-room-open #ohRoom{
+  display:grid!important;grid-template-columns:minmax(300px,min(43vw,480px)) minmax(340px,1fr)!important;
+  grid-template-rows:auto minmax(0,1fr) auto auto!important;grid-template-areas:"top top" "stage panel" "say panel" "time panel";
+  align-items:start!important;gap:10px 22px!important;width:min(1240px,96vw)!important;max-width:1240px!important;
+  height:calc(100dvh - 76px)!important;min-height:500px!important;max-height:1000px!important;
+  margin:0 auto!important;padding:8px 0 12px!important;overflow:hidden!important;
+ }
+ body.bon-room-open #ohRoom>.ohtop{grid-area:top!important;display:flex!important;width:100%!important;margin:0!important}
+ body.bon-room-open #ohRoom>.ohstage{grid-area:stage!important;width:100%!important;max-width:none!important;min-width:0!important;max-height:52vh!important;aspect-ratio:16/9!important;height:auto!important;margin:0!important;position:relative!important;top:auto!important;align-self:end!important}
+ body.bon-room-open #ohRoom>.ohsay{grid-area:say!important;width:100%!important;max-width:none!important;margin:0!important;align-self:start!important;position:relative!important;max-height:24vh!important;overflow:auto!important}
+ body.bon-room-open #ohRoom>.ohtimel{grid-area:time!important;width:100%!important;max-width:none!important;margin:0!important;text-align:left!important}
+ body.bon-room-open #ohRoom>.ohpanel{grid-area:panel!important;display:block!important;width:100%!important;max-width:none!important;height:100%!important;max-height:100%!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;scrollbar-gutter:stable!important;align-self:stretch!important;padding:10px!important}
+ body.bon-room-open #ohRoom>.ohpanel .ohpn{max-width:none!important;width:100%!important}
+ body.bon-room-open #ohRoom>.ohpanel .ohpn .ohg{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body.bon-room-open #ohRoom>.ohpick,body.bon-room-open #ohRoom>.ohlv,body.bon-room-open #ohRoom>.ohname{display:none!important}
+ body.bon-room-open #ohRoom>#ohMode,body.bon-room-open #ohRoom>#ohHist,body.bon-room-open #ohRoom>.ohdiary,body.bon-room-open #ohRoom>.ohrel{grid-column:1/-1!important;width:100%!important;max-width:none!important}
+}
+</style>
 </head>
 <body id="top">
 
