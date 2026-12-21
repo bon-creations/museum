@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-21T21:04:33.995270+09:00",
-  "site_version": "2245",
+  "generated_at": "2026-12-21T21:08:21.828579+09:00",
+  "site_version": "2246",
   "novels": {
     "count": 52,
     "latest": {
-      "path": "novel_moshimo5.html",
-      "title": "もしものおはなし⑤　もしも 7人が おとなに なったら｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-21T17:59:07+09:00"
+      "path": "novel_tekuteku.html",
+      "title": "てくてくな 日々｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-21T21:07:38+09:00"
     },
     "recent": [
+      {
+        "path": "novel_tekuteku.html",
+        "title": "てくてくな 日々｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-21T21:07:38+09:00"
+      },
       {
         "path": "novel_moshimo5.html",
         "title": "もしものおはなし⑤　もしも 7人が おとなに なったら｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel_puni.html",
         "title": "ぷにの いちにち｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-21T17:29:25+09:00"
-      },
-      {
-        "path": "novel_tekuteku.html",
-        "title": "てくてくな 日々｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-21T17:26:59+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1616,
-    "latest_version": 2245,
+    "version_entries": 1617,
+    "latest_version": 2246,
     "latest_record_date": "2026-12-21"
   }
 }
