@@ -12,6 +12,7 @@ bx.querySelector("#ohPinCopy").onclick=function(){var m=bx.querySelector("#ohPin
 hs.appendChild(bx);return}
 var IDS=["oko","niko","hyoe","mogu","nemu","tere","niji"],NM={oko:"おこ",niko:"にこ",hyoe:"ひょえ",mogu:"もぐ",nemu:"ねむ",tere:"てれ",niji:"にじ"};
 var cur="niko";try{var v=localStorage.getItem("ohPinIcon");if(IDS.indexOf(v)>=0)cur=v}catch(e){}
+try{if(window.bmOshi&&bmOshi.chosen()){var o=bmOshi.first();if(IDS.indexOf(o)>=0)cur=o}}catch(e){}/* 推しボン=アイコン(推しが決まっていれば、いつも推しのアイコン) */
 var host=document.getElementById("ohSel")||document.querySelector("main")||document.body,dp=null;
 var box=document.createElement("div");box.id="ohPinBox";
 box.innerHTML='<button type="button" id="ohPin">📱 ホームに おく</button><div id="ohPinSel" hidden><p>ホームの アイコンを えらんでね</p><div id="ohPinRow"></div><p id="ohPinMsg"></p></div>';
