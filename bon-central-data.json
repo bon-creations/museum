@@ -1,14 +1,24 @@
 {
-  "generated_at": "2026-12-21T17:07:42.889863+09:00",
-  "site_version": "2213",
+  "generated_at": "2026-12-21T17:13:57.295486+09:00",
+  "site_version": "2214",
   "novels": {
     "count": 52,
     "latest": {
-      "path": "novel_sakusha2.html",
-      "title": "ボンって なあに ② ボンの こえ｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-21T16:42:08+09:00"
+      "path": "novel_punihoppe.html",
+      "title": "第7話　ひょえボンの ぷにぷに ほっぺ｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-21T17:13:11+09:00"
     },
     "recent": [
+      {
+        "path": "novel_punihoppe.html",
+        "title": "第7話　ひょえボンの ぷにぷに ほっぺ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-21T17:13:11+09:00"
+      },
+      {
+        "path": "novels.html",
+        "title": "ボンの しょうせつ",
+        "updated_at": "2026-12-21T17:13:11+09:00"
+      },
       {
         "path": "novel_sakusha2.html",
         "title": "ボンって なあに ② ボンの こえ｜ボンちゃんの小さな博物館",
@@ -23,22 +33,12 @@
         "path": "novel_sakusha0.html",
         "title": "ボンって なあに ⓪ さくしゃボンが うまれた よる｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-21T16:37:56+09:00"
-      },
-      {
-        "path": "novel_sakusha1.html",
-        "title": "ボンって なあに ① ボンが うまれた ひ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-21T16:37:56+09:00"
-      },
-      {
-        "path": "novels.html",
-        "title": "ボンの しょうせつ",
-        "updated_at": "2026-12-20T22:03:40+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1585,
-    "latest_version": 2213,
+    "version_entries": 1586,
+    "latest_version": 2214,
     "latest_record_date": "2026-12-21"
   }
 }
