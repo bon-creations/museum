@@ -23,4 +23,12 @@ function build(){
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",build);else build();
 })();
 (function(){var st=document.createElement("style");st.textContent="#hmN-care{display:none!important}html.oh-only #hmN-oshi{display:none!important}";document.head.appendChild(st)})();
+(function(){var NM={oko:"おこ",niko:"にこ",hyoe:"ひょえ",mogu:"もぐ",nemu:"ねむ",tere:"てれ",niji:"にじ"};
+function cur(){var o="";try{var a=JSON.parse(localStorage.getItem("bm-oshis")||"[]");o=(a&&a[0])||localStorage.getItem("bm-oshi")||""}catch(e){}return NM[o]?o:""}
+function upd(){var b=document.getElementById("hmN-oshi");if(!b)return false;var o=cur();var ic='\u2B50',lb="推しボン";if(o){ic='<img src="icon_bc2_'+o+'_s.png" alt="" width="24" height="24" style="border-radius:50%;display:block">';lb=NM[o]+"ボン"}
+b.innerHTML='<span class="i2" aria-hidden="true">'+ic+'</span><span>'+lb+'</span>';return true}
+var n=0;(function t(){if(!upd()&&n++<20)setTimeout(t,150)})();
+window.addEventListener("bm:oshi-change",function(){setTimeout(upd,50)});window.addEventListener("storage",upd);
+document.addEventListener("click",function(){setTimeout(upd,80)},true)})();
+
 
