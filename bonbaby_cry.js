@@ -16,8 +16,12 @@ var step0=B.step;
 B.step=function(env){var now=Date.now();
  if(now-env.lastSay()<5500)return step0.call(B,env);
  var lone=now-B.t>60000,hungry=now-B.hungryAt>270000;
- if(lone||hungry){if(now-B.tCry>28000){B.tCry=now;B.crying=true;env.say2(pk(hungry?CRY_H:CRY_L),"slow",1500);return""}}
- else if(B.crying){B.crying=false;env.say2(pk(CRY_R),"lean",1300);return""}
+ /* 一度 泣き出したら、すぐには 泣き止まない。おなかが すいて いる ときは ミルクが ひつよう。さびしくて 泣いた ときは 3かい やさしく して あげる まで ぐずぐず */
+ if(!B.crying&&(lone||hungry)){B.crying=true;B.calm=0;B.cause=hungry?"h":"l";B.tCry=0}
+ if(B.crying){if(hungry)B.cause="h";
+  if((B.cause==="l"&&B.calm>=3)||(B.cause==="h"&&!hungry)){B.crying=false;B.calm=0;env.say2(pk(CRY_R),"lean",1300);return""}
+  if(now-B.tCry>28000){B.tCry=now;env.say2(pk(B.cause==="h"?CRY_H:CRY_L),"slow",1500);return""}
+  return""}
  if(now-B.tF>18000&&Math.random()<.45){B.tF=now;env.say2(pickBabyTalk(),pk(["sway","squish","lean","hop"]),1200);return""}
  return step0.call(B,env)};
 var lr=B.lineR,ln=B.line;
@@ -40,6 +44,9 @@ var WAKE=["（ぼーっと めを あけて）　ボン……？","（びくっ�
 var GUESTR=["（うれしくて ぱたぱた）　ボン！","（えへへ、と もじもじ）　ボン……","（こちらを みて ウインク）　ボン♪","（にこにこ。てを ぶんぶん）　ボン〜♡"];
 var AFTER={milk:["（のみおわって、けぷっ と びくっ）　ボン！？","（ほっと して、ほっぺが ぽかぽか）　ボン……","（のみおわって にこにこ）　ボン〜♡"],food:["（たべおわって、ほっと した）　ボン……","（ほっぺに ごはんつぶ。にこにこ）　ボン♡","（おなかを ぽんぽん。えへへ と もじもじ）　ボン"]};
 var SLEEPY=["（ふあぁ……めを こすって うとうと）　……ボン……","（もうふを ぎゅっと だいて、うとうと）　……ボン……","（すやすや……）　……ボン……"];
+var CALM1=["（ひくっ、ひくっ……まだ ぐすぐす）　ボン……","（しゃくりあげながら ぎゅっと しがみついた）　ボン……ボン……"],CALM2=["（すこし おちついて きた。まだ めは うるうる）　ボン……","（ひっく……ひっく……と いきが ゆっくりに なって きた）　ボン"];
+var tc0=B.touched;B.touched=function(a){var r=tc0.apply(B,arguments);
+ try{if(B.crying&&B.cause==="l"&&a!=="solo"){var n=Date.now();if(n-(B.tCalm||0)>5000){B.tCalm=n;B.calm=(B.calm||0)+(a==="feed"?3:1);var X=window.OHX;if(X&&B.calm<3)setTimeout(function(){try{X.say2(pk(B.calm>=2?CALM2:CALM1),"lean",1300)}catch(e){}},1400)}}}catch(e){}return r};
 var t0=B.touched;B.touched=function(a){var r=t0.apply(B,arguments);
  try{var X=window.OHX;if(X&&X.st().baby){if(a==="feed"){var k=B.lastFed==="milk"?"milk":"food";setTimeout(function(){if(X.st().baby&&!X.st().asleep)X.say2(pk(AFTER[k]),"relax",1300)},3200)}
   else if(a==="sleep"){[1400,4200].forEach(function(ms,i){setTimeout(function(){if(X.st().baby)X.say2(SLEEPY[i],"slow",1500)},ms)})}}}catch(e){}return r};
