@@ -229,7 +229,7 @@ function hyoeFace(m){
  if(Date.now()<holdUntil)return pre+"02_happy.png";
  if(hyoeLonely()){var _n=new Date().getHours(),_night=_n>=21||_n<7;
   if(_night){if(Date.now()-lonelyLog>5*60000){lonelyLog=Date.now();lastTouch=Date.now();var _c=pk(["oko","niko","mogu","nemu","tere","niji"]),_cn=byId(_c);try{addLog("🌙 "+(_cn?_cn.nm:"だれか")+"が よなかに そっと だっこして、ひょえボンを ねんね させた")}catch(e){}}return pre+"07_sleepy.png"}
-  if(Date.now()-lonelyLog>5*60000){lonelyLog=Date.now();try{addLog("😢 ひょえボンは ひとりぼっちで さびしくて、ふにゃふにゃ ないている…")}catch(e){}}return pre+"03_crying.png"}
+  if(Date.now()-lonelyLog>5*60000){lonelyLog=Date.now();try{addLog("😢 ひょえボンは ひとりぼっちで さびしくて、ぐすん ぐすん ないている…")}catch(e){}}return pre+"03_crying.png"}
  var now=Date.now();
  if(HF.cur&&now<HF.until&&HF.cur.indexOf(pre)===0)return HF.cur;
  if(!HF.bag.length||HF.bag[0].indexOf(pre)!==0)HF.bag=SF.map(function(x){return pre+x+".png"}).sort(function(){return Math.random()-.5});
