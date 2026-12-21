@@ -47,7 +47,7 @@
     return {
       id: id, room: id === "mogu" ? "kitchen" : "living",
       x: position.x, y: position.y, nextMoveAt: now + (8 + Math.floor(Math.random() * 18)) * 60000, walkingUntil: 0,
-      hunger: 82, energy: 82, mood: 78, clean: 90, hydration: 88,
+      hunger: 82, energy: 82, mood: 78, clean: 90, hydration: 88, loneliness: 22,
       activity: "のんびり過ごしている", activityUntil: now,
       nextActionAt: now + Math.floor(Math.random() * 25 + 15) * 60000,
       lastMealDay: "", lastMealSlot: "", lastActionAt: now, lastUpdatedAt: now, memories: []
@@ -63,7 +63,7 @@
     var base = freshResident(id, now);
     if (!raw || typeof raw !== "object") return base;
     base.room = validRoom(raw.room) ? raw.room : base.room;
-    ["hunger", "energy", "mood", "clean", "hydration"].forEach(function (k) {
+    ["hunger", "energy", "mood", "clean", "hydration", "loneliness"].forEach(function (k) {
       if (Number.isFinite(Number(raw[k]))) base[k] = clamp(raw[k]);
     });
     base.activity = typeof raw.activity === "string" ? raw.activity.slice(0, 50) : base.activity;
@@ -292,7 +292,7 @@
     r.nextActionAt = r.activityUntil + (20 + Math.floor(Math.random() * 55)) * 60000;
     r.lastActionAt = at;
     r.lastUpdatedAt = at;
-    ["hunger", "energy", "mood", "clean", "hydration"].forEach(function (k) { r[k] = clamp(r[k] + (a[k] || 0)); });
+    ["hunger", "energy", "mood", "clean", "hydration", "loneliness"].forEach(function (k) { r[k] = clamp(r[k] + (a[k] || 0)); });
     if (key === "play") state.chores.clutter = clamp(state.chores.clutter + 2);
     if (key === "dishes") { state.chores.dishes = clamp(state.chores.dishes - 8); state.chores.dishesNextAt = at + 30 * 60000; advanceChoreTurn(id, at); }
     if (key === "laundry") {
@@ -326,6 +326,7 @@
     var slot = mealSlot(at), slotKey = slot ? day + "-" + slot : "";
     if (id === "hyoe" && isBabyHyoe()) return "rest";
     if (r.hydration < 28) return "drink";
+    if (r.loneliness > 76 && r.mood < 76) return "talk";
     if (r.hunger < 43) return "meal";
     if (slotKey && r.lastMealSlot !== slotKey && r.hunger < 96) {
       if (slot === "snack" && state.chores.food >= 2) return "snack";
@@ -629,6 +630,7 @@
         r.mood = clamp(r.mood - 0.06);
         r.clean = clamp(r.clean - 0.025);
         r.hydration = clamp((Number(r.hydration) || 80) - 0.16);
+        if (id !== "hyoe" || !isBabyHyoe()) { var companions = IDS.filter(function(other){ return other !== id && state.residents[other].room === r.room; }); r.loneliness = clamp((Number(r.loneliness) || 20) + (companions.length ? -0.12 : 0.045)); }
         if (id === "hyoe" && isBabyHyoe()) {
           ensureBabyCompany(t);
           advanceBabyHyoe(t);
@@ -794,7 +796,7 @@
       var name = document.createElement("b"); name.textContent = NAMES[id];
       var activity = document.createElement("span"); activity.textContent = ROOMS[r.room] + "・" + r.activity;
       top.appendChild(name); top.appendChild(activity); card.appendChild(top);
-      [["hunger", "おなか"], ["energy", "元気"], ["mood", "ごきげん"], ["clean", "身ぎれい"], ["hydration", "水分"]].forEach(function (field) {
+      [["hunger", "おなか"], ["energy", "元気"], ["mood", "ごきげん"], ["clean", "身ぎれい"], ["hydration", "水分"], ["loneliness", "さみしさ"]].forEach(function (field) {
         var line = document.createElement("div"), label = document.createElement("span"), bar = document.createElement("progress");
         line.className = "bha-meter"; label.textContent = field[1]; bar.max = 100; bar.value = r[field[0]];
         bar.setAttribute("aria-label", NAMES[id] + "の" + field[1]);
@@ -967,7 +969,7 @@
       r.activity = action.activity; r.activityUntil = now + action.minutes * 60000;
       r.nextMoveAt = r.activityUntil + 20 * 60000; r.nextActionAt = r.activityUntil + 20 * 60000;
       r.lastActionAt = now; r.lastUpdatedAt = now;
-      ["hunger","energy","mood","clean","hydration"].forEach(function(k){r[k]=clamp(r[k]+(action[k]||0));});
+      ["hunger","energy","mood","clean","hydration","loneliness"].forEach(function(k){r[k]=clamp(r[k]+(action[k]||0));});
       if(key==="play") state.chores.clutter=clamp(state.chores.clutter+1);
       addEvent(id, action.text, r.room, now);
     }
@@ -984,7 +986,7 @@
     valid.forEach(function(id){
       var r=state.residents[id], pos=furnitureSpot(targetRoom,"talk",id);
       r.room=targetRoom; r.x=pos[0]; r.y=pos[1]; r.walkingUntil=now+120000;
-      r.mood=clamp(r.mood+10); r.energy=clamp(r.energy-2);
+      r.mood=clamp(r.mood+10); r.loneliness=clamp((Number(r.loneliness)||20)-18); r.energy=clamp(r.energy-2);
       r.hunger=clamp(r.hunger-1); r.activity="みんなでおしゃべり中";
       r.activityUntil=now+25*60000; r.nextMoveAt=r.activityUntil+20*60000;
       r.nextActionAt=r.activityUntil+20*60000;
