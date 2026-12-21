@@ -283,6 +283,10 @@ function talk(){
  if(!NOFX)setPos(g,gx,clamp(ph.y+2,46,94));
  var bg=$("hmb-"+g),bh=$("hmb-"+h);
  setTimeout(function(){addLog(G.nm+"が "+H.nm+"の ところへ あそびに いった");if(bg)bg.querySelector(".bd").textContent="💬";if(bh)bh.querySelector(".bd").textContent="💬"},NOFX?0:2500);
+ var ch=null;try{if(window.BonChat&&Math.random()<.85)ch=BonChat.make(g,h)}catch(e){}
+ if(ch){ch.lines.forEach(function(l,i){setTimeout(function(){var B=byId(l.id);addLog(B.nm+"「"+l.x+"」");var bb=$("hmb-"+l.id);if(bb)bb.querySelector(".bd").textContent="💬"},NOFX?100+i*100:3000+i*2200)});
+  setTimeout(function(){try{BonChat.save(ch);BonExtra.rel(g,h,G.nm+"と "+H.nm+"が おしゃべりした");if(Date.now()-lastDiary>8*60000){lastDiary=Date.now();BonDiary.add(g,H.nm+"と おしゃべりした（"+ch.lines[0].x+"）",H.nm);BonDiary.add(h,G.nm+"と おしゃべりした（"+ch.lines[1].x+"）",G.nm)}}catch(e){}},NOFX?400:3000+ch.lines.length*2200);
+  setTimeout(function(){setPos(g,SP[g][0],SP[g][1]);stageTick()},NOFX?600:3000+ch.lines.length*2200+2500);return}
  setTimeout(function(){addLog(G.nm+"「"+p.g+"」")},NOFX?100:3000);
  setTimeout(function(){addLog(H.nm+"「"+p.h+"」");
   try{BonExtra.rel(g,h,G.nm+"と "+H.nm+"が おしゃべりした")}catch(e){}
