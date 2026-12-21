@@ -22,7 +22,7 @@ var R=[["すぐ あそびたい 人むけ","10分ぐらいで あそべる",func
 ["頭を つかいたい 人むけ","ジャンルが パズル・チェス・シミュレーションRPG",function(o){return o.gn.some(function(g){return /パズル|チェス|シミュレーションRPG/.test(g)})&&play(o)}],
 ["かわいい ゲームが すきな 人むけ","ジャンルが 育成・恋愛(ボンと ふれあう あそび)",function(o){return o.gn.some(function(g){return /育成|恋愛/.test(g)})&&play(o)}],
 ["スマホで あそびたい 人むけ","スマホで あそべる",function(o){return o.dv.some(function(d){return /スマホ/.test(d)})&&play(o)}],
-["はじめての 人に おすすめ","ボンたちの ゲームで、10分ぐらい・スマホでもPCでも あそべる",function(o){var s=o.a.closest("section");return s&&s.getAttribute("aria-labelledby")==="s1"&&/すぐ/.test(o.tm)&&o.dv.indexOf("スマホ・PC")>=0&&play(o)}]];
+["はじめての ボンに おすすめ","ボンたちの ゲームで、10分ぐらい・スマホでもPCでも あそべる",function(o){var s=o.a.closest("section");return s&&s.getAttribute("aria-labelledby")==="s1"&&/すぐ/.test(o.tm)&&o.dv.indexOf("スマホ・PC")>=0&&play(o)}]];
 var rec=document.createElement("section");rec.className="gp-rec";rec.setAttribute("aria-label","おすすめゲーム");
 var h='<details><summary>おすすめゲーム</summary><p class="gp-note">いまの 作品じょうほうから 自動で えらんでいるよ。人気ランキングでは ないぞ。</p>';
 R.forEach(function(r){var m=info.filter(r[2]);if(!m.length)return;h+='<div class="gp-rc"><b>'+r[0]+'</b><small>'+r[1]+'</small><div class="gp-rl">'+m.map(function(o){return '<a href="#'+o.h.id+'">'+o.h.textContent.replace(/\s+/g," ").trim()+'</a>'}).join("")+'</div></div>'});

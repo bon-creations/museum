@@ -10,13 +10,13 @@ var B=[
 {id:"niji",n:"にじボン",c:"#888888",img:"D622927A-CB70-4BA6-B909-5CB731B76444.png",t:"自分らしく進む自信派",m:"自分の考えを大切にし、堂々と道を切り開いていくタイプ。"}
 ];
 var Q=[
-["休日がまる一日あったら、どう過ごしたい？",["oko","気になっていたことを、まず行動に移す"],["hyoe","知らない場所やものを、少しずつ探検する"],["niko","わくわくする予定をたくさん詰め込む"],["mogu","好きなものを食べて、のんびり過ごす"],["nemu","予定を決めず、気ままに休む"],["tere","気の合う人と、落ち着いて過ごす"],["niji","自分の目標や好きなことに集中する"]],
+["休日がまる一日あったら、どう過ごしたい？",["oko","気になっていたことを、まず行動に移す"],["hyoe","知らない場所やものを、少しずつ探検する"],["niko","わくわくする予定をたくさん詰め込む"],["mogu","好きなものを食べて、のんびり過ごす"],["nemu","予定を決めず、気ままに休む"],["tere","気の合うボンと、落ち着いて過ごす"],["niji","自分の目標や好きなことに集中する"]],
 ["誰かが困っているのを見かけたら？",["oko","すぐに声をかけて、できることをする"],["hyoe","何が起きているのか、まず様子を見る"],["niko","明るく声をかけて、元気づける"],["mogu","ほっとできるものを用意する"],["nemu","無理に聞かず、そばで静かに見守る"],["tere","相手の話をゆっくり聞く"],["niji","状況を整理して、解決方法を考える"]],
 ["初めてのことに挑戦するとき、あなたは？",["oko","考えるより先に、まずやってみる"],["hyoe","安全かどうか、じっくり確かめる"],["niko","楽しそう！と思ったら飛び込む"],["mogu","自分が楽しめそうなところから始める"],["nemu","気分が乗るまで、自分のペースで待つ"],["tere","誰かと一緒なら、少し安心して挑戦できる"],["niji","目標を決めて、自分のやり方で進める"]],
-["いちばんうれしい瞬間は？",["oko","頑張ったことが、ちゃんと形になったとき"],["hyoe","知らなかったことを発見したとき"],["niko","楽しくて、気持ちがぱっと弾けたとき"],["mogu","おいしいものを誰かと一緒に味わうとき"],["nemu","安心して、心からほっとできたとき"],["tere","大切な人に気持ちが伝わったとき"],["niji","自分の力で目標を達成できたとき"]],
+["いちばんうれしい瞬間は？",["oko","頑張ったことが、ちゃんと形になったとき"],["hyoe","知らなかったことを発見したとき"],["niko","楽しくて、気持ちがぱっと弾けたとき"],["mogu","おいしいものを誰かと一緒に味わうとき"],["nemu","安心して、心からほっとできたとき"],["tere","大切なボンに気持ちが伝わったとき"],["niji","自分の力で目標を達成できたとき"]],
 ["グループで過ごすとき、どんな役になりがち？",["oko","みんなを引っぱる、行動係"],["hyoe","周りをよく見ている、確認係"],["niko","場を盛り上げる、元気係"],["mogu","みんなに気を配る、お世話係"],["nemu","無理せず参加する、マイペース係"],["tere","話を聞いてつなぐ、聞き役"],["niji","全体を見て決める、まとめ役"]],
-["予定どおりにいかないとき、どうする？",["oko","すぐに別の方法を試す"],["hyoe","何が原因か、落ち着いて確認する"],["niko","新しい展開を楽しんでみる"],["mogu","いったん休憩して、気持ちを切り替える"],["nemu","今日はそういう日だと受け止める"],["tere","周りの人の気持ちも確かめながら進める"],["niji","優先順位を決めて、計画を立て直す"]],
-["人から言われるとうれしい言葉は？",["oko","頼りになるね！"],["hyoe","よく気づいたね！"],["niko","一緒にいると楽しいね！"],["mogu","一緒にいるとほっとするね"],["nemu","自分らしくていいね"],["tere","話を聞いてくれてありがとう"],["niji","考え方がしっかりしているね"]],
+["予定どおりにいかないとき、どうする？",["oko","すぐに別の方法を試す"],["hyoe","何が原因か、落ち着いて確認する"],["niko","新しい展開を楽しんでみる"],["mogu","いったん休憩して、気持ちを切り替える"],["nemu","今日はそういう日だと受け止める"],["tere","周りのボンの気持ちも確かめながら進める"],["niji","優先順位を決めて、計画を立て直す"]],
+["ボンから言われるとうれしい言葉は？",["oko","頼りになるね！"],["hyoe","よく気づいたね！"],["niko","一緒にいると楽しいね！"],["mogu","一緒にいるとほっとするね"],["nemu","自分らしくていいね"],["tere","話を聞いてくれてありがとう"],["niji","考え方がしっかりしているね"]],
 ["理想の居場所はどんなところ？",["oko","思いきり挑戦できる場所"],["hyoe","知らないことに出会える場所"],["niko","笑い声や楽しさでいっぱいの場所"],["mogu","おいしいものと安心がある場所"],["nemu","静かで、自分のペースを守れる場所"],["tere","お互いを大切にできる場所"],["niji","自分の考えや個性を発揮できる場所"]],
 ["あなたが大切にしたいことは？",["oko","自分の気持ちに正直でいること"],["hyoe","納得できるまで確かめること"],["niko","毎日を思いきり楽しむこと"],["mogu","身近な幸せを分け合うこと"],["nemu","心と体を大切にすること"],["tere","相手の気持ちを思いやること"],["niji","自分らしさと誇りを持つこと"]]
 ];
@@ -55,6 +55,6 @@ body.querySelector(".boq-restart").addEventListener("click",function(){step=0;an
 }
 panel.querySelector(".boq-start").addEventListener("click",function(){step=0;answers=[];portrait=null;show()});panel.querySelector(".boq-close").focus();
 }
-function mount(){var target=isBP?document.querySelector(".bp-favorite"):document.getElementById("trialGuidePicker");if(!target||document.getElementById("bonOshiQuizLaunch"))return false;var b=document.createElement("button");b.type="button";b.id="bonOshiQuizLaunch";b.innerHTML='✦ 推しボン診断をする<small>はじめての人も、推しボンに迷っている人もどうぞ</small>';b.addEventListener("click",openQuiz);target.insertAdjacentElement("afterend",b);return true}
+function mount(){var target=isBP?document.querySelector(".bp-favorite"):document.getElementById("trialGuidePicker");if(!target||document.getElementById("bonOshiQuizLaunch"))return false;var b=document.createElement("button");b.type="button";b.id="bonOshiQuizLaunch";b.innerHTML='✦ 推しボン診断をする<small>はじめてのボンも、推しボンに迷っているボンもどうぞ</small>';b.addEventListener("click",openQuiz);target.insertAdjacentElement("afterend",b);return true}
 var count=0;function retry(){if(mount()||count++>20)return;setTimeout(retry,250)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",retry);else retry();
 })();

@@ -33,7 +33,7 @@ function panel(id,title,sub,open){var d=document.createElement("details");d.clas
 var SK="bm-zk-seen";var seen={};try{seen=JSON.parse(ls(SK))||{}}catch(e){}
 var colBox=panel("zp-col","ボンコレクション","ずかんを 見るたびに ふえるよ",true);
 function pct(){var n=B.filter(function(b){return seen[b.id]}).length;return [n,B.length,Math.round(n*100/B.length)]}
-function drawCol(){var p=pct();var h='<p class="zp-cnt"><b>'+p[0]+' / '+p[1]+'</b> 人　<span>('+p[2]+'%)</span></p><div class="zp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+p[2]+'"><i style="width:'+p[2]+'%"></i></div><ul class="zp-slots">'
+function drawCol(){var p=pct();var h='<p class="zp-cnt"><b>'+p[0]+' / '+p[1]+'</b> ボン　<span>('+p[2]+'%)</span></p><div class="zp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+p[2]+'"><i style="width:'+p[2]+'%"></i></div><ul class="zp-slots">'
  +B.map(function(b){var s=!!seen[b.id];return '<li><a href="#'+b.id+'" class="zp-slot'+(s?' on':'')+'" style="--c:'+b.c+'" aria-label="'+esc(b.name)+(s?'(見たよ)':'(まだ)')+'"><img src="'+b.icon+'" alt="" width="52" height="52">'+'<span>'+esc(b.name.replace(/ボン$/,""))+'</span><em>'+(s?'★':'？')+'</em></a></li>'}).join("")+'</ul>';
  if(p[0]===p[1])h+='<p class="zp-done" role="status">ぜんいんの ずかんを 見たよ！ コンプリートだ！ ありがとう。</p>';
  else h+='<p class="zp-note">カードが 画面に しばらく うつると「見た」に なるよ。きろくは この ブラウザの 中だけ。</p>';
