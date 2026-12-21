@@ -2,7 +2,7 @@
 (function(){
 "use strict";
 var css=document.createElement("style");
-css.textContent="#hmLogo{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px auto 4px;padding:6px 14px;min-height:48px;max-width:420px;border:2px solid #55602A;border-radius:999px;background:#FFF8EA;color:#2E241C;text-decoration:none;font-weight:700;font-size:18px;line-height:1.2;-webkit-tap-highlight-color:transparent;cursor:pointer;box-shadow:0 3px 0 rgba(85,96,42,.25)}#hmLogo img{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none}#hmLogo small{display:block;font-size:10px;letter-spacing:.12em;opacity:.7;font-weight:400}#hmLogo:active{transform:translateY(2px);box-shadow:none}"+
+css.textContent="#hmLogo{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px auto 4px;padding:6px 14px;min-height:48px;max-width:420px;border:2px solid #55602A;border-radius:999px;background:#FFF8EA;color:#2E241C;text-decoration:none;font-weight:700;font-size:18px;line-height:1.2;-webkit-tap-highlight-color:transparent;cursor:pointer;box-shadow:0 3px 0 rgba(85,96,42,.25)}#hmLogo img{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none}#hmLogo small{display:block;font-size:10px;letter-spacing:.12em;opacity:.7;font-weight:400}#hmLogo.inbar{margin:0 !important;flex:1 1 auto;min-width:0;max-width:none;padding:2px 8px;min-height:44px;gap:6px;font-size:13px;box-shadow:none;border-width:2px}#hmLogo.inbar img{width:28px;height:28px}#hmLogo.inbar small{font-size:8px;letter-spacing:.06em}#hmLogo.inbar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}#hmLogo:active{transform:translateY(2px);box-shadow:none}"+
 "html.oh-only.oh-only[data-bm-theme] body main :is(h1,h2,h3,h4,h5,p,li,dd,dt,summary,label,small,strong,em,b,figcaption,.sm,.rnaway):not(button *):not(#hmLogo *){color:#2E241C!important;text-shadow:none!important}";
 document.head.appendChild(css);
 function $(i){return document.getElementById(i)}
@@ -19,6 +19,9 @@ function build(){
   a.innerHTML='<img src="bc_logo_s.webp" alt="" width="34" height="34"><span><small>BON CREATIONS</small>ボンたちのおうち</span>';
   a.addEventListener("click",home);
   main.insertBefore(a,main.firstChild);
+  var n=0;(function mv(){var bk=document.querySelector('button[aria-label="もどる"]');var bar=bk&&bk.parentElement;
+    if(bar&&bar.children.length>=2&&bar.contains(bk)){a.classList.add("inbar");bar.insertBefore(a,bar.lastElementChild);return}
+    if(n++<30)setTimeout(mv,200)})();
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",build);else build();
 })();
