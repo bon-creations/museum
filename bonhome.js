@@ -218,11 +218,24 @@ function houseFace(id,m){
 }
 function hungryOf(id){var st=null;try{st=window.BonHouseAutonomy&&window.BonHouseAutonomy.getState&&window.BonHouseAutonomy.getState()}catch(e){}var r=st&&st.residents&&st.residents[id];return !!(r&&Number(r.hunger)<38)}
 function bhAnim(id,cls,ms){var b=$("hmb-"+id);if(!b||NOFX)return;b.classList.remove("bh-hop","bh-tilt","bh-rub");void b.offsetWidth;b.classList.add(cls);setTimeout(function(){b.classList.remove(cls)},ms||1400)}
+var HF={bag:[],cur:"",until:0},lastTouch=Date.now(),lonelyLog=0;
+["pointerdown","keydown","touchstart"].forEach(function(e){document.addEventListener(e,function(){lastTouch=Date.now()},{passive:true})});
+function hyoeLonely(){var st=null;try{st=window.BonHouseAutonomy&&window.BonHouseAutonomy.getState&&window.BonHouseAutonomy.getState()}catch(e){}var r=st&&st.residents&&st.residents.hyoe;return Date.now()-lastTouch>8*60000||!!(r&&Number(r.loneliness)>=80)}
+function hyoeFace(m){
+ var pre=isBaby()?"hyoe_baby_":"hyoe_normal_",SF=isBaby()?["01_basic","02_happy","03_crying","04_hyoe_face","05_surprised","06_dizzy","07_sleepy","08_puzzled","09_munching","10_excited","11_panicked","12_shy","13_relaxed","14_wink"]:["01_basic","02_happy","03_crying","04_hyoe_face","05_surprised","06_dizzy","07_sleepy","08_puzzled","09_munching","10_excited"];
+ var t=((m&&m.text)||"")+" "+(moodOf("hyoe")||""),K=[[/泣|かなしい|悲し|涙|しょんぼり/,"03_crying"],[/びっくり|おどろ|驚/,"05_surprised"],[/ねむ|眠|おひるね|おやすみ|うとうと|ねんね/,"07_sleepy"],[/ごはん|ミルク|食べ|もぐ|おやつ/,"09_munching"],[/はずかし|恥ずかし|照/,"12_shy"],[/首をかし|なんだろ|ふしぎ/,"08_puzzled"],[/うれし|にこにこ|ごきげん|あそ|楽し/,"02_happy"]];
+ for(var i=0;i<K.length;i++){if(K[i][0].test(t)&&SF.indexOf(K[i][1])>=0)return pre+K[i][1]+".png"}
+ if(hyoeLonely()){if(Date.now()-lonelyLog>5*60000){lonelyLog=Date.now();try{addLog("😢 ひょえボンは ひとりぼっちで さびしくて、ふにゃふにゃ ないている…")}catch(e){}}return pre+"03_crying.png"}
+ var now=Date.now();
+ if(HF.cur&&now<HF.until&&HF.cur.indexOf(pre)===0)return HF.cur;
+ if(!HF.bag.length||HF.bag[0].indexOf(pre)!==0)HF.bag=SF.map(function(x){return pre+x+".png"}).sort(function(){return Math.random()-.5});
+ HF.cur=HF.bag.pop();HF.until=now+40000;return HF.cur;
+}
 function stageTick(){
  todCls();var night=BS.tod4()==="night";
  R.forEach(function(r){
   var b=$("hmb-"+r.id);if(!b)return;var m=mina(r.id),a=awayOf(r.id),bd=b.querySelector(".bd"),ic=m?m.ico:"";
-  if(r.id==="hyoe"){var him=b.querySelector("img"),hf=(isBaby()?"hyoe_baby_01_basic.png":"hyoe_normal_01_basic.png")+"?v=2011";if(him&&him.getAttribute("data-face")!==hf){him.src=hf;him.setAttribute("data-face",hf)}}
+  if(r.id==="hyoe"){var him=b.querySelector("img"),hf=hyoeFace(m)+"?v=2011";if(him&&him.getAttribute("data-face")!==hf){him.src=hf;him.setAttribute("data-face",hf)}}
   if(r.id==="hyoe"&&isBaby())ic="🍼";
   if(a)ic="🚶";
   bd.textContent=ic;bd.style.display=ic?"":"none";

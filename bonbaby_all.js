@@ -7,7 +7,7 @@ function swap(){
   var on=baby();
   document.querySelectorAll("#hmb-hyoe img,.bh-avatar-face img").forEach(function(im){
     var h=im.closest&&im.closest("#hmb-hyoe,[data-bon=hyoe]");if(!h)return;
-    var want=on?BABY_IMG:NORM_IMG;if(im.getAttribute("src")!==want){im.setAttribute("src",want)}
+    var want=on?BABY_IMG:NORM_IMG,cur=(im.getAttribute("src")||"").split("?")[0];if(/^hyoe_(baby|normal)_\d\d_/.test(cur)&&cur.indexOf(on?"hyoe_baby_":"hyoe_normal_")===0)return;if(im.getAttribute("src")!==want){im.setAttribute("src",want)}
   });
   var g=document.getElementById("ohGuest");
   if(g&&!g.hidden&&/oh_sit_hyoe|hyoe_baby_01/.test(g.getAttribute("src")||"")&&g.getAttribute("src")!==(on?BABY_IMG:NORM_IMG))g.setAttribute("src",on?BABY_IMG:NORM_IMG);
