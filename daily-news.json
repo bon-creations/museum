@@ -2,6 +2,11 @@
   "date": "2026-12-22",
   "entries": [
     {
+      "version": "v2346",
+      "text": "うむ、我輩が 記す。『我輩は副管理ボンである』を、展示室の 大きな画面ではなく、事務室の パソコンで つくった 板に なおしたぞ。",
+      "href": "novel_fukukanri.html"
+    },
+    {
       "version": "v2345",
       "text": "うむ、我輩が 記す。『我輩は副管理ボンである』を、ボン界の インターネットに つながった 板、という 設定に なおしたぞ。",
       "href": "novel_fukukanri.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2339",
       "text": "うむ、我輩が 記す。掲示板「ぼんちゃんねる」の バナーを、トップの ランダム バナーに くわえたぞ。メニューの 名前も 直した。",
-      "href": "https://bon-creations.github.io/bon-bbs/"
-    },
-    {
-      "version": "v2338",
-      "text": "うむ、我輩が 記す。掲示板の リンクを、「かんづめちゃんねる」の ページに 直したぞ。",
       "href": "https://bon-creations.github.io/bon-bbs/"
     }
   ]
