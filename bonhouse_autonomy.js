@@ -444,7 +444,17 @@
       else if (b.activity.indexOf("片付") >= 0 || a.activity.indexOf("片付") >= 0 || b.activity.indexOf("洗") >= 0 || a.activity.indexOf("洗") >= 0) topic = "おうちのこと";
       else if (b.activity.indexOf("あそ") >= 0 || a.activity.indexOf("あそ") >= 0) topic = "遊びのこと";
       else if (b.activity.indexOf("ごはん") >= 0 || a.activity.indexOf("ごはん") >= 0 || pair.room === "kitchen") topic = "食べもののこと";
-      var lines = ["「" + topic + "、ちょっと話そう」","「それ、いいね。もう少し聞かせて」","「いっしょにいると、時間が早いね」","「さっきのこと、覚えておこう」","「今度は一緒にやってみよう」"];
+      var VOICE = {
+        oko: ["「" + topic + "、アタシも ちょっと 気になるわ」","「ふうん、それ、いいじゃない」","「べつに、聞いてあげてもいいわよ」","「今度は アタシも いっしょにやるわ」"],
+        niko: ["「" + topic + "、おしゃべりしよう〜！」","「それ、いいね！　もっと聞かせて」","「いっしょに いると、たのしいね」","「あとで みんなにも おしえよう」"],
+        hyoe: ["「" + topic + "…ボンも、きいてもいい？」","「いっしょ…うれしい…」","「ボン、おぼえておく…」","「また、おはなし、して…」"],
+        mogu: ["「" + topic + "、ちょっと おしゃべりしよ〜」","「それ、いいね〜。もうすこし 聞かせて〜」","「いっしょに いると、時間が はやいね〜」","「あとで おやつも たべよ〜」"],
+        nemu: ["「……" + topic + "、すこし はなそう」","「……それ、いいね」","「……いっしょ、おちつく」","「……ねむく なるまで、ここに いる」"],
+        tere: ["「あの、" + topic + "、お話ししても いいですか」","「それ、すてきですね」","「いっしょに いると、ほっとします」","「あとで ノートに 書いておきます」"],
+        niji: ["「ふむ、" + topic + "、語らうとするか」","「それは よい話であるな」","「共に過ごすと、時の流れが早いのである」","「今日のことは、帳面に記しておこう」"]
+      };
+      var lines = VOICE[first] || VOICE.niko;
+      if (first === "hyoe" && isBabyHyoe()) lines = ["「ボン…」","「ボン、ボン…」","「ひょえ…ボン」"];
       rememberTogether(first, second, pair.room, topic, at);
       state.socialLastAt = at;
       addEvent("all", NAMES[first] + "と" + NAMES[second] + "がおしゃべりした。「" + topic + "」" + pick(lines), pair.room, at);
