@@ -2,6 +2,11 @@
   "date": "2026-12-22",
   "entries": [
     {
+      "version": "v2390",
+      "text": "「ひょえボンの あいさつ れんしゅう」を ふくらませた(約2万字→約2.4万字)",
+      "href": "novel_aisatsu.html"
+    },
+    {
       "version": "v2389",
       "text": "「ボンって なあに ③ ボンの ほっぺ」の6周目(約2.8万字→約3万字)",
       "href": "novel_sakusha3.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2383",
       "text": "「ボンって なあに ② ボンの こえ」の2周目(約2.2万字→約2.6万字)",
-      "href": "novel_sakusha2.html"
-    },
-    {
-      "version": "v2382",
-      "text": "「ボンって なあに ② ボンの こえ」を ふくらませた(約2万字→約2.4万字)",
       "href": "novel_sakusha2.html"
     }
   ]
