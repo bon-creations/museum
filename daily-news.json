@@ -2,6 +2,11 @@
   "date": "2026-12-22",
   "entries": [
     {
+      "version": "v2400",
+      "text": "「ボンって なあに ②」の 言葉の まちがいを 4か所 直した",
+      "href": "novel_sakusha2.html"
+    },
+    {
       "version": "v2399",
       "text": "「ボンって なあに ①」11章の ふだの かさなりを 整えて、6章に にじボンの であいを ひとこと 足した",
       "href": "novel_sakusha1.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2393",
       "text": "「ひょえボンの あいさつ れんしゅう」を ふくらませた 4周目(約2.7万字→約2.9万字)",
-      "href": "novel_aisatsu.html"
-    },
-    {
-      "version": "v2392",
-      "text": "「ひょえボンの あいさつ れんしゅう」を ふくらませた 3周目(約2.6万字→約2.7万字)",
       "href": "novel_aisatsu.html"
     }
   ]
