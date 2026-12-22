@@ -1,14 +1,24 @@
 {
-  "generated_at": "2026-12-22T09:17:25.021942+09:00",
-  "site_version": "2339",
+  "generated_at": "2026-12-22T09:28:27.337342+09:00",
+  "site_version": "2340",
   "novels": {
-    "count": 53,
+    "count": 54,
     "latest": {
-      "path": "novel_zosui.html",
-      "title": "ほやほや雑炊の はじまり｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-22T08:11:35+09:00"
+      "path": "novel_fukukanri.html",
+      "title": "我輩は副管理ボンである｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-22T09:27:03+09:00"
     },
     "recent": [
+      {
+        "path": "novel_fukukanri.html",
+        "title": "我輩は副管理ボンである｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-22T09:27:03+09:00"
+      },
+      {
+        "path": "novels.html",
+        "title": "ボンの しょうせつ",
+        "updated_at": "2026-12-22T09:27:03+09:00"
+      },
       {
         "path": "novel_zosui.html",
         "title": "ほやほや雑炊の はじまり｜ボンちゃんの小さな博物館",
@@ -20,25 +30,15 @@
         "updated_at": "2026-12-22T08:09:16+09:00"
       },
       {
-        "path": "novels.html",
-        "title": "ボンの しょうせつ",
-        "updated_at": "2026-12-22T07:46:45+09:00"
-      },
-      {
         "path": "novel_sakusha5.html",
         "title": "ボンって なあに ⑤ ボンの なまえ｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-22T07:45:51+09:00"
-      },
-      {
-        "path": "novel.html",
-        "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-22T07:30:20+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1710,
-    "latest_version": 2339,
+    "version_entries": 1711,
+    "latest_version": 2340,
     "latest_record_date": "2026-12-21"
   }
 }
