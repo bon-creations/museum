@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-22T11:32:58.386697+09:00",
-  "site_version": "2360",
+  "generated_at": "2026-12-22T11:33:49.969226+09:00",
+  "site_version": "2361",
   "novels": {
     "count": 54,
     "latest": {
       "path": "novel_fukukanri.html",
       "title": "我輩は副管理ボンである｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-22T11:32:16+09:00"
+      "updated_at": "2026-12-22T11:33:04+09:00"
     },
     "recent": [
       {
         "path": "novel_fukukanri.html",
         "title": "我輩は副管理ボンである｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-22T11:32:16+09:00"
+        "updated_at": "2026-12-22T11:33:04+09:00"
       },
       {
         "path": "novel_hijoushoku.html",
@@ -37,8 +37,8 @@
     ]
   },
   "archive": {
-    "version_entries": 1731,
-    "latest_version": 2360,
+    "version_entries": 1732,
+    "latest_version": 2361,
     "latest_record_date": "2026-12-21"
   }
 }
