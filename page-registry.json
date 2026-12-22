@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "page_count": 117,
+  "page_count": 118,
   "pages": [
     {
       "path": "aisatsu.html",
@@ -325,6 +325,11 @@
     {
       "path": "novel_farm.html",
       "url": "https://bon-creations.github.io/museum/novel_farm.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel_fukukanri.html",
+      "url": "https://bon-creations.github.io/museum/novel_fukukanri.html",
       "category": "museum"
     },
     {
