@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-22T21:50:32.025697+09:00",
-  "site_version": "2389",
+  "generated_at": "2026-12-22T21:52:17.320416+09:00",
+  "site_version": "2390",
   "novels": {
     "count": 54,
     "latest": {
-      "path": "novel_sakusha3.html",
-      "title": "ボンって なあに ③ ボンの ほっぺ｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-22T21:48:47+09:00"
+      "path": "novel_aisatsu.html",
+      "title": "ひょえボンの あいさつ れんしゅう｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-22T21:51:34+09:00"
     },
     "recent": [
+      {
+        "path": "novel_aisatsu.html",
+        "title": "ひょえボンの あいさつ れんしゅう｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-22T21:51:34+09:00"
+      },
       {
         "path": "novel_sakusha3.html",
         "title": "ボンって なあに ③ ボンの ほっぺ｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel_nyanko.html",
         "title": "ゲームの おはなし④　おこボンと ゆうやけの ゆーふぉー｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-22T21:20:57+09:00"
-      },
-      {
-        "path": "novel_nechigai.html",
-        "title": "ねむボンと ひだまりの はり｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-22T21:16:36+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1760,
-    "latest_version": 2389,
+    "version_entries": 1761,
+    "latest_version": 2390,
     "latest_record_date": "2026-12-21"
   }
 }
