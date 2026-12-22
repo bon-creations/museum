@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="site-version" content="20261222-2366">
+<meta name="site-version" content="20261222-2367">
 <script id="bm-auto-update">(function(){if(window.__bmAutoUpdate)return;window.__bmAutoUpdate=true;var meta=document.querySelector('meta[name="site-version"]');var m=meta&&meta.content.match(/-(\d+)$/);var local=m?Number(m[1]):0;var checking=false;function check(){if(checking||!navigator.onLine)return;checking=true;fetch("version.txt?auto_check="+Date.now(),{cache:"no-store",credentials:"same-origin"}).then(function(r){if(!r.ok)throw new Error("version check failed");return r.text()}).then(function(v){var latest=parseInt(v.trim(),10);if(Number.isFinite(latest)&&latest>local){var u=new URL(location.href);u.searchParams.set("_bmupdate",String(latest));location.replace(u.toString())}}).catch(function(){}).finally(function(){checking=false})}check();window.addEventListener("pageshow",function(e){if(e.persisted)check()});document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});})();</script>
 <meta name="site-build" content="v1732">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -394,6 +394,7 @@ header>*{position:relative}
 <a href="https://youtube.com/@boncreationsjp" target="_blank" rel="noopener noreferrer" aria-label="公式YouTube" style="display:flex;flex-direction:column;align-items:center;gap:4px;width:64px;color:inherit;text-decoration:none;font-size:13px;font-weight:700"><img src="18_BONアイコン.png" alt="ねむボンのYouTubeアイコン" width="56" height="56" loading="lazy" style="width:56px;height:56px;object-fit:contain;border-radius:15px"><span>YouTube</span></a>
 </div>
 <div id="bmGuideBtn" style="text-align:center;margin:12px 0 4px"><a href="hajimete.html#h00" style="display:inline-block;padding:12px 20px;min-height:44px;border-radius:999px;background:#55602A;color:#fff;font-size:16px;font-weight:700;text-decoration:none;line-height:1.4">はじめての方へ：ボンとは？ →</a></div>
+<div id="bmReel" style="text-align:center;margin:14px auto 6px;max-width:340px"><video controls playsinline preload="metadata" poster="bon_intro_reel_poster.jpg" src="bon_intro_reel.mp4" aria-label="ボンたちの しょうかい ムービー(約27秒)" style="display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 2px 0 rgba(46,36,28,.18);background:#F1E4CC"></video><p style="margin:6px 0 0;font-size:14px;line-height:1.6">ボンたちの しょうかい ムービー(約27秒)</p></div>
 
 </header>
 <div id="b2000" data-until="2099-12-31" role="note" style="margin:10px 12px;padding:3px;border-radius:14px;background:linear-gradient(90deg,#c8344e,#d97a1e,#e3c21a,#3f8f3f,#2a74c0,#6a46b8)"><div style="position:relative;padding:10px 40px 10px 14px;border-radius:11px;background:#FFF8EA;text-align:center;line-height:1.7"><b style="font-size:18px;letter-spacing:.08em;background:linear-gradient(90deg,#c8344e,#d97a1e,#b89a12,#3f8f3f,#2a74c0,#6a46b8);-webkit-background-clip:text;background-clip:text;color:transparent">祝 更新 2000回！</b><br><span style="font-size:14px;color:#2E241C">いつも あそびに きてくれて ありがとう。これからも ボンたちを よろしくね。</span><button type="button" id="b2000x" aria-label="とじる" style="position:absolute;top:2px;right:2px;width:44px;height:44px;border:0;background:transparent;font-size:20px;color:#7A2434;cursor:pointer">×</button></div></div>
