@@ -2,9 +2,14 @@
   "date": "2026-12-22",
   "entries": [
     {
+      "version": "v2338",
+      "text": "うむ、我輩が 記す。掲示板の リンクを、「かんづめちゃんねる」の ページに 直したぞ。",
+      "href": "https://bon-creations.github.io/bon-bbs/"
+    },
+    {
       "version": "v2337",
-      "text": "うむ、我輩が 記す。ボンペディアの「掲示板」へ、トップの メニューと 全展示から 行けるように したぞ。",
-      "href": "https://bon-creations.github.io/bonpedia/bp_bbs.html"
+      "text": "うむ、我輩が 記す。掲示板「かんづめちゃんねる」へ、トップの メニューと 全展示から 行けるように したぞ。",
+      "href": "https://bon-creations.github.io/bon-bbs/"
     },
     {
       "version": "v2336",
@@ -34,11 +39,6 @@
     {
       "version": "v2331",
       "text": "うむ、我輩が 記す。ボンたちのおうちの「書斎・本だな」に 絵を いれたぞ。",
-      "href": "house.html"
-    },
-    {
-      "version": "v2330",
-      "text": "うむ、我輩が 記す。ボンたちのおうちの「にわ・縁側」に 絵を いれ、絵文字の 小物は なくしたぞ。",
       "href": "house.html"
     }
   ]
