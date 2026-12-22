@@ -1,14 +1,24 @@
 {
-  "generated_at": "2026-12-22T13:31:25.723388+09:00",
-  "site_version": "2363",
+  "generated_at": "2026-12-22T13:37:14.581304+09:00",
+  "site_version": "2364",
   "novels": {
     "count": 54,
     "latest": {
-      "path": "novel.html",
-      "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-22T13:30:39+09:00"
+      "path": "novel_nakayoshi.html",
+      "title": "なかよしな 日々｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-22T13:36:39+09:00"
     },
     "recent": [
+      {
+        "path": "novel_nakayoshi.html",
+        "title": "なかよしな 日々｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-22T13:36:39+09:00"
+      },
+      {
+        "path": "novels.html",
+        "title": "ボンの しょうせつ",
+        "updated_at": "2026-12-22T13:36:39+09:00"
+      },
       {
         "path": "novel.html",
         "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
@@ -23,22 +33,12 @@
         "path": "novel12.html",
         "title": "ひょえボンと わらいごえの ばんぐみ｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-22T13:30:39+09:00"
-      },
-      {
-        "path": "novel13.html",
-        "title": "ひょえボンと たこやき パーティ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-22T13:30:39+09:00"
-      },
-      {
-        "path": "novel14.html",
-        "title": "ひょえボンと いっしょに まるまる夜｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-22T13:30:39+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1734,
-    "latest_version": 2363,
+    "version_entries": 1735,
+    "latest_version": 2364,
     "latest_record_date": "2026-12-21"
   }
 }
