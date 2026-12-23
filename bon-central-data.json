@@ -1,14 +1,29 @@
 {
-  "generated_at": "2026-12-24T06:33:08.343160+09:00",
-  "site_version": "2525",
+  "generated_at": "2026-12-24T06:42:10.977339+09:00",
+  "site_version": "2526",
   "novels": {
-    "count": 57,
+    "count": 58,
     "latest": {
-      "path": "novel.html",
-      "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-24T06:32:23+09:00"
+      "path": "novel22.html",
+      "title": "ひょえボンの はじめての うそ｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-24T06:41:59+09:00"
     },
     "recent": [
+      {
+        "path": "novel22.html",
+        "title": "ひょえボンの はじめての うそ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-24T06:41:59+09:00"
+      },
+      {
+        "path": "novel24.html",
+        "title": "ひょえボンの はじめての おとまりほいく｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-24T06:41:59+09:00"
+      },
+      {
+        "path": "novels.html",
+        "title": "ボンの しょうせつ",
+        "updated_at": "2026-12-24T06:41:59+09:00"
+      },
       {
         "path": "novel.html",
         "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
@@ -18,27 +33,12 @@
         "path": "novel_moshimo1.html",
         "title": "もしものおはなし①　もしも 二頭身じゃなくなったら｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-24T06:32:23+09:00"
-      },
-      {
-        "path": "novel_moshimo2.html",
-        "title": "もしものおはなし②　もしも 7体が ほやほや返りしたら｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-24T06:32:23+09:00"
-      },
-      {
-        "path": "novel_nyanko.html",
-        "title": "ゲームの おはなし④　おこボンと ゆうやけの ゆーふぉー｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-24T06:32:23+09:00"
-      },
-      {
-        "path": "novel18.html",
-        "title": "ひょえボンの ほやほやごころ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-24T06:27:33+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1895,
-    "latest_version": 2525,
+    "version_entries": 1896,
+    "latest_version": 2526,
     "latest_record_date": "2026-12-23"
   }
 }
