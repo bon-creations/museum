@@ -1,22 +1,27 @@
 {
-  "generated_at": "2026-12-23T20:56:32.932954+09:00",
-  "site_version": "2486",
+  "generated_at": "2026-12-23T20:57:48.842521+09:00",
+  "site_version": "2487",
   "novels": {
     "count": 55,
     "latest": {
-      "path": "novel7.html",
-      "title": "ひょえボンの ちいさな日々｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-23T20:55:46+09:00"
+      "path": "novel.html",
+      "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-23T20:57:37+09:00"
     },
     "recent": [
       {
-        "path": "novel7.html",
-        "title": "ひょえボンの ちいさな日々｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-23T20:55:46+09:00"
+        "path": "novel.html",
+        "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-23T20:57:37+09:00"
       },
       {
         "path": "novels.html",
         "title": "ボンの しょうせつ",
+        "updated_at": "2026-12-23T20:57:37+09:00"
+      },
+      {
+        "path": "novel7.html",
+        "title": "ひょえボンの ちいさな日々｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-23T20:55:46+09:00"
       },
       {
@@ -28,17 +33,12 @@
         "path": "novel1b.html",
         "title": "ひょえボンの はじめての おはよう｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-23T20:50:01+09:00"
-      },
-      {
-        "path": "novel8.html",
-        "title": "ひょえボンの はじめての ならわし｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-23T20:45:46+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1856,
-    "latest_version": 2486,
+    "version_entries": 1857,
+    "latest_version": 2487,
     "latest_record_date": "2026-12-23"
   }
 }
