@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="site-version" content="20261223-2521">
+<meta name="site-version" content="20261223-2522">
 <script id="bm-auto-update">(function(){if(window.__bmAutoUpdate)return;window.__bmAutoUpdate=true;var meta=document.querySelector('meta[name="site-version"]');var m=meta&&meta.content.match(/-(\d+)$/);var local=m?Number(m[1]):0;var checking=false;function check(){if(checking||!navigator.onLine)return;checking=true;fetch("version.txt?auto_check="+Date.now(),{cache:"no-store",credentials:"same-origin"}).then(function(r){if(!r.ok)throw new Error("version check failed");return r.text()}).then(function(v){var latest=parseInt(v.trim(),10);if(Number.isFinite(latest)&&latest>local){var u=new URL(location.href);u.searchParams.set("_bmupdate",String(latest));location.replace(u.toString())}}).catch(function(){}).finally(function(){checking=false})}check();window.addEventListener("pageshow",function(e){if(e.persisted)check()});document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});})();</script>
 <meta name="site-build" content="v1732">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -380,7 +380,7 @@ header>*{position:relative}
 <div id="seasonTop" aria-label="きせつの イラスト" hidden style="margin:6px auto 10px;text-align:center"><img id="seasonTopImg" alt="" decoding="async" style="display:block;width:min(100%,760px);height:auto;margin:0 auto;border-radius:12px;box-shadow:0 2px 0 rgba(46,36,28,.18)"></div>
 <script>(function(){try{var d=new Date(),m=d.getMonth()+1,n=d.getDate(),k=m*100+n,src="",alt="";
 if(k>=101&&k<=107){src="season_newyear.webp?v=1";alt="2027年 あけまして おめでとう！ BON CREATIONS"}
-else if(k>=1224||k<=128){src="season_xmas.webp?v=1";alt="BON CREATIONS メリークリスマス"}
+else if(k>=1224&&k<=1228){src="season_xmas.webp?v=1";alt="BON CREATIONS メリークリスマス"}
 if(src){var i=document.getElementById("seasonTopImg");i.src=src;i.alt=alt;document.getElementById("seasonTop").hidden=false}}catch(e){}})();</script>
 <div id="bmBanners" aria-label="おしらせバナー" style="display:flex;flex-direction:column;align-items:center;gap:10px;margin:6px auto 14px"></div>
 <header>
