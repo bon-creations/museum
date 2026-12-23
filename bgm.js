@@ -60,11 +60,11 @@ function mark(){cs.forEach(function(c,i){var on=(st.hs==="life")===(i===1);c.sty
 var pb=document.createElement("button");pb.type="button";function pu(){pb.textContent=a.paused?"▶ ながす":"■ とめる"}pu();pb.addEventListener("click",function(){a.paused?go():stop()});a.addEventListener("play",pu);a.addEventListener("pause",pu);
 pb.style.cssText="position:static;padding:8px 12px;border-radius:999px;border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;font:inherit;cursor:pointer";
 pn.appendChild(pb);box.appendChild(pn);box.appendChild(tg);document.body.appendChild(box)})()}
-window.bmBgm={play:go,stop:stop,on:function(){return !a.paused},current:function(){return cur},playTrack:playTrack};
+window.bmBgm={play:go,stop:stop,on:function(){return !a.paused},current:function(){return cur},playTrack:playTrack,setSrc:function(x){pickSrc(x)},src:function(){return st.src||"memoria"}};
 function pickSrc(x){st.src=x;sv();var nk=curKey();if(nk===cur){ui();return}var was=!a.paused;a.pause();cur=nk;a.src=TR[cur].f;try{a.load()}catch(e){}ui();if(was)go()}
 bmSet.add(function(d){var l=document.createElement("div");l.className="lb";l.textContent="BGM";d.appendChild(l);
 var w=document.createElement("div");w.style.cssText="display:flex;flex-wrap:wrap;gap:6px;margin:4px 0";
-[["memoria","BON MEMORIA"],["daily","ボンの日常"],["oko","おこ"],["niko","にこ"],["hyoe","ひょえ"],["mogu","もぐ"],["nemu","ねむ"],["tere","てれ"],["niji","にじ"],["sync","好きなボンと 同期"]].forEach(function(p){var c=document.createElement("button");c.type="button";c.className="sb";c.textContent=p[1];var on=(st.src||"memoria")===p[0];c.setAttribute("aria-pressed",on?"true":"false");c.addEventListener("click",function(){pickSrc(p[0]);[].forEach.call(w.children,function(x,i){x.setAttribute("aria-pressed",x===c?"true":"false")})});w.appendChild(c)});
-if(!HOUSE)d.appendChild(w);var h=document.createElement("div");h.style.cssText="font-size:12px;opacity:.8";h.textContent="「好きなボンと 同期」は、好きなボンの テーマ曲を 流すよ(いくつか えらんでいたら ひらくたびに ランダム。曲が まだ ない ボンだけの ときは BON MEMORIA)。";if(!HOUSE)d.appendChild(h);
+[["memoria","BON MEMORIA"],["daily","ボンの日常"],["oko","おこ"],["niko","にこ"],["hyoe","ひょえ"],["mogu","もぐ"],["nemu","ねむ"],["tere","てれ"],["niji","にじ"]].forEach(function(p){var c=document.createElement("button");c.type="button";c.className="sb";c.textContent=p[1];var on=(st.src||"memoria")===p[0];c.setAttribute("aria-pressed",on?"true":"false");c.addEventListener("click",function(){pickSrc(p[0]);[].forEach.call(w.children,function(x,i){x.setAttribute("aria-pressed",x===c?"true":"false")})});w.appendChild(c)});
+if(!HOUSE)d.appendChild(w);var h=document.createElement("div");h.style.cssText="font-size:12px;opacity:.8";h.textContent="推しボンの 曲を 流したい ときは、下の「見た目」の「推しボンと 同期」を オンに してね。";if(!HOUSE)d.appendChild(h);
 d.appendChild(b);d.appendChild(v);d.appendChild(g)},1);
 })();
