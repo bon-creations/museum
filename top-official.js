@@ -44,7 +44,6 @@ try{
    if(/bonpedia|bp_/i.test(href))return "ボンペディア";
    if(/novel/i.test(href)||/novels/i.test(href))return "小説";
    if(/games|game/i.test(href))return "ゲーム";
-   if(/zukan/i.test(href))return "ずかん";
    if(/wallpaper/i.test(href))return "配布";
    return "博物館";
   }

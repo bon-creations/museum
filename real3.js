@@ -1,4 +1,4 @@
-/* v1132: ギャラリー(プロフィール)・こうしん(リリースノート)・FAQ(ヘルプ)・ずかん(発見率)・ごよみ(カレンダー) */
+/* v1132: ギャラリー(プロフィール)・こうしん(リリースノート)・FAQ(ヘルプ)・ごよみ(カレンダー) */
 (function(){try{
 var f=location.pathname.split("/").pop()||"index.html";
 function box(h){var d=document.createElement("section");d.className="r3-box";d.innerHTML=h;return d}
@@ -26,14 +26,7 @@ if(f==="hajimete.html"){
   q.forEach(function(x,i){var a=x.querySelector(".ans");if(!a)return;var h=document.createElement("div");h.className="r3-h";h.innerHTML='<span>この回答は 役に立った？</span><button type="button">👍 はい</button><button type="button">👎 いいえ</button>';
    h.addEventListener("click",function(e){if(e.target.tagName!=="BUTTON")return;h.innerHTML=e.target.textContent.indexOf("はい")>=0?'<img class="r3-st" src="st_niko1.webp" alt="" width="64" height="64"><span>ありがとう！ よかったぞ。</span>':'<img class="r3-st" src="st_hyoe1.webp" alt="" width="64" height="64"><span>ごめんな。まだ わからない ときは、X や Instagram の DM で きいてくれ。</span>'});a.appendChild(h)})}
 }
-if(f==="zukan.html"){
- var ids=[].map.call(document.querySelectorAll(".znav a"),function(a){return a.getAttribute("href").slice(1)}),seen={};try{seen=JSON.parse(LS("bm-zvis")||"{}")||{}}catch(e){}
- var SK={oko:"oko",niko:"niko",hyoe:"hyoe",mogu:"mogu",nemu:"nemu",tere:"tere",rain:"niji"};Object.keys(SK).forEach(function(k){var z=document.querySelector("#"+k+" .zdesc");if(!z||z.nextElementSibling&&z.nextElementSibling.className==="r3-stg")return;var g=document.createElement("div");g.className="r3-stg";for(var i=1;i<=4;i++){var m=document.createElement("img");m.src="st_"+SK[k]+i+".webp";m.alt="";m.loading="lazy";m.width=360;m.height=360;g.appendChild(m)}if(k==="rain"){["ni_1_1","ni_2_1","ni_6_1","ni_6_4"].forEach(function(n){var m2=document.createElement("img");m2.src=n+".webp";m2.alt="";m2.loading="lazy";m2.width=360;m2.height=360;g.appendChild(m2)})}z.parentNode.insertBefore(g,z.nextSibling)});
- var d=box('<b>ずかん 発見率</b> <span id="r3zn"></span><div class="r3-bar"><i id="r3zb"></i></div><p class="small" style="margin:6px 0 0">ボンの ページを 見ると 発見に なるぞ(この端末だけの きろく)。</p>');
- function upd(){var c=ids.filter(function(i){return seen[i]}).length;document.getElementById("r3zn").textContent=c+" / "+ids.length+" 人";document.getElementById("r3zb").style.width=(ids.length?c/ids.length*100:0)+"%"}
- var z=document.querySelector(".znav");if(z)z.parentNode.insertBefore(d,z);upd();
- if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!seen[e.target.id]){seen[e.target.id]=1;LS("bm-zvis",JSON.stringify(seen));upd()}})},{threshold:.4});ids.forEach(function(i){var e=document.getElementById(i);if(e)io.observe(e)})}
-}
+
 if(f==="events.html"&&window.bmEvents){
  var E=window.bmEvents.list,now=new Date(),y=now.getFullYear(),mo=now.getMonth(),first=new Date(y,mo,1).getDay(),dim=new Date(y,mo+1,0).getDate(),ev={};
  E.forEach(function(e){for(var m=e[0];m<=e[1];m++){var mm=Math.floor(m/100),dd=m%100;if(mm===mo+1&&dd>=1&&dd<=dim)ev[dd]=e[2]}});

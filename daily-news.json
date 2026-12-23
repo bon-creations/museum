@@ -2,6 +2,11 @@
   "date": "2026-12-23",
   "entries": [
     {
+      "version": "v2498",
+      "text": "「ずかん」の名残をぜんぶ直したよ。トップのボンのひとことや、検索の分けかたは Bonpedia に。共有画像の名前も変えたよ。",
+      "href": "index.html"
+    },
+    {
       "version": "v2497",
       "text": "「ボンたちの ずかん」を 消して、リンクは Bonpedia に つなぎかえたよ。",
       "href": "bon.html"
@@ -35,11 +40,6 @@
       "version": "v2491",
       "text": "制作実績の「絵本」と「ぼんちゃんねる」に、サムネを つけたよ。",
       "href": "works_data.js"
-    },
-    {
-      "version": "v2490",
-      "text": "クリエイター紹介の 年表と 制作実績に、12月後半の ことを 足したよ。",
-      "href": "creators.html"
     }
   ]
 }

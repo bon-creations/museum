@@ -1,4 +1,4 @@
-/* 小ネタ: 夜のねむボン / お赤飯の日 / フッター豆知識 / ずかん7回タップ */
+/* 小ネタ: 夜のねむボン / お赤飯の日 / フッター豆知識 */
 (function(){
 var f=(location.pathname.split("/").pop()||"index.html").replace(/\.html$/,"");
 var el=null,tm=0;
@@ -9,9 +9,6 @@ function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionSt
 var TR=["ボンたちの街の名前は「いろどり町」だぞ。","ボンは、何年たっても見た目が変わらないんだ。","ボンの国は「梵本(ぼんほん)」、首都は「梵京(ぼんきょう)」。","ひょえボンの名前は、最初に言えた言葉「ひょえ」からきているのだ。","ボンたちは、びっくりすると「ボン！？」、ごはんのときは「ボーン！」と言うよ。","7人のボンは、胡麻かけ飯とお赤飯が大好き。","ボンはごまを万能調味料だと思っていて、サラダやお肉にもかけるぞ。","似ている動物は、おこ=ネコ、にこ=イルカ、ひょえ=りす、もぐ=たぬき、ねむ=カピバラ、てれ=ヒツジ、にじ=フクロウ。","ボンたちのごはんに決まった時間はないぞ。作るのは、たいてい、もぐボン。","しょんぼりしたときは「しょボン……」って言うんだ。"];
 var ft=document.querySelector("footer");
 if(ft){ft.style.cursor="pointer";ft.addEventListener("click",function(e){if(e.target.closest("a"))return;var k=Math.floor(Math.random()*TR.length);toast("ボンのまめ知識：\n"+TR[k],4800);el.style.whiteSpace="pre-line"})}
-/* ずかん: 7回タップ */
-if(f==="zukan"){var SEC={oko:"……ちょっと、くすぐったいんだけど。やめなさいよ。",niko:"えへへ、くすぐったーい！もっとやって〜！",hyoe:"ひょ、ひょえっ！？……ひょっく。",mogu:"おなかがなっちゃった〜。ごまおにぎり、たべる〜？",nemu:"……すう……(ねている)",tere:"……み、見ないで、ください……！",rain:"うむ！ 我輩を連打するとは、よい度胸だな！ わっはっは！"};
-var cnt={},last=0;document.addEventListener("click",function(e){var im=e.target.closest&&e.target.closest(".zimg");if(!im)return;var a=im.closest("article.zk");if(!a||!SEC[a.id])return;var n=Date.now();cnt[a.id]=(n-last<1500&&cnt.id===a.id)?(cnt[a.id]||0)+1:1;cnt.id=a.id;last=n;if(cnt[a.id]>=7){cnt[a.id]=0;toast(SEC[a.id],4200)}})}
 if(f==="calendar"){try{var cn=new Date();localStorage.setItem("bm-cal",cn.getFullYear()+"-"+(cn.getMonth()+1))}catch(e){}}
 /* ひょえボンが横切る(立ち絵・20秒に1回)。ボンたちのおうち画面では出さない */
 if(!/\/(bonhome\/|house\.html)/.test(location.pathname)&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){var st=document.createElement("style");st.textContent="@keyframes bmRun{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}@keyframes bmHop{0%,100%{transform:translateY(0)}50%{transform:translateY(-22px)}}@keyframes bmRoll{from{transform:rotate(0)}to{transform:rotate(360deg)}}@keyframes bmBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}";document.head.appendChild(st);
@@ -49,7 +46,7 @@ rb.addEventListener("click",function(){window.bmRun()});var g=document.getElemen
 }
 if(f!=="index")return;
 /* きょうのボンの一言に、ときどき小ネタのヒントをまぜる */
-var HB={"おこボン":["小説は、最後まで読みなさいのだ。いいこと、あるから。","毎日来なさいぞ。10日目に、いいことがあるわ。"],"にこボン":["ページのいちばん下をタップすると、まめ知識が聞けるぞ！","NEWってついてるところを押すと、だれかがしゃべるよ〜！"],"ひょえボン":["ロゴを、ななかい、おすと……ひみつが、でるよ。","トップを、ひらいてると……ボン、はしるよ。"],"もぐボン":["毎月1日と15日は、お赤飯の日だよ〜。もぐボンが、ごはんを炊くんだ〜。","夜にトップを開くと、ねむさんに会えるかもだよ〜。"],"ねむボン":["……夜に、トップに来ると、ぼくに会えるかも……。","……ずかんの、ボンを、何回も、つつくと……。……ひみつ。"],"てれボン":["ず、ずかんのボンを、7回、つつくと……ひみつが……。","しょ、小説を、最後まで読むと……ノートに、書きます……。"],"にじボン":["我輩のロゴを、10回つづけて押してみるといいぞ！ いいものが見られるからな！","トップのロゴを、7回押すと……ふっふっふ、ひみつだぞ！"]};
+var HB={"おこボン":["小説は、最後まで読みなさいのだ。いいこと、あるから。","毎日来なさいぞ。10日目に、いいことがあるわ。"],"にこボン":["ページのいちばん下をタップすると、まめ知識が聞けるぞ！","NEWってついてるところを押すと、だれかがしゃべるよ〜！"],"ひょえボン":["ロゴを、ななかい、おすと……ひみつが、でるよ。","トップを、ひらいてると……ボン、はしるよ。"],"もぐボン":["毎月1日と15日は、お赤飯の日だよ〜。もぐボンが、ごはんを炊くんだ〜。","夜にトップを開くと、ねむさんに会えるかもだよ〜。"],"ねむボン":["……夜に、トップに来ると、ぼくに会えるかも……。","……夜に、トップで、ぼくを、さがすと……。……ひみつ。"],"てれボン":["し、小説を、さいごまで、読むと……ひみつが……。","しょ、小説を、最後まで読むと……ノートに、書きます……。"],"にじボン":["我輩のロゴを、10回つづけて押してみるといいぞ！ いいものが見られるからな！","トップのロゴを、7回押すと……ふっふっふ、ひみつだぞ！"]};
 var tsy=document.getElementById("tdSay"),tnm=document.getElementById("tdName"),busy=false;
 function tip(){if(!tsy||!tnm||busy)return;var a=HB[tnm.textContent.trim()];if(!a||Math.random()>=.25)return;busy=true;tsy.textContent=a[Math.floor(Math.random()*a.length)];setTimeout(function(){busy=false},0)}
 if(tsy&&window.MutationObserver){new MutationObserver(function(){if(!busy)tip()}).observe(tsy,{childList:true,characterData:true,subtree:true});setTimeout(tip,50)}

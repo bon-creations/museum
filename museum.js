@@ -25,7 +25,7 @@ var ROUTE=[
 ["calendar","ボンカレンダー","暦","その月の絵つきカレンダー。"],
 ["sukimono","さくしゃボンの すきなもの","資料","戦国・エスニック・雑学など、すきなものの資料室。"]
 ];
-var EXTRA={bon:["ボンの ページ","図鑑(個別)","ボンひとりを、くわしく紹介する展示。"],stamp:["スタンプ帳","受付","来館のしるしを集めた、スタンプ帳。"],search:["館内さくいん","案内所","博物館の中を探せる、さくいん。"],
+var EXTRA={bon:["ボンの ページ","Bonpedia(個別)","ボンひとりを、くわしく紹介する展示。"],stamp:["スタンプ帳","受付","来館のしるしを集めた、スタンプ帳。"],search:["館内さくいん","案内所","博物館の中を探せる、さくいん。"],
 novel:["はじめての おうち","文学(第1話)","星の夜に生まれたボンが、名前をもらうまで。"],novel6:["はじめての ころころ","文学(第3話)","名前をもらう前の、ほやほやのころ。"],novel5:["はじめての おふろ","文学(第2話)","ほやほやのボンが、はじめて おふろに入る。"],novel_punihoppe:["ぷにぷに ほっぺ","文学(第4話)","ほやほやボンの、ほっぺを めぐる おはなし。"],novel_pi_yo:["ちいさな おともだち","文学(第12話)","ぬいぐるみの ぴよと すごす、ちいさな おはなし。"],novel1b:["はじめての おはよう","文学(第8話)","ことばを覚えて、「にこちゃん」と呼ぶまで。"],novel2:["はじめての お赤飯","文学(第9話)","ちびボン期の、お祝いのおはなし。"],novel4:["はじめての ひとりでできた","文学(第11話)","ちびボンが、ひとりでごはんを作る。"],novel7:["ちいさな日々","文学(7人のボンたちの日常)","ほやほやのころの、ボンたちとの日常。"],
 sukimono_ethnic:["エスニック","資料","世界のくらしと食の資料。"],sukimono_kenko:["マッサージ・鍼灸・民間療法","資料","からだとつきあう知恵の資料。"],sukimono_sengoku:["戦国時代","資料","戦国時代の食とくらしの資料。"],sukimono_zatsu:["ふだんの雑学","資料","身のまわりの雑学の資料。"]};
 function I(n){return window.bmIco?bmIco(n):""}
@@ -102,7 +102,6 @@ h+='<section class="rm wide"><h4>'+I('ticket')+' 受付・案内所</h4><ul><li>
 h+='</div><p class="fp-z">点線は順路。上から順に歩くと、ぜんぶ見られるぞ。</p></div>';return h}
 /* 展示ラベル */
 var DO={creators:["BON CREATIONSが どんな名前かを知る","さくしゃボンと、「ボンちゃん」の名前の由来を読む"],index:["お知らせを見る","展示一覧から行きたい部屋を選ぶ"],
-zukan:["7人のボンの性格や好きなものを知る","気になるボンを選んで、くわしいページへ行く"],
 bon:["このボンの設定・好きなもの・口ぐせを読む","ほかのボンと見くらべる"],
 talk:["ボンを選んで、ことばを送ると返事がもらえる","名前を入れると、そのボン流の呼び方で話しかけてくれる"],
 shindan:["いくつかの質問に答える","いまのあなたに近いボンがわかる"],
@@ -123,11 +122,10 @@ var info=null,ri=routeIdx(f);
 if(ri>=0)info=ROUTE[ri];else if(EXTRA[f])info=[f,EXTRA[f][0],EXTRA[f][1],EXTRA[f][2]];
 function exNo(){
 if(ri>=0)return "No."+("00"+(ri+1)).slice(-3);
-var par={bon:"zukan",novel:"novels",novel6:"novels",novel5:"novels",novel1b:"novels",novel2:"novels",novel4:"novels",novel7:"novels",sukimono_ethnic:"sukimono",sukimono_kenko:"sukimono",sukimono_sengoku:"sukimono",sukimono_zatsu:"sukimono"}[f];
+var par={novel:"novels",novel6:"novels",novel5:"novels",novel1b:"novels",novel2:"novels",novel4:"novels",novel7:"novels",sukimono_ethnic:"sukimono",sukimono_kenko:"sukimono",sukimono_sengoku:"sukimono",sukimono_zatsu:"sukimono"}[f];
 if(par){var pi=routeIdx(par);if(pi>=0){var order={novel:1,novel6:2,novel5:3,novel1b:4,novel2:5,novel4:6,novel7:7,sukimono_sengoku:1,sukimono_ethnic:2,sukimono_zatsu:3,sukimono_kenko:4,bon:1}[f];return "No."+("00"+(pi+1)).slice(-3)+"-"+order}}
 return ""}
 var AG={creators:"この博物館をつくった者たちの案内だ。まずは、ここから見てゆこうではないか！",
-zukan:"七人のボンが、ひとりずつ並んでいる。気になる者から見てゆくといいぞ。我輩も、もちろん載っているからな！",
 talk:"ボンたちと言葉を交わせる展示だ。遠慮はいらないぞ、話しかけてみるといい。",
 shindan:"あなたに近いボンを占う展示だ。結果は、ぜひ誰かに話してみるといいぞ。",
 novels:"ボンたちの物語を、順に所蔵している。最初から読むのも、気になる話から読むのも、自由だ。",
@@ -278,7 +276,6 @@ var topics={
 "gallery.html":"写真とイラストの展示室だよ。お気に入りの作品を探してみてね。",
 "music.html":"音楽のページだよ。気になる曲を選んで、ゆっくり聴いてみてね。",
 "games.html":"ゲームのページだよ。遊んでみたい作品を選んでね。",
-"zukan.html":"ボンたちの図鑑だよ。気になるボンのプロフィールを読んでみてね。",
 "world.html":"ボン界の世界観を紹介するページだよ。歴史や暮らしをのぞいてみてね。",
 "creators.html":"BON CREATIONSの紹介ページだよ。作品や制作のことを見ていってね。",
 "oheya.html":"ボンたちのお部屋だよ。好きなボンを選んで、ゆっくり過ごしてね。",

@@ -23,7 +23,7 @@ while(main.firstChild)mn.appendChild(main.firstChild);
 /* 既存の もくじ(重複)は かくす */
 [].forEach.call(mn.querySelectorAll("#toc,#mokuji,.ktoc,nav.mtoc"),function(n){n.classList.add("bpw-dup")});
 /* おねがい(寄付ふう): 一部の ページだけ */
-if(/^(creators|sukimono|zukan|koushin)\.html$/.test(path)){
+if(/^(creators|sukimono|koushin)\.html$/.test(path)){
  var kb=document.createElement("aside");kb.className="bpw-kifu";kb.innerHTML='<button type="button" class="x" aria-label="とじる">×</button><b>ここからの おねがい</b><p>寄付…は募っていないが、<b>感想や修正案をくれると助かるぞ！</b></p><p class="lk"><a href="https://x.com/BON_CREATIONS" target="_blank" rel="noopener">X(旧Twitter)で おくる</a><a href="https://www.instagram.com/bon__creations/" target="_blank" rel="noopener">Instagramで おくる</a></p>';
  kb.querySelector(".x").addEventListener("click",function(){kb.remove()});mn.insertBefore(kb,mn.firstChild)}
 /* つくった ひと: さくしゃボンの 情報ボックス(Bonpediaの 既存データ) */
