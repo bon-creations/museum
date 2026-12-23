@@ -1,28 +1,28 @@
 {
-  "generated_at": "2026-12-23T23:19:33.796756+09:00",
-  "site_version": "2516",
+  "generated_at": "2026-12-23T23:20:20.445209+09:00",
+  "site_version": "2517",
   "novels": {
     "count": 57,
     "latest": {
-      "path": "novel_nechigai.html",
-      "title": "ねむボンと ひだまりの はり｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-23T23:19:15+09:00"
+      "path": "novel23.html",
+      "title": "ひょえボンの ちいさな からだ｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-23T23:20:07+09:00"
     },
     "recent": [
       {
-        "path": "novel_nechigai.html",
-        "title": "ねむボンと ひだまりの はり｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-23T23:19:15+09:00"
-      },
-      {
         "path": "novel23.html",
         "title": "ひょえボンの ちいさな からだ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-23T23:13:41+09:00"
+        "updated_at": "2026-12-23T23:20:07+09:00"
       },
       {
         "path": "novels.html",
         "title": "ボンの しょうせつ",
-        "updated_at": "2026-12-23T23:13:41+09:00"
+        "updated_at": "2026-12-23T23:20:07+09:00"
+      },
+      {
+        "path": "novel_nechigai.html",
+        "title": "ねむボンと ひだまりの はり｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-23T23:19:15+09:00"
       },
       {
         "path": "novel_aisatsu.html",
@@ -37,8 +37,8 @@
     ]
   },
   "archive": {
-    "version_entries": 1886,
-    "latest_version": 2516,
+    "version_entries": 1887,
+    "latest_version": 2517,
     "latest_record_date": "2026-12-23"
   }
 }
