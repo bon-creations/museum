@@ -1,14 +1,24 @@
 {
-  "generated_at": "2026-12-23T12:00:44.844903+09:00",
-  "site_version": "2430",
+  "generated_at": "2026-12-23T12:44:44.754886+09:00",
+  "site_version": "2431",
   "novels": {
     "count": 55,
     "latest": {
-      "path": "novel19.html",
-      "title": "ひょえボンと すこしの きょり｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-23T11:59:33+09:00"
+      "path": "novel.html",
+      "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-23T12:44:35+09:00"
     },
     "recent": [
+      {
+        "path": "novel.html",
+        "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-23T12:44:35+09:00"
+      },
+      {
+        "path": "novels.html",
+        "title": "ボンの しょうせつ",
+        "updated_at": "2026-12-23T12:44:35+09:00"
+      },
       {
         "path": "novel19.html",
         "title": "ひょえボンと すこしの きょり｜ボンちゃんの小さな博物館",
@@ -23,22 +33,12 @@
         "path": "novel_fukukanri.html",
         "title": "我輩は副管理ボンである｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-23T11:40:48+09:00"
-      },
-      {
-        "path": "novel11.html",
-        "title": "ひょえボンの はじめての ようちえん｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-23T11:38:19+09:00"
-      },
-      {
-        "path": "novel17.html",
-        "title": "ひょえボンの はじめての お作法｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-23T11:38:19+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1800,
-    "latest_version": 2430,
+    "version_entries": 1801,
+    "latest_version": 2431,
     "latest_record_date": "2026-12-23"
   }
 }
