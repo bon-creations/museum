@@ -1,18 +1,23 @@
 {
-  "generated_at": "2026-12-24T06:55:14.238581+09:00",
-  "site_version": "2534",
+  "generated_at": "2026-12-24T06:56:28.167473+09:00",
+  "site_version": "2535",
   "novels": {
     "count": 58,
     "latest": {
       "path": "novel22.html",
       "title": "ひょえボンの はじめての うそ｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-24T06:54:27+09:00"
+      "updated_at": "2026-12-24T06:56:22+09:00"
     },
     "recent": [
       {
         "path": "novel22.html",
         "title": "ひょえボンの はじめての うそ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-24T06:54:27+09:00"
+        "updated_at": "2026-12-24T06:56:22+09:00"
+      },
+      {
+        "path": "novels.html",
+        "title": "ボンの しょうせつ",
+        "updated_at": "2026-12-24T06:56:22+09:00"
       },
       {
         "path": "novel.html",
@@ -28,17 +33,12 @@
         "path": "novel12.html",
         "title": "ひょえボンと わらいごえの ばんぐみ｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-24T06:48:21+09:00"
-      },
-      {
-        "path": "novel13.html",
-        "title": "ひょえボンと たこやき パーティ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-24T06:48:21+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1904,
-    "latest_version": 2534,
+    "version_entries": 1905,
+    "latest_version": 2535,
     "latest_record_date": "2026-12-23"
   }
 }
