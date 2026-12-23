@@ -2,6 +2,11 @@
   "date": "2026-12-23",
   "entries": [
     {
+      "version": "v2435",
+      "text": "第1話の 絵本の 8ページを、ぶんしょう入りの 絵に さしかえた。",
+      "href": "ehon1.html"
+    },
+    {
       "version": "v2434",
       "text": "第1話の 絵本の 8ページに、ぶんしょうを 入れたぞ。",
       "href": "ehon1.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2427",
       "text": "v2427 我輩は副管理ボンである：登録制のきっかけを追加",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v2426",
-      "text": "v2426 ぐみ先生といろはちゃんの暮らしを小説3話に追加",
       "href": "koushin.html"
     }
   ]
