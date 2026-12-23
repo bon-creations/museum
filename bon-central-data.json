@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-23T20:44:27.618097+09:00",
-  "site_version": "2479",
+  "generated_at": "2026-12-23T20:45:01.127979+09:00",
+  "site_version": "2480",
   "novels": {
     "count": 55,
     "latest": {
       "path": "novel8.html",
       "title": "ひょえボンの はじめての ならわし｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-23T20:44:05+09:00"
+      "updated_at": "2026-12-23T20:44:50+09:00"
     },
     "recent": [
       {
         "path": "novel8.html",
         "title": "ひょえボンの はじめての ならわし｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-23T20:44:05+09:00"
+        "updated_at": "2026-12-23T20:44:50+09:00"
       },
       {
         "path": "novels.html",
@@ -37,8 +37,8 @@
     ]
   },
   "archive": {
-    "version_entries": 1849,
-    "latest_version": 2479,
+    "version_entries": 1850,
+    "latest_version": 2480,
     "latest_record_date": "2026-12-23"
   }
 }
