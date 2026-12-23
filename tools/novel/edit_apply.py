@@ -16,6 +16,8 @@ for s in re.findall(r'<section aria-labelledby="(\w+)">',h):
     for op,i1,i2,j1,j2 in difflib.SequenceMatcher(None,orig,new,autojunk=False).get_opcodes():
         if op=='equal':
             for k in range(i1,i2): out+=T%orig[k]+gaps[k+1]
+        elif op=='replace' and i2-i1==j2-j1:
+            for k in range(i1,i2): out+=T%new[j1+k-i1]+gaps[k+1]
         else:
             for k in range(i1,i2): assert gaps[k+1].strip()=='',('段落の間に挿絵などがある',s,k)
             out+=''.join(T%x for x in new[j1:j2])
