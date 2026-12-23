@@ -188,6 +188,18 @@ function byId(id){for(var i=0;i<R.length;i++)if(R[i].id===id)return R[i];return 
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
 function lv(n){var l=0;TH.forEach(function(x,i){if(n>=x)l=i});if(n>=100)l=5+Math.floor((n-100)/100);return l}
 var last={k:"",a:"",t:0};
+var TL={
+oko:{nade:{morning:"朝から なでるなんて…アタシ、まだ ぷんぷんの 準備できてないじゃん",day:"ひるま なでるなんて、ひまなの？ …べつに、いいけど",evening:"夕ごはん前に なでるな！ …ちょっとだけよ",night:"夜は アタシも おとなしくなるのよ。…もっと、していいわよ"},hug:{morning:"朝いちばんに だっこ！？ …目が さめちゃうじゃん",day:"ほら、ひるまは アタシ、元気なんだから！ …おろさなくていいけど",evening:"夕方の だっこは…あったかいじゃん",night:"夜の だっこは…ねむく なっちゃうじゃない"}},
+niko:{nade:{morning:"おはよー！ 朝から なでなで、うれしい！",day:"おひるの なでなで、ぽかぽか するね！",evening:"夕やけの なでなで、わたし だいすき！",night:"よるの なでなで…わたし、ねむくなっちゃう"},hug:{morning:"朝の だっこ！ わたし、きょうも げんき でるよ！",day:"だっこで おさんぽ いきたいな！",evening:"夕やけ みながら だっこ…すてき！",night:"よる だっこ されると、ぐっすり ねられそう"}},
+hyoe:{nade:{morning:"おはよう…なでなで、あさから うれしい",day:"おひるの なでなで…ぽかぽか",evening:"ゆうがた…なでなで、してほしかった",night:"よる…なでなで、ねむく なっちゃう…"},hug:{morning:"あさから だっこ…ボン、うれしい",day:"だっこ…ひるま、あったかい",evening:"ゆうがたの だっこ…ボン、ほっとする",night:"よるの だっこ…このまま ねたいな…"}},
+mogu:{nade:{morning:"朝の なでなで〜 うち、おなか すいてきたよ〜",day:"おひるの なでなで〜 おにぎり たべたいな〜",evening:"夕ごはん まえの なでなで〜 いいにおい〜",night:"よるの なでなで〜 うち、ねむく なるよ〜"},hug:{morning:"朝から だっこ〜 うち、もう おなか すいてるよ〜",day:"だっこ〜 おひるごはん、いっしょに たべよ〜",evening:"夕方の だっこ〜 ごはんの におい するね〜",night:"よるの だっこ〜 あったかいね〜"}},
+nemu:{nade:{morning:"ん…朝？ なでなで…ふあ、まだ ねむい",day:"ひるねの まえの なでなで…いいね",evening:"夕方の なでなで…ふあ、ちょっと ねよう",night:"夜の なでなで…僕、いちばん すき…すぴー"},hug:{morning:"朝の だっこ…ふあ、まだ ねてたい",day:"ひるの だっこ…ひなたぼっこ みたい…",evening:"夕方の だっこ…ん、ねちゃいそう",night:"夜の だっこ…おやすみ…ふあ"}},
+tere:{nade:{morning:"あ、朝から…！ 私、顔が あかく なっちゃいます",day:"ひ、ひるまに なでられると…はずかしい、です",evening:"夕やけで 顔が あかいの…ごまかせますね…",night:"よる だと、すこし…素直に なれます"},hug:{morning:"朝から だっこ…！？ ど、どきどき します",day:"ひるまに だっこ…だ、だれか みてませんか…？",evening:"夕方の だっこ…あったかい、です",night:"夜の だっこ…安心、します"}},
+niji:{nade:{morning:"朝いちばんの なでなでとは、感心だな。うむ、よい一日になるぞ",day:"昼の なでなでか。我輩、見回りの 合間だが…わるくない",evening:"夕刻の なでなでとは、風流だな",night:"夜の なでなでか。…閉館後の 特別だぞ"},hug:{morning:"朝の だっこか。我輩、今日も 元気であるぞ！",day:"昼の だっこ…よかろう、見回りは あとだ",evening:"夕刻の だっこ。我輩、夕やけが よく見えるぞ",night:"夜の だっこか…今夜は 特別に 許す"}}
+};
+var REP={oko:["ちょっと、しつこいんだけど！ …やめなくて いいけど","何回やるのよ！ …もう","アタシ、そろそろ ぷんぷん するわよ！ …しないけど"],niko:["えへへ、また？ わたし、うれしいー！","いっぱい してくれるね！ わたし、にこにこ！","何回でも いいよ！ わたし、よろこんじゃう！"],hyoe:["また…？ ボン、うれしい","いっぱい…ボン、ぽかぽか","もっと…ボン、まだ だいじょうぶ"],mogu:["また〜？ うち、うれしいよ〜","いっぱい してくれるね〜 うち、ふわふわ〜","何回でも いいよ〜 もぐもぐ〜"],nemu:["ん…また？ 僕、いいよ…ふあ","いっぱい…ふあ、ねちゃうかも","もっと…？ ん、すぴー…"],tere:["ま、また…ですか？ 私、あかく なっちゃいます","い、いっぱい…！ ありがとう、ございます…","何回も…うれしい、です。…はずかしい、ですけど"],niji:["むう、何度も するとは…よほど 気に入ったな！","うむ、おぬし、しつこいぞ。…もっと してもよいが","我輩を 何度も…これは 特別待遇だな！"]};
+function rep3(k,a,now){var h=load().h,c=0;for(var i=h.length-1;i>=0&&c<3;i--){if(h[i].k!==k||h[i].a!==a||now-h[i].t>90000)break;c++}return c>=3}
+
 function load(){var t=jp(KT,{});if(!t||typeof t!=="object")t={};if(!t.c||typeof t.c!=="object")t.c={};if(!Array.isArray(t.h))t.h=[];return t}
 window.BonShare={WALK:WALK,APPR:APPR,
  /* 今日の仕草(日付で決まる)。きのうと同じ仕草は避ける。11日に1回くらい、めずらしい仕草 */
@@ -227,6 +239,8 @@ window.BonShare={WALK:WALK,APPR:APPR,
   else if(place==="today"&&r.quick&&r.quick[a])t=pick(r.quick[a]);
   else if(place==="fure"&&r.more&&r.more[a])t=pick(pool.concat(r.more[a]));
   else t=pick(pool);
+  if(!up&&TL[k]&&TL[k][a]&&Math.random()<.3)t=TL[k][a][tod4()];
+  if(!up&&REP[k]&&rep3(k,a,now)&&Math.random()<.6)t=pick(REP[k]);
   if(!up&&(a==="tsun"||a==="hug")&&Math.random()<.4)t="ボン！？ "+t;
   if(!up&&(a==="nade"||a==="hug"||a==="gyu"||a==="hand"||a==="feed")&&Math.random()<.25)t=this.thanks(k);
   if(a==="sleep"&&todKind()==="night"&&Math.random()<.7)t=this.greet(k,"night");
