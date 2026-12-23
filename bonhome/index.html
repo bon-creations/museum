@@ -2,7 +2,7 @@
 <html lang="ja" data-room="home">
 <head>
 <meta charset="utf-8">
-<meta name="site-version" content="20261223-2492">
+<meta name="site-version" content="20261223-2493">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <base href="../">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -644,7 +644,7 @@ body.bon-room-open #ohRoom>#ohBack{
 <script id="bon-home-ui-v2204-js">document.addEventListener("DOMContentLoaded",function(){try{var m=document.querySelector('meta[name="site-version"]'),v=m&&String(m.content).split("-").pop();if(/^\d+$/.test(v)){var n=document.getElementById("hvNum");if(n)n.textContent="VER."+v}}catch(e){}});
 (function(){function fold(){var t=document.querySelector(".bm-ticket");if(!t||t.getAttribute("data-bhf"))return false;t.setAttribute("data-bhf","1");t.classList.add("bh-fold");var h=t.querySelector(".tk-h");if(h){h.setAttribute("role","button");h.tabIndex=0;var f=function(){t.classList.toggle("bh-fold")};h.addEventListener("click",f);h.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}})}return true}
 var k=0,iv=setInterval(function(){if(fold()||++k>20)clearInterval(iv)},250)})();</script>
-</head>
+<style>body:has(#ohRoom:not([hidden])) #ohRoom .ohpanel .ohtabs[data-vis="5"]{grid-template-columns:repeat(6,minmax(0,1fr))!important}body:has(#ohRoom:not([hidden])) #ohRoom .ohpanel .ohtabs[data-vis="5"] .ohtab{grid-column:span 2;font-size:12px!important;padding:6px 0!important;white-space:nowrap;letter-spacing:-.03em}body:has(#ohRoom:not([hidden])) #ohRoom .ohpanel .ohtabs[data-vis="5"] .ohtab:nth-child(6){grid-column:2 / span 2}</style><script>(function(){function f(){var g=document.querySelector("#ohRoom .ohtabs");if(!g)return;var n=0;[].forEach.call(g.children,function(b){if(b.offsetParent!==null)n++});if(g.getAttribute("data-vis")!==String(n))g.setAttribute("data-vis",n)}setInterval(f,500);document.addEventListener("click",function(){setTimeout(f,60)})})()</script></head>
 <body id="top">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
