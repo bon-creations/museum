@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-23T23:17:04.820355+09:00",
-  "site_version": "2515",
+  "generated_at": "2026-12-23T23:19:33.796756+09:00",
+  "site_version": "2516",
   "novels": {
     "count": 57,
     "latest": {
       "path": "novel_nechigai.html",
       "title": "ねむボンと ひだまりの はり｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-23T23:16:11+09:00"
+      "updated_at": "2026-12-23T23:19:15+09:00"
     },
     "recent": [
       {
         "path": "novel_nechigai.html",
         "title": "ねむボンと ひだまりの はり｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-23T23:16:11+09:00"
+        "updated_at": "2026-12-23T23:19:15+09:00"
       },
       {
         "path": "novel23.html",
@@ -37,8 +37,8 @@
     ]
   },
   "archive": {
-    "version_entries": 1885,
-    "latest_version": 2515,
+    "version_entries": 1886,
+    "latest_version": 2516,
     "latest_record_date": "2026-12-23"
   }
 }
