@@ -1,14 +1,29 @@
 {
-  "generated_at": "2026-12-23T23:21:52.444283+09:00",
-  "site_version": "2517",
+  "generated_at": "2026-12-23T23:25:39.233203+09:00",
+  "site_version": "2518",
   "novels": {
     "count": 57,
     "latest": {
-      "path": "novel23.html",
-      "title": "ひょえボンの ちいさな からだ｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-23T23:20:07+09:00"
+      "path": "novel.html",
+      "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-23T23:25:00+09:00"
     },
     "recent": [
+      {
+        "path": "novel.html",
+        "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-23T23:25:00+09:00"
+      },
+      {
+        "path": "novel15.html",
+        "title": "ひょえボンと はじめての しんりょうじょ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-23T23:25:00+09:00"
+      },
+      {
+        "path": "novel_punihoppe.html",
+        "title": "第4話　ひょえボンの ぷにぷに ほっぺ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-23T23:25:00+09:00"
+      },
       {
         "path": "novel23.html",
         "title": "ひょえボンの ちいさな からだ｜ボンちゃんの小さな博物館",
@@ -18,27 +33,12 @@
         "path": "novels.html",
         "title": "ボンの しょうせつ",
         "updated_at": "2026-12-23T23:20:07+09:00"
-      },
-      {
-        "path": "novel_nechigai.html",
-        "title": "ねむボンと ひだまりの はり｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-23T23:19:15+09:00"
-      },
-      {
-        "path": "novel_aisatsu.html",
-        "title": "ひょえボンの あいさつ れんしゅう｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-23T22:59:49+09:00"
-      },
-      {
-        "path": "novel_nyanko.html",
-        "title": "ゲームの おはなし④　おこボンと ゆうやけの ゆーふぉー｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-23T22:59:49+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1887,
-    "latest_version": 2517,
+    "version_entries": 1888,
+    "latest_version": 2518,
     "latest_record_date": "2026-12-23"
   }
 }
