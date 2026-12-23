@@ -2,6 +2,11 @@
   "date": "2026-12-23",
   "entries": [
     {
+      "version": "v2430",
+      "text": "「ひょえボンと すこしの きょり」を 2しゅうめ ふくらませた(ばめん 10こ。やく 3まん字)",
+      "href": "novel19.html"
+    },
+    {
       "version": "v2429",
       "text": "「ボンって なあに ⑥ ボンの いる わけ」を さらに ふくらませた(ばめん 10こ。やく 3まん字)",
       "href": "novel_sakusha6.html"
@@ -35,11 +40,6 @@
       "version": "v2422",
       "text": "「ボンって なあに ⑥ ボンの いる わけ」を もう 1しゅう ふくらませた(ばめん 10こ)",
       "href": "novel_sakusha6.html"
-    },
-    {
-      "version": "v2421",
-      "text": "v2410 こぎ",
-      "href": "koushin.html"
     }
   ]
 }
