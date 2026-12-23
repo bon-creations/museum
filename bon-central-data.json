@@ -1,23 +1,28 @@
 {
-  "generated_at": "2026-12-23T10:08:25.539707+09:00",
-  "site_version": "2418",
+  "generated_at": "2026-12-23T10:12:29.712338+09:00",
+  "site_version": "2419",
   "novels": {
-    "count": 54,
+    "count": 55,
     "latest": {
       "path": "novel_sakusha5.html",
       "title": "ボンって なあに ⑤ ボンの なまえ｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-23T10:07:44+09:00"
+      "updated_at": "2026-12-23T10:12:23+09:00"
     },
     "recent": [
       {
         "path": "novel_sakusha5.html",
         "title": "ボンって なあに ⑤ ボンの なまえ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-23T10:07:44+09:00"
+        "updated_at": "2026-12-23T10:12:23+09:00"
+      },
+      {
+        "path": "novel_sakusha6.html",
+        "title": "ボンって なあに ⑥ ボンの いる わけ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-23T10:12:23+09:00"
       },
       {
         "path": "novels.html",
         "title": "ボンの しょうせつ",
-        "updated_at": "2026-12-23T10:07:44+09:00"
+        "updated_at": "2026-12-23T10:12:23+09:00"
       },
       {
         "path": "novel_sakusha2.html",
@@ -28,17 +33,12 @@
         "path": "novel_sakusha3.html",
         "title": "ボンって なあに ③ ボンの ほっぺ｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-23T09:51:21+09:00"
-      },
-      {
-        "path": "novel_sakusha4.html",
-        "title": "ボンって なあに ④ ボンの にとうしんと ころころ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-23T09:51:21+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1789,
-    "latest_version": 2418,
+    "version_entries": 1790,
+    "latest_version": 2419,
     "latest_record_date": "2026-12-23"
   }
 }
