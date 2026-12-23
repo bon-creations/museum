@@ -13,5 +13,5 @@ if(m&&S){var L=S.list,o=S.all(),n=0,got=[];L.forEach(function(x){if(o[x[0]]){n++
  d.innerHTML='<b>ACHIEVEMENTS</b><div class="n">'+n+' <small>/ '+L.length+' 達成('+p+'%)</small></div><div class="bar"><i style="width:'+p+'%"></i></div>'+(got.length?"<ul>"+got.slice(0,12).map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul>":"<p>まだ スタンプが ありません。博物館を 見てまわると ふえるぞ。</p>");
  var f=m.querySelector(".njg2");if(f&&f.nextSibling)m.insertBefore(d,f.nextSibling);else m.insertBefore(d,m.firstChild)}
 var ic={oko:"oko",niko:"niko",hyoe:"hyoe",mogu:"mogu",nemu:"nemu",tere:"tere",niji:"niji"};
-[].forEach.call(document.querySelectorAll("#t-bon .tjs a[href^='zukan.html#']"),function(a){var k=a.getAttribute("href").split("#")[1];if(!ic[k])return;var i=document.createElement("img");i.src="icon_round_"+ic[k]+".png";i.alt="";i.width=40;i.height=40;a.insertBefore(i,a.firstChild)})
+[].forEach.call(document.querySelectorAll("#t-bon .tjs a[href*='bp_g7-']"),function(a){var k=(a.getAttribute("href").match(/bp_g7-([a-z]+)\.html/)||[])[1];if(!ic[k])return;var i=document.createElement("img");i.src="icon_round_"+ic[k]+".png";i.alt="";i.width=40;i.height=40;a.insertBefore(i,a.firstChild)})
 }catch(e){}})})();

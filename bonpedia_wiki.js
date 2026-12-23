@@ -34,7 +34,7 @@ if(s8){var sec=s8.closest("section")||s8.parentNode;var h2=s8.closest("h2")||s8;
  function draw(id){var d=D[id];box.querySelector(".ib-h").textContent=d[0];box.querySelector(".ib-img").innerHTML='<img src="icon_round_'+id+'.png" alt="'+d[0]+'" width="96" height="96">';
   var t="";for(var i=0;i<5;i++)t+="<tr><th>"+L[i]+"</th><td>"+d[i+1]+"</td></tr>";box.querySelector("tbody").innerHTML=t;
   [].forEach.call(box.querySelectorAll(".ib-tabs button"),function(b){b.setAttribute("aria-pressed",b.dataset.id===id?"true":"false")})}
- box.innerHTML='<div class="ib-h"></div><div class="ib-tabs"></div><div class="ib-img"></div><table><tbody></tbody></table><div class="ib-f"><a href="zukan.html">ずかんで くわしく 見る</a></div>';
+ box.innerHTML='<div class="ib-h"></div><div class="ib-tabs"></div><div class="ib-img"></div><table><tbody></tbody></table><div class="ib-f"><a href="https://bon-creations.github.io/bonpedia/">Bonpediaで くわしく 見る</a></div>';
  ids.forEach(function(id){var b=document.createElement("button");b.type="button";b.dataset.id=id;b.textContent=D[id][0].replace("ボン","");b.addEventListener("click",function(){draw(id)});box.querySelector(".ib-tabs").appendChild(b)});
  draw("oko");h2.parentNode.insertBefore(box,h2.nextSibling);}
 }catch(e){}})();

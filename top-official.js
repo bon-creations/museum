@@ -9,13 +9,12 @@ var PICK=[
 ];
 var NEWS=[
  ["12/07","おへや","おへやの 見た目を トモダチコレクションふうに したよ","oheya.html"],
- ["12/07","ずかん","ずかんに 図鑑カードの 見出しを 足したよ","zukan.html"],
  ["12/07","ゲーム","ゲームの ページを ストアふうに したよ","games.html"],
  ["12/07","小説","小説に「作品情報」を 足したよ","novels.html"],
  ["12/07","小説","「いいたい ことが ある ひょえボン」を 17章に したよ","novel_iitai.html"],
  ["12/07","ボンペディア","「おまかせ表示」と ページの いちばん下の 情報を 足したよ","bonpedia.html"]
 ];
-var BN=[["ゲーム","games.html"],["小説","novels.html"],["ずかん","zukan.html"],["ボンの おへや","oheya.html"],["つくった ひと","creators.html"],["ボンペディア","bonpedia.html"]];
+var BN=[["ゲーム","games.html"],["小説","novels.html"],["ボンの おへや","oheya.html"],["つくった ひと","creators.html"],["ボンペディア","bonpedia.html"]];
 var at=document.getElementById("entrance");if(!at||document.getElementById("bmOff"))return;
 var e=function(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")};
 var h='<style>#bmOff{margin:14px 0 18px}#bmOff h2.of{display:flex;align-items:baseline;gap:8px;margin:0 0 8px;font-size:15px;letter-spacing:.14em;color:#7A2434;border:0;padding:0}#bmOff h2.of small{font-size:12px;letter-spacing:.08em;color:#5B4C3E;font-weight:700}'

@@ -154,37 +154,37 @@ window.BM_DATA={
   "chara": [
    {
     "n": "おこボン",
-    "u": "zukan.html#oko",
+    "u": "https://bon-creations.github.io/bonpedia/bp_g7-oko.html",
     "d": "短気で ツンツン。実は 面倒見が よくて キレイ好き"
    },
    {
     "n": "にこボン",
-    "u": "zukan.html#niko",
+    "u": "https://bon-creations.github.io/bonpedia/bp_g7-niko.html",
     "d": "お調子者で 気づかい上手。だれとでも すぐ 友だち"
    },
    {
     "n": "ひょえボン",
-    "u": "zukan.html#hyoe",
+    "u": "https://bon-creations.github.io/bonpedia/bp_g7-hyoe.html",
     "d": "シリーズ最年少。なんでも こわい 心配性"
    },
    {
     "n": "もぐボン",
-    "u": "zukan.html#mogu",
+    "u": "https://bon-creations.github.io/bonpedia/bp_g7-mogu.html",
     "d": "食いしん坊で 料理が 得意"
    },
    {
     "n": "ねむボン",
-    "u": "zukan.html#nemu",
+    "u": "https://bon-creations.github.io/bonpedia/bp_g7-nemu.html",
     "d": "マイペースな ねぼすけ。どこでも 寝られる"
    },
    {
     "n": "てれボン",
-    "u": "zukan.html#tere",
+    "u": "https://bon-creations.github.io/bonpedia/bp_g7-tere.html",
     "d": "照れ屋で あわてんぼう。詩を 書くのが 趣味"
    },
    {
     "n": "にじボン",
-    "u": "zukan.html#rain",
+    "u": "https://bon-creations.github.io/bonpedia/bp_g7-niji.html",
     "d": "物知りで 自信たっぷり。博物館の ガイド役"
    }
   ]

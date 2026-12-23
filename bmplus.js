@@ -60,7 +60,7 @@ function renderResume(){
     h+='<details class="rc-more"><summary>せつめいと けしかた</summary><p class="rc-note">ゲームは、この博物館から ひらいた「さいきん あそんだ」だけ 出るよ(ゲームの セーブは、それぞれの ゲームの中に あるよ)。</p><button type="button" class="rc-del" id="rcDel">れきしを けす</button></details>';
   }else{
     h+='<p class="rc-note">まだ れきしが ないぞ。まずは ここから どうぞ。</p>';
-    [["novel.html","book","小説 第1話","ひょえボンの はじめての おうち"],["zukan.html","book","ずかん","ボンたちのずかん"],["games.html","game","ゲーム","ボンちゃんの ゲーム"]].forEach(function(r){h+='<a class="rc-row" href="'+r[0]+'"><span class="rc-k">'+ic(r[1])+r[2]+'</span><span class="rc-t">'+r[3]+'</span><span class="rc-g">ひらく →</span></a>'});
+    [["novel.html","book","小説 第1話","ひょえボンの はじめての おうち"],["games.html","game","ゲーム","ボンちゃんの ゲーム"]].forEach(function(r){h+='<a class="rc-row" href="'+r[0]+'"><span class="rc-k">'+ic(r[1])+r[2]+'</span><span class="rc-t">'+r[3]+'</span><span class="rc-g">ひらく →</span></a>'});
   }
   box.innerHTML=h;
   var d=document.getElementById("rcDel");
@@ -69,8 +69,8 @@ function renderResume(){
 
 /* ---------- 2. 博物館ガイドツアー ---------- */
 var TOURS=[
- {id:"first",name:"はじめてのボンツアー",ico:"sprout",desc:"ボンたちに はじめて あうボンの コース。ずかん・おしゃべり・診断・ゲームを じゅんばんに めぐるぞ。",stops:[
-  ["zukan.html","ボンたちのずかん","7人の ボンの プロフィールが 見られるのだ。"],
+ {id:"first",name:"はじめてのボンツアー",ico:"sprout",desc:"ボンたちに はじめて あうボンの コース。Bonpedia・おしゃべり・診断・ゲームを じゅんばんに めぐるぞ。",stops:[
+  ["https://bon-creations.github.io/bonpedia/","Bonpedia","ボン界の 百科事典で、7人の ボンの プロフィールが 見られるのだ。"],
   ["talk.html","ボンたちと おしゃべり","ボンに ひとこと かけると、へんじを くれるぞ。"],
   ["shindan.html","ボン診断","8つの 質問で、あなたに にた ボンが わかるぞ。"],
   ["games.html","ボンちゃんの ゲーム","ボンたちの ゲームが ぜんぶ ならんでいるのだ。"]]},

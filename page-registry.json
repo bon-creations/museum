@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "page_count": 127,
+  "page_count": 126,
   "pages": [
     {
       "path": "aisatsu.html",
@@ -630,11 +630,6 @@
     {
       "path": "yobikata.html",
       "url": "https://bon-creations.github.io/museum/yobikata.html",
-      "category": "museum"
-    },
-    {
-      "path": "zukan.html",
-      "url": "https://bon-creations.github.io/museum/zukan.html",
       "category": "museum"
     }
   ]

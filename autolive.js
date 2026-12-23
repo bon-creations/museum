@@ -16,7 +16,7 @@ function mergeK(){
   var add=src.filter(function(li){var b=li.querySelector("b");return b&&!have[b.textContent]});
   add.reverse().forEach(function(li){var n=document.importNode(li,true);n.style.background="rgba(255,236,160,.7)";ul.insertBefore(n,ul.firstChild);ul.insertBefore(document.createTextNode("\n"),n.nextSibling)});
  })}
-function cat(h){h=String(h||"");if(/oheya|bonhouse|house/i.test(h))return "おへや";if(/bonpedia|bp_/i.test(h))return "ボンペディア";if(/novel/i.test(h))return "小説";if(/games|game/i.test(h))return "ゲーム";if(/zukan/i.test(h))return "ずかん";if(/wallpaper/i.test(h))return "配布";return "博物館"}
+function cat(h){h=String(h||"");if(/oheya|bonhouse|house/i.test(h))return "おへや";if(/bonpedia|bp_/i.test(h))return "ボンペディア";if(/novel/i.test(h))return "小説";if(/games|game/i.test(h))return "ゲーム";if(/wallpaper/i.test(h))return "配布";return "博物館"}
 function newsTop(){
  var feed=document.getElementById("bmOffNews");if(!feed)return Promise.resolve();
  return get("daily-news.json").then(function(r){return r.json()}).then(function(data){

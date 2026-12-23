@@ -26,10 +26,10 @@ while(main.firstChild)mn.appendChild(main.firstChild);
 if(/^(creators|sukimono|zukan|koushin)\.html$/.test(path)){
  var kb=document.createElement("aside");kb.className="bpw-kifu";kb.innerHTML='<button type="button" class="x" aria-label="とじる">×</button><b>ここからの おねがい</b><p>寄付…は募っていないが、<b>感想や修正案をくれると助かるぞ！</b></p><p class="lk"><a href="https://x.com/BON_CREATIONS" target="_blank" rel="noopener">X(旧Twitter)で おくる</a><a href="https://www.instagram.com/bon__creations/" target="_blank" rel="noopener">Instagramで おくる</a></p>';
  kb.querySelector(".x").addEventListener("click",function(){kb.remove()});mn.insertBefore(kb,mn.firstChild)}
-/* つくった ひと: さくしゃボンの 情報ボックス(ずかんの 既存データ) */
+/* つくった ひと: さくしゃボンの 情報ボックス(Bonpediaの 既存データ) */
 if(path==="creators.html"){var sh=[].filter.call(hs,function(h){return h.textContent.trim()==="さくしゃボン"})[0];
  if(sh){var ib=document.createElement("aside");ib.className="bpw-info";ib.setAttribute("aria-label","さくしゃボン(情報ボックス)");
-  ib.innerHTML='<div class="ib-h">さくしゃボン</div><div class="ib-img"><img src="icon_round_sakusha.png" alt="さくしゃボン" width="96" height="96" onerror="this.parentNode.style.display=\'none\'"></div><table><tbody><tr><th>種類</th><td>二頭身のボン(クリエイターをモデルにした)</td></tr><tr><th>誕生日</th><td>9月15日</td></tr><tr><th>はじまり</th><td>クリエイターのボンちゃんが、自分をモデルに、かわいく二頭身にした</td></tr><tr><th>やくわり</th><td>ボンたちを見守り、博物館の記録を管理する</td></tr></tbody></table><div class="ib-f"><a href="zukan.html#z3">ずかんで 見る</a></div>';
+  ib.innerHTML='<div class="ib-h">さくしゃボン</div><div class="ib-img"><img src="icon_round_sakusha.png" alt="さくしゃボン" width="96" height="96" onerror="this.parentNode.style.display=\'none\'"></div><table><tbody><tr><th>種類</th><td>二頭身のボン(クリエイターをモデルにした)</td></tr><tr><th>誕生日</th><td>9月15日</td></tr><tr><th>はじまり</th><td>クリエイターのボンちゃんが、自分をモデルに、かわいく二頭身にした</td></tr><tr><th>やくわり</th><td>ボンたちを見守り、博物館の記録を管理する</td></tr></tbody></table><div class="ib-f"><a href="https://bon-creations.github.io/bonpedia/">Bonpediaで 見る</a></div>';
   sh.parentNode.insertBefore(ib,sh.nextSibling)}}
 wrap.appendChild(side);wrap.appendChild(mn);main.appendChild(wrap);main.parentNode.insertBefore(bar,main);
 var st=document.createElement("style");st.textContent="html{scroll-padding-top:70px}";document.head.appendChild(st);

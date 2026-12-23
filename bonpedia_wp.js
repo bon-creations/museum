@@ -47,7 +47,7 @@ var wh='<div class="wp-box wp-dy"><h3>今日は何の日</h3>';
 if(today.length)wh+='<p>'+(now.getMonth()+1)+'月'+now.getDate()+'日は、'+today.map(function(b){return b[0]}).join("・")+'の たんじょうびである。</p>';
 else if(next){var ns=[next[0]];for(var k=2;k<next.length;k++)ns.push(next[k]);
  wh+='<p>つぎの たんじょうびは '+ns[0][1]+'月'+ns[0][2]+'日(あと'+next[1]+'日)の '+(ns.length>1?'おこ・にこ・もぐ・ねむ・てれの5人':ns[0][0])+'。</p>'}
-wh+='<p class="wp-sm"><a href="zukan.html">ずかん</a>に 7人の 誕生日が 載っている。</p></div>';
+wh+='<p class="wp-sm"><a href="https://bon-creations.github.io/bonpedia/">Bonpedia</a>に 7人の 誕生日が 載っている。</p></div>';
 /* 分野から探す */
 var cat='<div class="wp-box wp-ct"><h3>分野から探す</h3><p>'+h2s.map(function(h){return '<a href="#'+h.id+'">'+esc(txt(h.querySelector(".t")))+'</a>'}).join(" ・ ")+'</p></div>';
 /* 最近の更新(koushin から) */

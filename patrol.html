@@ -62,7 +62,7 @@ ul{padding-left:1.3em}footer{text-align:center;font-size:14px;margin-top:20px}
 <script>
 (function(){
 "use strict";
-var pages=["index.html","tenji.html","gallery.html","music.html","games.html","zukan.html","world.html","creators.html","novels.html","oheya.html","baito.html"];
+var pages=["index.html","tenji.html","gallery.html","music.html","games.html","world.html","creators.html","novels.html","oheya.html","baito.html"];
 var run=document.getElementById("run"),results=document.getElementById("results"),summary=document.getElementById("summary"),bar=document.getElementById("bar"),saveReport=document.getElementById("saveReport"),saveStatus=document.getElementById("saveStatus");
 var reportItems=[],lastReport=null;
 function add(label,kind,detail){reportItems.push({label:label,kind:kind,detail:detail});var d=document.createElement("div");d.className="result";var b=document.createElement("b");b.className=kind;b.textContent=kind==="ok"?"確認":kind==="bad"?"要確認":"対象外";var t=document.createElement("div");t.textContent=label;var s=document.createElement("small");s.className="status";s.textContent=detail;d.appendChild(b);d.appendChild(t);d.appendChild(s);results.appendChild(d)}
