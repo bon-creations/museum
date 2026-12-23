@@ -2,14 +2,19 @@
   "date": "2026-12-23",
   "entries": [
     {
+      "version": "v2418",
+      "text": "「ボンって なあに ⑥」を とりさげた(さくじょ。ほかの おはなしは そのまま)",
+      "href": "novels.html"
+    },
+    {
       "version": "v2417",
       "text": "「ボンって なあに ⑥」を もう 1しゅう ふくらませた(ばめん 10こ)",
-      "href": "novel_sakusha6.html"
+      "href": "koushin.html"
     },
     {
       "version": "v2416",
       "text": "「ボンって なあに ⑥」に ばめんを 10こ たして ふくらませた(のぞみは 5万字へ、いまは 約1.8万字)",
-      "href": "novel_sakusha6.html"
+      "href": "koushin.html"
     },
     {
       "version": "v2415",
@@ -19,7 +24,7 @@
     {
       "version": "v2414",
       "text": "新しい おはなし「ボンって なあに ⑥ ボンの おなかと ぷるぷる」を 公開した(ひょえの 一人称)",
-      "href": "novel_sakusha6.html"
+      "href": "koushin.html"
     },
     {
       "version": "v2413",
@@ -35,11 +40,6 @@
       "version": "v2411",
       "text": "「ボンって なあに ③④」を ひょえの 一人称(ボン)の 視点に そろえた(④は③と あわせて)",
       "href": "novel_sakusha4.html"
-    },
-    {
-      "version": "v2410",
-      "text": "「ボンって なあに ②」を ひょえの 一人称(ボン)の 視点に そろえた",
-      "href": "novel_sakusha2.html"
     }
   ]
 }
