@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-23T23:00:41.405726+09:00",
-  "site_version": "2509",
+  "generated_at": "2026-12-23T23:02:43.244477+09:00",
+  "site_version": "2510",
   "novels": {
     "count": 57,
     "latest": {
-      "path": "novel23.html",
-      "title": "ひょえボンの ちいさな からだ｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-23T22:59:49+09:00"
+      "path": "novels.html",
+      "title": "ボンの しょうせつ",
+      "updated_at": "2026-12-23T23:02:25+09:00"
     },
     "recent": [
+      {
+        "path": "novels.html",
+        "title": "ボンの しょうせつ",
+        "updated_at": "2026-12-23T23:02:25+09:00"
+      },
       {
         "path": "novel23.html",
         "title": "ひょえボンの ちいさな からだ｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel_pi_yo.html",
         "title": "第13話　ひょえボンと ちいさな おともだち｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-23T22:59:49+09:00"
-      },
-      {
-        "path": "novel_puzzle.html",
-        "title": "ゲームの おはなし②　にこボンと ひびく ボンの うた｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-23T22:59:49+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1879,
-    "latest_version": 2509,
+    "version_entries": 1880,
+    "latest_version": 2510,
     "latest_record_date": "2026-12-23"
   }
 }
