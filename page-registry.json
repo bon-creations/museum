@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "page_count": 123,
+  "page_count": 124,
   "pages": [
     {
       "path": "aisatsu.html",
@@ -90,6 +90,11 @@
     {
       "path": "ehon2.html",
       "url": "https://bon-creations.github.io/museum/ehon2.html",
+      "category": "museum"
+    },
+    {
+      "path": "ehon3.html",
+      "url": "https://bon-creations.github.io/museum/ehon3.html",
       "category": "museum"
     },
     {
