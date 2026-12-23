@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-23T10:35:42.701575+09:00",
-  "site_version": "2422",
+  "generated_at": "2026-12-23T10:39:16.355440+09:00",
+  "site_version": "2423",
   "novels": {
     "count": 55,
     "latest": {
       "path": "novel_sakusha6.html",
       "title": "ボンって なあに ⑥ ボンの いる わけ｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-23T10:35:03+09:00"
+      "updated_at": "2026-12-23T10:39:09+09:00"
     },
     "recent": [
       {
         "path": "novel_sakusha6.html",
         "title": "ボンって なあに ⑥ ボンの いる わけ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-23T10:35:03+09:00"
+        "updated_at": "2026-12-23T10:39:09+09:00"
       },
       {
         "path": "novel_puni.html",
@@ -37,8 +37,8 @@
     ]
   },
   "archive": {
-    "version_entries": 1793,
-    "latest_version": 2422,
+    "version_entries": 1794,
+    "latest_version": 2423,
     "latest_record_date": "2026-12-23"
   }
 }
