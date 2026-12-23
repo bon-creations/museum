@@ -1,18 +1,23 @@
 {
-  "generated_at": "2026-12-23T20:47:32.375546+09:00",
-  "site_version": "2482",
+  "generated_at": "2026-12-23T20:50:12.184833+09:00",
+  "site_version": "2483",
   "novels": {
     "count": 55,
     "latest": {
-      "path": "novels.html",
-      "title": "ボンの しょうせつ",
-      "updated_at": "2026-12-23T20:46:13+09:00"
+      "path": "novel1b.html",
+      "title": "ひょえボンの はじめての おはよう｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-23T20:50:01+09:00"
     },
     "recent": [
       {
+        "path": "novel1b.html",
+        "title": "ひょえボンの はじめての おはよう｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-23T20:50:01+09:00"
+      },
+      {
         "path": "novels.html",
         "title": "ボンの しょうせつ",
-        "updated_at": "2026-12-23T20:46:13+09:00"
+        "updated_at": "2026-12-23T20:50:01+09:00"
       },
       {
         "path": "novel8.html",
@@ -28,17 +33,12 @@
         "path": "novel_punihoppe.html",
         "title": "第4話　ひょえボンの ぷにぷに ほっぺ｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-23T20:34:56+09:00"
-      },
-      {
-        "path": "novel1b.html",
-        "title": "ひょえボンの はじめての おはよう｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-23T17:29:36+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1852,
-    "latest_version": 2482,
+    "version_entries": 1853,
+    "latest_version": 2483,
     "latest_record_date": "2026-12-23"
   }
 }
