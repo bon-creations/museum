@@ -2,6 +2,11 @@
   "date": "2026-12-23",
   "entries": [
     {
+      "version": "v2427",
+      "text": "v2427 我輩は副管理ボンである：登録制のきっかけを追加",
+      "href": "koushin.html"
+    },
+    {
       "version": "v2426",
       "text": "v2426 ぐみ先生といろはちゃんの暮らしを小説3話に追加",
       "href": "koushin.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2420",
       "text": "「ボンって なあに ⑥ ボンの いる わけ」を ふくらませた(ばめん 10こ)",
-      "href": "novel_sakusha6.html"
-    },
-    {
-      "version": "v2419",
-      "text": "あたらしい おはなし「ボンって なあに ⑥ ボンの いる わけ」を 公開した(ひょえの 一人称。こたえは でない)",
       "href": "novel_sakusha6.html"
     }
   ]
