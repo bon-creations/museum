@@ -1,14 +1,24 @@
 {
-  "generated_at": "2026-12-24T07:07:51.236040+09:00",
-  "site_version": "2539",
+  "generated_at": "2026-12-24T07:07:59.246162+09:00",
+  "site_version": "2540",
   "novels": {
     "count": 58,
     "latest": {
-      "path": "novel_fukukanri.html",
-      "title": "我輩は副管理ボンである｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-24T07:07:12+09:00"
+      "path": "novel9.html",
+      "title": "ひょえボンの せいちょう の しるし｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-24T07:07:54+09:00"
     },
     "recent": [
+      {
+        "path": "novel9.html",
+        "title": "ひょえボンの せいちょう の しるし｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-24T07:07:54+09:00"
+      },
+      {
+        "path": "novels.html",
+        "title": "ボンの しょうせつ",
+        "updated_at": "2026-12-24T07:07:54+09:00"
+      },
       {
         "path": "novel_fukukanri.html",
         "title": "我輩は副管理ボンである｜ボンちゃんの小さな博物館",
@@ -20,25 +30,15 @@
         "updated_at": "2026-12-24T07:05:37+09:00"
       },
       {
-        "path": "novels.html",
-        "title": "ボンの しょうせつ",
-        "updated_at": "2026-12-24T07:03:44+09:00"
-      },
-      {
         "path": "novel.html",
         "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-24T07:01:50+09:00"
-      },
-      {
-        "path": "novel14.html",
-        "title": "ひょえボンと いっしょに まるまる夜｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-24T07:01:50+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1909,
-    "latest_version": 2539,
+    "version_entries": 1910,
+    "latest_version": 2540,
     "latest_record_date": "2026-12-23"
   }
 }
