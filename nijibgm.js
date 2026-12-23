@@ -26,7 +26,7 @@ if(document.body)add();else document.addEventListener("DOMContentLoaded",add);
 var subs=[];function fire(){subs.forEach(function(f){try{f()}catch(e){}})}
 function other(){try{if(window.bmBgm&&bmBgm.on())bmBgm.stop()}catch(e){}}
 function savePos(){if(a.currentTime>0){st.ts[cur]=a.currentTime;sv()}}
-var held=false;function go(){if(document.hidden){held=true;return}other();var t=st.ts[cur];if(t&&!isNaN(t)){try{a.currentTime=t}catch(e){}}var p=a.play();if(p&&p.then)p.then(fire,fire);fire()}
+var held=false;function go(){if(document.hidden){held=true;return}other();/* 保存した位置からは再開しない(ページを開いて流すときは、曲のさいしょから) */var p=a.play();if(p&&p.then)p.then(fire,fire);fire()}
 function stop(){a.pause();fire()}
 function pick(k){if(!S[k]||!S[k].f||k===cur)return;var was=!a.paused;savePos();a.pause();cur=k;a.src=S[k].f;try{a.load()}catch(e){}if(was)go();else fire()}
 /* ボンを えらぶボタン(カードと⚙で共通) */
