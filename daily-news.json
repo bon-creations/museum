@@ -2,6 +2,11 @@
   "date": "2026-12-23",
   "entries": [
     {
+      "version": "v2421",
+      "text": "v2410 こぎ",
+      "href": "koushin.html"
+    },
+    {
       "version": "v2420",
       "text": "「ボンって なあに ⑥ ボンの いる わけ」を ふくらませた(ばめん 10こ)",
       "href": "novel_sakusha6.html"
@@ -35,11 +40,6 @@
       "version": "v2414",
       "text": "新しい おはなし「ボンって なあに ⑥ ボンの おなかと ぷるぷる」を 公開した(ひょえの 一人称)",
       "href": "koushin.html"
-    },
-    {
-      "version": "v2413",
-      "text": "「ボンって なあに ②③④⑤」の 枠を ひょえボンの 青に そろえた(①と⓪は さくしゃボンのまま)",
-      "href": "novel_sakusha5.html"
     }
   ]
 }
