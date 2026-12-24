@@ -2,6 +2,11 @@
   "date": "2026-12-24",
   "entries": [
     {
+      "version": "v2580",
+      "text": "トップに つみつみ九梵城のバナーを追加",
+      "href": "banners.js"
+    },
+    {
       "version": "v2579",
       "text": "つみつみ九梵城のサムネを差し替え",
       "href": "g_tsumi.webp"
@@ -35,11 +40,6 @@
       "version": "v2573",
       "text": "絵本に『ひょえボンの はじめての お赤飯』(6さつめ)を 追加したよ。",
       "href": "ehon6.html"
-    },
-    {
-      "version": "v2572",
-      "text": "小説の絵を ぜんぶ けしたよ（一覧の ちいさな 絵も、絵の ファイルも）。",
-      "href": "novel7.html"
     }
   ]
 }

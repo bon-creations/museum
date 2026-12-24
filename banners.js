@@ -3,6 +3,7 @@
    from/to は 表示する 期間(YYYY-MM-DD、どちらも 省略できる)。 */
 (function(){"use strict";
 var BANNERS=[
+ {id:"tsumi",img:"bn_tsumi.webp",w:1800,h:600,alt:"つみつみ九梵城。夜の九梵城に提灯が灯り、積み上がった建物の絵と、ゲームの題字が並ぶバナー。ゲームへ",href:"https://bon-creations.github.io/kowbon/"},
  {id:"hyoe-hoppe",img:"hyoe-hoppe-banner.webp",w:1200,h:675,alt:"ひょえボンが鏡の前で自分のほっぺをむにっと伸ばしているイラスト。ボンのほっぺの記事へ",href:"https://bon-creations.github.io/bonpedia/bp_g3-hoppe.html"},
  {id:"nanabon",img:"nanabon-logo.webp",w:1200,h:675,alt:"架空アニメ企画『ななぼん！～ボンたちのいろどりライフ～』のロゴ。実際のアニメ化予定はありません。特設サイトへ",href:"nanabon.html"},
  {id:"charasong",img:"bn_charasong.webp",w:1200,h:675,alt:"ボンたちの キャラソン。8人のボンが それぞれの うたを うたっているバナー",href:"music.html#allsongs"},
