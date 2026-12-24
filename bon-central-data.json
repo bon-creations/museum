@@ -1,14 +1,24 @@
 {
-  "generated_at": "2026-12-24T10:17:46.601939+09:00",
-  "site_version": "2555",
+  "generated_at": "2026-12-24T10:21:17.596694+09:00",
+  "site_version": "2556",
   "novels": {
     "count": 59,
     "latest": {
-      "path": "novel10.html",
-      "title": "ひょえと みのボン｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-24T10:16:56+09:00"
+      "path": "novel_moshimo1.html",
+      "title": "もしものおはなし①　もしも 二頭身じゃなくなったら｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-24T10:21:12+09:00"
     },
     "recent": [
+      {
+        "path": "novel_moshimo1.html",
+        "title": "もしものおはなし①　もしも 二頭身じゃなくなったら｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-24T10:21:12+09:00"
+      },
+      {
+        "path": "novel_moshimo5.html",
+        "title": "もしものおはなし⑤　もしも 7体が おとなに なったら｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-24T10:21:12+09:00"
+      },
       {
         "path": "novel10.html",
         "title": "ひょえと みのボン｜ボンちゃんの小さな博物館",
@@ -23,22 +33,12 @@
         "path": "novel15.html",
         "title": "ひょえボンと はじめての しんりょうじょ｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-24T10:16:56+09:00"
-      },
-      {
-        "path": "novel19.html",
-        "title": "ひょえボンと すこしの きょり｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-24T10:14:20+09:00"
-      },
-      {
-        "path": "novel_nakayoshi.html",
-        "title": "なかよしな 日々｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-24T10:14:20+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1925,
-    "latest_version": 2555,
+    "version_entries": 1926,
+    "latest_version": 2556,
     "latest_record_date": "2026-12-23"
   }
 }
