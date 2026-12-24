@@ -2,7 +2,7 @@
 <html lang="ja" data-room="home">
 <head>
 <meta charset="utf-8">
-<meta name="site-version" content="20261224-2558">
+<meta name="site-version" content="20261224-2559">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <base href="../">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -1023,7 +1023,9 @@ document.body.insertBefore(w,document.body.firstChild);var fx=function(){var bar
 <script>(function(){try{var f=document.querySelector("footer");if(!f)return;var t=document.title,u=location.href.split("#")[0];var a=document.createElement("a");a.href="https://twitter.com/intent/tweet?text="+encodeURIComponent(t)+"&url="+encodeURIComponent(u);a.target="_blank";a.rel="noopener";a.textContent="Xで このページを シェア";a.style.cssText="display:block;width:max-content;max-width:90%;margin:18px auto;padding:10px 20px;border:2px solid #5E7A1E;border-radius:999px;color:#5E7A1E;background:#fff8e8;font-weight:700;text-decoration:none;text-align:center";f.parentNode.insertBefore(a,f)}catch(e){}})();</script>
 <script src="a11y.js"></script>
 <script src="housepin.js?v=2233" defer></script><script src="handemoji.js?v=1762" defer></script><script src="bonlight.js?v=1770" defer></script><script src="bonroom_life.js?v=2025"></script><script src="bonhouse_sim.js?v=2238"></script><script src="bonhouse_shared.js?v=2144"></script><script src="bonhouse_time.js?v=2026"></script><script src="bonhouse_life.js?v=2040"></script><script src="bonhouse_autonomy.js?v=2366"></script><script src="autoupdate.js?v=2237"></script>
-<style id="bon-home-tabmerge-v2213">.ohtab[data-t="gohan"],.ohtab[data-t="koryu"]{display:none!important}</style>
+<style id="bon-home-tabmerge-v2213">.ohtab[data-t="gohan"],.ohtab[data-t="koryu"]{display:none!important}/* v2559: ふきだしの文字が はこから はみでないように、せりふの長さに合わせて高さを のばす */
+html body.bon-room-open #ohRoom #ohSay.ohsay,html body:has(#ohRoom:not([hidden])) #ohRoom #ohSay.ohsay,html body #ohRoom>#ohSay.ohsay{height:auto!important;min-height:4.4em!important;max-height:none!important;overflow:visible!important;box-sizing:border-box!important;padding-top:8px!important;padding-bottom:8px!important}
+</style>
 <script id="bon-home-tabmerge-v2213-js">(function(){var P={gohan:"sugo",koryu:"fure"};function pn(t){return document.querySelector('.ohpn[data-t="'+t+'"]')}
 function sync(){Object.keys(P).forEach(function(c){var m=pn(P[c]),x=pn(c);if(!m||!x)return;if(x.hidden!==m.hidden)x.hidden=m.hidden})}
 function go(){if(!pn("gohan")||!pn("koryu")||!document.querySelector('.ohtab[data-t="sugo"]'))return false;var a=document.querySelector('.ohtab[data-t="sugo"]'),b=document.querySelector('.ohtab[data-t="fure"]');a.textContent="すごす・ごはん";b.textContent="ふれあい・交流";
