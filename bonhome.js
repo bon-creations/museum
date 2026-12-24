@@ -563,15 +563,6 @@ window.addEventListener("error",function(e){say((e.message||"error")+" "+String(
 window.addEventListener("unhandledrejection",function(e){say("promise: "+(e.reason&&e.reason.message||e.reason))});
 }catch(e){}})();
 
-/* v2240: ボタンを おしても 画面が かわらない ときに、その わけを 下の 赤い帯に 出す(しらべる用) */
-(function(){try{
-function sig(){var r=document.getElementById("ohRoom"),s=document.getElementById("ohSel"),o=document.querySelector("#bhRooms .on");return [r&&r.hidden,s&&s.hidden,o&&o.dataset.room,Math.round(window.pageYOffset||0),document.querySelectorAll(".hmv:not([hidden])").length].join("|")}
-var box=null;function say(m){try{if(!box){box=document.createElement("div");box.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:2147483000;background:#2a4a7a;color:#fff;font:12px/1.5 sans-serif;padding:8px 10px;border-radius:10px;max-height:34vh;overflow:auto";box.addEventListener("click",function(){box.remove();box=null});document.body.appendChild(box)}box.textContent="しらべ(タップで けす): "+m}catch(x){}}
-document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest(".bhl-room,.ohc,#ohRoom button,#hmNav button,.hmb");if(!b)return;
- var s0=sig(),cls=(b.className||"").toString().slice(0,24),tx=(b.textContent||"").trim().slice(0,10);
- setTimeout(function(){var s1=sig();if(s0===s1){var st="";try{st="state="+(window.BonHouseAutonomy&&BonHouseAutonomy.getState&&BonHouseAutonomy.getState()?"ok":"NONE")}catch(x){st="state=err"}say("おしたけど かわらない: ["+cls+"] "+tx+" / "+st+" / "+s1+" / "+(navigator.standalone?"app":"web"))}},900)},true);
-}catch(e){}})();
-
 /* v2242: おせわ中(部屋の画面)は、ボンと セリフを 上に はりつけて、ずっと 見えるままにする */
 (function(){try{
 var st=document.createElement("style");st.id="ohStickyCss";

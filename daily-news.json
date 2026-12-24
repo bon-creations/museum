@@ -2,6 +2,11 @@
   "date": "2026-12-24",
   "entries": [
     {
+      "version": "v2565",
+      "text": "おうちの 青い おびを けしたよ",
+      "href": "bonhome/index.html"
+    },
+    {
       "version": "v2564",
       "text": "えほんにも「ボンの日常」の BGMを つけたよ",
       "href": "ehon.html"
@@ -35,11 +40,6 @@
       "version": "v2558",
       "text": "おうちの家具をタップすると、ボンたちが一言しゃべるようになったよ（おふろ・げんかん・にわ・書斎・個室の家具）。",
       "href": "bonhome/index.html"
-    },
-    {
-      "version": "v2557",
-      "text": "ボンって なあに⑥に、ボンの本能の声を少し足した。",
-      "href": "novel_sakusha6.html"
     }
   ]
 }
