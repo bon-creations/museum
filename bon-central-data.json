@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-24T10:21:54.977015+09:00",
-  "site_version": "2556",
+  "generated_at": "2026-12-24T10:31:44.065167+09:00",
+  "site_version": "2557",
   "novels": {
     "count": 59,
     "latest": {
-      "path": "novel_moshimo1.html",
-      "title": "もしものおはなし①　もしも 二頭身じゃなくなったら｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-24T10:21:12+09:00"
+      "path": "novel_sakusha6.html",
+      "title": "ボンって なあに ⑥ ボンの いる わけ｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-24T10:31:39+09:00"
     },
     "recent": [
+      {
+        "path": "novel_sakusha6.html",
+        "title": "ボンって なあに ⑥ ボンの いる わけ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-24T10:31:39+09:00"
+      },
       {
         "path": "novel_moshimo1.html",
         "title": "もしものおはなし①　もしも 二頭身じゃなくなったら｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel14.html",
         "title": "ひょえボンと いっしょに まるまる夜｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-24T10:16:56+09:00"
-      },
-      {
-        "path": "novel15.html",
-        "title": "ひょえボンと はじめての しんりょうじょ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-24T10:16:56+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1926,
-    "latest_version": 2556,
+    "version_entries": 1927,
+    "latest_version": 2557,
     "latest_record_date": "2026-12-23"
   }
 }
