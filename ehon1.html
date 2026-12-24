@@ -304,5 +304,6 @@ document.getElementById("ehprev").onclick=function(){go(-1)};document.getElement
 document.addEventListener("keydown",function(e){if(mode!=="slide")return;if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1)});
 var x0=null;sec.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});sec.addEventListener("touchend",function(e){if(x0===null||mode!=="slide")return;var d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>50)go(d<0?1:-1)},{passive:true});
 var m="slide";try{m=localStorage.getItem("ehonView")==="list"?"list":"slide"}catch(e){}setm(m,true)})()</script>
+<script src="bgm.js"></script><script>window.bmNijiExtra=[{k:"bondaily",n:"ボンの日常",t:"ボンの日常",g:"ボンたちの 日常の 音楽",f:"bon_daily.mp3"}]</script><script src="nijibgm.js"></script>
 <script src="a11y.js"></script>
 </body></html>
