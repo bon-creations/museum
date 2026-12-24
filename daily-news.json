@@ -2,6 +2,11 @@
   "date": "2026-12-24",
   "entries": [
     {
+      "version": "v2571",
+      "text": "小説の挿絵を ぜんぶ 外したよ（絵の ファイルは そのまま のこしてあるよ）。",
+      "href": "novel10.html"
+    },
+    {
       "version": "v2570",
       "text": "もぐさんが ひょえを「ひょえ」と呼ぶように、第5話・第7話・第8話の 呼び方を直したよ。",
       "href": "novel23.html"
@@ -35,11 +40,6 @@
       "version": "v2564",
       "text": "えほんにも「ボンの日常」の BGMを つけたよ",
       "href": "ehon.html"
-    },
-    {
-      "version": "v2563",
-      "text": "ひみつの ページを ちょっと ふやしたよ",
-      "href": "shinjitsu.html"
     }
   ]
 }
