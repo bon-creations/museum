@@ -1,18 +1,28 @@
 {
-  "generated_at": "2026-12-24T21:40:23.972192+09:00",
-  "site_version": "2569",
+  "generated_at": "2026-12-24T21:41:34.980044+09:00",
+  "site_version": "2570",
   "novels": {
     "count": 60,
     "latest": {
       "path": "novel23.html",
       "title": "ひょえボンの ちいさな からだ｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-24T21:40:17+09:00"
+      "updated_at": "2026-12-24T21:41:28+09:00"
     },
     "recent": [
       {
         "path": "novel23.html",
         "title": "ひょえボンの ちいさな からだ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-24T21:40:17+09:00"
+        "updated_at": "2026-12-24T21:41:28+09:00"
+      },
+      {
+        "path": "novel7.html",
+        "title": "ひょえボンの ちいさな日々｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-24T21:41:28+09:00"
+      },
+      {
+        "path": "novel8.html",
+        "title": "ひょえボンの はじめての ならわし｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-24T21:41:28+09:00"
       },
       {
         "path": "novel24.html",
@@ -23,22 +33,12 @@
         "path": "novel_bingo.html",
         "title": "にじボンと ちゃぶ台の ビンゴ大会｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-24T21:38:50+09:00"
-      },
-      {
-        "path": "novel_moshimo1.html",
-        "title": "もしものおはなし①　もしも 二頭身じゃなくなったら｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-24T21:38:50+09:00"
-      },
-      {
-        "path": "novel18.html",
-        "title": "ひょえボンの ほやほやごころ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-24T21:22:36+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1939,
-    "latest_version": 2569,
+    "version_entries": 1940,
+    "latest_version": 2570,
     "latest_record_date": "2026-12-23"
   }
 }
