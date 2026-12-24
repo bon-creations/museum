@@ -2,6 +2,11 @@
   "date": "2026-12-24",
   "entries": [
     {
+      "version": "v2572",
+      "text": "小説の絵を ぜんぶ けしたよ（一覧の ちいさな 絵も、絵の ファイルも）。",
+      "href": "novel7.html"
+    },
+    {
       "version": "v2571",
       "text": "小説の挿絵を ぜんぶ 外したよ（絵の ファイルは そのまま のこしてあるよ）。",
       "href": "novel10.html"
@@ -35,11 +40,6 @@
       "version": "v2565",
       "text": "おうちの 青い おびを けしたよ",
       "href": "bonhome/index.html"
-    },
-    {
-      "version": "v2564",
-      "text": "えほんにも「ボンの日常」の BGMを つけたよ",
-      "href": "ehon.html"
     }
   ]
 }
