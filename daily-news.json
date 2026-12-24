@@ -2,6 +2,11 @@
   "date": "2026-12-24",
   "entries": [
     {
+      "version": "v2566",
+      "text": "ゲームの おはなし⑥「にじボンと ちゃぶ台の ビンゴ大会」を 公開したよ（全16章）",
+      "href": "novel_bingo.html"
+    },
+    {
       "version": "v2565",
       "text": "おうちの 青い おびを けしたよ",
       "href": "bonhome/index.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2559",
       "text": "おうちで、ふきだしの文字がはこからはみ出すのを直したよ。",
-      "href": "bonhome/index.html"
-    },
-    {
-      "version": "v2558",
-      "text": "おうちの家具をタップすると、ボンたちが一言しゃべるようになったよ（おふろ・げんかん・にわ・書斎・個室の家具）。",
       "href": "bonhome/index.html"
     }
   ]
