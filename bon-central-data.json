@@ -1,14 +1,24 @@
 {
-  "generated_at": "2026-12-24T21:01:14.593854+09:00",
-  "site_version": "2565",
+  "generated_at": "2026-12-24T21:13:34.548997+09:00",
+  "site_version": "2566",
   "novels": {
-    "count": 59,
+    "count": 60,
     "latest": {
-      "path": "novel_sakusha6.html",
-      "title": "ボンって なあに ⑥ ボンの いる わけ｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-24T10:31:39+09:00"
+      "path": "novel_bingo.html",
+      "title": "にじボンと ちゃぶ台の ビンゴ大会｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-24T21:13:27+09:00"
     },
     "recent": [
+      {
+        "path": "novel_bingo.html",
+        "title": "にじボンと ちゃぶ台の ビンゴ大会｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-24T21:13:27+09:00"
+      },
+      {
+        "path": "novels.html",
+        "title": "ボンの しょうせつ",
+        "updated_at": "2026-12-24T21:13:27+09:00"
+      },
       {
         "path": "novel_sakusha6.html",
         "title": "ボンって なあに ⑥ ボンの いる わけ｜ボンちゃんの小さな博物館",
@@ -23,22 +33,12 @@
         "path": "novel_moshimo5.html",
         "title": "もしものおはなし⑤　もしも 7体が おとなに なったら｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-24T10:21:12+09:00"
-      },
-      {
-        "path": "novel10.html",
-        "title": "ひょえと みのボン｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-24T10:16:56+09:00"
-      },
-      {
-        "path": "novel14.html",
-        "title": "ひょえボンと いっしょに まるまる夜｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-24T10:16:56+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1935,
-    "latest_version": 2565,
+    "version_entries": 1936,
+    "latest_version": 2566,
     "latest_record_date": "2026-12-23"
   }
 }
