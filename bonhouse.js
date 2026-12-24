@@ -73,7 +73,7 @@ function ensureCare(){
 function layout(){
  var stage=$("hmSt");if(!stage)return;
  ensureCare();
- ids.forEach(function(id){var b=$("hmb-"+id);if(!b)return;b.style.display=isPresent(id)?"block":"none";b.classList.toggle("away",away(id)&&called.indexOf(id)<0)});
+ ids.forEach(function(id){var b=$("hmb-"+id);if(!b)return;if(!window.BonHouseAutonomy)b.style.display=isPresent(id)?"block":"none";b.classList.toggle("away",away(id)&&called.indexOf(id)<0)});
  var illustratedRooms={living:1,kitchen:1,dining:1,laundry:1,pantry:1,bath:1,genkan:1,oko:1,niko:1,hyoe:1,mogu:1,nemu:1,tere:1,niji:1};
  var illustrated=!!illustratedRooms[current];
  var pos=members.length===1?[[44,76]]:members.length===2?[[36,76],[52,76]]:[[4,76],[18,76],[32,76],[46,76],[60,76],[74,76],[88,76]];
