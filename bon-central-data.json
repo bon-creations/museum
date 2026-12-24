@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-24T22:13:18.001819+09:00",
-  "site_version": "2573",
+  "generated_at": "2026-12-24T22:24:15.047635+09:00",
+  "site_version": "2574",
   "novels": {
     "count": 60,
     "latest": {
-      "path": "novel2.html",
-      "title": "ひょえボンの はじめての お赤飯｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-24T22:12:20+09:00"
+      "path": "novel_tekuteku.html",
+      "title": "てくてくな 日々｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-24T22:24:08+09:00"
     },
     "recent": [
+      {
+        "path": "novel_tekuteku.html",
+        "title": "てくてくな 日々｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-24T22:24:08+09:00"
+      },
       {
         "path": "novel2.html",
         "title": "ひょえボンの はじめての お赤飯｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel12.html",
         "title": "ひょえボンと わらいごえの ばんぐみ｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-24T21:48:23+09:00"
-      },
-      {
-        "path": "novel14.html",
-        "title": "ひょえボンと いっしょに まるまる夜｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-24T21:48:23+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1943,
-    "latest_version": 2573,
+    "version_entries": 1944,
+    "latest_version": 2574,
     "latest_record_date": "2026-12-23"
   }
 }
