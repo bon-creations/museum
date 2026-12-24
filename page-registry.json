@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "page_count": 134,
+  "page_count": 135,
   "pages": [
     {
       "path": "aisatsu.html",
@@ -490,6 +490,11 @@
     {
       "path": "novel_okome.html",
       "url": "https://bon-creations.github.io/museum/novel_okome.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel_onigiri.html",
+      "url": "https://bon-creations.github.io/museum/novel_onigiri.html",
       "category": "museum"
     },
     {
