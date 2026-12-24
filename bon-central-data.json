@@ -1,14 +1,24 @@
 {
-  "generated_at": "2026-12-24T22:46:56.279718+09:00",
-  "site_version": "2575",
+  "generated_at": "2026-12-24T23:32:52.037216+09:00",
+  "site_version": "2576",
   "novels": {
-    "count": 60,
+    "count": 61,
     "latest": {
-      "path": "novel_pi_yo.html",
-      "title": "第13話　ひょえボンと ちいさな おともだち｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-24T22:46:11+09:00"
+      "path": "novel_onigiri.html",
+      "title": "ゲームの おはなし⑦　もぐボンと ぼんぼんおにぎり｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-24T23:32:39+09:00"
     },
     "recent": [
+      {
+        "path": "novel_onigiri.html",
+        "title": "ゲームの おはなし⑦　もぐボンと ぼんぼんおにぎり｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-24T23:32:39+09:00"
+      },
+      {
+        "path": "novels.html",
+        "title": "ボンの しょうせつ",
+        "updated_at": "2026-12-24T23:32:39+09:00"
+      },
       {
         "path": "novel_pi_yo.html",
         "title": "第13話　ひょえボンと ちいさな おともだち｜ボンちゃんの小さな博物館",
@@ -23,22 +33,12 @@
         "path": "novel2.html",
         "title": "ひょえボンの はじめての お赤飯｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-24T22:12:20+09:00"
-      },
-      {
-        "path": "novel.html",
-        "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-24T21:48:23+09:00"
-      },
-      {
-        "path": "novel11.html",
-        "title": "ひょえボンの はじめての ようちえん｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-24T21:48:23+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1945,
-    "latest_version": 2575,
+    "version_entries": 1946,
+    "latest_version": 2576,
     "latest_record_date": "2026-12-23"
   }
 }
