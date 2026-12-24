@@ -2,6 +2,11 @@
   "date": "2026-12-24",
   "entries": [
     {
+      "version": "v2579",
+      "text": "つみつみ九梵城のサムネを差し替え",
+      "href": "g_tsumi.webp"
+    },
+    {
       "version": "v2578",
       "text": "ゲーム「つみつみ九梵城」を紹介",
       "href": "games.html"
@@ -35,11 +40,6 @@
       "version": "v2572",
       "text": "小説の絵を ぜんぶ けしたよ（一覧の ちいさな 絵も、絵の ファイルも）。",
       "href": "novel7.html"
-    },
-    {
-      "version": "v2571",
-      "text": "小説の挿絵を ぜんぶ 外したよ（絵の ファイルは そのまま のこしてあるよ）。",
-      "href": "novel10.html"
     }
   ]
 }
