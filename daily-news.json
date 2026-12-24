@@ -2,6 +2,11 @@
   "date": "2026-12-24",
   "entries": [
     {
+      "version": "v2563",
+      "text": "ひみつの ページを ちょっと ふやしたよ",
+      "href": "shinjitsu.html"
+    },
+    {
       "version": "v2562",
       "text": "ボンの個室で、ほかのボンが飾りをタップしたときに、そのボンらしい一言が出るようになったよ。",
       "href": "bonhome/index.html"
@@ -35,11 +40,6 @@
       "version": "v2556",
       "text": "もしものお話（1・5）に、ボンの本能の声を少し足した。",
       "href": "novel_moshimo1.html"
-    },
-    {
-      "version": "v2555",
-      "text": "第10・14・15話に、ボンの本能の声を少し足した。",
-      "href": "novel10.html"
     }
   ]
 }
