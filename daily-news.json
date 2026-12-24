@@ -2,6 +2,11 @@
   "date": "2026-12-24",
   "entries": [
     {
+      "version": "v2561",
+      "text": "おうちの居間・台所・ダイニング・洗濯・食品庫でも、家具をタップするとボンがしゃべるようになったよ。",
+      "href": "bonhome/index.html"
+    },
+    {
       "version": "v2560",
       "text": "おうちの居間で、いないはずのボンが一瞬パッと出て消えるのを直したよ。",
       "href": "bonhome/index.html"
