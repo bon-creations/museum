@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-25T18:10:32.849050+09:00",
-  "site_version": "2586",
+  "generated_at": "2026-12-25T23:13:36.445723+09:00",
+  "site_version": "2587",
   "novels": {
     "count": 61,
     "latest": {
-      "path": "novel_charasong.html",
-      "title": "ボンたちの うたの おはなし｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-25T17:40:41+09:00"
+      "path": "novel15.html",
+      "title": "ひょえボンと はじめての しんりょうじょ｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-25T23:13:30+09:00"
     },
     "recent": [
+      {
+        "path": "novel15.html",
+        "title": "ひょえボンと はじめての しんりょうじょ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-25T23:13:30+09:00"
+      },
       {
         "path": "novel_charasong.html",
         "title": "ボンたちの うたの おはなし｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel_niji.html",
         "title": "番外編　我輩は副館長である｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-25T17:40:41+09:00"
-      },
-      {
-        "path": "novel_pi_yo.html",
-        "title": "第13話　ひょえボンと ちいさな おともだち｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-25T17:40:41+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1956,
-    "latest_version": 2586,
+    "version_entries": 1957,
+    "latest_version": 2587,
     "latest_record_date": "2026-12-23"
   }
 }
