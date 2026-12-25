@@ -1,18 +1,28 @@
 {
-  "generated_at": "2026-12-25T11:22:07.546249+09:00",
-  "site_version": "2583",
+  "generated_at": "2026-12-25T14:16:22.396987+09:00",
+  "site_version": "2584",
   "novels": {
     "count": 61,
     "latest": {
-      "path": "novel_onigiri.html",
-      "title": "ゲームの おはなし⑦　もぐボンと ぼんぼんおにぎり｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-24T23:32:39+09:00"
+      "path": "novel_farm.html",
+      "title": "ゲームの おはなし①　もぐボンと みんなの お米づくり｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-25T14:16:10+09:00"
     },
     "recent": [
       {
+        "path": "novel_farm.html",
+        "title": "ゲームの おはなし①　もぐボンと みんなの お米づくり｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-25T14:16:10+09:00"
+      },
+      {
         "path": "novel_onigiri.html",
         "title": "ゲームの おはなし⑦　もぐボンと ぼんぼんおにぎり｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-24T23:32:39+09:00"
+        "updated_at": "2026-12-25T14:16:10+09:00"
+      },
+      {
+        "path": "novel_zosui.html",
+        "title": "ほやほや雑炊の はじまり｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-25T14:16:10+09:00"
       },
       {
         "path": "novels.html",
@@ -23,22 +33,12 @@
         "path": "novel_pi_yo.html",
         "title": "第13話　ひょえボンと ちいさな おともだち｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-24T22:46:11+09:00"
-      },
-      {
-        "path": "novel_tekuteku.html",
-        "title": "てくてくな 日々｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-24T22:24:08+09:00"
-      },
-      {
-        "path": "novel2.html",
-        "title": "ひょえボンの はじめての お赤飯｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-24T22:12:20+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1953,
-    "latest_version": 2583,
+    "version_entries": 1954,
+    "latest_version": 2584,
     "latest_record_date": "2026-12-23"
   }
 }
