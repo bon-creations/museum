@@ -2,6 +2,11 @@
   "date": "2026-12-25",
   "entries": [
     {
+      "version": "v2599",
+      "text": "「ボンの こえ」から 一文を とりのぞきました",
+      "href": "novel_sakusha2.html"
+    },
+    {
       "version": "v2598",
       "text": "「ボンの こえ」に、ボーンの のばしかたを たしました。ほかの 小説にも ことばや ねむの せっていを たしました",
       "href": "novel_sakusha2.html"
@@ -35,11 +40,6 @@
       "version": "v2592",
       "text": "つみつみ九梵城に BGM「のせるよ、いいよ」を のせました。小説（ほやほやごころ など）にも ほやほや返りの せっていを たしました",
       "href": "games.html"
-    },
-    {
-      "version": "v2591",
-      "text": "絵本「ボンかいって なあに」に、YouTubeの 動画を のせました",
-      "href": "ehon0.html"
     }
   ]
 }
