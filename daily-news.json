@@ -2,6 +2,11 @@
   "date": "2026-12-25",
   "entries": [
     {
+      "version": "v2610",
+      "text": "「ボンは ひょえボン」の 季節を 秋に そろえました",
+      "href": "novel_song3.html"
+    },
+    {
       "version": "v2609",
       "text": "「ボンは ひょえボン」の だっこの ばめんを ふかく して、ぶんしょうを ととのえました",
       "href": "novel_song3.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2603",
       "text": "「キャラソン小説」の ひょえボンの 章に、さし絵を のせました",
-      "href": "novel_charasong.html"
-    },
-    {
-      "version": "v2602",
-      "text": "「キャラソン小説」の ひょえボンの 章を、もっと ながく しました",
       "href": "novel_charasong.html"
     }
   ]
