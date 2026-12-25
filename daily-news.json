@@ -2,6 +2,11 @@
   "date": "2026-12-25",
   "entries": [
     {
+      "version": "v2619",
+      "text": "「我らの大地」を にじボンの 一人称に そろえた",
+      "href": "novel_song9.html"
+    },
+    {
       "version": "v2618",
       "text": "「我らの大地」の 本文の枠を にじボンの 虹色に した",
       "href": "novel_song9.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2612",
       "text": "「ボンは ひょえボン」の うたの（ボン）を、ほやほやの こえとして ほんぶんに いれました",
-      "href": "novel_song3.html"
-    },
-    {
-      "version": "v2611",
-      "text": "「ボンは ひょえボン」で、ほやほやの こえを（ ）で あらわす きまりに そろえました",
       "href": "novel_song3.html"
     }
   ]
