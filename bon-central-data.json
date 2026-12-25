@@ -1,44 +1,44 @@
 {
-  "generated_at": "2026-12-25T23:25:26.911164+09:00",
-  "site_version": "2588",
+  "generated_at": "2026-12-25T23:39:50.128465+09:00",
+  "site_version": "2589",
   "novels": {
     "count": 61,
     "latest": {
-      "path": "novel15.html",
-      "title": "ひょえボンと はじめての しんりょうじょ｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-25T23:13:30+09:00"
+      "path": "novel.html",
+      "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-25T23:39:43+09:00"
     },
     "recent": [
       {
-        "path": "novel15.html",
-        "title": "ひょえボンと はじめての しんりょうじょ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-25T23:13:30+09:00"
+        "path": "novel.html",
+        "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-25T23:39:43+09:00"
       },
       {
-        "path": "novel_charasong.html",
-        "title": "ボンたちの うたの おはなし｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-25T17:40:41+09:00"
+        "path": "novel12.html",
+        "title": "ひょえボンと わらいごえの ばんぐみ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-25T23:39:43+09:00"
       },
       {
-        "path": "novel_fukukanri.html",
-        "title": "我輩は副管理ボンである｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-25T17:40:41+09:00"
+        "path": "novel1b.html",
+        "title": "ひょえボンの はじめての おはよう｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-25T23:39:43+09:00"
       },
       {
-        "path": "novel_nechigai.html",
-        "title": "ねむボンと ひだまりの はり｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-25T17:40:41+09:00"
+        "path": "novel23.html",
+        "title": "ひょえボンの ちいさな からだ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-25T23:39:43+09:00"
       },
       {
-        "path": "novel_niji.html",
-        "title": "番外編　我輩は副館長である｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-25T17:40:41+09:00"
+        "path": "novel25.html",
+        "title": "ひょえボンの はじめての てがみ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-25T23:39:43+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1958,
-    "latest_version": 2588,
+    "version_entries": 1959,
+    "latest_version": 2589,
     "latest_record_date": "2026-12-23"
   }
 }
