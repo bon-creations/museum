@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="site-version" content="20261225-2583">
+<meta name="site-version" content="20261225-2584">
 <script id="bm-auto-update">(function(){if(window.__bmAutoUpdate)return;window.__bmAutoUpdate=true;var meta=document.querySelector('meta[name="site-version"]');var m=meta&&meta.content.match(/-(\d+)$/);var local=m?Number(m[1]):0;var checking=false;function check(){if(checking||!navigator.onLine)return;checking=true;fetch("version.txt?auto_check="+Date.now(),{cache:"no-store",credentials:"same-origin"}).then(function(r){if(!r.ok)throw new Error("version check failed");return r.text()}).then(function(v){var latest=parseInt(v.trim(),10);if(Number.isFinite(latest)&&latest>local){var u=new URL(location.href);u.searchParams.set("_bmupdate",String(latest));location.replace(u.toString())}}).catch(function(){}).finally(function(){checking=false})}check();window.addEventListener("pageshow",function(e){if(e.persisted)check()});document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});})();</script>
 <meta name="site-build" content="v1732">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -697,6 +697,7 @@ $("tdDate").textContent=(d.getMonth()+1)+"月"+d.getDate()+"日";var tk=$("tdTal
 function ensure(){var e=document.getElementById("tdSay"),n=document.getElementById("tdName");if(!e)return;var t=(e.textContent||"").replace(/[「」\s]/g,"");if(t)return;var k=(n&&n.textContent||"にじボン").trim(),F={"にじボン":"うむ！ 今日もよく来たな。ゆるりと博物館を巡っていくがよいぞ！","おこボン":"ちょっと、来てくれたのね！ 今日も元気にいくわよ！","にこボン":"来てくれてありがとう！ 今日も一緒に楽しもうね♪","ひょえボン":"あわわ……来てくれて、ありがとう……ボン、ここにいるよ……","もぐボン":"来てくれたんだね〜。ゆっくりしていってね〜。","ねむボン":"ふわぁ……来てくれたんだね。ここで、ゆっくりしていって……。","てれボン":"あ、あの……来てくださって、ありがとうございます……。"};e.textContent="「"+(F[k]||F["にじボン"])+"」"}
 ensure();setTimeout(ensure,400);setTimeout(ensure,1400);window.addEventListener("pageshow",function(){setTimeout(ensure,100)});
 })();</script>
+<div class="bmstk" aria-hidden="true" style="display:flex;justify-content:center;align-items:flex-end;gap:4px;margin:22px 0 4px"><img src="stk_hyoe.webp" alt="" width="84" height="72" loading="lazy" decoding="async" style="width:min(84px,17.5vw);height:auto;transform:rotate(-4deg);pointer-events:none"><img src="stk_oko.webp" alt="" width="84" height="83" loading="lazy" decoding="async" style="width:min(84px,17.5vw);height:auto;transform:rotate(3deg);pointer-events:none"><img src="stk_mogu.webp" alt="" width="84" height="81" loading="lazy" decoding="async" style="width:min(84px,17.5vw);height:auto;transform:rotate(-3deg);pointer-events:none"><img src="stk_nemu.webp" alt="" width="84" height="83" loading="lazy" decoding="async" style="width:min(84px,17.5vw);height:auto;transform:rotate(4deg);pointer-events:none"><img src="stk_niko.webp" alt="" width="84" height="80" loading="lazy" decoding="async" style="width:min(84px,17.5vw);height:auto;transform:rotate(-2deg);pointer-events:none"></div>
 <footer>
 
 <div>
