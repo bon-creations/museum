@@ -1,14 +1,24 @@
 {
-  "generated_at": "2026-12-26T02:00:48.948066+09:00",
-  "site_version": "2622",
+  "generated_at": "2026-12-26T02:04:39.128234+09:00",
+  "site_version": "2623",
   "novels": {
     "count": 70,
     "latest": {
-      "path": "novel_song1.html",
-      "title": "アタシはアタシ｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-26T02:00:12+09:00"
+      "path": "novel_song3.html",
+      "title": "ボンは ひょえボン｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-26T02:04:30+09:00"
     },
     "recent": [
+      {
+        "path": "novel_song3.html",
+        "title": "ボンは ひょえボン｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-26T02:04:30+09:00"
+      },
+      {
+        "path": "novels.html",
+        "title": "ボンの しょうせつ",
+        "updated_at": "2026-12-26T02:04:30+09:00"
+      },
       {
         "path": "novel_song1.html",
         "title": "アタシはアタシ｜ボンちゃんの小さな博物館",
@@ -23,22 +33,12 @@
         "path": "novel_song4.html",
         "title": "おかわり いいよ〜｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-26T02:00:12+09:00"
-      },
-      {
-        "path": "novel_song5.html",
-        "title": "ゆめの なかで あおう｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-26T02:00:12+09:00"
-      },
-      {
-        "path": "novel_song6.html",
-        "title": "ことばの ページ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-26T02:00:12+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1992,
-    "latest_version": 2622,
+    "version_entries": 1993,
+    "latest_version": 2623,
     "latest_record_date": "2026-12-23"
   }
 }
