@@ -1,44 +1,44 @@
 {
-  "generated_at": "2026-12-26T01:45:02.284111+09:00",
-  "site_version": "2615",
+  "generated_at": "2026-12-26T01:48:17.435516+09:00",
+  "site_version": "2616",
   "novels": {
-    "count": 69,
+    "count": 70,
     "latest": {
-      "path": "novel_song3.html",
-      "title": "ボンは ひょえボン｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-26T01:44:11+09:00"
+      "path": "novel_charasong.html",
+      "title": "ボンたちの うたの おはなし｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-26T01:48:05+09:00"
     },
     "recent": [
+      {
+        "path": "novel_charasong.html",
+        "title": "ボンたちの うたの おはなし｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-26T01:48:05+09:00"
+      },
+      {
+        "path": "novel_song8.html",
+        "title": "ふらりと 入ってください｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-26T01:48:05+09:00"
+      },
+      {
+        "path": "novel_song9.html",
+        "title": "我らの大地｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-26T01:48:05+09:00"
+      },
+      {
+        "path": "novels.html",
+        "title": "ボンの しょうせつ",
+        "updated_at": "2026-12-26T01:48:05+09:00"
+      },
       {
         "path": "novel_song3.html",
         "title": "ボンは ひょえボン｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-26T01:44:11+09:00"
-      },
-      {
-        "path": "novel_charasong.html",
-        "title": "ボンたちの うたの おはなし｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-26T01:43:41+09:00"
-      },
-      {
-        "path": "novel_song1.html",
-        "title": "アタシはアタシ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-26T01:43:41+09:00"
-      },
-      {
-        "path": "novel_song2.html",
-        "title": "きらきら☆ハーモニー｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-26T01:43:41+09:00"
-      },
-      {
-        "path": "novel_song4.html",
-        "title": "おかわり いいよ〜｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-26T01:43:41+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1985,
-    "latest_version": 2615,
+    "version_entries": 1986,
+    "latest_version": 2616,
     "latest_record_date": "2026-12-23"
   }
 }
