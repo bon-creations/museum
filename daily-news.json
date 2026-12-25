@@ -2,6 +2,11 @@
   "date": "2026-12-25",
   "entries": [
     {
+      "version": "v2598",
+      "text": "「ボンの こえ」に、ボーンの のばしかたを たしました。ほかの 小説にも ことばや ねむの せっていを たしました",
+      "href": "novel_sakusha2.html"
+    },
+    {
       "version": "v2597",
       "text": "小説に、ぷにの「おやすみ」・ボンの 鼻歌・こわい ときの ぴくっ・うまれた ときの あかりの 設定を たしました",
       "href": "novel18.html"
@@ -35,11 +40,6 @@
       "version": "v2591",
       "text": "絵本「ボンかいって なあに」に、YouTubeの 動画を のせました",
       "href": "ehon0.html"
-    },
-    {
-      "version": "v2590",
-      "text": "音楽ページの ひょえボンPVに、YouTubeの リンクを つけました",
-      "href": "music.html"
     }
   ]
 }
