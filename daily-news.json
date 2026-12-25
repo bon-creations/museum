@@ -2,6 +2,11 @@
   "date": "2026-12-25",
   "entries": [
     {
+      "version": "v2623",
+      "text": "「ボンは ひょえボン」を 9章に わけて、もくじを つけた",
+      "href": "novel_song3.html"
+    },
+    {
       "version": "v2622",
       "text": "うたの しょうせつの 本文の枠を、そのボンの 色に そろえた",
       "href": "novel_song1.html"
@@ -35,11 +40,6 @@
       "version": "v2616",
       "text": "うたの しょうせつに「我らの大地」(にじボンと さくしゃボン)を 足した",
       "href": "novel_song9.html"
-    },
-    {
-      "version": "v2615",
-      "text": "「ボンは ひょえボン」の ページの いちばん うえに、PVを のせました",
-      "href": "novel_song3.html"
     }
   ]
 }
