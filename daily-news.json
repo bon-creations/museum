@@ -2,6 +2,11 @@
   "date": "2026-12-25",
   "entries": [
     {
+      "version": "v2609",
+      "text": "「ボンは ひょえボン」の だっこの ばめんを ふかく して、ぶんしょうを ととのえました",
+      "href": "novel_song3.html"
+    },
+    {
       "version": "v2608",
       "text": "「ボンは ひょえボン」の おはなしを、もう すこし ながく しました",
       "href": "novel_song3.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2602",
       "text": "「キャラソン小説」の ひょえボンの 章を、もっと ながく しました",
-      "href": "novel_charasong.html"
-    },
-    {
-      "version": "v2601",
-      "text": "「キャラソン小説」の ひょえボンの 章に、ようちえんの おでかけを たしました",
       "href": "novel_charasong.html"
     }
   ]
