@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ja" data-room="library">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#55602A">
+<meta name="apple-mobile-web-app-title" content="ボンちゃんの博物館">
+<meta name="description" content="にじボンと さくしゃボンの めで たどる、ボン界の 歴史の おはなし。うた「我らの大地」の ことばが ちりばめて あるよ。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ボンちゃんの小さな博物館">
+<meta property="og:title" content="我らの大地">
+<meta property="og:description" content="にじボンと さくしゃボンの めで たどる、ボン界の 歴史の おはなし。">
+<meta property="og:url" content="https://bon-creations.github.io/museum/novel_song9.html">
+<meta property="og:image" content="https://bon-creations.github.io/museum/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="我らの大地">
+<meta name="twitter:description" content="にじボンと さくしゃボンの めで たどる、ボン界の 歴史の おはなし。">
+<meta name="twitter:image" content="https://bon-creations.github.io/museum/ogp.png">
+<meta property="og:site_name" content="ボンちゃんの小さな博物館">
+<title>我らの大地｜ボンちゃんの小さな博物館</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yomogi&family=Zen+Kurenaido&display=swap">
+<style>
+/* layout: handmade game field-guide in a woven-textile look with ivy. Sand paper page, indigo double-framed cards held by striped woven tape, diamond-chain trim and woven bands, vines at the edges; chili red on buttons */
+:root{--teal:#7C8838;--magenta:#96344A;--leaf:#66752F;--bg:#F1E4CC;--khaki:#55602A;--vermilion:#7A2434;--ochre:#B07A3C;--ink:#2E241C;--card:#FFF8EA;--mute:#5B4C3E;--ochre-soft:#EAD9B2;--font:"Yomogi","Zen Kurenaido","Hiragino Maru Gothic ProN",sans-serif;--hand:"Zen Kurenaido","Yomogi","Hiragino Maru Gothic ProN",sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .18 0 0 0 .10 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.75;position:relative;overflow-x:hidden;padding-block:34px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.corner{position:absolute;width:150px;height:150px;pointer-events:none;color:var(--leaf);opacity:.75;z-index:0}
+.c1{top:0;right:0}.c2{bottom:0;left:0;transform:rotate(180deg)}
+main{position:relative;z-index:1;max-width:46rem;margin:0 auto;display:flex;flex-direction:column;gap:38px}
+svg.i{display:inline-block;flex:none}
+.top{display:flex;gap:16px;align-items:center}
+.guide-unused{flex:none;width:92px;height:92px;border-radius:50%;border:3px solid var(--khaki);background:url(title.jpg) -59px -227px/202px auto no-repeat var(--card);box-shadow:0 0 0 3px var(--bg),0 0 0 4.5px var(--ochre)}
+.kicker{font-size:15px;letter-spacing:.14em;color:var(--khaki);margin:0;line-height:1.5}
+h1{font-family:var(--hand);font-size:clamp(32px,8.6vw,50px);line-height:1.25;margin:2px 0 0;color:var(--ink);text-wrap:balance;font-weight:700}
+.vine{display:block;width:min(100%,19rem);height:26px;color:var(--khaki);margin-top:2px}
+.lead{margin:6px 0 0;max-width:30rem}
+.hello{display:inline-block;margin-top:8px;position:relative;background:var(--card);border:2px solid var(--khaki);border-radius:10px;padding:2px 12px;font-size:15px;line-height:1.7}
+h2{font-family:var(--hand);font-size:23px;line-height:1.4;margin:0 0 14px;display:flex;align-items:center;gap:8px;color:var(--khaki);font-weight:700}
+h2 .t{flex:none}
+h2::after{content:"";flex:1;min-width:20px;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Cpath d='M12 1 L19 6 L12 11 L5 6Z' fill='%23B07A3C' stroke='%2355602A' stroke-width='1.4' stroke-linejoin='round'/%3E%3Ccircle cx='12' cy='6' r='1.6' fill='%237A2434'/%3E%3C/svg%3E") repeat-x left center}
+.grid{align-items:start;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:30px 24px}
+.sheet{position:relative;background:var(--card);border:2.5px solid var(--khaki);border-radius:8px;padding:20px 16px 18px;display:flex;flex-direction:column;gap:6px;min-width:0;line-height:1.65;box-shadow:3px 3px 0 rgba(85,96,42,.25),inset 0 0 0 4px var(--card),inset 0 0 0 5.5px var(--ochre)}
+.sheet::before{content:"";position:absolute;top:-13px;left:50%;width:78px;height:24px;margin-left:-39px;transform:rotate(-2.5deg);background:repeating-linear-gradient(90deg,#7A2434 0 7px,#B07A3C 7px 11px,#55602A 11px 18px,#B07A3C 18px 22px);clip-path:polygon(0 0,100% 0,96% 25%,100% 50%,96% 75%,100% 100%,0 100%,4% 75%,0 50%,4% 25%)}
+.sheet:nth-child(even)::before{background:repeating-linear-gradient(90deg,#7C8838 0 7px,#B07A3C 7px 11px,#96344A 11px 18px,#B07A3C 18px 22px);transform:rotate(2deg)}
+.shot{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 86%;border:2px solid var(--khaki);border-radius:5px;background:var(--bg)}
+.sheet h3{font-family:var(--hand);font-size:24px;line-height:1.35;margin:8px 0 0;color:var(--ink);font-weight:700}
+.sheet p{margin:0;color:var(--ink);font-size:16px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
+.tag{position:relative;background:var(--ochre-soft);color:var(--ink);padding:0 11px;font-size:14px;line-height:26px;border-radius:3px;outline:1.5px dashed var(--khaki);outline-offset:-3px}
+.tag.on{background:var(--khaki);color:var(--card);outline-color:var(--card)}
+.go{margin-top:10px;align-self:flex-start;font:inherit;font-size:20px;line-height:1;color:var(--card);background:var(--vermilion);border:2.5px solid var(--ink);border-radius:8px;padding:13px 26px;text-decoration:none;min-height:50px;display:inline-flex;align-items:center;box-shadow:2px 2px 0 var(--ink)}
+.go:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+.go:focus-visible{outline:3px solid var(--khaki);outline-offset:3px}
+.soon{align-self:flex-start;margin-top:10px;color:var(--ink);font-size:15px;border:1.8px dashed var(--khaki);border-radius:4px;padding:3px 14px;line-height:1.6;background:rgba(176,122,60,.14)}
+.blank{border-style:dashed;background:rgba(255,248,234,.55);justify-content:center;min-height:15rem;align-items:center;text-align:center;box-shadow:none}
+.blank::before{display:none}
+.blank .q{width:54px;height:54px;color:var(--khaki)}
+.blank h3,.blank p{text-align:center}
+.note{margin:6px 0 0!important;font-size:15px!important;line-height:1.6;padding:6px 10px;border-left:4px solid var(--ochre);background:rgba(176,122,60,.16);border-radius:0 4px 4px 0}
+.sheet.plain{gap:12px}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:12px}
+.link{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 14px;color:var(--ink);text-decoration:none;background:var(--bg);border:2.5px solid var(--khaki);border-radius:8px;box-shadow:2px 2px 0 rgba(85,96,42,.3)}
+.link:active{transform:translate(1px,1px)}
+.link:focus-visible{outline:3px solid var(--vermilion);outline-offset:3px}
+.link .ic{width:34px;height:34px;color:var(--khaki)}
+.link .ext{width:20px;height:20px;margin-left:auto;color:var(--ochre)}
+.lt{display:flex;flex-direction:column;line-height:1.35;min-width:0}
+.lt b{font-weight:400;font-size:20px;font-family:var(--hand)}
+.lt small{font-size:13px;color:var(--mute)}
+.small{font-size:14px!important;margin:0;color:var(--mute)!important}
+.stack{display:flex;flex-direction:column;gap:30px}
+.card{position:relative;background:var(--card);border:2px solid var(--khaki);border-left-width:8px;border-radius:6px;padding:16px 18px 14px;line-height:1.85}
+.card.maker h3,.sheet.char h3{font-family:var(--hand);font-size:23px;line-height:1.35;margin:0 0 6px;color:var(--ink);font-weight:700}
+.card.maker p,.sheet.char p{margin:0 0 8px;font-size:16px;color:var(--ink)}
+.card .portrait{float:right;width:96px;height:96px;object-fit:cover;border:2px solid var(--khaki);border-radius:5px;margin:0 0 6px 12px}
+.sheet.char{display:block;background:var(--ochre-soft);transform:rotate(-.5deg);padding:22px 16px 16px;overflow:hidden}
+.sheet.char::before{background:repeating-linear-gradient(90deg,#96344A 0 7px,#B07A3C 7px 11px,#7C8838 11px 18px,#B07A3C 18px 22px)}
+.sticker.ch{float:right;width:132px;margin:-6px 0 6px 12px;shape-outside:margin-box}
+.secret{display:inline-block;clear:both;margin-top:6px;padding:2px 12px;border:2px dashed var(--khaki);border-radius:4px;background:var(--card);font-size:15px;line-height:1.7}
+.secret b{font-weight:400;margin-left:6px;letter-spacing:.3em;color:var(--vermilion)}
+.house{width:54px;height:54px;color:var(--khaki)}
+.sticker{display:block;height:auto;flex:none}
+.sticker.head{width:96px;filter:drop-shadow(0 2px 0 rgba(46,36,28,.15))}
+.sticker.foot{width:68px}
+.sticker.side{float:right;width:110px;margin:-34px 0 2px 10px}
+.sticker.pl{width:84px}
+.pt{min-width:0;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.pt .link{align-self:stretch;margin-top:6px}
+.sheet.place{display:grid;grid-template-columns:auto 1fr;column-gap:16px;row-gap:4px;align-items:center;background:var(--ochre-soft)}
+.pt{display:contents}
+.house{grid-row:1/3;grid-column:1}
+.pt h3{grid-column:2;align-self:end}
+.pt p{grid-column:2;align-self:start}
+.pt .link{grid-column:1/-1;margin-top:8px}
+.sheet.place::before{background:repeating-linear-gradient(90deg,#7C8838 0 7px,#B07A3C 7px 11px,#7A2434 11px 18px,#B07A3C 18px 22px)}
+.sheet.place h3{margin:0}
+.fine{font-size:14px;color:var(--mute);line-height:1.6}
+.intro2{margin:-4px 0 18px}
+.divider{display:block;width:100%;height:30px;color:var(--leaf);opacity:.85}
+footer{display:flex;align-items:center;gap:14px;border-top:2px dashed var(--ochre);padding-top:16px!important;color:var(--ink);font-size:15px;line-height:1.8;padding-top:2px}
+footer .guide{width:56px;height:56px;background-size:123px auto;background-position:-36px -138px;box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--ochre);border-width:2.5px}
+footer b{font-weight:400;color:var(--khaki)}
+.band{height:16px;margin:0;border-radius:2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16' viewBox='0 0 48 16'%3E%3Crect width='48' height='16' fill='%2355602A'/%3E%3Cpath d='M12 1 L21 8 L12 15 L3 8Z' fill='%23B07A3C'/%3E%3Cpath d='M12 5 L16 8 L12 11 L8 8Z' fill='%237A2434'/%3E%3Cpath d='M36 1 L45 8 L36 15 L27 8Z' fill='%23B07A3C'/%3E%3Cpath d='M36 5 L40 8 L36 11 L32 8Z' fill='%237C8838'/%3E%3Ccircle cx='24' cy='8' r='2' fill='%23FFF8EA'/%3E%3Ccircle cx='0' cy='8' r='2' fill='%23FFF8EA'/%3E%3Ccircle cx='48' cy='8' r='2' fill='%23FFF8EA'/%3E%3Cpath d='M0 .75H48M0 15.25H48' stroke='%23FFF8EA' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x left center}
+.band.thin{height:10px;width:min(100%,19rem);background-size:30px 10px;margin-top:2px}
+body::before,body::after{content:"";position:absolute;top:0;bottom:0;width:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='260' viewBox='0 0 44 260'%3E%3Cpath d='M22 0 C2 43 2 87 22 130 S42 217 22 260' fill='none' stroke='%234F5A26' stroke-width='2.4' stroke-linecap='round'/%3E%3Cg transform='translate(9 52) rotate(-170) scale(1.1)'%3E%3Cpath d='M0 0 C8 -2 14 -8 14 -16 C6 -14 0 -8 0 0Z' fill='%238A9A45' stroke='%234F5A26' stroke-width='1.3' stroke-linejoin='round'/%3E%3Cpath d='M0 0 L11 -12' stroke='%234F5A26' stroke-width='.9' fill='none'/%3E%3C/g%3E%3Cg transform='translate(8 84) rotate(-120) scale(0.9)'%3E%3Cpath d='M0 0 C8 -2 14 -8 14 -16 C6 -14 0 -8 0 0Z' fill='%238A9A45' stroke='%234F5A26' stroke-width='1.3' stroke-linejoin='round'/%3E%3Cpath d='M0 0 L11 -12' stroke='%234F5A26' stroke-width='.9' fill='none'/%3E%3C/g%3E%3Cg transform='translate(21 128) rotate(20) scale(1.1)'%3E%3Cpath d='M0 0 C8 -2 14 -8 14 -16 C6 -14 0 -8 0 0Z' fill='%238A9A45' stroke='%234F5A26' stroke-width='1.3' stroke-linejoin='round'/%3E%3Cpath d='M0 0 L11 -12' stroke='%234F5A26' stroke-width='.9' fill='none'/%3E%3C/g%3E%3Cg transform='translate(34 176) rotate(-10) scale(1)'%3E%3Cpath d='M0 0 C8 -2 14 -8 14 -16 C6 -14 0 -8 0 0Z' fill='%238A9A45' stroke='%234F5A26' stroke-width='1.3' stroke-linejoin='round'/%3E%3Cpath d='M0 0 L11 -12' stroke='%234F5A26' stroke-width='.9' fill='none'/%3E%3C/g%3E%3Cg transform='translate(36 208) rotate(40) scale(0.9)'%3E%3Cpath d='M0 0 C8 -2 14 -8 14 -16 C6 -14 0 -8 0 0Z' fill='%238A9A45' stroke='%234F5A26' stroke-width='1.3' stroke-linejoin='round'/%3E%3Cpath d='M0 0 L11 -12' stroke='%234F5A26' stroke-width='.9' fill='none'/%3E%3C/g%3E%3Cg transform='translate(22 252) rotate(-165) scale(0.9)'%3E%3Cpath d='M0 0 C8 -2 14 -8 14 -16 C6 -14 0 -8 0 0Z' fill='%23A3B060' stroke='%234F5A26' stroke-width='1.3' stroke-linejoin='round'/%3E%3Cpath d='M0 0 L11 -12' stroke='%234F5A26' stroke-width='.9' fill='none'/%3E%3C/g%3E%3Ccircle cx='6' cy='68' r='3' fill='%237A2434' stroke='%234F5A26' stroke-width='1.2'/%3E%3Ccircle cx='38' cy='192' r='3' fill='%237A2434' stroke='%234F5A26' stroke-width='1.2'/%3E%3C/svg%3E") repeat-y center top;opacity:.8;pointer-events:none;z-index:0}
+body::before{left:0}
+body::after{right:0;transform:scaleX(-1)}
+.sheet::after,.card::after,.gl-lead::after{content:"";position:absolute;right:-8px;top:-17px;width:54px;height:46px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='46' viewBox='0 0 54 46'%3E%3Cpath d='M4 40 C16 36 22 22 30 20 S44 14 50 4' fill='none' stroke='%234F5A26' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M14 33 q-1 -11 10 -13 q1 11 -10 13z' fill='%238A9A45' stroke='%234F5A26' stroke-width='1.3' stroke-linejoin='round'/%3E%3Cpath d='M28 22 q4 -10 15 -8 q-3 10 -15 8z' fill='%238A9A45' stroke='%234F5A26' stroke-width='1.3' stroke-linejoin='round'/%3E%3Cpath d='M40 13 q-3 -9 6 -12 q3 8 -6 12z' fill='%23A3B060' stroke='%234F5A26' stroke-width='1.3' stroke-linejoin='round'/%3E%3Ccircle cx='7' cy='38' r='3' fill='%237A2434' stroke='%234F5A26' stroke-width='1.2'/%3E%3C/svg%3E") no-repeat center/contain;pointer-events:none;transform:rotate(6deg)}
+.sheet.char::after{display:none}
+.c3{top:0;left:0;transform:scaleX(-1)}
+.c4{bottom:0;right:0;transform:rotate(180deg) scaleX(-1)}
+h2 .i{width:28px;height:28px;color:var(--leaf)}
+h2 .i.fl{color:var(--magenta)}
+.gl-lead{position:relative}
+@media (max-width:560px){
+body{font-size:16px;padding-block:26px 44px}
+.corner{width:80px;height:80px}
+.sheet.place{display:grid;padding:18px 14px 14px;column-gap:12px}
+.sticker.head{width:80px}
+.sticker.ch{width:104px}
+.card{padding:14px 14px 10px}
+.sheet.char{padding:20px 14px 14px}
+.house{width:44px;height:44px}
+.sticker.side{width:92px;margin-top:-30px}
+.sticker.pl{width:70px}
+.sticker.foot{width:58px}
+.link{min-height:56px}
+main{gap:30px}
+.guide{width:74px;height:74px;background-size:163px auto;background-position:-47px -183px}
+.top{gap:12px}
+h1{font-size:clamp(28px,8.6vw,36px)}
+h2{font-size:20px;margin-bottom:12px}
+.grid{gap:26px}
+.sheet{display:block;padding:16px 14px 16px;line-height:1.6}
+.sheet::before{width:62px;height:19px;margin-left:-31px;top:-11px}
+.shot{float:left;width:104px;height:104px;aspect-ratio:auto;margin:0 12px 6px 0}
+.sheet h3{margin:0 0 3px;font-size:21px}
+.sheet p{font-size:15px}
+.tags{margin-top:8px}
+.go{padding:11px 24px;min-height:46px;font-size:18px;display:flex;justify-content:center;clear:both;width:100%;align-self:stretch}
+.soon{margin-top:10px;display:block;text-align:center;clear:both}
+.sheet.blank{display:block;min-height:0;text-align:left;padding:12px 14px}
+.sheet.blank .q{float:left;width:44px;height:44px;margin:0 12px 0 0}
+.sheet.blank h3,.sheet.blank p{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--khaki);text-decoration:none;font-size:16px;margin-bottom:10px;padding:6px 0;min-height:44px}
+.back:focus-visible{outline:3px solid var(--vermilion);outline-offset:3px}
+.gl-lead{background:var(--card);border:2px solid var(--khaki);border-left-width:8px;border-radius:6px;padding:14px 16px;line-height:1.85;margin:0}
+.gl-lead p{margin:0 0 8px}.gl-lead p:last-child{margin:0}
+.filters{display:flex;flex-wrap:wrap;gap:10px}
+.fbtn{font:inherit;font-size:17px;line-height:1;color:var(--ink);background:var(--ochre-soft);border:2.5px solid var(--khaki);border-radius:8px;padding:11px 18px;min-height:46px;cursor:pointer}
+.fbtn[aria-pressed="true"]{background:var(--khaki);color:var(--card)}
+.fbtn:focus-visible{outline:3px solid var(--vermilion);outline-offset:3px}
+.wall{columns:2;column-gap:14px}
+@media (min-width:640px){.wall{columns:3}}
+.ph{position:relative;display:block;width:100%;margin:0 0 14px;padding:6px;background:var(--card);border:2.5px solid var(--khaki);border-radius:8px;box-shadow:3px 3px 0 rgba(85,96,42,.22);break-inside:avoid;cursor:pointer;font:inherit}
+.ph:nth-child(3n+1){transform:rotate(-.6deg)}.ph:nth-child(3n+2){transform:rotate(.5deg)}
+.ph img{display:block;width:100%;height:auto;border-radius:4px}
+.ph:focus-visible{outline:3px solid var(--vermilion);outline-offset:3px}
+.ph[hidden]{display:none}
+.pcap{display:block;margin:6px 2px 2px;text-align:left;font-size:15px;line-height:1.4;color:var(--ink)}
+.free{position:absolute;left:10px;bottom:10px;background:rgba(255,248,234,.92);color:var(--khaki);border:1.5px solid var(--khaki);border-radius:999px;padding:2px 9px;font-size:12px;line-height:1.5}
+.lb{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(40,36,30,.92);padding:14px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:78vh;max-height:78dvh;border-radius:6px;border:3px solid var(--card)}
+.lb .bar{display:flex;gap:12px;margin-top:14px;align-items:center}
+.lb button{font:inherit;font-size:18px;line-height:1;color:var(--card);background:var(--khaki);border:2px solid var(--card);border-radius:8px;padding:12px 18px;min-height:48px;min-width:48px;cursor:pointer}
+.lb .cnt{color:var(--card);font-size:15px;min-width:4.5em;text-align:center}
+.lb .cap{color:var(--card);font-size:14px;margin-top:8px;text-align:center;max-width:30rem}
+.lb button:focus-visible{outline:3px solid var(--vermilion);outline-offset:3px}
+@media (max-width:560px){body::before,body::after{width:22px;background-size:22px 130px;opacity:.65}.sheet::after,.card::after,.gl-lead::after{width:44px;height:38px;right:-6px;top:-15px}h2 .i{width:24px;height:24px}}
+
+.zk{display:flex;flex-direction:row;gap:14px;align-items:flex-end;padding:20px 18px 16px;margin-bottom:26px;border-top:8px solid var(--c)}
+.zimg{flex:0 0 auto;height:290px;width:auto;max-width:46%;object-fit:contain;filter:drop-shadow(0 3px 0 rgba(46,36,28,.15))}
+.zk .zbody{align-self:stretch}
+.zk.pos-r .zimg{order:2;align-self:flex-start}
+.zk.pos-l .zimg{order:0;align-self:flex-start}
+.zk.pos-bl .zimg{order:0;align-self:flex-end}
+.zk.pos-r .zslot{order:2;align-self:flex-start}
+.zk.pos-l .zslot{order:0;align-self:flex-start}
+.zk.pos-bl .zslot{order:0;align-self:flex-end}
+.zpair{display:flex;gap:4px;align-items:flex-end;flex:0 0 auto}
+.zpair img{height:260px;width:auto;max-width:none}
+.zbody{flex:1;min-width:0}
+.zk h3{font-size:22px;margin:0 0 4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chip{font-size:12px;background:var(--c);color:#fff;border-radius:999px;padding:1px 10px}
+.zdesc{margin:0 0 8px;font-size:15px}
+.zk dl{margin:0;font-size:14px}.zk dl>div{display:grid;grid-template-columns:5.6em 1fr;gap:6px;padding:3px 0;border-top:1px dashed rgba(85,96,42,.3)}
+.zk dt{color:var(--mute);font-weight:700}.zk dd{margin:0}
+.say2{margin:10px 0 0;padding:8px 10px;background:var(--ochre-soft);border-radius:10px;font-size:14px}
+.say2 b{color:var(--magenta);margin-right:4px}
+.zk.rb{border-top-color:var(--magenta)}
+.zk.rb .chip{background:linear-gradient(90deg,#7A2434,#B07A3C,#66752F,#55602A,#7A4DB0)}
+.zintro{padding:16px 18px}.zintro p{margin:0 0 8px}
+@media (max-width:520px){.zk{flex-direction:column;align-items:center}.zimg{height:230px;max-width:70%}.zbody{width:100%}.zk.zk .zimg,.zk.zk .zslot{order:0;align-self:center}}
+
+.zk.pos-r .zposes{justify-content:flex-end}
+.zk.pos-l .zposes,.zk.pos-bl .zposes{justify-content:flex-start}
+@media (max-width:520px){.zk.zk .zposes{justify-content:space-between;gap:4px}.zk.zk .zposes img,.zk.zk .zposes .zmain{height:150px;max-width:31%}}
+.zposes{display:flex;gap:6px;justify-content:space-between;align-items:flex-end;margin-top:10px;padding-top:10px;border-top:2px dotted rgba(122,36,52,.28)}
+.zposes img{height:120px;width:auto;max-width:31%;object-fit:contain;transition:transform .15s}
+.zposes .zmain{height:120px;filter:drop-shadow(0 3px 0 rgba(46,36,28,.15))}
+.zposes img:hover{transform:translateY(-4px) rotate(-3deg)}
+@media(prefers-reduced-motion:reduce){.zposes img{transition:none}}
+
+.parade{display:flex;justify-content:center;align-items:flex-end;gap:2px;margin:34px auto 4px;max-width:560px}
+.parade button{border:0;background:none;padding:0;cursor:pointer;flex:1 1 0;min-width:0;display:flex;justify-content:center;position:relative;-webkit-tap-highlight-color:transparent}
+.parade img{height:80px;width:auto;max-width:100%;object-fit:contain;transform-origin:50% 100%;animation:pbob 2.8s ease-in-out infinite}
+.parade button:nth-child(2) img{animation-delay:.25s}.parade button:nth-child(3) img{animation-delay:.5s}.parade button:nth-child(4) img{animation-delay:.75s}.parade button:nth-child(5) img{animation-delay:1s}.parade button:nth-child(6) img{animation-delay:1.25s}.parade button:nth-child(7) img{animation-delay:1.5s}
+@keyframes pbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.parade .pbub{position:absolute;bottom:92%;left:50%;transform:translateX(-50%);background:#FFF8EA;color:#2E241C;border:2px solid #7A2434;border-radius:12px;padding:1px 9px;font-size:13px;line-height:1.5;white-space:nowrap;display:none;z-index:2;box-shadow:2px 2px 0 rgba(122,36,52,.25)}
+.parade button.on .pbub{display:block}
+.parade button:focus-visible{outline:3px solid #B07A3C;outline-offset:2px;border-radius:8px}
+@media(prefers-reduced-motion:reduce){.parade img{animation:none}}
+.parade button:nth-child(8) img{animation-delay:1.75s}
+
+.nbon{float:right;height:120px;width:auto;margin:0 0 6px 10px;shape-outside:margin-box}
+.nbon-cap{display:block;clear:none}
+@media(max-width:380px){.nbon{height:100px}}
+.zk .zposes{flex-wrap:nowrap}.zk .zposes img{max-width:23%;height:120px;width:auto;object-fit:contain}.zk.zk .zposes img{max-width:23%;height:auto;width:auto}@media (max-width:520px){.zk.zk .zposes img{height:auto;max-width:23%}}.zk .zslot>img.zimg{height:260px;width:auto;max-width:none}@media (max-width:520px){.zk.zk .zslot>img.zimg{height:240px;max-width:75%}}.zk .zslot.zpair{gap:6px}.zk .zslot.zpair>img.zimg{height:240px;width:auto;max-width:none}@media (max-width:520px){.zk.zk .zslot.zpair{justify-content:center;flex-wrap:nowrap}.zk.zk .zslot.zpair>img.zimg{height:auto;width:auto;max-width:48%;max-height:240px}}/* 長押し保存の防止 */img,svg,video{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}img{-webkit-user-drag:none}
+</style>
+<script src="theme.js"></script>
+<link rel="stylesheet" href="rooms.css">
+<style id="pro-frame">.sheet{border-color:#B07A3C!important;box-shadow:3px 3px 0 #B07A3C44,inset 0 0 0 4px var(--card),inset 0 0 0 5.5px #B07A3C!important}</style><link rel="stylesheet" href="bonpedia_wiki.css"></head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<symbol id="leaf" viewBox="0 0 24 24"><path d="M4 20 C4 9 11 3 21 3 C21 13 15 20 4 20 Z" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 19 C9 14 13 10 18 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 3 L14 10 L21 12 L14 14 L12 21 L10 14 L3 12 L10 10 Z" fill="currentColor" fill-opacity=".2" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+<symbol id="flower" viewBox="0 0 24 24"><g fill="currentColor" fill-opacity=".2" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="5.5" r="3.5"/><circle cx="18.5" cy="10.5" r="3.5"/><circle cx="16" cy="18" r="3.5"/><circle cx="8" cy="18" r="3.5"/><circle cx="5.5" cy="10.5" r="3.5"/></g><circle cx="12" cy="12" r="2.6" fill="#B07A3C" stroke="currentColor" stroke-width="1.4"/></symbol>
+<symbol id="vine" viewBox="0 0 300 26"><path d="M3 15 C28 2 52 28 82 15 S135 2 165 15 S222 28 252 14 S284 8 297 13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M38 20 q4 -11 15 -10 q-1 10 -15 10z M104 8 q5 -8 14 -5 q-3 8 -14 5z M176 20 q5 -10 16 -8 q-3 10 -16 8z M232 8 q6 -8 15 -4 q-4 8 -15 4z" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="290" cy="12" r="3" fill="#7A2434"/></symbol>
+<symbol id="vine2" viewBox="0 0 600 30"><path d="M4 16 C60 2 110 30 170 16 S280 2 340 16 S450 30 510 15 S570 8 596 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><g fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M70 22 q5 -12 18 -10 q-2 12 -18 10z"/><path d="M200 8 q6 -9 16 -6 q-3 9 -16 6z"/><path d="M300 8 q-6 -9 -16 -6 q3 9 16 6z"/><path d="M400 22 q5 -12 18 -10 q-2 12 -18 10z"/><path d="M540 22 q5 -10 16 -8 q-3 10 -16 8z"/></g><circle cx="292" cy="15" r="4" fill="#7A2434" stroke="currentColor" stroke-width="1.4"/></symbol>
+<symbol id="corner" viewBox="0 0 150 150"><path d="M150 4 C110 6 70 20 48 52 C28 80 30 118 8 146" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><g fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M112 10 q-2 18 -22 22 q0 -18 22 -22z"/><path d="M70 30 q-14 8 -16 26 q16 -4 16 -26z"/><path d="M50 62 q14 -2 22 14 q-16 4 -22 -14z"/><path d="M38 96 q-12 6 -12 22 q14 -4 12 -22z"/></g><circle cx="132" cy="8" r="5" fill="#7A2434" fill-opacity=".85" stroke="currentColor" stroke-width="1.4"/><circle cx="20" cy="134" r="4" fill="#B07A3C" stroke="currentColor" stroke-width="1.4"/></symbol>
+<symbol id="q" viewBox="0 0 48 48"><path d="M14 16 C14 5 34 5 34 16 C34 24 24 24 24 32" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="24" cy="41" r="3" fill="currentColor"/></symbol>
+</defs>
+</svg>
+<svg class="corner c1" aria-hidden="true"><use href="#corner"/></svg>
+<svg class="corner c2" aria-hidden="true"><use href="#corner"/></svg>
+<svg class="corner c3" aria-hidden="true"><use href="#corner"/></svg>
+<svg class="corner c4" aria-hidden="true"><use href="#corner"/></svg>
+<main>
+<div class="band" aria-hidden="true"></div>
+<header>
+<a class="back" href="novels.html">← 小説の一覧</a>
+<a class="back" href="index.html">← 博物館に戻る</a>
+<p class="kicker">BON STORY ／ うたの しょうせつ</p>
+<h1>我らの大地</h1>
+<p class="kicker">ボン界の うた　その9</p>
+<div class="band thin" aria-hidden="true"></div>
+</header>
+<div class="gl-lead"><p>ボン界を たたえる うた「我らの大地」を もとに した、にじボンと さくしゃボンの おはなしだよ。</p></div>
+<nav aria-label="うたの しょうせつ" class="sheet plain" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span><a href="novel_song8.html">← まえの うた</a></span><a href="novel_charasong.html">うたの しょうせつ 一覧</a><span></span></nav>
+<section aria-labelledby="n9"><h2 id="n9"><svg class="i fl" width="24" height="24" aria-hidden="true"><use href="#flower"/></svg><span class="t">我らの大地</span></h2><article class="sheet plain" style="margin-top:14px"><p style="margin:0 0 1em;line-height:2">博物館の、音楽の、部屋から、ピアノの、音が、ながれてきた。</p><p style="margin:0 0 1em;line-height:2">朝いちばんの、しずかな、曲である。</p><p style="margin:0 0 1em;line-height:2">我輩は、副館長室の、机で、帳面を、ひらいていた。</p><p style="margin:0 0 1em;line-height:2">「我らの大地」。ボン界の、歴史を、うたった、あの曲だ。</p><p style="margin:0 0 1em;line-height:2">五分と、四十秒。ボンたちの、うたの、なかでも、ずいぶん、長いほうである。</p><p style="margin:0 0 1em;line-height:2">おや、と、思った。</p><p style="margin:0 0 1em;line-height:2">はじまりの、ハミングが、聞こえぬ。</p><p style="margin:0 0 1em;line-height:2">歌詞には、「Bon…」と、書いてある、というのに。</p><p style="margin:0 0 1em;line-height:2">……そうか。歌った、ボンが、うっかり、歌いそびれたのだったな。</p><p style="margin:0 0 1em;line-height:2">我輩は、くすりと、笑って、ペンを、とった。</p><p style="margin:0 0 1em;line-height:2">こういう、おっちょこちょいも、立派な、歴史の、ひとつである。</p><p style="margin:0 0 1em;line-height:2">『冬の、朝。ピアノ、やわらかし。ハミングは、はじまりに、なく、おわりに、ある』</p><p style="margin:0 0 1em;line-height:2">うむ。よい、一行目だ。</p><p style="margin:0 0 1em;line-height:2">今日は、この曲に、あわせて、ボン界の、年代記を、ひらいてみよう。</p><p style="margin:0 0 1em;line-height:2">帳面の、まっさらな、ページに、題を、書く。</p><p style="margin:0 0 1em;line-height:2">『ボン界の、歩み』</p><p style="margin:0 0 1em;line-height:2">さて、一ばん、さいしょは、どう、書きだしたものか。</p><p style="margin:0 0 1em;line-height:2">ペンが、とまった。</p><p style="margin:0 0 1em;line-height:2">はじまりの、記録が、ないのである。</p><p style="margin:0 0 1em;line-height:2">いにしえの、世の、そのまた、彼方。記録は、霧の、なかに、とけている。</p><p style="margin:0 0 1em;line-height:2">精霊の、子らが、語り伝えたのだ、と、いうボンが、いる。</p><p style="margin:0 0 1em;line-height:2">いや、神々の、御業なのだ、と、いうボンも、いる。</p><p style="margin:0 0 1em;line-height:2">大地の、息吹から、生まれた、のだと、土地ごとに、ちがう説が、のこっている。</p><p style="margin:0 0 1em;line-height:2">どれも、ほんとうのようで、どれも、たしかめようが、ない。</p><p style="margin:0 0 1em;line-height:2">我輩は、しばらく、考えて、こう、書いた。</p><p style="margin:0 0 1em;line-height:2">『はじまりの、記録は、霧の、なかである。説は、いくつも、ある』</p><p style="margin:0 0 1em;line-height:2">そして、その、下に、小さく、足した。</p><p style="margin:0 0 1em;line-height:2">『答えは、いまも、風の、なか』</p><p style="margin:0 0 1em;line-height:2">……我輩の、帳面にしては、すこし、詩的に、なりすぎたか。</p><p style="margin:0 0 1em;line-height:2">だが、消さずに、おくことに、した。</p><p style="margin:0 0 1em;line-height:2">ピアノの、音が、やさしい、木管に、かわる。</p><p style="margin:0 0 1em;line-height:2">曲の、なかでも、森が、ひらけて、きたようだ。</p><p style="margin:0 0 1em;line-height:2">最初のボンたちは、森の、奥や、きれいな、水辺で、暮らしていた、と、いう。</p><p style="margin:0 0 1em;line-height:2">山を、越え、野を、めぐり、木の実を、あつめて、火を、かこんだ。</p><p style="margin:0 0 1em;line-height:2">石や、木から、道具を、作った。</p><p style="margin:0 0 1em;line-height:2">やがて、ちいさな、集落が、あちこちに、うまれた。</p><p style="margin:0 0 1em;line-height:2">縄文、弥生の、ころの、家は、ボンの、体に、ちょうどいい、小さくて、まるい、かたちであったそうだ。</p><p style="margin:0 0 1em;line-height:2">土器で、ごはんを、煮て、みんなで、分けあって、食べた。</p><p style="margin:0 0 1em;line-height:2">我輩は、その、ところを、書きながら、ふと、ペンを、おいた。</p><p style="margin:0 0 1em;line-height:2">……みんなで、分ける。</p><p style="margin:0 0 1em;line-height:2">いまも、変わらぬな。</p><p style="margin:0 0 1em;line-height:2">おこボンが、おかずを、とりすぎて、にこボンに、ちょっぴり、分けてやる、あの、朝ごはんの、卓と、おなじではないか。</p><p style="margin:0 0 1em;line-height:2">歴史というのは、案外、すぐ、そばに、あるものだ。</p><p style="margin:1.4em 0;text-align:center;color:var(--mute)">＊</p><p style="margin:0 0 1em;line-height:2">そのころ、奥の、ちいさな、部屋では。</p><p style="margin:0 0 1em;line-height:2">さくしゃボンが、壁に、耳を、あてて、いた。</p><p style="margin:0 0 1em;line-height:2">といっても、ほんとうに、あてて、いるのでは、ない。</p><p style="margin:0 0 1em;line-height:2">お茶を、かたむけながら、壁の、むこうの、音に、そっと、耳を、すませている、だけだ。</p><p style="margin:0 0 1em;line-height:2">さくしゃボンは、部屋から、出ない。声も、かけない。</p><p style="margin:0 0 1em;line-height:2">けれど、音楽の、部屋から、ながれてくる、ピアノは、ちゃんと、とどいていた。</p><p style="margin:0 0 1em;line-height:2">「あ。今日は、あの曲、かかってる」</p><p style="margin:0 0 1em;line-height:2">さくしゃボンは、ちいさく、つぶやいた。</p><p style="margin:0 0 1em;line-height:2">「我らの大地」は、さくしゃボンの、すきな、曲だった。</p><p style="margin:0 0 1em;line-height:2">ボンたちの、世界を、たたえる、うた。</p><p style="margin:0 0 1em;line-height:2">歌詞の、ことばは、むずかしい、ところも、ある。</p><p style="margin:0 0 1em;line-height:2">でも、ピアノの、かけあがりを、聞くと、いつも、胸の、おくが、ぽっと、あたたかくなる。</p><p style="margin:0 0 1em;line-height:2">机の、うえの、紙を、ひきよせる。</p><p style="margin:0 0 1em;line-height:2">ほんとうは、今日は、べつの、しごとを、する、つもりだった。</p><p style="margin:0 0 1em;line-height:2">けれど、ペンは、勝手に、うごいた。</p><p style="margin:0 0 1em;line-height:2">『ひとつの、世界を、織りなしてゆく』</p><p style="margin:0 0 1em;line-height:2">曲の、なかの、ことばを、そのまま、書き写して、さくしゃボンは、小さく、笑った。</p><p style="margin:0 0 1em;line-height:2">織る、という、ことばが、すきだ。</p><p style="margin:0 0 1em;line-height:2">ひとつひとつの、糸は、ちがう、色で、ちがう、細さで。</p><p style="margin:0 0 1em;line-height:2">それでも、織りあげれば、ひとまいの、布に、なる。</p><p style="margin:0 0 1em;line-height:2">さくしゃボンは、ペンを、おいて、付箋を、一まい、とった。</p><p style="margin:0 0 1em;line-height:2">『きょうの、うた、いいね。年代記、たのしみに、してる』</p><p style="margin:0 0 1em;line-height:2">それだけ、書いて、ていねいに、たたんだ。</p><p style="margin:0 0 1em;line-height:2">付箋は、いつものように、そっと、扉の、すきまから、すべりださせる。</p><p style="margin:0 0 1em;line-height:2">だれかが、見つけてくれる。</p><p style="margin:0 0 1em;line-height:2">それで、いい。</p><p style="margin:0 0 1em;line-height:2">さくしゃボンは、ふたたび、壁の、むこうの、音に、耳を、ひらいた。</p><p style="margin:1.4em 0;text-align:center;color:var(--mute)">＊</p><p style="margin:0 0 1em;line-height:2">昼が、近づいた、ころ。</p><p style="margin:0 0 1em;line-height:2">我輩の、机の、すみに、見なれた、付箋が、一まい、あった。</p><p style="margin:0 0 1em;line-height:2">『きょうの、うた、いいね。年代記、たのしみに、してる』</p><p style="margin:0 0 1em;line-height:2">……ふむ。</p><p style="margin:0 0 1em;line-height:2">我輩は、付箋を、帳面の、すみに、そっと、はさんだ。</p><p style="margin:0 0 1em;line-height:2">たのしみに、されて、いるのなら、ていねいに、書かねば、なるまい。</p><p style="margin:0 0 1em;line-height:2">ピアノは、曲の、中ほどに、さしかかる。</p><p style="margin:0 0 1em;line-height:2">河の、ほとりに、実りが、みちて、海辺の、港に、船が、あつまる。</p><p style="margin:0 0 1em;line-height:2">高い、山にも、深い、森にも、それぞれの、町が、栄えていった。</p><p style="margin:0 0 1em;line-height:2">畑を、耕し、家畜を、育て、道を、築いて、町と町を、結んでいく。</p><p style="margin:0 0 1em;line-height:2">異なる、土地に、異なる、暮らし。それぞれの、文明が、花ひらく。</p><p style="margin:0 0 1em;line-height:2">我輩は、帳面に、さらさらと、書きつけた。</p><p style="margin:0 0 1em;line-height:2">『ボンたちは、船で、行き来を、はじめた。食べものも、衣も、文化も、船に、のって、とどいた』</p><p style="margin:0 0 1em;line-height:2">国と国との、あいだを、海が、へだてていても、ボンたちは、ふしぎと、言葉が、通じたという。</p><p style="margin:0 0 1em;line-height:2">「ボン」と、いう、声だけは、どこの国でも、通じたのだ。</p><p style="margin:0 0 1em;line-height:2">ことばや、習わしや、歌や、踊りが、まじわるたびに、世界は、ひろがった。</p><p style="margin:0 0 1em;line-height:2">星の、めぐりを、読む、ボン。</p><p style="margin:0 0 1em;line-height:2">薬草の、知恵を、伝える、ボン。</p><p style="margin:0 0 1em;line-height:2">文字に、歴史を、刻む、ボン。</p><p style="margin:0 0 1em;line-height:2">──この、最後の、ボンの、列に、我輩も、くわえて、もらえるだろうか。</p><p style="margin:0 0 1em;line-height:2">そんな、ことを、思って、すこし、照れくさくなった。</p><p style="margin:0 0 1em;line-height:2">書物を、あつめる、館が、うまれ、知恵の、扉が、ひらかれていく。</p><p style="margin:0 0 1em;line-height:2">この、小さな、博物館も、きっと、その、末の、末の、ほうに、つらなって、いるのだ。</p><p style="margin:0 0 1em;line-height:2">我輩は、胸を、はって、ペンを、すすめた。</p><p style="margin:0 0 1em;line-height:2">それから、時代は、うつりかわる。</p><p style="margin:0 0 1em;line-height:2">平安の、ころ。貴族の、ボンたちは、和歌を、詠み、重ね着を、たのしみ、蹴鞠に、興じた。</p><p style="margin:0 0 1em;line-height:2">鎌倉、室町、安土桃山。お茶を、点てる、ボンが、いれば、足軽や、忍者の、かっこうの、ボンも、いた。</p><p style="margin:0 0 1em;line-height:2">戦国の、世。武士の、ボンは、「〜でござる」と、話した。</p><p style="margin:0 0 1em;line-height:2">陣取りの、勝ち負けは、なんと、じゃんけんで、決めたという。</p><p style="margin:0 0 1em;line-height:2">……どうだ。争いの、世でさえ、ボンたちは、すこし、平和なのである。</p><p style="margin:0 0 1em;line-height:2">百姓の、ボンたちは、みんなで、畑を、耕して、作物を、分けあった。</p><p style="margin:0 0 1em;line-height:2">それが、のちの、共同農園の、はじまり、だと、いう。</p><p style="margin:0 0 1em;line-height:2">江戸の、町人ボンは、長屋で、暮らした。</p><p style="margin:0 0 1em;line-height:2">となりどうし、おしょうゆや、お米を、貸し借りして、井戸の、まわりで、おしゃべりを、した。</p><p style="margin:0 0 1em;line-height:2">おにぎりを、売る、ボンも、いた。</p><p style="margin:0 0 1em;line-height:2">海苔や、ごまを、まぶした、おにぎり。</p><p style="margin:0 0 1em;line-height:2">いろどり町で、いまも、海苔や、ごまが、よく、使われる、のは、こうした、むかしの、食文化が、ルーツの、ひとつ、なのだ。</p><p style="margin:0 0 1em;line-height:2">……もぐボンが、今夜も、おにぎりを、にぎっている、その手にも、ずっと、むかしからの、歴史が、つながっているのかもしれぬ。</p><p style="margin:0 0 1em;line-height:2">そう、思うと、おにぎりの、においまで、年代記に、ひとつぶ、まざった、ような、気がした。</p><p style="margin:1.4em 0;text-align:center;color:var(--mute)">＊</p><p style="margin:0 0 1em;line-height:2">曲は、いよいよ、町と、近代の、ほうへ、ふみだしていく。</p><p style="margin:0 0 1em;line-height:2">我輩は、お茶を、いれなおして、背筋を、のばした。</p><p style="margin:0 0 1em;line-height:2">明治、大正。西洋風の、服や、おかしが、はやり、ハイカラな、女学生ボンが、活躍した。</p><p style="margin:0 0 1em;line-height:2">ボンの、体に、あわせた、小ぶりの、パンも、人気だったという。</p><p style="margin:0 0 1em;line-height:2">鉄道が、できた。梵京が、うまれた、のも、このころである。</p><p style="margin:0 0 1em;line-height:2">曲の、なかで、ピアノの、音が、鉄の、道を、走る、汽車の、ように、ころころと、つらなった。</p><p style="margin:0 0 1em;line-height:2">学びの、場に、知恵が、あつまる。医療の、技も、磨かれていく。</p><p style="margin:0 0 1em;line-height:2">蒸気の、船は、海を、渡り、電気の、灯りは、夜を、てらし、空を、越えて、声が、とどくように、なった。</p><p style="margin:0 0 1em;line-height:2">新しい、時代が、幕を、あけたのだ。</p><p style="margin:0 0 1em;line-height:2">昭和。ゲームセンターや、テレビが、ひろまり、歌や、音楽が、大流行した。</p><p style="margin:0 0 1em;line-height:2">銭湯には、みんなで、出かけて、湯あがりに、ラジオや、テレビの、歌を、家族や、友だちと、いっしょに、口ずさんだ。</p><p style="margin:0 0 1em;line-height:2">いまの、「にじのゆ」の、虹色の、絵も、このころ、描かれたと、いわれている。</p><p style="margin:0 0 1em;line-height:2">……我輩の、名前と、おなじ、色だ。</p><p style="margin:0 0 1em;line-height:2">我輩は、そこで、少し、手を、とめた。</p><p style="margin:0 0 1em;line-height:2">銭湯の、湯気の、むこうの、虹色の、絵。</p><p style="margin:0 0 1em;line-height:2">その、前で、むかしの、ボンたちも、歌って、いたのかもしれぬ。</p><p style="margin:0 0 1em;line-height:2">いまの、ボンたちが、湯の、なかで、鼻歌を、うたうように。</p><p style="margin:0 0 1em;line-height:2">平成は、ゲームセンターが、増えて、インターネットや、ホームページが、ひろまった。</p><p style="margin:0 0 1em;line-height:2">遠い、土地の、ボンどうしも、ネットを、通じて、つながれるように、なった。</p><p style="margin:0 0 1em;line-height:2">考えの、ちがう、ボンどうしも、いた。</p><p style="margin:0 0 1em;line-height:2">時には、意見が、ぶつかった。それでも、言葉を、かわして、道を、さがした。</p><p style="margin:0 0 1em;line-height:2">争いの、火を、しずめて、おたがいの、明日を、守ろうと、手を、とりあった。</p><p style="margin:0 0 1em;line-height:2">我輩は、ここの、ところを、いちばん、ていねいに、書いた。</p><p style="margin:0 0 1em;line-height:2">歴史は、うつくしい、ことばかり、ではない。</p><p style="margin:0 0 1em;line-height:2">嵐が、大地を、ゆらす日も、あった。川が、岸を、こえる日も、あった。</p><p style="margin:0 0 1em;line-height:2">失われた、ものを、悼みながら、力を、あわせて、大地を、築きなおした。</p><p style="margin:0 0 1em;line-height:2">恵みの、森を、守るため。清らかな、水を、のこすため。</p><p style="margin:0 0 1em;line-height:2">過ぎた、時代の、まちがいを、越えて、未来の、命へ、この地を、たくす。</p><p style="margin:0 0 1em;line-height:2">曲の、なかの、ことばが、そのまま、我輩の、ペンの、さきに、のりうつった。</p><p style="margin:0 0 1em;line-height:2">ボンと、動物は、むかしから、ともに、生きてきた。</p><p style="margin:0 0 1em;line-height:2">その、すがたは、古い、伝承にも、刻まれている。</p><p style="margin:0 0 1em;line-height:2">ピアノの、音が、すこし、かげって、また、やわらかく、ひらけた。</p><p style="margin:0 0 1em;line-height:2">ああ、いい、曲だ、と、我輩は、思った。</p><p style="margin:1.4em 0;text-align:center;color:var(--mute)">＊</p><p style="margin:0 0 1em;line-height:2">さくしゃボンは、壁の、むこうで、サビを、聞いていた。</p><p style="margin:0 0 1em;line-height:2">「讃えよ、讃えよ、我らの大地」</p><p style="margin:0 0 1em;line-height:2">ひとつ、ふたつ、小さく、口ずさんでみる。</p><p style="margin:0 0 1em;line-height:2">声は、壁の、むこうには、とどかない、ほどの、ささやきだ。</p><p style="margin:0 0 1em;line-height:2">それでも、胸の、なかで、曲と、声が、かさなった。</p><p style="margin:0 0 1em;line-height:2">「幾千の命が、この地に、宿り」</p><p style="margin:0 0 1em;line-height:2">ふと、むかしの、夜を、思いだす。</p><p style="margin:0 0 1em;line-height:2">流れぼしが、おちた、夜。ビー玉みたいな、光の、かけらが、机の、うえで、まばたきを、した、あの夜。</p><p style="margin:0 0 1em;line-height:2">あの、小さな、ひかりの、なかにも、きっと、幾千の、命の、つながりが、ひそんで、いたのだろう。</p><p style="margin:0 0 1em;line-height:2">そう、思うと、ちいさな、じぶんの、はじまりも、ずっと、ずっと、大きな、歴史の、すみに、そっと、置かれて、いる気が、した。</p><p style="margin:0 0 1em;line-height:2">さくしゃボンは、付箋を、もう一まい、とった。</p><p style="margin:0 0 1em;line-height:2">『名もない、日も、ぜんぶ、物語だね』</p><p style="margin:0 0 1em;line-height:2">曲の、さいごに、うたわれる、ことばだ。</p><p style="margin:0 0 1em;line-height:2">それを、写して、そっと、たたんで、扉の、すきまから、すべりださせる。</p><p style="margin:0 0 1em;line-height:2">返事は、なくても、いい。</p><p style="margin:0 0 1em;line-height:2">ただ、そう、思った、と、伝えたかった。</p><p style="margin:0 0 1em;line-height:2">さくしゃボンは、お茶を、ひとくち、のんだ。</p><p style="margin:0 0 1em;line-height:2">お茶は、ほんのり、あまかった。</p><p style="margin:1.4em 0;text-align:center;color:var(--mute)">＊</p><p style="margin:0 0 1em;line-height:2">夕ぐれ、前。</p><p style="margin:0 0 1em;line-height:2">我輩は、帳面の、さいごの、ページを、ひらいていた。</p><p style="margin:0 0 1em;line-height:2">机の、すみには、付箋が、もう一まい、ふえている。</p><p style="margin:0 0 1em;line-height:2">『名もない、日も、ぜんぶ、物語だね』</p><p style="margin:0 0 1em;line-height:2">……ふむ。</p><p style="margin:0 0 1em;line-height:2">我輩は、じっと、その、文字を、見つめた。</p><p style="margin:0 0 1em;line-height:2">そして、思った。</p><p style="margin:0 0 1em;line-height:2">我輩の、年代記は、年号や、できごとを、ならべる、ための、ものだと、ずっと、思っていた。</p><p style="margin:0 0 1em;line-height:2">けれど、ほんとうは、ちがうのかもしれぬ。</p><p style="margin:0 0 1em;line-height:2">名前の、のこらなかった、ボンたちの、朝ごはん。</p><p style="margin:0 0 1em;line-height:2">湯気の、むこうの、鼻歌。</p><p style="margin:0 0 1em;line-height:2">だれかが、だれかに、貸した、おしょうゆ。</p><p style="margin:0 0 1em;line-height:2">そんな、小さな、日々が、いくつも、いくつも、かさなって、いまに、なった。</p><p style="margin:0 0 1em;line-height:2">歴史とは、そういう、ものなのだ。</p><p style="margin:0 0 1em;line-height:2">我輩は、帳面に、書いた。</p><p style="margin:0 0 1em;line-height:2">『今日。にこボンの、鼻歌は、やや、高め。もぐボンの、おにぎりは、ぷっくり。おこボンは、朝から、元気。ひょえボンは、おやつの、においに、そわそわ』</p><p style="margin:0 0 1em;line-height:2">ねむボンは、昼ねを、して、てれボンは、本を、ひらいて、いた。</p><p style="margin:0 0 1em;line-height:2">どれも、名もない、一日の、記録である。</p><p style="margin:0 0 1em;line-height:2">けれど、百年後の、だれかが、これを、読んだなら、きっと、ここにも、ボン界の、歴史が、あるのだと、わかってくれる。</p><p style="margin:0 0 1em;line-height:2">そう、信じて、ペンを、おいた。</p><p style="margin:0 0 1em;line-height:2">「古い、時代から、受けついだ、ものを、新しい、時代へ、伝えてゆこう」</p><p style="margin:0 0 1em;line-height:2">曲の、さいごの、ことばが、頭の、なかで、ひびいた。</p><p style="margin:0 0 1em;line-height:2">うむ。我輩も、その、ひとりで、ありたい。</p><p style="margin:0 0 1em;line-height:2">音楽の、部屋の、ピアノが、しずかに、おわっていく。</p><p style="margin:0 0 1em;line-height:2">……最後に、ハミングが、聞こえた。</p><p style="margin:0 0 1em;line-height:2">「ボン……、ボン……、ボン……」</p><p style="margin:0 0 1em;line-height:2">はじまりには、なかった、ハミングが、おわりには、ちゃんと、あった。</p><p style="margin:0 0 1em;line-height:2">壁の、むこうの、奥の、部屋からも、ほんの、かすかな、声が、まざった、ような、気がした。</p><p style="margin:0 0 1em;line-height:2">……気の、せい、だろうか。</p><p style="margin:0 0 1em;line-height:2">我輩は、ふふ、と、笑って、帳面を、とじた。</p><p style="margin:0 0 1em;line-height:2">『今日の、ところは、これまで。……また、あした。続きを、綴ろう』</p></article></section>
+<nav aria-label="うたの しょうせつ" class="sheet plain" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span><a href="novel_song8.html">← まえの うた</a></span><a href="novel_charasong.html">うたの しょうせつ 一覧</a><span></span></nav>
+
+<p style="margin:12px 0 0"><a class="back" href="novels.html">← 小説の一覧</a></p>
+<div class="bmstk" aria-hidden="true" style="display:flex;justify-content:center;align-items:flex-end;gap:4px;margin:22px 0 4px"><img src="stk_niko.webp" alt="" width="104" height="99" loading="lazy" decoding="async" style="width:104px;height:auto;transform:rotate(-2deg);pointer-events:none"></div>
+<div class="band" aria-hidden="true"></div>
+<footer><div><div><b>かんがえた ひと</b>　BON CREATIONS</div><div class="fine">© BON CREATIONS</div></div></footer>
+<p style="margin:24px 0 8px"><a class="back" href="index.html">← 博物館に戻る</a></p>
+</main>
+<script src="reader.js"></script><script src="koneta.js"></script><script src="stamp.js"></script><script src="museum.js"></script>
+<script>(function(){var sa=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true||location.search.indexOf("btn=1")>=0;
+if(!sa)return;
+var b=document.createElement("button");b.type="button";b.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.3 12.7C19.7 8.3 16.1 4.8 11.8 5C8.1 5.2 5.2 8 4.9 11.5C4.5 15.5 7.7 19 12 19.1C14.5 19.2 16.6 18.1 18 16.3"/><path d="M19.6 5.2L19.2 10.3L14.4 9.5"/></svg>';b.setAttribute("aria-label","ページを最新に更新");
+b.style.cssText="position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:9999;min-width:64px;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid #2E241C;background:#FFF8EA;color:#2E241C;font:700 15px/1 sans-serif;box-shadow:0 2px 0 rgba(46,36,28,.35);opacity:.92;cursor:pointer";
+var t=b.cloneNode(true);t.style.cssText="position:static;min-width:64px;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid #2E241C;background:#FFF8EA;color:#2E241C;font:700 15px/1 sans-serif;box-shadow:0 2px 0 rgba(46,36,28,.35);cursor:pointer";
+var w=document.createElement("div");w.style.cssText="display:flex;justify-content:flex-end;padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 8px 12px;position:static;background:var(--bg,#F1E4CC);z-index:9999";if(!/(^|\/)(index\.html)?$/.test(location.pathname)){var bk=document.createElement("button");bk.type="button";bk.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.2 12.4C16.2 11.7 9.2 12.3 4.5 12"/><path d="M10.3 6.1C8.1 8.4 6.1 10.4 4.4 12.1C6.5 13.9 8.3 15.7 10.5 18"/></svg>';bk.setAttribute("aria-label","もどる");bk.title="もどる";bk.style.cssText=t.style.cssText;bk.addEventListener("click",function(){var ref=document.referrer||"";if(history.length>1&&ref.indexOf(location.host)>=0)history.back();else location.href="index.html"});w.style.justifyContent="space-between";w.appendChild(bk)}
+var sb=document.createElement("button");sb.type="button";sb.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 8.5C13.9 8.4 15.5 10 15.4 12C15.3 13.9 13.8 15.5 11.9 15.4C10 15.3 8.5 13.8 8.6 11.9C8.7 10 10.2 8.6 12 8.5Z"/><path d="M12 3.4L12.1 5.6M12 18.4L11.9 20.6M3.4 12L5.6 12.1M18.4 11.9L20.6 12M6 6L7.5 7.6M16.5 16.4L18 18M18 6L16.4 7.6M7.6 16.4L6 18"/></svg>';sb.setAttribute("aria-label","せってい");sb.title="せってい";sb.style.cssText=t.style.cssText;sb.setAttribute("aria-expanded","false");var pn=null;
+sb.setAttribute("data-bmsb","1");sb.addEventListener("click",function(){var g=document.getElementById("bmgear");if(g){g.click();return}if(!pn){pn=document.createElement("div");pn.id="bmsetpanel";pn.style.cssText="position:fixed;top:calc(max(8px,env(safe-area-inset-top)) + 58px);left:12px;right:12px;max-width:420px;margin:0 auto;max-height:70vh;overflow:auto;z-index:9998;background:var(--bg,#F1E4CC);border:2px solid #2E241C;border-radius:14px;padding:6px 0;box-shadow:0 4px 14px rgba(0,0,0,.3);display:none";document.body.appendChild(pn)}
+["bmthemeui","bma11yui"].forEach(function(i){var e=document.getElementById(i);if(e&&e.parentNode!==pn)pn.appendChild(e)});
+var o=pn.style.display==="none";pn.style.display=o?"block":"none";sb.setAttribute("aria-expanded",o?"true":"false")});
+w.style.justifyContent="space-between";w.appendChild(sb);
+w.appendChild(t);
+function run(){b.textContent=t.textContent="更新中…";b.disabled=t.disabled=true;var go=function(){location.reload()};
+try{fetch(location.href.split("#")[0],{cache:"reload"}).then(go,go)}catch(e){go()}}
+b.addEventListener("click",run);t.addEventListener("click",run);
+document.body.insertBefore(w,document.body.firstChild);var fx=function(){var bar=document.getElementById("bmcopylink");if(!bar)return;var need=bar.getBoundingClientRect().bottom+4-(w.getBoundingClientRect().top+(window.pageYOffset||0)-(parseFloat(w.style.marginTop)||0));w.style.marginTop=Math.max(0,need)+"px"};[100,500,1200,2500].forEach(function(t){setTimeout(fx,t)});window.addEventListener("resize",fx);})();</script>
+<script src="bgm.js"></script><script>window.bmNijiExtra=[{k:"nemuvo",n:"ねむボン(うた)",c:"ゆめの なかで あおう",t:"ゆめの なかで あおう",g:"ねむボンの うた(ボーカル つき)",f:"song_nemu_yume.mp3"}]</script><script src="nijibgm.js"></script>
+<script>(function(){document.addEventListener("contextmenu",function(e){var t=e.target;if(t&&t.closest&&t.closest("img,picture,video,canvas"))e.preventDefault()});document.addEventListener("dragstart",function(e){if(e.target&&e.target.tagName==="IMG")e.preventDefault()})})();</script>
+<script>(function(){try{var f=document.querySelector("footer");if(!f)return;var t=document.title,u=location.href.split("#")[0];var a=document.createElement("a");a.href="https://twitter.com/intent/tweet?text="+encodeURIComponent(t)+"&url="+encodeURIComponent(u);a.target="_blank";a.rel="noopener";a.textContent="Xで このページを シェア";a.style.cssText="display:block;width:max-content;max-width:90%;margin:18px auto;padding:10px 20px;border:2px solid #5E7A1E;border-radius:999px;color:#5E7A1E;background:#fff8e8;font-weight:700;text-decoration:none;text-align:center";f.parentNode.insertBefore(a,f)}catch(e){}})();</script>
+<script src="a11y.js"></script>
+<script src="wiki_page.js" defer></script></body>
+</html>

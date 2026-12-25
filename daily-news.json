@@ -2,6 +2,11 @@
   "date": "2026-12-25",
   "entries": [
     {
+      "version": "v2616",
+      "text": "うたの しょうせつに「我らの大地」(にじボンと さくしゃボン)を 足した",
+      "href": "novel_song9.html"
+    },
+    {
       "version": "v2615",
       "text": "「ボンは ひょえボン」の ページの いちばん うえに、PVを のせました",
       "href": "novel_song3.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2609",
       "text": "「ボンは ひょえボン」の だっこの ばめんを ふかく して、ぶんしょうを ととのえました",
-      "href": "novel_song3.html"
-    },
-    {
-      "version": "v2608",
-      "text": "「ボンは ひょえボン」の おはなしを、もう すこし ながく しました",
       "href": "novel_song3.html"
     }
   ]
