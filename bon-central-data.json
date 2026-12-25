@@ -1,33 +1,33 @@
 {
-  "generated_at": "2026-12-26T01:54:14.580172+09:00",
-  "site_version": "2620",
+  "generated_at": "2026-12-26T01:59:15.689202+09:00",
+  "site_version": "2621",
   "novels": {
     "count": 70,
     "latest": {
       "path": "novel_charasong.html",
       "title": "ボンたちの うたの おはなし｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-26T01:52:41+09:00"
+      "updated_at": "2026-12-26T01:59:07+09:00"
     },
     "recent": [
       {
         "path": "novel_charasong.html",
         "title": "ボンたちの うたの おはなし｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-26T01:52:41+09:00"
-      },
-      {
-        "path": "novel_song9.html",
-        "title": "我らの大地｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-26T01:52:41+09:00"
-      },
-      {
-        "path": "novels.html",
-        "title": "ボンの しょうせつ",
-        "updated_at": "2026-12-26T01:52:41+09:00"
+        "updated_at": "2026-12-26T01:59:07+09:00"
       },
       {
         "path": "novel_song3.html",
         "title": "ボンは ひょえボン｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-26T01:49:07+09:00"
+        "updated_at": "2026-12-26T01:59:07+09:00"
+      },
+      {
+        "path": "novel_song9.html",
+        "title": "我らの大地｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-26T01:59:07+09:00"
+      },
+      {
+        "path": "novels.html",
+        "title": "ボンの しょうせつ",
+        "updated_at": "2026-12-26T01:59:07+09:00"
       },
       {
         "path": "novel_song8.html",
@@ -37,8 +37,8 @@
     ]
   },
   "archive": {
-    "version_entries": 1990,
-    "latest_version": 2620,
+    "version_entries": 1991,
+    "latest_version": 2621,
     "latest_record_date": "2026-12-23"
   }
 }
