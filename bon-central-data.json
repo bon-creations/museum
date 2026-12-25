@@ -1,44 +1,44 @@
 {
-  "generated_at": "2026-12-25T14:16:54.521464+09:00",
-  "site_version": "2584",
+  "generated_at": "2026-12-25T17:40:50.816726+09:00",
+  "site_version": "2585",
   "novels": {
     "count": 61,
     "latest": {
-      "path": "novel_farm.html",
-      "title": "ゲームの おはなし①　もぐボンと みんなの お米づくり｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-25T14:16:10+09:00"
+      "path": "novel_charasong.html",
+      "title": "ボンたちの うたの おはなし｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-25T17:40:41+09:00"
     },
     "recent": [
       {
-        "path": "novel_farm.html",
-        "title": "ゲームの おはなし①　もぐボンと みんなの お米づくり｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-25T14:16:10+09:00"
+        "path": "novel_charasong.html",
+        "title": "ボンたちの うたの おはなし｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-25T17:40:41+09:00"
       },
       {
-        "path": "novel_onigiri.html",
-        "title": "ゲームの おはなし⑦　もぐボンと ぼんぼんおにぎり｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-25T14:16:10+09:00"
+        "path": "novel_fukukanri.html",
+        "title": "我輩は副管理ボンである｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-25T17:40:41+09:00"
       },
       {
-        "path": "novel_zosui.html",
-        "title": "ほやほや雑炊の はじまり｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-25T14:16:10+09:00"
+        "path": "novel_nechigai.html",
+        "title": "ねむボンと ひだまりの はり｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-25T17:40:41+09:00"
       },
       {
-        "path": "novels.html",
-        "title": "ボンの しょうせつ",
-        "updated_at": "2026-12-24T23:32:39+09:00"
+        "path": "novel_niji.html",
+        "title": "番外編　我輩は副館長である｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-25T17:40:41+09:00"
       },
       {
         "path": "novel_pi_yo.html",
         "title": "第13話　ひょえボンと ちいさな おともだち｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-24T22:46:11+09:00"
+        "updated_at": "2026-12-25T17:40:41+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1954,
-    "latest_version": 2584,
+    "version_entries": 1955,
+    "latest_version": 2585,
     "latest_record_date": "2026-12-23"
   }
 }
