@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-26T01:48:48.585259+09:00",
-  "site_version": "2616",
+  "generated_at": "2026-12-26T01:49:14.612361+09:00",
+  "site_version": "2617",
   "novels": {
     "count": 70,
     "latest": {
-      "path": "novel_charasong.html",
-      "title": "ボンたちの うたの おはなし｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-26T01:48:05+09:00"
+      "path": "novel_song3.html",
+      "title": "ボンは ひょえボン｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-26T01:49:07+09:00"
     },
     "recent": [
+      {
+        "path": "novel_song3.html",
+        "title": "ボンは ひょえボン｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-26T01:49:07+09:00"
+      },
       {
         "path": "novel_charasong.html",
         "title": "ボンたちの うたの おはなし｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novels.html",
         "title": "ボンの しょうせつ",
         "updated_at": "2026-12-26T01:48:05+09:00"
-      },
-      {
-        "path": "novel_song3.html",
-        "title": "ボンは ひょえボン｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-26T01:44:11+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1986,
-    "latest_version": 2616,
+    "version_entries": 1987,
+    "latest_version": 2617,
     "latest_record_date": "2026-12-23"
   }
 }
