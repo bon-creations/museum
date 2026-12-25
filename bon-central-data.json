@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-26T00:07:46.916086+09:00",
-  "site_version": "2594",
+  "generated_at": "2026-12-26T00:17:40.217536+09:00",
+  "site_version": "2595",
   "novels": {
     "count": 61,
     "latest": {
-      "path": "novel23.html",
-      "title": "ひょえボンの ちいさな からだ｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-26T00:07:10+09:00"
+      "path": "novel.html",
+      "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-26T00:17:34+09:00"
     },
     "recent": [
+      {
+        "path": "novel.html",
+        "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-26T00:17:34+09:00"
+      },
       {
         "path": "novel23.html",
         "title": "ひょえボンの ちいさな からだ｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel_moshimo2.html",
         "title": "もしものおはなし②　もしも 7体が ほやほや返りしたら｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-25T23:52:46+09:00"
-      },
-      {
-        "path": "novel.html",
-        "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-25T23:39:43+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1964,
-    "latest_version": 2594,
+    "version_entries": 1965,
+    "latest_version": 2595,
     "latest_record_date": "2026-12-23"
   }
 }
