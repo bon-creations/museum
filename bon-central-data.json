@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-26T02:25:49.673929+09:00",
-  "site_version": "2630",
+  "generated_at": "2026-12-26T02:28:01.288821+09:00",
+  "site_version": "2631",
   "novels": {
     "count": 70,
     "latest": {
-      "path": "novel6.html",
-      "title": "ひょえボンの はじめての ほんのう｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-26T02:25:07+09:00"
+      "path": "novel_punihoppe.html",
+      "title": "第4話　ひょえボンの ぷにぷに ほっぺ｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-26T02:27:52+09:00"
     },
     "recent": [
+      {
+        "path": "novel_punihoppe.html",
+        "title": "第4話　ひょえボンの ぷにぷに ほっぺ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-26T02:27:52+09:00"
+      },
       {
         "path": "novel6.html",
         "title": "ひょえボンの はじめての ほんのう｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel_moshimo2.html",
         "title": "もしものおはなし②　もしも 7体が ほやほや返りしたら｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-26T02:17:35+09:00"
-      },
-      {
-        "path": "novel_song3.html",
-        "title": "ボンは ひょえボン｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-26T02:11:53+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2000,
-    "latest_version": 2630,
+    "version_entries": 2001,
+    "latest_version": 2631,
     "latest_record_date": "2026-12-23"
   }
 }
