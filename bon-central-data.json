@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-26T02:05:10.691425+09:00",
-  "site_version": "2623",
+  "generated_at": "2026-12-26T02:07:26.575745+09:00",
+  "site_version": "2624",
   "novels": {
     "count": 70,
     "latest": {
-      "path": "novel_song3.html",
-      "title": "ボンは ひょえボン｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-26T02:04:30+09:00"
+      "path": "novel_funya.html",
+      "title": "ふにゃ ふにゃ の いちにち｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-26T02:07:09+09:00"
     },
     "recent": [
+      {
+        "path": "novel_funya.html",
+        "title": "ふにゃ ふにゃ の いちにち｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-26T02:07:09+09:00"
+      },
       {
         "path": "novel_song3.html",
         "title": "ボンは ひょえボン｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel_song2.html",
         "title": "きらきら☆ハーモニー｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-26T02:00:12+09:00"
-      },
-      {
-        "path": "novel_song4.html",
-        "title": "おかわり いいよ〜｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-26T02:00:12+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1993,
-    "latest_version": 2623,
+    "version_entries": 1994,
+    "latest_version": 2624,
     "latest_record_date": "2026-12-23"
   }
 }
