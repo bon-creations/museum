@@ -2,6 +2,11 @@
   "date": "2026-12-25",
   "entries": [
     {
+      "version": "v2606",
+      "text": "「キャラソン小説」を、8体ぶん 1つずつの 小説に わけて、「うたの しょうせつ」の コーナーを つくりました",
+      "href": "novel_charasong.html"
+    },
+    {
       "version": "v2605",
       "text": "「キャラソン小説」の ひょえボンの 章を、PVの 絵に あわせて なおしました",
       "href": "novel_charasong.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2599",
       "text": "「ボンの こえ」から 一文を とりのぞきました",
-      "href": "novel_sakusha2.html"
-    },
-    {
-      "version": "v2598",
-      "text": "「ボンの こえ」に、ボーンの のばしかたを たしました。ほかの 小説にも ことばや ねむの せっていを たしました",
       "href": "novel_sakusha2.html"
     }
   ]

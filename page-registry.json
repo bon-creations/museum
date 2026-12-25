@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "page_count": 135,
+  "page_count": 143,
   "pages": [
     {
       "path": "aisatsu.html",
@@ -555,6 +555,46 @@
     {
       "path": "novel_sakusha6.html",
       "url": "https://bon-creations.github.io/museum/novel_sakusha6.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel_song1.html",
+      "url": "https://bon-creations.github.io/museum/novel_song1.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel_song2.html",
+      "url": "https://bon-creations.github.io/museum/novel_song2.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel_song3.html",
+      "url": "https://bon-creations.github.io/museum/novel_song3.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel_song4.html",
+      "url": "https://bon-creations.github.io/museum/novel_song4.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel_song5.html",
+      "url": "https://bon-creations.github.io/museum/novel_song5.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel_song6.html",
+      "url": "https://bon-creations.github.io/museum/novel_song6.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel_song7.html",
+      "url": "https://bon-creations.github.io/museum/novel_song7.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel_song8.html",
+      "url": "https://bon-creations.github.io/museum/novel_song8.html",
       "category": "museum"
     },
     {
