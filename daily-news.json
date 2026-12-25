@@ -2,6 +2,11 @@
   "date": "2026-12-25",
   "entries": [
     {
+      "version": "v2626",
+      "text": "「ボンは ひょえボン」の 公園の ひとりごとを けして、せいちょうの ならびを 整えた",
+      "href": "novel_song3.html"
+    },
+    {
       "version": "v2625",
       "text": "「ボンは ひょえボン」を 通して 読みなおし、呼び方・ことばの ちぎれ・セリフの 改行を 整えた",
       "href": "novel_song3.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2619",
       "text": "「我らの大地」を にじボンの 一人称に そろえた",
-      "href": "novel_song9.html"
-    },
-    {
-      "version": "v2618",
-      "text": "「我らの大地」の 本文の枠を にじボンの 虹色に した",
       "href": "novel_song9.html"
     }
   ]
