@@ -2,6 +2,11 @@
   "date": "2026-12-25",
   "entries": [
     {
+      "version": "v2618",
+      "text": "「我らの大地」の 本文の枠を にじボンの 虹色に した",
+      "href": "novel_song9.html"
+    },
+    {
       "version": "v2617",
       "text": "「ボンは ひょえボン」の 呼び方を 整えた(てれ→ひょえちゃん、もぐ→ひょえ)",
       "href": "novel_song3.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2611",
       "text": "「ボンは ひょえボン」で、ほやほやの こえを（ ）で あらわす きまりに そろえました",
-      "href": "novel_song3.html"
-    },
-    {
-      "version": "v2610",
-      "text": "「ボンは ひょえボン」の 季節を 秋に そろえました",
       "href": "novel_song3.html"
     }
   ]
