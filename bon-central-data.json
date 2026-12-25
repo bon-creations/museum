@@ -1,44 +1,44 @@
 {
-  "generated_at": "2026-12-26T01:42:38.791830+09:00",
-  "site_version": "2613",
+  "generated_at": "2026-12-26T01:43:48.925414+09:00",
+  "site_version": "2614",
   "novels": {
     "count": 69,
     "latest": {
-      "path": "novel_song3.html",
-      "title": "ひょえボン「ボンは ひょえボン」｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-26T01:41:54+09:00"
+      "path": "novel_charasong.html",
+      "title": "ボンたちの うたの おはなし｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-26T01:43:41+09:00"
     },
     "recent": [
       {
-        "path": "novel_song3.html",
-        "title": "ひょえボン「ボンは ひょえボン」｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-26T01:41:54+09:00"
-      },
-      {
         "path": "novel_charasong.html",
         "title": "ボンたちの うたの おはなし｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-26T01:24:01+09:00"
-      },
-      {
-        "path": "novels.html",
-        "title": "ボンの しょうせつ",
-        "updated_at": "2026-12-26T01:24:01+09:00"
+        "updated_at": "2026-12-26T01:43:41+09:00"
       },
       {
         "path": "novel_song1.html",
-        "title": "おこボン「アタシはアタシ」｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-26T00:58:59+09:00"
+        "title": "アタシはアタシ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-26T01:43:41+09:00"
       },
       {
         "path": "novel_song2.html",
-        "title": "にこボン「きらきら☆ハーモニー」｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-26T00:58:59+09:00"
+        "title": "きらきら☆ハーモニー｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-26T01:43:41+09:00"
+      },
+      {
+        "path": "novel_song3.html",
+        "title": "ボンは ひょえボン｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-26T01:43:41+09:00"
+      },
+      {
+        "path": "novel_song4.html",
+        "title": "おかわり いいよ〜｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-26T01:43:41+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1983,
-    "latest_version": 2613,
+    "version_entries": 1984,
+    "latest_version": 2614,
     "latest_record_date": "2026-12-23"
   }
 }
