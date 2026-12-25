@@ -13,7 +13,7 @@ M=max(map(int,re.findall(r'<b>v(\d+)</b>',k))); i=k.index('<b>v%d</b>'%M); j=k.r
 e='<li data-d="%s"><b>v%s</b>　%s<span class="kgo">→ <a href="%s">よむ</a></span></li>\n'%(DD,V,t,f)
 open('koushin.html','w',encoding='utf-8').write(k[:j]+e+k[j:])
 P
-sed -i "s/2026[0-9]\{4\}-[0-9]\{4\}/$D-$V/g" index.html bonhome/index.html
+sed -i "s/2026[0-9]\{4\}-[0-9]\{4\}/$D-$V/g" index.html bonhome/index.html games.html bon-central.html nanabon.html
 echo $V > version.txt
 python3 tools/build_page_registry.py >/dev/null; python3 tools/sync_daily_news.py >/dev/null
 python3 tools/check_links.py | tail -1
