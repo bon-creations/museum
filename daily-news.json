@@ -2,6 +2,11 @@
   "date": "2026-12-25",
   "entries": [
     {
+      "version": "v2591",
+      "text": "絵本「ボンかいって なあに」に、YouTubeの 動画を のせました",
+      "href": "ehon0.html"
+    },
+    {
       "version": "v2590",
       "text": "音楽ページの ひょえボンPVに、YouTubeの リンクを つけました",
       "href": "music.html"
@@ -35,11 +40,6 @@
       "version": "v2584",
       "text": "博物館のあちこちに、ボンたちのスタンプ絵（ひょえ・おこ・もぐ・ねむ・にこ）を散りばめたよ",
       "href": "index.html"
-    },
-    {
-      "version": "v2583",
-      "text": "絵本の話数を 1から8まで順番にした",
-      "href": "ehon.html"
     }
   ]
 }
