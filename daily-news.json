@@ -2,6 +2,11 @@
   "date": "2026-12-25",
   "entries": [
     {
+      "version": "v2607",
+      "text": "「ボンは ひょえボン」の おはなしを、1まんはっせんもじ くらいに ながく しました",
+      "href": "novel_song3.html"
+    },
+    {
       "version": "v2606",
       "text": "「キャラソン小説」を、8体ぶん 1つずつの 小説に わけて、「うたの しょうせつ」の コーナーを つくりました",
       "href": "novel_charasong.html"
@@ -35,11 +40,6 @@
       "version": "v2600",
       "text": "「キャラソン小説」の ひょえボンの 章を、歌詞に あわせて なおしました（ほやほやの おもいでを たしました）",
       "href": "novel_charasong.html"
-    },
-    {
-      "version": "v2599",
-      "text": "「ボンの こえ」から 一文を とりのぞきました",
-      "href": "novel_sakusha2.html"
     }
   ]
 }
