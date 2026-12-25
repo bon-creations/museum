@@ -1,14 +1,29 @@
 {
-  "generated_at": "2026-12-26T00:33:41.351738+09:00",
-  "site_version": "2597",
+  "generated_at": "2026-12-26T00:44:06.326865+09:00",
+  "site_version": "2598",
   "novels": {
     "count": 61,
     "latest": {
-      "path": "novel.html",
-      "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-26T00:32:53+09:00"
+      "path": "novel_sakusha2.html",
+      "title": "ボンって なあに ② ボンの こえ｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-26T00:44:00+09:00"
     },
     "recent": [
+      {
+        "path": "novel_sakusha2.html",
+        "title": "ボンって なあに ② ボンの こえ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-26T00:44:00+09:00"
+      },
+      {
+        "path": "novel_sakusha4.html",
+        "title": "ボンって なあに ④ ボンの にとうしんと ころころ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-26T00:44:00+09:00"
+      },
+      {
+        "path": "novel_zosui.html",
+        "title": "ほやほや雑炊の はじまり｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-26T00:44:00+09:00"
+      },
       {
         "path": "novel.html",
         "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
@@ -18,27 +33,12 @@
         "path": "novel18.html",
         "title": "ひょえボンの ほやほやごころ｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-26T00:32:53+09:00"
-      },
-      {
-        "path": "novel1b.html",
-        "title": "ひょえボンの はじめての おはよう｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-26T00:32:53+09:00"
-      },
-      {
-        "path": "novel_sakusha3.html",
-        "title": "ボンって なあに ③ ボンの ほっぺ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-26T00:24:56+09:00"
-      },
-      {
-        "path": "novel23.html",
-        "title": "ひょえボンの ちいさな からだ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-26T00:07:10+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 1967,
-    "latest_version": 2597,
+    "version_entries": 1968,
+    "latest_version": 2598,
     "latest_record_date": "2026-12-23"
   }
 }
