@@ -67,19 +67,19 @@ h.parentNode.insertBefore(c,h.nextSibling);scenes(c)}
 function scenes(c){var L=window.bmNijiScenes;if(!L||!L.length||!("IntersectionObserver" in window))return;
 var AK="bm-niji-auto";function ga(){try{return localStorage.getItem(AK)}catch(e){return null}}function sa(v){try{localStorage.setItem(AK,v)}catch(e){}}
 var box=document.createElement("div");box.id="bmNijiAuto";box.style.cssText="max-width:880px;margin:12px auto;padding:10px 14px;border:2px solid #2E241C;border-radius:16px;background:#FFF8EA;color:#2E241C;font-size:14px;line-height:1.7";c.parentNode.insertBefore(box,c);
-var fired={},pend=null,muted=false;
+var fired={},pend=null,muted=false,autoOn=false;
 function draw(){var v=ga();box.innerHTML="";
 if(v===null){var q=document.createElement("span");q.textContent="♪ 音楽つきで 読む？(おはなしの 場面で、テーマ曲が 流れるよ)";box.appendChild(q);
-[["はい","1"],["いいえ","0"]].forEach(function(p){var b=document.createElement("button");b.type="button";b.textContent=p[0];b.style.cssText="margin-left:8px;min-height:40px;padding:0 14px;font-size:13px";b.addEventListener("click",function(){sa(p[1]);draw();if(p[1]==="1")check(true)});box.appendChild(b)});return}
+[["はい","1"],["いいえ","0"]].forEach(function(p){var b=document.createElement("button");b.type="button";b.textContent=p[0];b.style.cssText="margin-left:8px;min-height:40px;padding:0 14px;font-size:13px";b.addEventListener("click",function(){sa(p[1]);draw();if(p[1]==="1"){muted=false;fired={};check(true)}});box.appendChild(b)});return}
 var b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed",v==="1"?"true":"false");b.textContent="場面で 自動で 流す: "+(v==="1"?"する":"しない");b.style.cssText="min-height:40px;padding:0 14px;font-size:13px";
-b.addEventListener("click",function(){sa(v==="1"?"0":"1");draw();if(ga()==="1")check(true)});box.appendChild(b)}
+b.addEventListener("click",function(){sa(v==="1"?"0":"1");draw();if(ga()==="1"){muted=false;fired={};check(true)}else if(autoOn&&!a.paused){autoOn=false;fade(0,700,function(){stop();a.volume=tgt()})}});box.appendChild(b)}
 /* 場面で 曲が かわる ときは、フェードアウト→フェードイン(ゆっくり 小さく→もとの 大きさへ) */
 var ft=null;function tgt(){return(typeof st.v==="number")?st.v:.6}
 function fade(to,ms,cb){clearInterval(ft);var from=a.volume,t0=Date.now();ft=setInterval(function(){var q=Math.min(1,(Date.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(to-from)*q));if(q>=1){clearInterval(ft);ft=null;if(cb)cb()}},40)}
 function fire(sc){if(document.hidden||ga()!=="1"||muted||(fired[sc.id]&&cur===sc.k))return;fired[sc.id]=1;
 if(sc.k!==cur&&!a.paused){fade(0,1000,function(){pick(sc.k);a.volume=0;fade(tgt(),1200)});fire_ui();return}
 if(sc.k!==cur)pick(sc.k);
-a.volume=0;var p=a.play();other();fade(tgt(),1200);
+a.volume=0;var p=a.play();autoOn=true;other();fade(tgt(),1200);
 if(p&&p.catch)p.catch(function(){a.volume=tgt();pend=sc;fired[sc.id]=0});fire_ui()}
 function fire_ui(){try{fire_()}catch(e){}}
 var fire_=function(){subs.forEach(function(f){try{f()}catch(e){}})};
@@ -87,7 +87,7 @@ function check(now){L.forEach(function(sc){var h2=document.getElementById(sc.id)
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;L.forEach(function(sc){if(document.getElementById(sc.id)===e.target){sc.__seen=true;fire(sc)}})})},{rootMargin:"0px 0px -40% 0px"});
 L.forEach(function(sc){var h2=document.getElementById(sc.id);if(h2)io.observe(h2)});
 /* 自分で とめたら、その回は もう 自動で 流さない */
-a.addEventListener("pause",function(){if(document.hidden)return;if(a.ended)return;muted=true});
+a.addEventListener("pause",function(){if(document.hidden)return;if(a.ended)return;muted=true;autoOn=false});
 a.addEventListener("play",function(){muted=false});
 /* ブラウザが 自動再生を ことわったら、つぎに 画面を さわったときに 流す */
 ["pointerdown","keydown","touchend"].forEach(function(t){document.addEventListener(t,function(){if(pend&&ga()==="1"&&!muted){var sc=pend;pend=null;fired[sc.id]=0;fire(sc)}},{passive:true})});
