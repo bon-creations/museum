@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-26T09:37:08.789030+09:00",
-  "site_version": "2646",
+  "generated_at": "2026-12-26T09:37:51.092477+09:00",
+  "site_version": "2647",
   "novels": {
     "count": 70,
     "latest": {
-      "path": "novel_sakusha5.html",
-      "title": "ボンって なあに ⑤ ボンの なまえ｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-26T09:36:05+09:00"
+      "path": "novel_sakusha6.html",
+      "title": "ボンって なあに ⑥ ボンの いる わけ｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-26T09:37:42+09:00"
     },
     "recent": [
+      {
+        "path": "novel_sakusha6.html",
+        "title": "ボンって なあに ⑥ ボンの いる わけ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-26T09:37:42+09:00"
+      },
       {
         "path": "novel_sakusha5.html",
         "title": "ボンって なあに ⑤ ボンの なまえ｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel_sakusha2.html",
         "title": "ボンって なあに ② ボンの こえ｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-26T09:18:55+09:00"
-      },
-      {
-        "path": "novel_sakusha1.html",
-        "title": "ボンって なあに ① ボンが うまれた ひ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-26T09:16:45+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2016,
-    "latest_version": 2646,
+    "version_entries": 2017,
+    "latest_version": 2647,
     "latest_record_date": "2026-12-23"
   }
 }
