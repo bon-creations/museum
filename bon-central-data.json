@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-26T11:52:00.071811+09:00",
-  "site_version": "2663",
+  "generated_at": "2026-12-26T11:54:13.040244+09:00",
+  "site_version": "2664",
   "novels": {
     "count": 72,
     "latest": {
-      "path": "novels.html",
-      "title": "ボンの しょうせつ",
-      "updated_at": "2026-12-26T11:50:50+09:00"
+      "path": "novel_funya.html",
+      "title": "ひょえボンの ふにゃ ふにゃ の いちにち｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-26T11:54:04+09:00"
     },
     "recent": [
       {
-        "path": "novels.html",
-        "title": "ボンの しょうせつ",
-        "updated_at": "2026-12-26T11:50:50+09:00"
-      },
-      {
         "path": "novel_funya.html",
         "title": "ひょえボンの ふにゃ ふにゃ の いちにち｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-26T11:49:12+09:00"
+        "updated_at": "2026-12-26T11:54:04+09:00"
+      },
+      {
+        "path": "novels.html",
+        "title": "ボンの しょうせつ",
+        "updated_at": "2026-12-26T11:54:04+09:00"
       },
       {
         "path": "novel_zosui.html",
@@ -37,8 +37,8 @@
     ]
   },
   "archive": {
-    "version_entries": 2033,
-    "latest_version": 2663,
+    "version_entries": 2034,
+    "latest_version": 2664,
     "latest_record_date": "2026-12-23"
   }
 }
