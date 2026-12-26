@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-26T23:22:16.355255+09:00",
-  "site_version": "2675",
+  "generated_at": "2026-12-26T23:23:21.219831+09:00",
+  "site_version": "2676",
   "novels": {
     "count": 72,
     "latest": {
       "path": "novel_zosui.html",
       "title": "ひょえボンの ほやほや雑炊の はじまり｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-26T23:19:01+09:00"
+      "updated_at": "2026-12-26T23:23:10+09:00"
     },
     "recent": [
       {
         "path": "novel_zosui.html",
         "title": "ひょえボンの ほやほや雑炊の はじまり｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-26T23:19:01+09:00"
+        "updated_at": "2026-12-26T23:23:10+09:00"
       },
       {
         "path": "novel21.html",
@@ -37,8 +37,8 @@
     ]
   },
   "archive": {
-    "version_entries": 2045,
-    "latest_version": 2675,
+    "version_entries": 2046,
+    "latest_version": 2676,
     "latest_record_date": "2026-12-23"
   }
 }
