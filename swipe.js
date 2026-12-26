@@ -11,6 +11,6 @@ function en(el){if(!el||el.classList.contains("sw-el"))return;var w=document.cre
  el.addEventListener("click",function(e){if(mv){e.preventDefault();e.stopPropagation();mv=false}},true)}
 R(function(){var p=location.pathname,q=".of-pk,#t-novel .tjs .tjl";
  if(/games\.html$/.test(p))q+=",main .grid";
- if(/novels\.html$/.test(p)){[].forEach.call(document.querySelectorAll("details.nfd"),function(d){var c=[].filter.call(d.children,function(x){return x.classList.contains("ncard")});if(c.length<2||c[0].parentNode.querySelector(":scope>.nsl"))return;var w=document.createElement("div");w.className="nsl";d.insertBefore(w,c[0]);c.forEach(function(x){w.appendChild(x)})});q+=",.nsl"}
+ if(/novels\.html$/.test(p)){[].forEach.call(document.querySelectorAll("details.nfd, details.nfd>.nfb"),function(d){var c=[].filter.call(d.children,function(x){return x.classList.contains("ncard")});if(c.length<2||c[0].parentNode.querySelector(":scope>.nsl"))return;var w=document.createElement("div");w.className="nsl";d.insertBefore(w,c[0]);c.forEach(function(x){w.appendChild(x)})});q+=",.nsl"}
  [].forEach.call(document.querySelectorAll(".filters,.nflt,.kchips,.gfilter"),function(e){e.classList.add("sw-chips")});
  function go(){[].forEach.call(document.querySelectorAll(q),en)}go();setTimeout(go,600)})})();
