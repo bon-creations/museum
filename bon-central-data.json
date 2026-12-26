@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-26T19:43:56.520598+09:00",
-  "site_version": "2673",
+  "generated_at": "2026-12-26T23:19:14.106641+09:00",
+  "site_version": "2674",
   "novels": {
     "count": 72,
     "latest": {
-      "path": "novel21.html",
-      "title": "ひょえボンと おけぼんざまの おしばい｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-26T19:43:05+09:00"
+      "path": "novel_zosui.html",
+      "title": "ひょえボンの ほやほや雑炊の はじまり｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-26T23:19:01+09:00"
     },
     "recent": [
+      {
+        "path": "novel_zosui.html",
+        "title": "ひょえボンの ほやほや雑炊の はじまり｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-26T23:19:01+09:00"
+      },
       {
         "path": "novel21.html",
         "title": "ひょえボンと おけぼんざまの おしばい｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novels.html",
         "title": "ボンの しょうせつ",
         "updated_at": "2026-12-26T18:59:29+09:00"
-      },
-      {
-        "path": "novel_zosui.html",
-        "title": "ひょえボンの ほやほや雑炊の はじまり｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-26T11:49:12+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2043,
-    "latest_version": 2673,
+    "version_entries": 2044,
+    "latest_version": 2674,
     "latest_record_date": "2026-12-23"
   }
 }
