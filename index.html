@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="site-version" content="20261226-2687">
+<meta name="site-version" content="20261226-2688">
 <script id="bm-auto-update">(function(){if(window.__bmAutoUpdate)return;window.__bmAutoUpdate=true;var meta=document.querySelector('meta[name="site-version"]');var m=meta&&meta.content.match(/-(\d+)$/);var local=m?Number(m[1]):0;var checking=false;function check(){if(checking||!navigator.onLine)return;checking=true;fetch("version.txt?auto_check="+Date.now(),{cache:"no-store",credentials:"same-origin"}).then(function(r){if(!r.ok)throw new Error("version check failed");return r.text()}).then(function(v){var latest=parseInt(v.trim(),10);if(Number.isFinite(latest)&&latest>local){var u=new URL(location.href);u.searchParams.set("_bmupdate",String(latest));location.replace(u.toString())}}).catch(function(){}).finally(function(){checking=false})}check();window.addEventListener("pageshow",function(e){if(e.persisted)check()});document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});})();</script>
 <meta name="site-build" content="v1732">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -381,7 +381,7 @@ header>*{position:relative}
 <script>(function(){try{var d=new Date(),m=d.getMonth()+1,n=d.getDate(),k=m*100+n,src="",alt="",href="",wide=false;
 if(k>=101&&k<=107){src="season_newyear.webp?v=1";alt="2027年 あけまして おめでとう！ BON CREATIONS";wide=true}
 else{var L=[["oko","おこボン"],["niko","にこボン"],["hyoe","ひょえボン"],["nemu","ねむボン"],["mogu","もぐボン"],["tere","てれボン"],["niji","にじボン"],["sakusha","さくしゃボン"]],p=L[Math.floor(Math.random()*L.length)];
-src="top_emb_"+p[0]+".jpg?v=1";alt=p[1]+"の ボンペディアの 記事へ";href="https://bon-creations.github.io/bonpedia/bp_g7-"+p[0]+".html"}
+src="top_emb_"+p[0]+".jpg?v=2";alt=p[1]+"の ボンペディアの 記事へ";href="https://bon-creations.github.io/bonpedia/bp_g7-"+p[0]+".html"}
 if(src){var i=document.getElementById("seasonTopImg"),a=document.getElementById("seasonTopLink");i.src=src;i.alt=alt;
 if(wide){i.style.width="min(100%,760px)";a.style.width="auto";a.removeAttribute("href")}else{i.style.width="min(70vw,300px)";i.width=270;i.height=480;a.href=href;a.target="_blank";a.rel="noopener"}
 document.getElementById("seasonTop").hidden=false}}catch(e){}})();</script>
