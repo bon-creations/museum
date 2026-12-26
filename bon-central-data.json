@@ -1,28 +1,28 @@
 {
-  "generated_at": "2026-12-26T11:39:15.199324+09:00",
-  "site_version": "2656",
+  "generated_at": "2026-12-26T11:42:31.778040+09:00",
+  "site_version": "2657",
   "novels": {
     "count": 72,
     "latest": {
       "path": "novel24.html",
       "title": "ひょえボンの はじめての おとまりほいく｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-26T11:38:14+09:00"
+      "updated_at": "2026-12-26T11:42:23+09:00"
     },
     "recent": [
       {
         "path": "novel24.html",
         "title": "ひょえボンの はじめての おとまりほいく｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-26T11:38:14+09:00"
+        "updated_at": "2026-12-26T11:42:23+09:00"
       },
       {
         "path": "novel_riri_otomari.html",
         "title": "ひょえボンと りりちゃんの おとまり｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-26T11:38:14+09:00"
+        "updated_at": "2026-12-26T11:42:23+09:00"
       },
       {
         "path": "novels.html",
         "title": "ボンの しょうせつ",
-        "updated_at": "2026-12-26T11:38:14+09:00"
+        "updated_at": "2026-12-26T11:42:23+09:00"
       },
       {
         "path": "novel_sakusha7.html",
@@ -37,8 +37,8 @@
     ]
   },
   "archive": {
-    "version_entries": 2026,
-    "latest_version": 2656,
+    "version_entries": 2027,
+    "latest_version": 2657,
     "latest_record_date": "2026-12-23"
   }
 }
