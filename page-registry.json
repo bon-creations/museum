@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "page_count": 145,
+  "page_count": 146,
   "pages": [
     {
       "path": "aisatsu.html",
@@ -520,6 +520,11 @@
     {
       "path": "novel_puzzle.html",
       "url": "https://bon-creations.github.io/museum/novel_puzzle.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel_riri_otomari.html",
+      "url": "https://bon-creations.github.io/museum/novel_riri_otomari.html",
       "category": "museum"
     },
     {
