@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-26T12:14:39.399467+09:00",
-  "site_version": "2666",
+  "generated_at": "2026-12-26T18:36:21.080494+09:00",
+  "site_version": "2667",
   "novels": {
     "count": 72,
     "latest": {
-      "path": "novel_funya.html",
-      "title": "ひょえボンの ふにゃ ふにゃ の いちにち｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-26T12:13:46+09:00"
+      "path": "novel_riri_otomari.html",
+      "title": "ひょえボンと りりちゃんの おとまり｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-26T18:36:10+09:00"
     },
     "recent": [
+      {
+        "path": "novel_riri_otomari.html",
+        "title": "ひょえボンと りりちゃんの おとまり｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-26T18:36:10+09:00"
+      },
       {
         "path": "novel_funya.html",
         "title": "ひょえボンの ふにゃ ふにゃ の いちにち｜ボンちゃんの小さな博物館",
@@ -25,11 +30,6 @@
         "updated_at": "2026-12-26T11:49:12+09:00"
       },
       {
-        "path": "novel_riri_otomari.html",
-        "title": "ひょえボンと りりちゃんの おとまり｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-26T11:45:49+09:00"
-      },
-      {
         "path": "novel24.html",
         "title": "ひょえボンの はじめての おとまりほいく｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-26T11:42:23+09:00"
@@ -37,8 +37,8 @@
     ]
   },
   "archive": {
-    "version_entries": 2036,
-    "latest_version": 2666,
+    "version_entries": 2037,
+    "latest_version": 2667,
     "latest_record_date": "2026-12-23"
   }
 }
