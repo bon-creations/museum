@@ -92,7 +92,7 @@ header{display:flex;flex-direction:column;gap:8px}
 .me .bub{background:var(--khaki);color:var(--card);border-radius:10px 10px 2px 10px}
 .crisis .bub{background:var(--warn);border-color:var(--vermilion)}
 .stamp{width:min(42vw,150px);height:auto;max-height:200px;object-fit:contain;align-self:flex-end}
-.stamp.react{width:min(50vw,190px);max-height:240px;border-radius:14px;border:2px solid #d9c9a8;background:#fbf3e4;box-shadow:0 2px 6px rgba(80,60,30,.18)}
+.stamp.react{width:min(50vw,190px);max-height:240px;background:none;border:0;box-shadow:none}
 .meta{display:block;margin-top:4px;font-size:13px;color:var(--mute)}
 .col{display:flex;flex-direction:column;gap:2px;min-width:0;max-width:min(80%,470px)}
 .col .bub{max-width:none}
@@ -1095,7 +1095,7 @@ body{font-size:16px;padding-block:26px 44px}@media (min-width:640px){.wall{colum
     var row = el("div", "row " + (m.me ? "me" : "bot") + (m.crisis ? " crisis" : ""));
     if (!m.me) { var av = el("span", "av"); av.innerHTML = avatar(k); row.appendChild(av); }
     if (m.st) {
-      var im = document.createElement("img"); im.className = (typeof m.st === "string" && m.st.indexOf("react_") === 0) ? "stamp react" : "stamp"; im.src = typeof m.st === "string" ? m.st : STAMPS[k]; im.alt = ""; im.decoding = "async";
+      var im = document.createElement("img"); im.className = (typeof m.st === "string" && m.st.indexOf("react_") === 0) ? "stamp react" : "stamp"; im.src = typeof m.st === "string" ? m.st + "?v=2" : STAMPS[k]; im.alt = ""; im.decoding = "async";
       row.appendChild(im); return row;
     }
     var b = el("div", "bub", m.t);
@@ -1143,7 +1143,7 @@ body{font-size:16px;padding-block:26px 44px}@media (min-width:640px){.wall{colum
   /* スタンプ素材(stamp_data.js)から、会話の感情に合うスタンプを選ぶ(素材と同じ画像を使う) */
   function bmPickStamp(k, ut, rt) {
     try {
-      var txt = String(ut || "") + " " + String(rt || "");
+      var txt = String(ut || "");
       var E = window.BM_STAMP_EMO;
       /* つらい・かなしいときは、どの絵も出さない */
       if (E && E[0][0] === "sad" && E[0][1].test(txt)) return { none: true };
@@ -1153,11 +1153,9 @@ body{font-size:16px;padding-block:26px 44px}@media (min-width:640px){.wall{colum
         for (var j = 0; j < RE.length; j++) {
           if (!RE[j][1].test(txt)) continue;
           var rm = RS.filter(function (x) { return x.bon === k && x.emo === RE[j][0]; });
-          if (rm.length) return { file: rm[Math.floor(Math.random() * rm.length)].file, p: 0.85 };
+          if (rm.length) return { file: rm[Math.floor(Math.random() * rm.length)].file, p: 0.6 };
         }
-        /* 感情にぴったりの絵がない場合も、同じボンの登録済み画像だけを使う */
-        var mine = RS.filter(function (x) { return x.bon === k; });
-        if (mine.length) return { file: mine[Math.floor(Math.random() * mine.length)].file, p: 0.25 };
+        /* ぴったりの絵がないときは、スタンプを出さない(ことばと絵が ずれるため) */
       }
       return {};
     } catch (e) { return {}; }
@@ -1180,7 +1178,7 @@ body{font-size:16px;padding-block:26px 44px}@media (min-width:640px){.wall{colum
         var _hs = bmPickStamp(k, text, r.t);
         if (_hs.none) { /* かなしいときは スタンプを出さない */ }
         else if (_hs.file) { if (Math.random() < _hs.p) push(k, { st: _hs.file }); }
-        else if (STAMPS[k] && Math.random() < 0.25) push(k, { st: Array.isArray(STAMPS[k]) ? STAMPS[k][Math.floor(Math.random() * STAMPS[k].length)] : true });
+        
       }
       try { if (window.__tlAfter) window.__tlAfter(k, r, text); } catch (e) {}
       try {
@@ -1235,7 +1233,7 @@ body{font-size:16px;padding-block:26px 44px}@media (min-width:640px){.wall{colum
       b.type = "button"; b.className = "stamp-choice";
       b.setAttribute("aria-label", CH[cur].dn + "のスタンプ " + (index + 1));
       var im = document.createElement("img");
-      im.src = item.file; im.alt = ""; im.loading = "lazy"; im.decoding = "async";
+      im.src = item.file + "?v=2"; im.alt = ""; im.loading = "lazy"; im.decoding = "async";
       b.appendChild(im);
       b.addEventListener("click", function () {
         push(cur, { me: true, st: item.file });
