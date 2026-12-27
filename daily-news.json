@@ -2,6 +2,11 @@
   "date": "2026-12-27",
   "entries": [
     {
+      "version": "v2756",
+      "text": "ボンを かぞえる 「人」を 「体」に そろえた",
+      "href": "novel_song9.html"
+    },
+    {
       "version": "v2755",
       "text": "ボンを かぞえる 「人」を 「体」に そろえた",
       "href": "novel_punihoppe.html"
@@ -35,11 +40,6 @@
       "version": "v2749",
       "text": "せっていパネルの BGMが ふたつ ならんで 出ていたのを、ひとつに した",
       "href": "nijibgm.js"
-    },
-    {
-      "version": "v2748",
-      "text": "ボンペディアの せっていを 足した（ほやほやボンの おでかけは だっこか おんぶ／おやすみの キスは したしくない あいてには しない）",
-      "href": "novel_riri_otomari.html"
     }
   ]
 }
