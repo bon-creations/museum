@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-27T15:10:36.031216+09:00",
-  "site_version": "2796",
+  "generated_at": "2026-12-27T15:11:06.164751+09:00",
+  "site_version": "2797",
   "novels": {
     "count": 73,
     "latest": {
       "path": "novel_moshimo8.html",
       "title": "もしものおはなし⑧　もしも みんなが 植物に なったら｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-27T15:09:53+09:00"
+      "updated_at": "2026-12-27T15:11:00+09:00"
     },
     "recent": [
       {
         "path": "novel_moshimo8.html",
         "title": "もしものおはなし⑧　もしも みんなが 植物に なったら｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-27T15:09:53+09:00"
+        "updated_at": "2026-12-27T15:11:00+09:00"
       },
       {
         "path": "novel_song3.html",
@@ -37,8 +37,8 @@
     ]
   },
   "archive": {
-    "version_entries": 2165,
-    "latest_version": 2796,
+    "version_entries": 2166,
+    "latest_version": 2797,
     "latest_record_date": "2026-12-23"
   }
 }
