@@ -2,6 +2,11 @@
   "date": "2026-12-27",
   "entries": [
     {
+      "version": "v2806",
+      "text": "あとがきを 足した",
+      "href": "novel_song2.html"
+    },
+    {
       "version": "v2805",
       "text": "あとがきを 足した",
       "href": "novel_song1.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2799",
       "text": "もしものおはなし⑧で、ほやほや返りは 体も ほやほやの体型に もどる、と かいた",
-      "href": "novel_moshimo8.html"
-    },
-    {
-      "version": "v2798",
-      "text": "もしものおはなし⑧で、ひょえボンが ほやほやから もどる場面を ていねいに かいた(ことばが ゆっくり 順番に もどる・つるが ほどける・体が ゆっくり もどる・おにぎり)",
       "href": "novel_moshimo8.html"
     }
   ]
