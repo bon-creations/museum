@@ -76,3 +76,28 @@ var h3=nav.querySelector("h3");if(h3)h3.textContent="エピソード一覧";
 var mx=0,tm=null;function save(){try{var o=JSON.parse(localStorage.getItem("bm-nread")||"{}");if(typeof o!=="object"||!o)o={};var p=Math.max(mx,(o[f]&&o[f].p)||0);o[f]={p:Math.round(p*100)/100,t:Date.now()};localStorage.setItem("bm-nread",JSON.stringify(o))}catch(e){}}
 function calc(){var d=document.documentElement,h=d.scrollHeight-innerHeight;var p=h>0?(scrollY+innerHeight*0.2)/(h+innerHeight*0.2):1;if(p>mx)mx=Math.min(1,p);clearTimeout(tm);tm=setTimeout(save,600)}
 addEventListener("scroll",calc,{passive:true});addEventListener("pagehide",save);setTimeout(calc,1500)}catch(e){}})();
+
+/* しおり: 「ここまで読んだ」を押すと、この端末に保存。次に開いたとき、つづきから読める */
+(function(){
+var secs=document.querySelectorAll('section[aria-labelledby]');if(!secs.length)return;
+var K="bm-shiori:"+location.pathname.split("/").pop(),cur=-1;
+try{var v=localStorage.getItem(K);if(v!==null)cur=parseInt(v,10)}catch(e){}
+function title(i){var h=secs[i].querySelector(".t");return h?h.textContent.trim():"第"+(i+1)+"章"}
+var btns=[];
+function paint(){btns.forEach(function(b,i){var on=i===cur;b.textContent=on?"しおり中（ここまで読んだ）":"ここまで読んだ";b.setAttribute("aria-pressed",on?"true":"false");b.style.background=on?"#5E7A1E":"transparent";b.style.color=on?"#fff":"#5E7A1E"});
+if(box){box.style.display=cur>=0&&secs[cur]?"block":"none";if(cur>=0&&secs[cur])lnk.textContent="つづきから よむ：「"+title(cur)+"」"}}
+var box=document.createElement("div"),lnk=document.createElement("a"),clr=document.createElement("button");
+box.className="sheet plain";box.style.cssText="margin-top:10px;display:none";
+box.innerHTML='<h3 style="margin:0 0 6px">しおり</h3>';
+lnk.href="#";lnk.style.cssText="font-size:16px;font-weight:700;display:inline-block;min-height:40px;line-height:40px";
+lnk.onclick=function(e){e.preventDefault();if(secs[cur])secs[cur].scrollIntoView({behavior:"smooth",block:"end"})};
+clr.type="button";clr.textContent="しおりを消す";clr.style.cssText="font:inherit;font-size:14px;min-height:40px;margin-left:12px;padding:4px 12px;border-radius:999px;border:2px solid #5E7A1E;background:transparent;color:#5E7A1E;cursor:pointer";
+clr.onclick=function(){cur=-1;try{localStorage.removeItem(K)}catch(e){}paint()};
+box.appendChild(lnk);box.appendChild(clr);
+var nav=document.querySelector('nav[aria-label="もくじ"]');if(nav)nav.parentNode.insertBefore(box,nav.nextSibling);
+secs.forEach(function(s,i){var b=document.createElement("button");b.type="button";
+b.style.cssText="font:inherit;font-size:15px;min-height:44px;margin:8px 0 4px;padding:4px 16px;border-radius:999px;border:2px solid #5E7A1E;font-weight:700;cursor:pointer";
+b.onclick=function(){cur=i;try{localStorage.setItem(K,String(i))}catch(e){}paint()};
+s.appendChild(b);btns.push(b)});
+paint();
+})();
