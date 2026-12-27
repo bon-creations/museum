@@ -2,6 +2,11 @@
   "date": "2026-12-27",
   "entries": [
     {
+      "version": "v2701",
+      "text": "夜の ミルクを 持ってくる のは、ららボンじゃなくて もぐに 直したのだ。ららボンは その夜 おうちに いないからな。",
+      "href": "novel_riri_otomari.html"
+    },
+    {
       "version": "v2700",
       "text": "りりちゃんの おとまりに、ボンの ちいさな しぐさを 足したぞ。くしゃみで ころん、しゃっくりで ぷるっ、ため息、ひとりごと、てれの てれすぎ。(ほやほやの 夏の ようすの 言葉も 直したのだ)",
       "href": "novel_riri_otomari.html"
@@ -33,11 +38,6 @@
     },
     {
       "version": "v2694",
-      "text": "BON BOTANICAL に さくしゃボンの 図鑑を 足したぞ。これで 9まいだ。",
-      "href": "art.html"
-    },
-    {
-      "version": "v2693",
       "text": "BON BOTANICAL に さくしゃボンの 図鑑を 足したぞ。これで 9まいだ。",
       "href": "art.html"
     }
