@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-27T15:09:32.930251+09:00",
-  "site_version": "2795",
+  "generated_at": "2026-12-27T15:10:00.521860+09:00",
+  "site_version": "2796",
   "novels": {
     "count": 73,
     "latest": {
-      "path": "novel_song3.html",
-      "title": "ボンは ひょえボン｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-27T14:58:45+09:00"
+      "path": "novel_moshimo8.html",
+      "title": "もしものおはなし⑧　もしも みんなが 植物に なったら｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-27T15:09:53+09:00"
     },
     "recent": [
+      {
+        "path": "novel_moshimo8.html",
+        "title": "もしものおはなし⑧　もしも みんなが 植物に なったら｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-27T15:09:53+09:00"
+      },
       {
         "path": "novel_song3.html",
         "title": "ボンは ひょえボン｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel_zosui.html",
         "title": "ひょえボンの ほやほや雑炊の はじまり｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-27T14:36:08+09:00"
-      },
-      {
-        "path": "novel24.html",
-        "title": "ひょえボンの はじめての おとまりほいく｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-27T14:24:05+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2164,
-    "latest_version": 2795,
+    "version_entries": 2165,
+    "latest_version": 2796,
     "latest_record_date": "2026-12-23"
   }
 }
