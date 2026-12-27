@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="site-version" content="20261227-2789">
+<meta name="site-version" content="20261227-2790">
 <script id="bm-auto-update">(function(){if(window.__bmAutoUpdate)return;window.__bmAutoUpdate=true;var meta=document.querySelector('meta[name="site-version"]');var m=meta&&meta.content.match(/-(\d+)$/);var local=m?Number(m[1]):0;var checking=false;function check(){if(checking||!navigator.onLine)return;checking=true;fetch("version.txt?auto_check="+Date.now(),{cache:"no-store",credentials:"same-origin"}).then(function(r){if(!r.ok)throw new Error("version check failed");return r.text()}).then(function(v){var latest=parseInt(v.trim(),10);if(Number.isFinite(latest)&&latest>local){var u=new URL(location.href);u.searchParams.set("_bmupdate",String(latest));location.replace(u.toString())}}).catch(function(){}).finally(function(){checking=false})}check();window.addEventListener("pageshow",function(e){if(e.persisted)check()});document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});})();</script>
 <meta name="site-build" content="v1732">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -380,8 +380,7 @@ header>*{position:relative}
 <div id="seasonTop" aria-label="きせつの イラスト" hidden style="margin:6px auto 10px;text-align:center"><a id="seasonTopLink" href="#" style="display:block;width:fit-content;margin:0 auto"><img id="seasonTopImg" alt="" decoding="async" style="display:block;width:min(100%,760px);height:auto;margin:0 auto;border-radius:12px;box-shadow:0 2px 0 rgba(46,36,28,.18)"></a></div>
 <script>(function(){try{var d=new Date(),m=d.getMonth()+1,n=d.getDate(),k=m*100+n,src="",alt="",href="",wide=false;
 if(k>=101&&k<=107){src="season_newyear.webp?v=1";alt="2027年 あけまして おめでとう！ BON CREATIONS";wide=true}
-else{var L=[["oko","おこボン"],["niko","にこボン"],["hyoe","ひょえボン"],["nemu","ねむボン"],["mogu","もぐボン"],["tere","てれボン"],["niji","にじボン"],["sakusha","さくしゃボン"]],p=L[Math.floor(Math.random()*L.length)];
-src="top_emb_"+p[0]+".jpg?v=2";alt=p[1]+"の ボンペディアの 記事へ";href="https://bon-creations.github.io/bonpedia/bp_g7-"+p[0]+".html"}
+
 if(src){var i=document.getElementById("seasonTopImg"),a=document.getElementById("seasonTopLink");i.src=src;i.alt=alt;
 if(wide){i.style.width="min(100%,760px)";a.style.width="auto";a.removeAttribute("href")}else{i.style.width="min(70vw,300px)";i.width=270;i.height=480;a.href=href;a.target="_blank";a.rel="noopener"}
 document.getElementById("seasonTop").hidden=false}}catch(e){}})();</script>
@@ -469,7 +468,7 @@ links();window.addEventListener("load",links);setTimeout(links,600);setTimeout(l
 
 
 </section>
-<div id="bmFirst" hidden style="margin:10px 12px;padding:14px;border:3px solid #55602A;border-radius:14px;background:#FFF8EA;text-align:center"><p style="margin:0 0 8px;font-size:16px;line-height:1.7;color:#2E241C"><b>はじめて きてくれたのかな？</b><br>ボンって なにか、30秒で わかるぞ。</p><a href="hajimete.html#h00" style="display:inline-block;padding:12px 22px;min-height:44px;border-radius:999px;background:#55602A;color:#fff;font-size:16px;font-weight:700;text-decoration:none">ボンとは？ →</a></div><script>(function(){try{var f=document.getElementById("bmFirst");if(!localStorage.getItem("bm-seen-top")){f.hidden=false;document.addEventListener("DOMContentLoaded",function(){var q=document.getElementById("bmGuideBtn");if(q)q.hidden=true});localStorage.setItem("bm-seen-top","1")}}catch(e){}})()</script><script>(function(){var b=document.getElementById("bHensyu");if(!b)return;try{if(sessionStorage.getItem("bHensyux")==="1"){b.style.display="none";return}}catch(e){}document.getElementById("bHensyux").addEventListener("click",function(){b.style.display="none";try{sessionStorage.setItem("bHensyux","1")}catch(e){}})})();</script>
+<div id="bmFirst" hidden style="margin:10px 12px;padding:14px;border:3px solid #55602A;border-radius:14px;background:#FFF8EA;text-align:center"><p style="margin:0 0 8px;font-size:16px;line-height:1.7;color:#2E241C"><b>はじめての 方へ</b><br>ボンって どんな 子たち？ 30秒で わかる 案内だよ。</p><a href="hajimete.html#h00" style="display:inline-block;padding:12px 22px;min-height:44px;border-radius:999px;background:#55602A;color:#fff;font-size:16px;font-weight:700;text-decoration:none">ボンの ことを 知る →</a></div><script>(function(){try{var f=document.getElementById("bmFirst");if(!localStorage.getItem("bm-seen-top")){f.hidden=false;document.addEventListener("DOMContentLoaded",function(){var q=document.getElementById("bmGuideBtn");if(q)q.hidden=true});localStorage.setItem("bm-seen-top","1")}}catch(e){}})()</script><script>(function(){var b=document.getElementById("bHensyu");if(!b)return;try{if(sessionStorage.getItem("bHensyux")==="1"){b.style.display="none";return}}catch(e){}document.getElementById("bHensyux").addEventListener("click",function(){b.style.display="none";try{sessionStorage.setItem("bHensyux","1")}catch(e){}})})();</script>
 <script>(function(){var b=document.getElementById("b2000");if(!b)return;var u=new Date(b.getAttribute("data-until")+"T23:59:59");var h=new Date()>u;try{if(sessionStorage.getItem("b2000x")==="1")h=true}catch(e){}if(h){b.style.display="none";return}document.getElementById("b2000x").addEventListener("click",function(){b.style.display="none";try{sessionStorage.setItem("b2000x","1")}catch(e){}})})();</script>
 
 <style>
@@ -566,7 +565,7 @@ links();window.addEventListener("load",links);setTimeout(links,600);setTimeout(l
 .bmh-grid a:hover,.bmh-grid a:focus-visible{outline:3px solid var(--ink,#2E241C);outline-offset:2px}
 #bmAbout p,#bmPlay p.lead2,#bmNew p{margin:6px 0;line-height:1.9}
 </style>
-<section id="bmAbout" aria-labelledby="bab"><h2 id="bab"><svg class="i fl" width="24" height="24" aria-hidden="true"><use href="#flower"/></svg><span class="t">BON CREATIONSと ボンちゃん</span></h2><p>BON CREATIONS と さくしゃボンの紹介。ボンたちを つくった ひとたちの展示だよ。はじめてのボンの案内も あるぞ。</p><ul class="bmh-grid"><li><a href="creators.html"><b>つくった ひと</b><span>BON CREATIONS と さくしゃボンの紹介</span></a></li><li><a href="hajimete.html"><b>初めてのボンへ</b><span>はじめて来たボンの案内と、よくある質問</span></a></li><li><a href="https://bon-creations.github.io/bonpedia/"><b>ボン界の しくみ(Bonpedia)</b><span>ボン界のしくみ、えちず、15のくにの あいさつ帳</span></a></li><li><a href="https://youtu.be/tPlZbpw-aBY" target="_blank" rel="noopener"><b>Bonpediaの 動画（YouTube）</b><span>ボンペディアを 動画で しょうかい</span></a></li></ul></section>
+<section id="bmAbout" aria-labelledby="bab"><h2 id="bab"><svg class="i fl" width="24" height="24" aria-hidden="true"><use href="#flower"/></svg><span class="t">BON CREATIONSと ボンちゃん</span></h2><p>BON CREATIONS と さくしゃボンの紹介。ボンたちを つくった ひとたちの展示だよ。はじめてのボンの案内も あるぞ。</p><ul class="bmh-grid"><li><a href="creators.html"><b>つくった ひと</b><span>BON CREATIONS と さくしゃボンの紹介</span></a></li><li><a href="hajimete.html"><b>はじめての 方へ</b><span>ボンって なあに？ 案内と、よくある質問</span></a></li><li><a href="https://bon-creations.github.io/bonpedia/"><b>ボン界の しくみ(Bonpedia)</b><span>ボン界のしくみ、えちず、15のくにの あいさつ帳</span></a></li><li><a href="https://youtu.be/tPlZbpw-aBY" target="_blank" rel="noopener"><b>Bonpediaの 動画（YouTube）</b><span>ボンペディアを 動画で しょうかい</span></a></li></ul></section>
 
 
 
