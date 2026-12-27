@@ -2,6 +2,11 @@
   "date": "2026-12-27",
   "entries": [
     {
+      "version": "v2754",
+      "text": "ボンを かぞえる 「人」を 「体」に そろえた",
+      "href": "novel_onigiri.html"
+    },
+    {
       "version": "v2753",
       "text": "ボンを かぞえる 「人」を 「体」に そろえた",
       "href": "novel_bingo.html"
@@ -35,11 +40,6 @@
       "version": "v2747",
       "text": "ボンペディアの せっていを 足した（ほやほやボンの おでかけは だっこか おんぶ／おやすみの キスは したしくない あいてには しない）",
       "href": "novel_punihoppe.html"
-    },
-    {
-      "version": "v2746",
-      "text": "「もしものおはなし②」で、だれの 「ボン」か わかりにくかった ところに、だれの 声かを 足した",
-      "href": "novel_moshimo2.html"
     }
   ]
 }
