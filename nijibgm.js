@@ -96,7 +96,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 /* 他の 画面や タブを ひらいたら 止める(裏では 流さない)。もどってきたら つづきから */
 document.addEventListener("visibilitychange",function(){if(document.hidden){if(!a.paused){held=true;savePos();a.pause()}}else if(held){held=false;var p=a.play();if(p&&p.catch)p.catch(function(){})}});
 window.bmNiji={play:go,stop:stop,on:function(){return !a.paused},pick:pick};
-if(!window.bmNijiNoPanel)bmSet.add(function(d){var l=document.createElement("div");l.className="lb";l.textContent="ボンの テーマ曲";d.appendChild(l);
+if(!window.bmNijiNoPanel&&!document.querySelector('script[src^="bgm.js"]'))bmSet.add(function(d){var l=document.createElement("div");l.className="lb";l.textContent="ボンの テーマ曲";d.appendChild(l);
 var pb=document.createElement("button");pb.type="button";pb.className="sb";
 function pu(){var on=!a.paused;pb.setAttribute("aria-pressed",on?"true":"false");pb.innerHTML='<span class="n">♪</span> '+S[cur].t+" "+(on?"停止":"を流す")}
 pb.addEventListener("click",function(){a.paused?go():stop()});subs.push(pu);pu();
