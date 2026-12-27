@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-27T15:24:35.439174+09:00",
-  "site_version": "2814",
+  "generated_at": "2026-12-27T15:36:56.545750+09:00",
+  "site_version": "2815",
   "novels": {
     "count": 73,
     "latest": {
       "path": "novel_funya.html",
       "title": "ひょえボンの ふにゃ ふにゃ の いちにち｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-27T15:23:35+09:00"
+      "updated_at": "2026-12-27T15:36:48+09:00"
     },
     "recent": [
       {
         "path": "novel_funya.html",
         "title": "ひょえボンの ふにゃ ふにゃ の いちにち｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-27T15:23:35+09:00"
+        "updated_at": "2026-12-27T15:36:48+09:00"
       },
       {
         "path": "novel_moshimo8.html",
@@ -37,8 +37,8 @@
     ]
   },
   "archive": {
-    "version_entries": 2183,
-    "latest_version": 2814,
+    "version_entries": 2184,
+    "latest_version": 2815,
     "latest_record_date": "2026-12-23"
   }
 }
