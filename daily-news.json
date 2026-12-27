@@ -2,6 +2,11 @@
   "date": "2026-12-27",
   "entries": [
     {
+      "version": "v2812",
+      "text": "あとがきを 足した",
+      "href": "novel_song8.html"
+    },
+    {
       "version": "v2811",
       "text": "あとがきを 足した",
       "href": "novel_song7.html"
@@ -35,11 +40,6 @@
       "version": "v2805",
       "text": "あとがきを 足した",
       "href": "novel_song1.html"
-    },
-    {
-      "version": "v2804",
-      "text": "あとがきを 足した",
-      "href": "novel_moshimo8.html"
     }
   ]
 }
