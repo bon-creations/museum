@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-27T13:07:45.519052+09:00",
-  "site_version": "2737",
+  "generated_at": "2026-12-27T13:08:44.496383+09:00",
+  "site_version": "2738",
   "novels": {
     "count": 73,
     "latest": {
       "path": "novel_farm.html",
       "title": "ゲームの おはなし①　もぐボンと みんなの お米づくり｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-27T13:07:33+09:00"
+      "updated_at": "2026-12-27T13:08:32+09:00"
     },
     "recent": [
       {
         "path": "novel_farm.html",
         "title": "ゲームの おはなし①　もぐボンと みんなの お米づくり｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-27T13:07:33+09:00"
+        "updated_at": "2026-12-27T13:08:32+09:00"
       },
       {
         "path": "novel_moshimo8.html",
@@ -37,8 +37,8 @@
     ]
   },
   "archive": {
-    "version_entries": 2107,
-    "latest_version": 2737,
+    "version_entries": 2108,
+    "latest_version": 2738,
     "latest_record_date": "2026-12-23"
   }
 }
