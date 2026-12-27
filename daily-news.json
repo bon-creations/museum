@@ -2,6 +2,11 @@
   "date": "2026-12-27",
   "entries": [
     {
+      "version": "v2761",
+      "text": "「おんぶ」を 「だっこ」に なおした（ボンは にとうしんだから おんぶは しない）",
+      "href": "novel_punihoppe.html"
+    },
+    {
       "version": "v2760",
       "text": "「おんぶ」を 「だっこ」に なおした（ボンは にとうしんだから おんぶは しない）",
       "href": "novel_zosui.html"
@@ -35,11 +40,6 @@
       "version": "v2754",
       "text": "ボンを かぞえる 「人」を 「体」に そろえた",
       "href": "novel_onigiri.html"
-    },
-    {
-      "version": "v2753",
-      "text": "ボンを かぞえる 「人」を 「体」に そろえた",
-      "href": "novel_bingo.html"
     }
   ]
 }
