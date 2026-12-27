@@ -1,44 +1,44 @@
 {
-  "generated_at": "2026-12-27T09:16:27.714356+09:00",
-  "site_version": "2697",
+  "generated_at": "2026-12-27T09:19:26.431562+09:00",
+  "site_version": "2698",
   "novels": {
     "count": 72,
     "latest": {
-      "path": "novel_moshimo2.html",
-      "title": "もしものおはなし②　もしも 7体が ほやほや返りしたら｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-27T09:15:38+09:00"
+      "path": "novel.html",
+      "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-27T09:19:13+09:00"
     },
     "recent": [
+      {
+        "path": "novel.html",
+        "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-27T09:19:13+09:00"
+      },
+      {
+        "path": "novel1b.html",
+        "title": "ひょえボンの はじめての おはよう｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-27T09:19:13+09:00"
+      },
+      {
+        "path": "novel5.html",
+        "title": "ひょえボンの はじめての おふろ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-27T09:19:13+09:00"
+      },
+      {
+        "path": "novel_funya.html",
+        "title": "ひょえボンの ふにゃ ふにゃ の いちにち｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-27T09:19:13+09:00"
+      },
       {
         "path": "novel_moshimo2.html",
         "title": "もしものおはなし②　もしも 7体が ほやほや返りしたら｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-27T09:15:38+09:00"
-      },
-      {
-        "path": "novel13.html",
-        "title": "ひょえボンと たこやき パーティ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-27T08:56:04+09:00"
-      },
-      {
-        "path": "novel_riri_otomari.html",
-        "title": "ひょえボンと りりちゃんの おとまり｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-26T23:58:36+09:00"
-      },
-      {
-        "path": "novels.html",
-        "title": "ボンの しょうせつ",
-        "updated_at": "2026-12-26T23:58:36+09:00"
-      },
-      {
-        "path": "novel24.html",
-        "title": "ひょえボンの はじめての おとまりほいく｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-26T23:52:04+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2067,
-    "latest_version": 2697,
+    "version_entries": 2068,
+    "latest_version": 2698,
     "latest_record_date": "2026-12-23"
   }
 }
