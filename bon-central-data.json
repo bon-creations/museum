@@ -1,44 +1,44 @@
 {
-  "generated_at": "2026-12-27T09:45:21.055092+09:00",
-  "site_version": "2710",
+  "generated_at": "2026-12-27T09:46:20.492839+09:00",
+  "site_version": "2711",
   "novels": {
     "count": 72,
     "latest": {
-      "path": "novel23.html",
-      "title": "ひょえボンの ちいさな からだ｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-27T09:44:27+09:00"
+      "path": "novel9.html",
+      "title": "ひょえボンの せいちょう の しるし｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-27T09:46:08+09:00"
     },
     "recent": [
+      {
+        "path": "novel9.html",
+        "title": "ひょえボンの せいちょう の しるし｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-27T09:46:08+09:00"
+      },
+      {
+        "path": "novel_funya.html",
+        "title": "ひょえボンの ふにゃ ふにゃ の いちにち｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-27T09:46:08+09:00"
+      },
+      {
+        "path": "novel_punihoppe.html",
+        "title": "第4話　ひょえボンの ぷにぷに ほっぺ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-27T09:46:08+09:00"
+      },
+      {
+        "path": "novel_zosui.html",
+        "title": "ひょえボンの ほやほや雑炊の はじまり｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-27T09:46:08+09:00"
+      },
       {
         "path": "novel23.html",
         "title": "ひょえボンの ちいさな からだ｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-27T09:44:27+09:00"
-      },
-      {
-        "path": "novel9.html",
-        "title": "ひょえボンの せいちょう の しるし｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-27T09:44:27+09:00"
-      },
-      {
-        "path": "novel6.html",
-        "title": "ひょえボンの はじめての ほんのう｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-27T09:43:35+09:00"
-      },
-      {
-        "path": "novel20.html",
-        "title": "ひょえボンの はじめての おつかい｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-27T09:42:23+09:00"
-      },
-      {
-        "path": "novel25.html",
-        "title": "ひょえボンの はじめての てがみ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-27T09:42:23+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2080,
-    "latest_version": 2710,
+    "version_entries": 2081,
+    "latest_version": 2711,
     "latest_record_date": "2026-12-23"
   }
 }
