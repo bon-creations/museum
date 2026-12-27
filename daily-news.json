@@ -2,6 +2,11 @@
   "date": "2026-12-27",
   "entries": [
     {
+      "version": "v2808",
+      "text": "あとがきを 足した",
+      "href": "novel_song4.html"
+    },
+    {
       "version": "v2807",
       "text": "あとがきを 足した",
       "href": "novel_song3.html"
@@ -35,11 +40,6 @@
       "version": "v2801",
       "text": "ほやほや返りは からだも ほやほやの体型に なる、という 設定に あわせて、ことばを なおした",
       "href": "novel18.html"
-    },
-    {
-      "version": "v2800",
-      "text": "もしものおはなし②で、ほやほや返りは 体も ほやほやの体型に もどる、と かいた(返る場面・ぶかぶかの服・だっこ・もどるときの体)",
-      "href": "novel_moshimo2.html"
     }
   ]
 }
