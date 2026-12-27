@@ -1,14 +1,24 @@
 {
-  "generated_at": "2026-12-27T10:06:42.861214+09:00",
-  "site_version": "2719",
+  "generated_at": "2026-12-27T10:08:39.122647+09:00",
+  "site_version": "2720",
   "novels": {
     "count": 72,
     "latest": {
-      "path": "novel20.html",
-      "title": "ひょえボンの はじめての おつかい｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-27T10:05:58+09:00"
+      "path": "novel15.html",
+      "title": "ひょえボンと はじめての しんりょうじょ｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-27T10:08:27+09:00"
     },
     "recent": [
+      {
+        "path": "novel15.html",
+        "title": "ひょえボンと はじめての しんりょうじょ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-27T10:08:27+09:00"
+      },
+      {
+        "path": "novel25.html",
+        "title": "ひょえボンの はじめての てがみ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-27T10:08:27+09:00"
+      },
       {
         "path": "novel20.html",
         "title": "ひょえボンの はじめての おつかい｜ボンちゃんの小さな博物館",
@@ -20,25 +30,15 @@
         "updated_at": "2026-12-27T10:05:58+09:00"
       },
       {
-        "path": "novel25.html",
-        "title": "ひょえボンの はじめての てがみ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-27T10:05:58+09:00"
-      },
-      {
         "path": "novel24.html",
         "title": "ひょえボンの はじめての おとまりほいく｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-27T10:01:46+09:00"
-      },
-      {
-        "path": "novel_zosui.html",
-        "title": "ひょえボンの ほやほや雑炊の はじまり｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-27T10:01:46+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2089,
-    "latest_version": 2719,
+    "version_entries": 2090,
+    "latest_version": 2720,
     "latest_record_date": "2026-12-23"
   }
 }
