@@ -1,44 +1,44 @@
 {
-  "generated_at": "2026-12-27T13:11:45.722818+09:00",
-  "site_version": "2740",
+  "generated_at": "2026-12-27T13:13:07.918636+09:00",
+  "site_version": "2744",
   "novels": {
     "count": 73,
     "latest": {
-      "path": "novel_farm.html",
-      "title": "ゲームの おはなし①　もぐボンと みんなの お米づくり｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-27T13:10:47+09:00"
+      "path": "novel_bondail.html",
+      "title": "夢の つづき、ボンダイルへ｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-27T13:12:42+09:00"
     },
     "recent": [
+      {
+        "path": "novel_bondail.html",
+        "title": "夢の つづき、ボンダイルへ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-27T13:12:42+09:00"
+      },
+      {
+        "path": "novel_onigiri.html",
+        "title": "ゲームの おはなし⑦　もぐボンと ぼんぼんおにぎり｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-27T13:12:42+09:00"
+      },
+      {
+        "path": "novel_song9.html",
+        "title": "我らの大地｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-27T13:12:42+09:00"
+      },
+      {
+        "path": "novel_tekuteku.html",
+        "title": "てくてくな 日々｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-27T13:12:42+09:00"
+      },
       {
         "path": "novel_farm.html",
         "title": "ゲームの おはなし①　もぐボンと みんなの お米づくり｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-27T13:10:47+09:00"
-      },
-      {
-        "path": "novel_moshimo8.html",
-        "title": "もしものおはなし⑧　もしも みんなが 植物に なったら｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-27T12:36:06+09:00"
-      },
-      {
-        "path": "novels.html",
-        "title": "ボンの しょうせつ",
-        "updated_at": "2026-12-27T12:04:33+09:00"
-      },
-      {
-        "path": "novel15.html",
-        "title": "ひょえボンと はじめての しんりょうじょ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-27T10:08:27+09:00"
-      },
-      {
-        "path": "novel25.html",
-        "title": "ひょえボンの はじめての てがみ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-27T10:08:27+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2110,
-    "latest_version": 2740,
+    "version_entries": 2114,
+    "latest_version": 2744,
     "latest_record_date": "2026-12-23"
   }
 }
