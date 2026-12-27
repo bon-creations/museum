@@ -2,6 +2,11 @@
   "date": "2026-12-27",
   "entries": [
     {
+      "version": "v2816",
+      "text": "もしものおはなし②の 地の文を、ひょえボン視点に あわせて です・ます調から だ・である調に そろえた",
+      "href": "novel_moshimo2.html"
+    },
+    {
       "version": "v2815",
       "text": "ふにゃふにゃの いちにちの 第1〜10章の だいめいを、だれの おはなしか わかる ながい だいめいに もどした",
       "href": "novel_funya.html"
@@ -35,11 +40,6 @@
       "version": "v2809",
       "text": "あとがきを 足した",
       "href": "novel_song5.html"
-    },
-    {
-      "version": "v2808",
-      "text": "あとがきを 足した",
-      "href": "novel_song4.html"
     }
   ]
 }
