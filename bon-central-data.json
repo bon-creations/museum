@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-27T12:36:54.595259+09:00",
-  "site_version": "2734",
+  "generated_at": "2026-12-27T12:56:18.189991+09:00",
+  "site_version": "2735",
   "novels": {
     "count": 73,
     "latest": {
-      "path": "novel_moshimo8.html",
-      "title": "もしものおはなし⑧　もしも みんなが 植物に なったら｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-27T12:36:06+09:00"
+      "path": "novel_farm.html",
+      "title": "ゲームの おはなし①　もぐボンと みんなの お米づくり｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-27T12:56:04+09:00"
     },
     "recent": [
+      {
+        "path": "novel_farm.html",
+        "title": "ゲームの おはなし①　もぐボンと みんなの お米づくり｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-27T12:56:04+09:00"
+      },
       {
         "path": "novel_moshimo8.html",
         "title": "もしものおはなし⑧　もしも みんなが 植物に なったら｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel25.html",
         "title": "ひょえボンの はじめての てがみ｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-27T10:08:27+09:00"
-      },
-      {
-        "path": "novel20.html",
-        "title": "ひょえボンの はじめての おつかい｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-27T10:05:58+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2104,
-    "latest_version": 2734,
+    "version_entries": 2105,
+    "latest_version": 2735,
     "latest_record_date": "2026-12-23"
   }
 }
