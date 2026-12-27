@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-27T09:14:22.698898+09:00",
-  "site_version": "2696",
+  "generated_at": "2026-12-27T09:15:51.063114+09:00",
+  "site_version": "2697",
   "novels": {
     "count": 72,
     "latest": {
       "path": "novel_moshimo2.html",
       "title": "もしものおはなし②　もしも 7体が ほやほや返りしたら｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-27T09:13:36+09:00"
+      "updated_at": "2026-12-27T09:15:38+09:00"
     },
     "recent": [
       {
         "path": "novel_moshimo2.html",
         "title": "もしものおはなし②　もしも 7体が ほやほや返りしたら｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-27T09:13:36+09:00"
+        "updated_at": "2026-12-27T09:15:38+09:00"
       },
       {
         "path": "novel13.html",
@@ -37,8 +37,8 @@
     ]
   },
   "archive": {
-    "version_entries": 2066,
-    "latest_version": 2696,
+    "version_entries": 2067,
+    "latest_version": 2697,
     "latest_record_date": "2026-12-23"
   }
 }
