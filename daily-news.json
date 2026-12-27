@@ -2,6 +2,11 @@
   "date": "2026-12-27",
   "entries": [
     {
+      "version": "v2811",
+      "text": "あとがきを 足した",
+      "href": "novel_song7.html"
+    },
+    {
       "version": "v2810",
       "text": "あとがきを 足した",
       "href": "novel_song6.html"
@@ -35,11 +40,6 @@
       "version": "v2804",
       "text": "あとがきを 足した",
       "href": "novel_moshimo8.html"
-    },
-    {
-      "version": "v2803",
-      "text": "ほやほや返りは からだも ほやほやの体型に なる、という 設定に あわせて、ことばを なおした",
-      "href": "novel_riri_otomari.html"
     }
   ]
 }
