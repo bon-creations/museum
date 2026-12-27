@@ -1,14 +1,29 @@
 {
-  "generated_at": "2026-12-27T09:20:32.999898+09:00",
-  "site_version": "2698",
+  "generated_at": "2026-12-27T09:21:53.103273+09:00",
+  "site_version": "2699",
   "novels": {
     "count": 72,
     "latest": {
-      "path": "novel.html",
-      "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-27T09:19:13+09:00"
+      "path": "novel7.html",
+      "title": "ひょえボンの ちいさな日々｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-27T09:21:41+09:00"
     },
     "recent": [
+      {
+        "path": "novel7.html",
+        "title": "ひょえボンの ちいさな日々｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-27T09:21:41+09:00"
+      },
+      {
+        "path": "novel9.html",
+        "title": "ひょえボンの せいちょう の しるし｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-27T09:21:41+09:00"
+      },
+      {
+        "path": "novel_moshimo2.html",
+        "title": "もしものおはなし②　もしも 7体が ほやほや返りしたら｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-27T09:21:41+09:00"
+      },
       {
         "path": "novel.html",
         "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
@@ -18,27 +33,12 @@
         "path": "novel1b.html",
         "title": "ひょえボンの はじめての おはよう｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-27T09:19:13+09:00"
-      },
-      {
-        "path": "novel5.html",
-        "title": "ひょえボンの はじめての おふろ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-27T09:19:13+09:00"
-      },
-      {
-        "path": "novel_funya.html",
-        "title": "ひょえボンの ふにゃ ふにゃ の いちにち｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-27T09:19:13+09:00"
-      },
-      {
-        "path": "novel_moshimo2.html",
-        "title": "もしものおはなし②　もしも 7体が ほやほや返りしたら｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-27T09:15:38+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2068,
-    "latest_version": 2698,
+    "version_entries": 2069,
+    "latest_version": 2699,
     "latest_record_date": "2026-12-23"
   }
 }
