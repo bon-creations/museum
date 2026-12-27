@@ -35,14 +35,14 @@ var PAIR={
 };
 function pairLine(a,b){var k=PAIR[a+"|"+b]||PAIR[b+"|"+a];if(k)return k;
  var t=pk(["だっこ","かたぐるま"]);return[NM[a]+"ボンが "+NM[b]+"ボンを "+t+"した。","「どう？ たかい？」「うん、たのしいよ」"]}
-var ONBU={oko:"「落とさないから、安心しなさい」",niko:"「ひょえちゃん、いくよ〜！ ぴょんっ♪」",mogu:"「おもく ないよ〜」",nemu:"「……ゆらゆら……ふあ……」",tere:"「ゆっくり、歩きますね」",niji:"「我輩の背中は広いのだぞ」"};
+var ONBU={oko:"「落とさないから、安心しなさい」",niko:"「ひょえちゃん、いくよ〜！ ぴょんっ♪」",mogu:"「おもく ないよ〜」",nemu:"「……ゆらゆら……ふあ……」",tere:"「ゆっくり、歩きますね」",niji:"「我輩の腕は頼もしいのだぞ」"};
 function babyOn(){try{return window.BonBaby&&BonBaby.saved()}catch(e){return false}}
 function hug(){
   var st=$("hmSt");if(!st||!st.offsetParent||busy)return;
   var ids=vis();if(ids.length<2)return;
   var a=pk(ids),bb=pk(ids.filter(function(x){return x!==a})),A,B,onbu=null;
-  /* おんぶは 「ほかの ボン → ひょえボン(ほやほや)」だけ */
-  if(babyOn()&&ids.indexOf("hyoe")>=0&&Math.random()<.55){bb="hyoe";a=pk(ids.filter(function(x){return x!=="hyoe"}));onbu=[NM[a]+"ボンが ひょえボン(ほやほや)を おんぶ。"+(ONBU[a]||""),"ひょえボン(ほやほや)は せなかで「ボン……♡」と ごきげん"]}
+  /* だっこは 「ほかの ボン → ひょえボン(ほやほや)」だけ(おんぶは しない) */
+  if(babyOn()&&ids.indexOf("hyoe")>=0&&Math.random()<.55){bb="hyoe";a=pk(ids.filter(function(x){return x!=="hyoe"}));onbu=[NM[a]+"ボンが ひょえボン(ほやほや)を だっこ。"+(ONBU[a]||""),"ひょえボン(ほやほや)は うでの なかで「ボン……♡」と ごきげん"]}
   else if(a==="hyoe"&&babyOn()){a=bb;bb="hyoe"}
   A=$("hmb-"+a);B=$("hmb-"+bb);
   var ax=A.style.left,ay=A.style.top,bx=parseFloat(B.style.left)||50,by=parseFloat(B.style.top)||80;
@@ -63,7 +63,7 @@ function guestAct(){
   var h=document.createElement("span");h.textContent="💗";h.style.cssText="position:absolute;z-index:5;right:24%;bottom:46%;font-size:22px;pointer-events:none";stage.appendChild(h);
   try{h.animate([{opacity:0,transform:"translateY(0)"},{opacity:1,transform:"translateY(-16px)",offset:.4},{opacity:0,transform:"translateY(-34px)"}],{duration:1800})}catch(e){}
   setTimeout(function(){if(h.parentNode)h.parentNode.removeChild(h)},1900);
-  var say=$("ohSay");if(say&&!/だっこ|おんぶ|かたぐるま/.test(say.textContent)&&Math.random()<.5)setTimeout(function(){say.textContent+="\n（"+pk(babyOn()?["そっと だっこして ゆらゆら している","せなかに おんぶして あるいてみせている","となりに ぴったり くっついて すわった"]:["そっと てを つないで ゆらゆら している","となりに ぴったり くっついて すわった"])+"）"},1300);
+  var say=$("ohSay");if(say&&!/だっこ|おんぶ|かたぐるま/.test(say.textContent)&&Math.random()<.5)setTimeout(function(){say.textContent+="\n（"+pk(babyOn()?["そっと だっこして ゆらゆら している","むねに だきあげて あるいてみせている","となりに ぴったり くっついて すわった"]:["そっと てを つないで ゆらゆら している","となりに ぴったり くっついて すわった"])+"）"},1300);
 }
 if(G){new MutationObserver(function(){if(!G.hidden)guestAct()}).observe(G,{attributes:true,attributeFilter:["hidden","src"]})}
 setInterval(function(){if(document.hidden||window.BonHouseAutonomy)return;if(Math.random()<.5)walk()},24000);
