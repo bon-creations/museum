@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-27T14:44:21.572318+09:00",
-  "site_version": "2779",
+  "generated_at": "2026-12-27T14:45:10.634761+09:00",
+  "site_version": "2780",
   "novels": {
     "count": 73,
     "latest": {
-      "path": "novel_song3.html",
-      "title": "ボンは ひょえボン｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-27T14:44:08+09:00"
+      "path": "novel5.html",
+      "title": "ひょえボンの はじめての おふろ｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-27T14:45:04+09:00"
     },
     "recent": [
+      {
+        "path": "novel5.html",
+        "title": "ひょえボンの はじめての おふろ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-27T14:45:04+09:00"
+      },
       {
         "path": "novel_song3.html",
         "title": "ボンは ひょえボン｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel24.html",
         "title": "ひょえボンの はじめての おとまりほいく｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-27T14:24:05+09:00"
-      },
-      {
-        "path": "novel_riri_otomari.html",
-        "title": "ひょえボンと りりちゃんの おとまり｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-27T14:24:05+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2148,
-    "latest_version": 2779,
+    "version_entries": 2149,
+    "latest_version": 2780,
     "latest_record_date": "2026-12-23"
   }
 }
