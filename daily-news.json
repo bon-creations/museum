@@ -2,6 +2,11 @@
   "date": "2026-12-27",
   "entries": [
     {
+      "version": "v2814",
+      "text": "ふにゃふにゃの いちにちの わくを 青に した",
+      "href": "novel_funya.html"
+    },
+    {
       "version": "v2813",
       "text": "あとがきを 足した",
       "href": "novel_song9.html"
@@ -35,11 +40,6 @@
       "version": "v2807",
       "text": "あとがきを 足した",
       "href": "novel_song3.html"
-    },
-    {
-      "version": "v2806",
-      "text": "あとがきを 足した",
-      "href": "novel_song2.html"
     }
   ]
 }
