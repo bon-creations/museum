@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-27T13:14:19.758205+09:00",
-  "site_version": "2744",
+  "generated_at": "2026-12-27T13:15:20.755987+09:00",
+  "site_version": "2745",
   "novels": {
     "count": 73,
     "latest": {
-      "path": "novel_bondail.html",
-      "title": "夢の つづき、ボンダイルへ｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-27T13:12:42+09:00"
+      "path": "novels.html",
+      "title": "ボンの しょうせつ",
+      "updated_at": "2026-12-27T13:15:05+09:00"
     },
     "recent": [
+      {
+        "path": "novels.html",
+        "title": "ボンの しょうせつ",
+        "updated_at": "2026-12-27T13:15:05+09:00"
+      },
       {
         "path": "novel_bondail.html",
         "title": "夢の つづき、ボンダイルへ｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel_tekuteku.html",
         "title": "てくてくな 日々｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-27T13:12:42+09:00"
-      },
-      {
-        "path": "novel_farm.html",
-        "title": "ゲームの おはなし①　もぐボンと みんなの お米づくり｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-27T13:10:47+09:00"
       }
     ]
   },
   "archive": {
     "version_entries": 2114,
-    "latest_version": 2744,
+    "latest_version": 2745,
     "latest_record_date": "2026-12-23"
   }
 }
