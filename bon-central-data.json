@@ -1,44 +1,44 @@
 {
-  "generated_at": "2026-12-27T09:31:10.600072+09:00",
-  "site_version": "2703",
+  "generated_at": "2026-12-27T09:32:21.403679+09:00",
+  "site_version": "2704",
   "novels": {
     "count": 72,
     "latest": {
-      "path": "novel_riri_otomari.html",
-      "title": "ひょえボンと りりちゃんの おとまり｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-27T09:30:30+09:00"
+      "path": "novel11.html",
+      "title": "ひょえボンの はじめての ようちえん｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-27T09:32:09+09:00"
     },
     "recent": [
+      {
+        "path": "novel11.html",
+        "title": "ひょえボンの はじめての ようちえん｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-27T09:32:09+09:00"
+      },
+      {
+        "path": "novel24.html",
+        "title": "ひょえボンの はじめての おとまりほいく｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-27T09:32:09+09:00"
+      },
+      {
+        "path": "novel7.html",
+        "title": "ひょえボンの ちいさな日々｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-27T09:32:09+09:00"
+      },
       {
         "path": "novel_riri_otomari.html",
         "title": "ひょえボンと りりちゃんの おとまり｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-27T09:30:30+09:00"
       },
       {
-        "path": "novel7.html",
-        "title": "ひょえボンの ちいさな日々｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-27T09:27:00+09:00"
-      },
-      {
         "path": "novel9.html",
         "title": "ひょえボンの せいちょう の しるし｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-27T09:21:41+09:00"
-      },
-      {
-        "path": "novel_moshimo2.html",
-        "title": "もしものおはなし②　もしも 7体が ほやほや返りしたら｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-27T09:21:41+09:00"
-      },
-      {
-        "path": "novel.html",
-        "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-27T09:19:13+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2073,
-    "latest_version": 2703,
+    "version_entries": 2074,
+    "latest_version": 2704,
     "latest_record_date": "2026-12-23"
   }
 }
