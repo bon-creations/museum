@@ -60,7 +60,7 @@ function renderResume(){
     h+='<details class="rc-more"><summary>せつめいと けしかた</summary><p class="rc-note">ゲームは、この博物館から ひらいた「さいきん あそんだ」だけ 出るよ(ゲームの セーブは、それぞれの ゲームの中に あるよ)。</p><button type="button" class="rc-del" id="rcDel">れきしを けす</button></details>';
   }else{
     h+='<p class="rc-note">まだ れきしが ないぞ。まずは ここから どうぞ。</p>';
-    [["novel.html","book","小説 第1話","ひょえボンの はじめての おうち"],["games.html","game","ゲーム","ボンちゃんの ゲーム"]].forEach(function(r){h+='<a class="rc-row" href="'+r[0]+'"><span class="rc-k">'+ic(r[1])+r[2]+'</span><span class="rc-t">'+r[3]+'</span><span class="rc-g">ひらく →</span></a>'});
+    [["novel.html","book","小説 第1話","ひょえボンの はじめての おうち"],["games.html","game","ゲーム","BON GAMES"]].forEach(function(r){h+='<a class="rc-row" href="'+r[0]+'"><span class="rc-k">'+ic(r[1])+r[2]+'</span><span class="rc-t">'+r[3]+'</span><span class="rc-g">ひらく →</span></a>'});
   }
   box.innerHTML=h;
   var d=document.getElementById("rcDel");
@@ -73,7 +73,7 @@ var TOURS=[
   ["https://bon-creations.github.io/bonpedia/","Bonpedia","ボン界の 百科事典で、7人の ボンの プロフィールが 見られるのだ。"],
   ["talk.html","ボンたちと おしゃべり","ボンに ひとこと かけると、へんじを くれるぞ。"],
   ["shindan.html","ボン診断","8つの 質問で、あなたに にた ボンが わかるぞ。"],
-  ["games.html","ボンちゃんの ゲーム","ボンたちの ゲームが ぜんぶ ならんでいるのだ。"]]},
+  ["games.html","BON GAMES","ボンたちの ゲームが ぜんぶ ならんでいるのだ。"]]},
  {id:"hyoe",name:"ひょえボンの成長ツアー",ico:"book",desc:"ほやほやの ひょえボンが 大きくなるまで。小説を、おはなしの じかんの ながれの じゅんばんに めぐるぞ。",stops:[
   ["novel.html","第1話 はじめての おうち","星の夜に 生まれた ボンが、名前を もらうまで。"],
   ["novel5.html","第2話 はじめての おふろ","ほやほやのころの、にぎやかな おはなし。"],
@@ -94,7 +94,7 @@ var TOURS=[
   ["shiritori.html","ボンと しりとり","ボンと しりとりで あそぼう。"],
   ["oheya.html?tab=puni#hyoe","ぷにごっこ","ひょえボンの おへやで、ぷにの おせわと ふれあいが できるのだ。"],
   ["shindan.html#quiz","ボンクイズ","Bonpediaや ひょえボンの お話から、10もんの 4択クイズ。"],
-  ["games.html","ボンちゃんの ゲーム","ぜんぶの ゲームは ここから。"]]},
+  ["games.html","BON GAMES","ぜんぶの ゲームは ここから。"]]},
  {id:"music",name:"音楽ツアー",ico:"note",desc:"ボンたちの 曲を、じゅんばんに きいていくぞ。ミュージックの 曲を 7つ めぐるぞ。",stops:[
   ["music.html#t3","コギけつ食パン","BON ORIGINAL(ボンの オリジナル曲)。"],
   ["music.html#t4","魔法の言葉","BON ORIGINAL(ボンの オリジナル曲)。"],
