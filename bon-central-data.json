@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-28T23:24:14.582021+09:00",
-  "site_version": "2883",
+  "generated_at": "2026-12-28T23:30:24.692894+09:00",
+  "site_version": "2884",
   "novels": {
     "count": 72,
     "latest": {
-      "path": "novel18.html",
-      "title": "ひょえボンの ほやほやごころ｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-28T23:24:05+09:00"
+      "path": "novel.html",
+      "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-28T23:30:17+09:00"
     },
     "recent": [
+      {
+        "path": "novel.html",
+        "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-28T23:30:17+09:00"
+      },
       {
         "path": "novel18.html",
         "title": "ひょえボンの ほやほやごころ｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel17.html",
         "title": "ひょえボンの はじめての お作法｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-28T23:11:14+09:00"
-      },
-      {
-        "path": "novel_hensyu.html",
-        "title": "我輩は副編集長である｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-28T23:11:14+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2251,
-    "latest_version": 2883,
+    "version_entries": 2252,
+    "latest_version": 2884,
     "latest_record_date": "2026-12-23"
   }
 }
