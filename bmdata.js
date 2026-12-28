@@ -1,11 +1,11 @@
 /* サイトの共通データ(ゲーム数・今週のおすすめ・ボン早見表)。ここを直すと、各ページの表示が変わる */
 window.BM_DATA={
  "games": {
-  "total": 13,
-  "live": 10,
+  "total": 14,
+  "live": 11,
   "playable": 11,
-  "prep": 2,
-  "proto": 1
+  "prep": 3,
+  "proto": 0
  },
  "recommend": {
   "note": "pin に {game:0,music:2,...}(各一覧の番号)を入れると、その週だけ固定できる。空なら毎週ランダム。",
