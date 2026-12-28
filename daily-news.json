@@ -2,6 +2,11 @@
   "date": "2026-12-28",
   "entries": [
     {
+      "version": "v2940",
+      "text": "小説：りりの新設定に合わせて呼び方（ひょえおねえちゃん）とお礼（かたじけない）をそろえた",
+      "href": "novel_riri_otomari.html"
+    },
+    {
       "version": "v2939",
       "text": "小説：りりの新設定に合わせて呼び方（ひょえおねえちゃん）とお礼（かたじけない）をそろえた",
       "href": "novel24.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2933",
       "text": "アート：LILI SERIESに「おにぎりり」の絵を追加(計8枚)",
-      "href": "art.html"
-    },
-    {
-      "version": "v2932",
-      "text": "アート：LILI SERIESに「ひょえと りり(制服)」の絵を追加(計7枚)",
       "href": "art.html"
     }
   ]
