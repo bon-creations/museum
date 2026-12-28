@@ -2,6 +2,11 @@
   "date": "2026-12-28",
   "entries": [
     {
+      "version": "v2931",
+      "text": "アート：LILI SERIESに「ひょえと りりの なかよし」の絵を追加(計6枚)",
+      "href": "art.html"
+    },
+    {
       "version": "v2930",
       "text": "アート：初期ひょえボンの絵に「成長段階の考えがなかった頃の絵」と注記",
       "href": "art.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2924",
       "text": "アート：絵のたくさんあるシリーズを、「絵をひらく」で折りたためるようにした",
-      "href": "art.html"
-    },
-    {
-      "version": "v2923",
-      "text": "アート：「HYOE SERIES」を追加(ひょえボンの絵10枚)／LILI SERIESの絵柄まとめ絵を差し替え",
       "href": "art.html"
     }
   ]
