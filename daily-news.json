@@ -2,6 +2,11 @@
   "date": "2026-12-28",
   "entries": [
     {
+      "version": "v2955",
+      "text": "おしゃべり：戦国の返事は、くわしいのをにじボンだけにして、もぐボンの返事から事実の説明を外した",
+      "href": "talk.html"
+    },
+    {
       "version": "v2954",
       "text": "おしゃべり：家康・信長・兵糧丸など戦国の話題への返事を、7人ぶん足した",
       "href": "talk.html"
@@ -33,11 +38,6 @@
     },
     {
       "version": "v2948",
-      "text": "アート：LILI SERIESに「おにぎりの ヘアクリップ」を追加",
-      "href": "art.html"
-    },
-    {
-      "version": "v2947",
       "text": "アート：LILI SERIESに「おにぎりの ヘアクリップ」を追加",
       "href": "art.html"
     }
