@@ -2,6 +2,11 @@
   "date": "2026-12-28",
   "entries": [
     {
+      "version": "v2934",
+      "text": "アート：ページ上部に「ふざけていい場所・おふざけイラスト多め」の注記を追加",
+      "href": "art.html"
+    },
+    {
       "version": "v2933",
       "text": "アート：LILI SERIESに「おにぎりり」の絵を追加(計8枚)",
       "href": "art.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2927",
       "text": "アート：LILI SERIESにシリーズの理由(作者が描きたかったから)と、ひょえがりりにミルクをあげる絵を追加",
-      "href": "art.html"
-    },
-    {
-      "version": "v2926",
-      "text": "アート：LILI SERIESの説明文に、シリーズを作った理由(作者が描きたかったから)を追加",
       "href": "art.html"
     }
   ]
