@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-28T22:45:02.547306+09:00",
-  "site_version": "2866",
+  "generated_at": "2026-12-28T22:46:08.197926+09:00",
+  "site_version": "2867",
   "novels": {
     "count": 72,
     "latest": {
       "path": "novel_onigiri.html",
       "title": "ゲームの おはなし⑦　もぐボンと ぼんぼんおにぎり｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-28T22:44:12+09:00"
+      "updated_at": "2026-12-28T22:46:01+09:00"
     },
     "recent": [
       {
         "path": "novel_onigiri.html",
         "title": "ゲームの おはなし⑦　もぐボンと ぼんぼんおにぎり｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-28T22:44:12+09:00"
+        "updated_at": "2026-12-28T22:46:01+09:00"
       },
       {
         "path": "novels.html",
@@ -37,8 +37,8 @@
     ]
   },
   "archive": {
-    "version_entries": 2234,
-    "latest_version": 2866,
+    "version_entries": 2235,
+    "latest_version": 2867,
     "latest_record_date": "2026-12-23"
   }
 }
