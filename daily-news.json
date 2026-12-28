@@ -2,6 +2,11 @@
   "date": "2026-12-28",
   "entries": [
     {
+      "version": "v2928",
+      "text": "アート：「ひょえボンと りりボン」のサムネの参照ファイル名を修正",
+      "href": "art.html"
+    },
+    {
       "version": "v2927",
       "text": "アート：LILI SERIESにシリーズの理由(作者が描きたかったから)と、ひょえがりりにミルクをあげる絵を追加",
       "href": "art.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2921",
       "text": "アート：LILI SERIESに「いろんな絵柄のりりボン」(9つの絵柄)を追加",
-      "href": "art.html"
-    },
-    {
-      "version": "v2920",
-      "text": "アート：「LILI SERIES」を追加(りりボンの絵3枚。ひょえボンと りりボンの絵もここに移動)",
       "href": "art.html"
     }
   ]
