@@ -2,6 +2,11 @@
   "date": "2026-12-28",
   "entries": [
     {
+      "version": "v2936",
+      "text": "小説：りりが冷たい緑茶も好きなことを追加（りりのおとまり）",
+      "href": "novel_riri_otomari.html"
+    },
+    {
       "version": "v2935",
       "text": "小説：りりがゆかりのおにぎりを好きなことを追加（りりのおとまり）",
       "href": "novel_riri_otomari.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2929",
       "text": "アート：HYOE SERIESに「初期ひょえボン」の絵を追加(計20枚)",
-      "href": "art.html"
-    },
-    {
-      "version": "v2928",
-      "text": "アート：「ひょえボンと りりボン」のサムネの参照ファイル名を修正",
       "href": "art.html"
     }
   ]
