@@ -1,18 +1,23 @@
 {
-  "generated_at": "2026-12-28T23:14:20.180295+09:00",
-  "site_version": "2880",
+  "generated_at": "2026-12-28T23:17:54.334714+09:00",
+  "site_version": "2881",
   "novels": {
     "count": 72,
     "latest": {
       "path": "novel11.html",
       "title": "ひょえボンの はじめての ようちえん｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-28T23:14:13+09:00"
+      "updated_at": "2026-12-28T23:17:46+09:00"
     },
     "recent": [
       {
         "path": "novel11.html",
         "title": "ひょえボンの はじめての ようちえん｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-28T23:14:13+09:00"
+        "updated_at": "2026-12-28T23:17:46+09:00"
+      },
+      {
+        "path": "novel18.html",
+        "title": "ひょえボンの ほやほやごころ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-28T23:17:46+09:00"
       },
       {
         "path": "novel_nakayoshi.html",
@@ -28,17 +33,12 @@
         "path": "novel_hensyu.html",
         "title": "我輩は副編集長である｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-28T23:11:14+09:00"
-      },
-      {
-        "path": "novel_niji.html",
-        "title": "番外編　我輩は副館長である｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-28T23:11:14+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2248,
-    "latest_version": 2880,
+    "version_entries": 2249,
+    "latest_version": 2881,
     "latest_record_date": "2026-12-23"
   }
 }
