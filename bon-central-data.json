@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-28T22:43:43.512785+09:00",
-  "site_version": "2865",
+  "generated_at": "2026-12-28T22:44:19.773480+09:00",
+  "site_version": "2866",
   "novels": {
     "count": 72,
     "latest": {
-      "path": "novels.html",
-      "title": "ボンの しょうせつ",
-      "updated_at": "2026-12-28T22:42:48+09:00"
+      "path": "novel_onigiri.html",
+      "title": "ゲームの おはなし⑦　もぐボンと ぼんぼんおにぎり｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-28T22:44:12+09:00"
     },
     "recent": [
+      {
+        "path": "novel_onigiri.html",
+        "title": "ゲームの おはなし⑦　もぐボンと ぼんぼんおにぎり｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-28T22:44:12+09:00"
+      },
       {
         "path": "novels.html",
         "title": "ボンの しょうせつ",
@@ -28,17 +33,12 @@
         "path": "novel_punihoppe.html",
         "title": "第4話　ひょえボンの ぷにぷに ほっぺ｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-28T21:44:51+09:00"
-      },
-      {
-        "path": "novel_riri_otomari.html",
-        "title": "ひょえボンと りりちゃんの おとまり｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-28T21:44:51+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2233,
-    "latest_version": 2865,
+    "version_entries": 2234,
+    "latest_version": 2866,
     "latest_record_date": "2026-12-23"
   }
 }
