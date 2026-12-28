@@ -2,6 +2,11 @@
   "date": "2026-12-28",
   "entries": [
     {
+      "version": "v2937",
+      "text": "小説：りりの新設定に合わせて呼び方（ひょえおねえちゃん）とお礼（かたじけない）をそろえた",
+      "href": "novel18.html"
+    },
+    {
       "version": "v2936",
       "text": "小説：りりが冷たい緑茶も好きなことを追加（りりのおとまり）",
       "href": "novel_riri_otomari.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2930",
       "text": "アート：初期ひょえボンの絵に「成長段階の考えがなかった頃の絵」と注記",
-      "href": "art.html"
-    },
-    {
-      "version": "v2929",
-      "text": "アート：HYOE SERIESに「初期ひょえボン」の絵を追加(計20枚)",
       "href": "art.html"
     }
   ]
