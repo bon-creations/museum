@@ -1,14 +1,29 @@
 {
-  "generated_at": "2026-12-28T21:25:12.274676+09:00",
-  "site_version": "2840",
+  "generated_at": "2026-12-28T21:32:20.010332+09:00",
+  "site_version": "2841",
   "novels": {
     "count": 72,
     "latest": {
-      "path": "novel10.html",
-      "title": "ひょえと みのボン｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-28T21:24:25+09:00"
+      "path": "novel25.html",
+      "title": "ひょえボンの はじめての てがみ｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-28T21:32:09+09:00"
     },
     "recent": [
+      {
+        "path": "novel25.html",
+        "title": "ひょえボンの はじめての てがみ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-28T21:32:09+09:00"
+      },
+      {
+        "path": "novel_bondail.html",
+        "title": "夢の つづき、ボンダイルへ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-28T21:32:09+09:00"
+      },
+      {
+        "path": "novel_onigiri.html",
+        "title": "ゲームの おはなし⑦　もぐボンと ぼんぼんおにぎり｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-28T21:32:09+09:00"
+      },
       {
         "path": "novel10.html",
         "title": "ひょえと みのボン｜ボンちゃんの小さな博物館",
@@ -18,27 +33,12 @@
         "path": "novel15.html",
         "title": "ひょえボンと はじめての しんりょうじょ｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-28T21:24:25+09:00"
-      },
-      {
-        "path": "novel7.html",
-        "title": "ひょえボンの ちいさな日々｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-28T21:24:25+09:00"
-      },
-      {
-        "path": "novel_hensyu.html",
-        "title": "我輩は副編集長である｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-28T21:24:25+09:00"
-      },
-      {
-        "path": "novel_hijoushoku.html",
-        "title": "もぐボンと みんなの 非常食｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-28T21:24:25+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2209,
-    "latest_version": 2840,
+    "version_entries": 2210,
+    "latest_version": 2841,
     "latest_record_date": "2026-12-23"
   }
 }
