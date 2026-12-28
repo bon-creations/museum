@@ -2,6 +2,11 @@
   "date": "2026-12-28",
   "entries": [
     {
+      "version": "v2930",
+      "text": "アート：初期ひょえボンの絵に「成長段階の考えがなかった頃の絵」と注記",
+      "href": "art.html"
+    },
+    {
       "version": "v2929",
       "text": "アート：HYOE SERIESに「初期ひょえボン」の絵を追加(計20枚)",
       "href": "art.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2923",
       "text": "アート：「HYOE SERIES」を追加(ひょえボンの絵10枚)／LILI SERIESの絵柄まとめ絵を差し替え",
-      "href": "art.html"
-    },
-    {
-      "version": "v2922",
-      "text": "アート：「いろんな絵柄のひょえボン」(9つの絵柄)を追加",
       "href": "art.html"
     }
   ]
