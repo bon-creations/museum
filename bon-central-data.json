@@ -1,14 +1,29 @@
 {
-  "generated_at": "2026-12-28T23:09:41.898765+09:00",
-  "site_version": "2877",
+  "generated_at": "2026-12-28T23:11:22.101127+09:00",
+  "site_version": "2878",
   "novels": {
     "count": 72,
     "latest": {
-      "path": "novel.html",
-      "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-28T23:09:34+09:00"
+      "path": "novel17.html",
+      "title": "ひょえボンの はじめての お作法｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-28T23:11:14+09:00"
     },
     "recent": [
+      {
+        "path": "novel17.html",
+        "title": "ひょえボンの はじめての お作法｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-28T23:11:14+09:00"
+      },
+      {
+        "path": "novel_hensyu.html",
+        "title": "我輩は副編集長である｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-28T23:11:14+09:00"
+      },
+      {
+        "path": "novel_niji.html",
+        "title": "番外編　我輩は副館長である｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-28T23:11:14+09:00"
+      },
       {
         "path": "novel.html",
         "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
@@ -18,27 +33,12 @@
         "path": "novel7.html",
         "title": "ひょえボンの ちいさな日々｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-28T23:09:34+09:00"
-      },
-      {
-        "path": "novel1b.html",
-        "title": "ひょえボンの はじめての おはよう｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-28T23:08:35+09:00"
-      },
-      {
-        "path": "novel_pi_yo.html",
-        "title": "第12話　ひょえボンと ちいさな おともだち｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-28T23:08:35+09:00"
-      },
-      {
-        "path": "novel5.html",
-        "title": "ひょえボンの はじめての おふろ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-28T23:07:34+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2245,
-    "latest_version": 2877,
+    "version_entries": 2246,
+    "latest_version": 2878,
     "latest_record_date": "2026-12-23"
   }
 }
