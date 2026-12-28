@@ -2,6 +2,11 @@
   "date": "2026-12-28",
   "entries": [
     {
+      "version": "v2832",
+      "text": "体の かぞえかた(人→体)と ふにゃの つかいかたを ととのえたよ。",
+      "href": "novel12.html"
+    },
+    {
       "version": "v2831",
       "text": "体の かぞえかた(人→体)と ふにゃの つかいかたを ととのえたよ。",
       "href": "novel_punihoppe.html"
@@ -35,11 +40,6 @@
       "version": "v2825",
       "text": "ミルクの いれものを 哺乳びんに そろえたよ(ほやほや期)。",
       "href": "novel.html"
-    },
-    {
-      "version": "v2824",
-      "text": "りりちゃんの おとまり：りりの 一人称を 「りり」に そろえたよ(ほやほや返りの ねごとの ボン は のこした)。",
-      "href": "novel_riri_otomari.html"
     }
   ]
 }
