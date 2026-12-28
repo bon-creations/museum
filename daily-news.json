@@ -2,6 +2,11 @@
   "date": "2026-12-28",
   "entries": [
     {
+      "version": "v2932",
+      "text": "アート：LILI SERIESに「ひょえと りり(制服)」の絵を追加(計7枚)",
+      "href": "art.html"
+    },
+    {
       "version": "v2931",
       "text": "アート：LILI SERIESに「ひょえと りりの なかよし」の絵を追加(計6枚)",
       "href": "art.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2925",
       "text": "アート：HYOE SERIESにLINEスタンプ・ほっぺ研究日記・ドアップ・立ち絵・設定画・名前のおはなしなど9枚を追加(計19枚)",
-      "href": "art.html"
-    },
-    {
-      "version": "v2924",
-      "text": "アート：絵のたくさんあるシリーズを、「絵をひらく」で折りたためるようにした",
       "href": "art.html"
     }
   ]
