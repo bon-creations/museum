@@ -2,6 +2,11 @@
   "date": "2026-12-28",
   "entries": [
     {
+      "version": "v2929",
+      "text": "アート：HYOE SERIESに「初期ひょえボン」の絵を追加(計20枚)",
+      "href": "art.html"
+    },
+    {
       "version": "v2928",
       "text": "アート：「ひょえボンと りりボン」のサムネの参照ファイル名を修正",
       "href": "art.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2922",
       "text": "アート：「いろんな絵柄のひょえボン」(9つの絵柄)を追加",
-      "href": "art.html"
-    },
-    {
-      "version": "v2921",
-      "text": "アート：LILI SERIESに「いろんな絵柄のりりボン」(9つの絵柄)を追加",
       "href": "art.html"
     }
   ]
