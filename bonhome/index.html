@@ -2,7 +2,7 @@
 <html lang="ja" data-room="home">
 <head>
 <meta charset="utf-8">
-<meta name="site-version" content="20261228-2872">
+<meta name="site-version" content="20261228-2873">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <base href="../">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -743,7 +743,7 @@ function today(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-
 function cnt(){var o={};try{o=JSON.parse(ls(KM))||{}}catch(e){}return o.d===today()?o.n||0:0}
 function bump(){var n=cnt()+1;ss(KM,JSON.stringify({d:today(),n:n}));showCnt()}
 function showCnt(){var n=cnt();$("hyCnt").textContent=n?"きょうの ミルク："+n+"かい":""}
-function ms(){var m=$("hyMs"),im=$("hyImgM");im.src=fill<=0?"hyoe_baby_01_basic.png":fill<100?"hyoe_baby_09_munching.png":"hyoe_baby_13_relaxed.png";if(fill<=0)m.textContent="ひょえボンが ぷるぷる している。おなか、すいたのかな。";else if(fill<45)m.textContent="ごくごく…。ぷるぷるが すこし おさまってきた。";else if(fill<100)m.textContent="ごくごく、ごくごく…。いいかんじ。";else m.textContent="ぷるぷるが とまったよ。もう おなか いっぱい。"}
+function ms(){var m=$("hyMs"),im=$("hyImgM");im.src=fill<=0?"hyoe_baby_01_basic.png":fill<100?"hyoe_baby_09_munching.png":"hyoe_baby_02_happy.png";if(fill<=0)m.textContent="ひょえボンが ぷるぷる している。おなか、すいたのかな。";else if(fill<45)m.textContent="ごくごく…。ぷるぷるが すこし おさまってきた。";else if(fill<100)m.textContent="ごくごく、ごくごく…。いいかんじ。";else m.textContent="ぷるぷるが とまったよ。もう おなか いっぱい。"}
 function setFill(v){fill=Math.max(0,Math.min(100,v));$("hyMilk").style.width=fill+"%";ms()}
 function startHold(){if(hold)return;if(fill>=100)setFill(0);hold=setInterval(function(){setFill(fill+3);if(fill>=100)endHold()},120)}
 function endHold(){if(!hold)return;clearInterval(hold);hold=null;if(fill>0)bump()}
