@@ -100,4 +100,6 @@ b.style.cssText="font:inherit;font-size:15px;min-height:44px;margin:8px 0 4px;pa
 b.onclick=function(){cur=i;try{localStorage.setItem(K,String(i))}catch(e){}paint()};
 s.appendChild(b);btns.push(b)});
 paint();
+/* 一覧の「続きから読む」から来たとき(#shiori)は、しおりの章へ直接とぶ */
+if(location.hash==="#shiori"&&cur>=0&&secs[cur])setTimeout(function(){secs[cur].scrollIntoView({block:"start"})},400);
 })();

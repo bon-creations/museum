@@ -7,10 +7,12 @@ cards.forEach(function(c){var a=c.querySelector('a[href^="novel"]');if(!a)return
  var b=document.createElement("span");b.className="nr-b";
  if(r.p>=0.9){done++;b.textContent="✓ 読了";b.className+=" nr-done"}else{b.textContent="読書中 "+Math.round(r.p*100)+"%"}
  if(h)h.appendChild(b);
- if(r.p<0.9&&(!last||r.t>last.t))last={f:f,t:r.t,p:r.p,n:h?h.childNodes[0].textContent:f}});
+ var sh=null;try{sh=localStorage.getItem("bm-shiori:"+f)}catch(e){}
+ if(sh!==null&&sh!==""&&r.p<0.9&&h){var sb=document.createElement("span");sb.className="nr-b";sb.textContent="しおり "+(parseInt(sh,10)+1)+"番めの章";h.appendChild(sb)}
+ if(r.p<0.9&&(!last||r.t>last.t))last={f:f,t:r.t,p:r.p,n:h?h.childNodes[0].textContent:f,s:sh!==null&&sh!==""}});
 var host=document.querySelector(".njg");if(!host||!tot)return;
 var w=document.createElement("div");w.className="nr-box";
 var pct=Math.round(done/tot*100);
-w.innerHTML='<div class="nr-h"><b>あなたの 読書記録</b><span>'+done+' / '+tot+' 話 読了</span></div><div class="nr-bar"><i style="width:'+pct+'%"></i></div>'+(last?'<a class="nr-go" href="'+last.f+'">▶ 続きから読む<small>'+last.n.replace(/</g,"&lt;")+'（'+Math.round(last.p*100)+'%）</small></a>':'<p class="nr-s">記録は この端末の ブラウザだけに 保存されるぞ。</p>')+(done?'<img class="nr-st" src="st_niko2.webp" alt="いいね〜♪と言うにこボン" width="72" height="72">':'');
+w.innerHTML='<div class="nr-h"><b>あなたの 読書記録</b><span>'+done+' / '+tot+' 話 読了</span></div><div class="nr-bar"><i style="width:'+pct+'%"></i></div>'+(last?'<a class="nr-go" href="'+last.f+(last.s?'#shiori':'')+'">▶ 続きから読む<small>'+last.n.replace(/</g,"&lt;")+'（'+Math.round(last.p*100)+'%）</small></a>':'<p class="nr-s">記録は この端末の ブラウザだけに 保存されるぞ。</p>')+(done?'<img class="nr-st" src="st_niko2.webp" alt="いいね〜♪と言うにこボン" width="72" height="72">':'');
 host.parentNode.insertBefore(w,host.nextSibling);
 }catch(e){}})();
