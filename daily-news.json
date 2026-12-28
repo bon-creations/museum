@@ -2,6 +2,11 @@
   "date": "2026-12-28",
   "entries": [
     {
+      "version": "v2857",
+      "text": "展示一覧：「自分の 来館きろく」を、じぶんの きろく ページの「思い出」タブだと分かる名前に直した",
+      "href": "tenji.html"
+    },
+    {
       "version": "v2856",
       "text": "展示一覧：LINEスタンプの「6セット」という数の言い方をやめた",
       "href": "tenji.html"
@@ -34,11 +39,6 @@
     {
       "version": "v2850",
       "text": "BON GAMES：BON CARD CLUB のカードを追加、BON FARM・ぼんぼんおにぎり・ボン生ゲームを制作中に、つみつみ九梵城を公開中にそろえ、作品数(14)と公開中11・制作中3の表示を直した",
-      "href": "games.html"
-    },
-    {
-      "version": "v2849",
-      "text": "BON GAMES：あそびコーナーの「ボンの おへや」を「ボンたちの おうち」に直し、リンクも house.html にしたよ",
       "href": "games.html"
     }
   ]
