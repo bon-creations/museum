@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-28T21:58:26.297202+09:00",
-  "site_version": "2846",
+  "generated_at": "2026-12-28T21:59:50.763788+09:00",
+  "site_version": "2847",
   "novels": {
     "count": 72,
     "latest": {
-      "path": "novel25.html",
-      "title": "ひょえボンの はじめての てがみ｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-28T21:44:51+09:00"
+      "path": "novels.html",
+      "title": "ボンの しょうせつ",
+      "updated_at": "2026-12-28T21:59:46+09:00"
     },
     "recent": [
+      {
+        "path": "novels.html",
+        "title": "ボンの しょうせつ",
+        "updated_at": "2026-12-28T21:59:46+09:00"
+      },
       {
         "path": "novel25.html",
         "title": "ひょえボンの はじめての てがみ｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel_riri_otomari.html",
         "title": "ひょえボンと りりちゃんの おとまり｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-28T21:44:51+09:00"
-      },
-      {
-        "path": "novel_bondail.html",
-        "title": "夢の つづき、ボンダイルへ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-28T21:32:09+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2215,
-    "latest_version": 2846,
+    "version_entries": 2216,
+    "latest_version": 2847,
     "latest_record_date": "2026-12-23"
   }
 }
