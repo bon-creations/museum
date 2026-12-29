@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-29T16:49:09.194900+09:00",
-  "site_version": "3143",
+  "generated_at": "2026-12-29T16:49:26.420387+09:00",
+  "site_version": "3144",
   "novels": {
     "count": 73,
     "latest": {
-      "path": "novel_moshimo8.html",
-      "title": "もしものおはなし⑧　もしも みんなが 植物に なったら｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-29T16:48:24+09:00"
+      "path": "novel_sakusha0.html",
+      "title": "ボンって なあに ⓪ さくしゃボンが うまれた よる｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-29T16:49:16+09:00"
     },
     "recent": [
+      {
+        "path": "novel_sakusha0.html",
+        "title": "ボンって なあに ⓪ さくしゃボンが うまれた よる｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T16:49:16+09:00"
+      },
       {
         "path": "novel_moshimo8.html",
         "title": "もしものおはなし⑧　もしも みんなが 植物に なったら｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel_moshimo2.html",
         "title": "もしものおはなし②　もしも 7体が ほやほや返りしたら｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-29T16:47:13+09:00"
-      },
-      {
-        "path": "novel_moshimo6.html",
-        "title": "もしものおはなし⑥　もしも 7体が もちもちに なったら｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T16:45:52+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2511,
-    "latest_version": 3143,
+    "version_entries": 2512,
+    "latest_version": 3144,
     "latest_record_date": "2026-12-23"
   }
 }
