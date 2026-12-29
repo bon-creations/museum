@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3164",
+      "text": "『ボンの いいたい こと』：ほやほやのおせんべいをぼうろに・水とうをミルクに・おこのめがねをヘアバンドに",
+      "href": "novel_iitai.html"
+    },
+    {
       "version": "v3163",
       "text": "『ぼんぼんおにぎり』：手紙の町名を「いろどり町」に",
       "href": "novel_onigiri.html"
@@ -35,11 +40,6 @@
       "version": "v3157",
       "text": "『ボンって なあに①』：さくしゃボンの始まり・にじいろの光・おこのよちよち歩き",
       "href": "novel_sakusha1.html"
-    },
-    {
-      "version": "v3156",
-      "text": "『ボンって なあに⑥』：おこの言い直しの直し(前の誤削除を元に戻して整理)",
-      "href": "novel_sakusha6.html"
     }
   ]
 }
