@@ -15,4 +15,10 @@ var w=document.createElement("div");w.className="nr-box";
 var pct=Math.round(done/tot*100);
 w.innerHTML='<div class="nr-h"><b>あなたの 読書記録</b><span>'+done+' / '+tot+' 話 読了</span></div><div class="nr-bar"><i style="width:'+pct+'%"></i></div>'+(last?'<a class="nr-go" href="'+last.f+(last.s?'#shiori':'')+'">▶ 続きから読む<small>'+last.n.replace(/</g,"&lt;")+'（'+Math.round(last.p*100)+'%）</small></a>':'<p class="nr-s">記録は この端末の ブラウザだけに 保存されるぞ。</p>')+(done?'<img class="nr-st" src="st_niko2.webp" alt="いいね〜♪と言うにこボン" width="72" height="72">':'');
 host.parentNode.insertBefore(w,host.nextSibling);
+/* おまかせで1話: まだ読み終わってない話から、ランダムに1つ */
+var pool=[];cards.forEach(function(c){var a=c.querySelector('a[href^="novel"]');if(!a)return;var f=a.getAttribute("href");var k=f.split("#")[0].split("?")[0];var r=o[k];if(!r||r.p<0.9)pool.push(f)});
+if(pool.length){var rb=document.createElement("button");rb.type="button";rb.textContent="🎲 おまかせで 1話 よむ";
+rb.style.cssText="font:inherit;font-weight:700;min-height:44px;margin:8px 0;padding:6px 18px;border-radius:999px;border:2px solid #5E7A1E;background:#fff;color:#5E7A1E;cursor:pointer";
+rb.onclick=function(){location.href=pool[Math.floor(Math.random()*pool.length)]};
+w.appendChild(rb)}
 }catch(e){}})();
