@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-29T12:03:18.754996+09:00",
-  "site_version": "2997",
+  "generated_at": "2026-12-29T12:07:07.415949+09:00",
+  "site_version": "2998",
   "novels": {
     "count": 73,
     "latest": {
-      "path": "novel_bondail2.html",
-      "title": "ボンダイルから やってきた｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-29T12:03:05+09:00"
+      "path": "novel_song3.html",
+      "title": "ボンは ひょえボン｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-29T12:06:54+09:00"
     },
     "recent": [
+      {
+        "path": "novel_song3.html",
+        "title": "ボンは ひょえボン｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T12:06:54+09:00"
+      },
       {
         "path": "novel_bondail2.html",
         "title": "ボンダイルから やってきた｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel_nyanko.html",
         "title": "ゲームの おはなし④　おこボンと ゆうやけの ゆーふぉー｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-29T11:48:14+09:00"
-      },
-      {
-        "path": "novel_puzzle.html",
-        "title": "ゲームの おはなし②　にこボンと ひびく ボンの うた｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T11:43:30+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2365,
-    "latest_version": 2997,
+    "version_entries": 2366,
+    "latest_version": 2998,
     "latest_record_date": "2026-12-23"
   }
 }
