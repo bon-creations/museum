@@ -1,44 +1,44 @@
 {
-  "generated_at": "2026-12-29T19:16:32.782792+09:00",
-  "site_version": "3214",
+  "generated_at": "2026-12-29T19:17:20.742102+09:00",
+  "site_version": "3218",
   "novels": {
     "count": 73,
     "latest": {
-      "path": "novel_tekuteku.html",
-      "title": "てくてくな 日々｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-29T19:16:20+09:00"
+      "path": "novel11.html",
+      "title": "ひょえボンの はじめての ようちえん｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-29T19:17:16+09:00"
     },
     "recent": [
+      {
+        "path": "novel11.html",
+        "title": "ひょえボンの はじめての ようちえん｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T19:17:16+09:00"
+      },
+      {
+        "path": "novel10.html",
+        "title": "ひょえと みのボン｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T19:17:08+09:00"
+      },
+      {
+        "path": "novel_pi_yo.html",
+        "title": "第12話　ひょえボンと ちいさな おともだち｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T19:17:00+09:00"
+      },
+      {
+        "path": "novel4.html",
+        "title": "ひょえボンの はじめての ひとりでできた｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T19:16:52+09:00"
+      },
       {
         "path": "novel_tekuteku.html",
         "title": "てくてくな 日々｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-29T19:16:20+09:00"
-      },
-      {
-        "path": "novel2.html",
-        "title": "ひょえボンの はじめての お赤飯｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T19:16:13+09:00"
-      },
-      {
-        "path": "novel1b.html",
-        "title": "ひょえボンの はじめての おはよう｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T19:16:05+09:00"
-      },
-      {
-        "path": "novel23.html",
-        "title": "ひょえボンの ちいさな からだ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T19:15:56+09:00"
-      },
-      {
-        "path": "novel7.html",
-        "title": "ひょえボンの ちいさな日々｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T19:15:48+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2582,
-    "latest_version": 3214,
+    "version_entries": 2586,
+    "latest_version": 3218,
     "latest_record_date": "2026-12-23"
   }
 }
