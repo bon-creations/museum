@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3225",
+      "text": "『はじめての お作法』章の題をかわいく直した",
+      "href": "novel17.html"
+    },
+    {
       "version": "v3224",
       "text": "『はじめての のびのび』章の題をかわいく直した",
       "href": "novel16.html"
@@ -35,11 +40,6 @@
       "version": "v3218",
       "text": "『はじめての ようちえん』章の題をかわいく直した",
       "href": "novel11.html"
-    },
-    {
-      "version": "v3217",
-      "text": "『ひょえボンと みのボン』章の題をかわいく直した",
-      "href": "novel10.html"
     }
   ]
 }
