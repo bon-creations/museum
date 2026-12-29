@@ -118,3 +118,15 @@ function copy(txt,done){
  b.onclick=function(){var u=location.href.split("#")[0]+"#"+h.id;copy(u,function(ok){b.textContent=ok?"コピーしたよ":"コピーできなかったよ";setTimeout(function(){b.textContent="この章の リンクを コピー"},1800)})};
  h.parentNode.insertBefore(b,h.nextSibling)});
 })();
+
+/* 章のおわりに「次の章へ」ボタン(長い小説でも、スクロールせずに次へ進める) */
+(function(){
+var secs=[].filter.call(document.querySelectorAll('section[aria-labelledby]'),function(s){return s.querySelector("h2[id]")&&/^n\d+$/.test(s.querySelector("h2[id]").id)});
+if(secs.length<2)return;
+secs.forEach(function(s,i){var nx=secs[i+1];if(!nx)return;
+ var b=document.createElement("button");b.type="button";b.textContent="次の章へ ▼";
+ b.style.cssText="display:block;margin:10px auto 0;font:inherit;font-size:14px;min-height:44px;padding:4px 22px;border-radius:999px;border:2px solid #5E7A1E;background:#fff;color:#5E7A1E;font-weight:700;cursor:pointer";
+ b.onclick=function(){var r=false;try{r=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
+  nx.querySelector("h2[id]").scrollIntoView({block:"start",behavior:r?"auto":"smooth"})};
+ s.appendChild(b)});
+})();

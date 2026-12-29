@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v2960",
+      "text": "小説：各章のおわりに「次の章へ ▼」ボタンを追加",
+      "href": "novels.html"
+    },
+    {
       "version": "v2959",
       "text": "小説一覧：「おまかせで 1話 よむ」ボタン(まだ読んでない話からランダム)",
       "href": "novels.html"
