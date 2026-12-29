@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3133",
+      "text": "『ボンダイルから やってきた』：女湯の顔ぶれ・血縁っぽい言い方・人→ボン、『夢の つづき』の笛とつなぎ",
+      "href": "novel_bondail2.html"
+    },
+    {
       "version": "v3132",
       "text": "『夢の つづき、ボンダイルへ』：ボン界の言い方・呼び方・人→ボンの矛盾直し",
       "href": "novel_bondail.html"
@@ -35,11 +40,6 @@
       "version": "v3126",
       "text": "『もぐボンと みんなの 非常食』：呼び方・言い方の矛盾直し",
       "href": "novel_hijoushoku.html"
-    },
-    {
-      "version": "v3125",
-      "text": "『ねむボンと ひだまりの はり』：重なったせりふ・呼び方・よもぎの葉の矛盾直し",
-      "href": "novel_nechigai.html"
     }
   ]
 }
