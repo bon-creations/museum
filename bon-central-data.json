@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-29T16:41:41.582134+09:00",
-  "site_version": "3135",
+  "generated_at": "2026-12-29T16:42:15.821671+09:00",
+  "site_version": "3136",
   "novels": {
     "count": 73,
     "latest": {
-      "path": "novel_moshimo1.html",
-      "title": "もしものおはなし①　もしも 二頭身じゃなくなったら｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-29T16:41:33+09:00"
+      "path": "novel_moshimo2.html",
+      "title": "もしものおはなし②　もしも 7体が ほやほや返りしたら｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-29T16:42:09+09:00"
     },
     "recent": [
+      {
+        "path": "novel_moshimo2.html",
+        "title": "もしものおはなし②　もしも 7体が ほやほや返りしたら｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T16:42:09+09:00"
+      },
       {
         "path": "novel_moshimo1.html",
         "title": "もしものおはなし①　もしも 二頭身じゃなくなったら｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel_song4.html",
         "title": "おかわり いいよ〜｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-29T16:40:56+09:00"
-      },
-      {
-        "path": "novel_song8.html",
-        "title": "ふらりと 入ってください｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T16:40:56+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2503,
-    "latest_version": 3135,
+    "version_entries": 2504,
+    "latest_version": 3136,
     "latest_record_date": "2026-12-23"
   }
 }
