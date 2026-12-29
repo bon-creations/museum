@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3408",
+      "text": "展示室に18・19つめの絵(にこちゃんと よぶ、お赤飯)をかざったよ",
+      "href": "tenji_room.js"
+    },
+    {
       "version": "v3407",
       "text": "展示室に17つめの絵(ひょえボンの ちいさな からだ)をかざったよ",
       "href": "tenji_room.js"
@@ -34,11 +39,6 @@
     {
       "version": "v3401",
       "text": "展示室に11つめの絵(ざぶん と ひょえ)をかざったよ",
-      "href": "tenji_room.js"
-    },
-    {
-      "version": "v3400",
-      "text": "展示室に10つめの絵(ひょえボンの ふにゃ)をかざったよ",
       "href": "tenji_room.js"
     }
   ]
