@@ -280,7 +280,7 @@ var tries=0;(function add(){var row=document.getElementById("bmcopylink");if(!ro
  var n=0,nt=0,el=null,tm=0;
  sm.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();var now=Date.now();n=(now-nt<1500)?n+1:1;nt=now;
   if(n>=7){n=0;if(!el){el=document.createElement("div");el.setAttribute("role","status");el.style.cssText="position:fixed;left:50%;top:max(70px,env(safe-area-inset-top));transform:translateX(-50%);z-index:9999;max-width:88vw;padding:12px 18px;border:2px solid #2E241C;border-radius:16px;background:#FFF8EA;color:#2E241C;font:700 15px/1.6 sans-serif;text-align:center";document.body.appendChild(el)}
-   el.textContent="ひみつ：ボンは7人。ぜんぶ数えられたかな？ボーン！";el.style.display="block";clearTimeout(tm);tm=setTimeout(function(){el.style.display="none"},3200)}})
+   el.textContent="ひみつ：ボンは7体。ぜんぶ数えられたかな？ボーン！";el.style.display="block";clearTimeout(tm);tm=setTimeout(function(){el.style.display="none"},3200)}})
 })()}catch(e){}})();
 
 /* 絵文字を手描きの質感に整える(文字・意味はそのまま) */

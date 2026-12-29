@@ -132,7 +132,7 @@ function setPos(id,x,y){pos[id]={x:x,y:y};var b=$("hmb-"+id);if(!b)return;b.styl
 function buildStage(){
  var sel=$("ohSel");if(!sel||$("hmBox"))return;
  var box=mk("div","hmbox");box.id="hmBox";
- box.innerHTML='<h3>みんなの おへや</h3><div class="hmst" id="hmSt" role="group" aria-label="7人の ボンが くらしている おへや"><div class="win" aria-hidden="true"></div><span class="dec" style="left:36%;top:6%" aria-hidden="true">🖼️</span><span class="dec" style="right:6%;top:5%" aria-hidden="true">🕰️</span><span class="dec" style="left:34%;top:60%" aria-hidden="true">🪴</span></div><div class="hmlog" id="hmLog" aria-live="polite"></div><p class="hmhint">ボンを タップすると、その ボンの おへやに いけるよ。みんな じぶんの ペースで すごしているよ。</p>';
+ box.innerHTML='<h3>みんなの おへや</h3><div class="hmst" id="hmSt" role="group" aria-label="7体の ボンが くらしている おへや"><div class="win" aria-hidden="true"></div><span class="dec" style="left:36%;top:6%" aria-hidden="true">🖼️</span><span class="dec" style="right:6%;top:5%" aria-hidden="true">🕰️</span><span class="dec" style="left:34%;top:60%" aria-hidden="true">🪴</span></div><div class="hmlog" id="hmLog" aria-live="polite"></div><p class="hmhint">ボンを タップすると、その ボンの おへやに いけるよ。みんな じぶんの ペースで すごしているよ。</p>';
  sel.insertBefore(box,sel.firstChild);
  var st=$("hmSt");
  R.forEach(function(r){
@@ -345,7 +345,7 @@ function renderOshi(){
 /* ---------- おせわ ---------- */
 function puniData(){var d=J("bm-puni",null);return d}
 /* お世話モード確定仕様（2026-12-18）
-   ・7人の個別ケアと、みんなで過ごす機能。ひょえボン(ほやほや)は専用ケア導線を設け、通常ひょえと切替可能。
+   ・7体の個別ケアと、みんなで過ごす機能。ひょえボン(ほやほや)は専用ケア導線を設け、通常ひょえと切替可能。
    ・食事/飲み物、ふれあい、遊び、体調と気分のケア。好き嫌い・お気に入り・反応はボンごとに扱う。
    ・数値の好感度は設けず、表情/会話/仕草で親密さを表現。お世話履歴は実際に起きたことだけを記録し、会話や行動に反映。
    ・現実時刻と自律生活を継続し、お世話を閉じても生活は止めない。放置による取り返しのつかない悪化は起こさない。
@@ -367,8 +367,8 @@ function renderCare(){
  var w=$("hmV-care");if(!w)return;
  var baby=isBaby();
  var h='<div class="hmcare-head"><div><span class="eyebrow">BON HOUSE / CARE TIME</span><h2>おせわモード</h2><p>ボンたちの毎日に、お主も参加しよう。お世話を閉じても、ボンたちの生活は続くぞ。</p></div><span class="hmcare-count">7 BONS</span></div>';
- h+='<div class="hmcare-group"><b>みんなで過ごす</b><p>7人で居間に集まり、いっしょにおしゃべりする。ひょえボン(ほやほや)も、見守り役のボンと一緒に参加するぞ。</p><button type="button" data-care-all="talk">7人でおしゃべりする</button></div>';
- h+='<div class="hmcare-section-title"><b>ひとりずつ おせわ</b><span>7人のようす</span></div><div class="hmcare-grid">';
+ h+='<div class="hmcare-group"><b>みんなで過ごす</b><p>7体で居間に集まり、いっしょにおしゃべりする。ひょえボン(ほやほや)も、見守り役のボンと一緒に参加するぞ。</p><button type="button" data-care-all="talk">7体でおしゃべりする</button></div>';
+ h+='<div class="hmcare-section-title"><b>ひとりずつ おせわ</b><span>7体のようす</span></div><div class="hmcare-grid">';
  R.forEach(function(r){
   var m=mina(r.id),mo=moodOf(r.id),a=awayOf(r.id);
   var need=careNeedText(r.id);
@@ -389,8 +389,8 @@ function renderCare(){
  w.innerHTML=h;bindGo(w);
  w.querySelectorAll("[data-care-all]").forEach(function(b){b.addEventListener("click",function(){
   var api=window.BonHouseAutonomy,ok=false;
-  try{ok=!!(api&&typeof api.socialize==="function"&&api.socialize(R.map(function(x){return x.id}),"館長どのと七人でおしゃべりした","living"))}catch(e){}
-  var n=$("hmCareStatus");if(n)n.textContent=ok?"7人が居間に集まって、おしゃべりを始めたぞ。ひょえボン(ほやほや)のそばには見守り役もいる。":"みんなの生活システムを読み込んでおる。少し待ってから試してほしい。";
+  try{ok=!!(api&&typeof api.socialize==="function"&&api.socialize(R.map(function(x){return x.id}),"館長どのと七体でおしゃべりした","living"))}catch(e){}
+  var n=$("hmCareStatus");if(n)n.textContent=ok?"7体が居間に集まって、おしゃべりを始めたぞ。ひょえボン(ほやほや)のそばには見守り役もいる。":"みんなの生活システムを読み込んでおる。少し待ってから試してほしい。";
  })});
  w.querySelectorAll("[data-baby-mode]").forEach(function(b){b.addEventListener("click",function(){
   var mode=b.getAttribute("data-baby-mode");

@@ -51,7 +51,7 @@ function build(){
  var intro=el("div","bhl-intro");
  intro.appendChild(el("p","bhl-kicker","BON HOUSE / DAILY LIFE"));
  intro.appendChild(el("h3","","いまの ボンたち"));
- intro.appendChild(el("p","bhl-desc","七人それぞれの時間が流れている。気になるボンや部屋をのぞいてみよう。"));
+ intro.appendChild(el("p","bhl-desc","七体それぞれの時間が流れている。気になるボンや部屋をのぞいてみよう。"));
  head.appendChild(intro);
  var clock=el("div","bhl-clock");clock.id="bhlClock";head.appendChild(clock);hub.appendChild(head);
  var grid=el("div","bhl-residents");grid.id="bhlResidents";

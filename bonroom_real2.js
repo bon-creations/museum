@@ -1,4 +1,4 @@
-/* bonroom_real2.js: おふろ・げんかん・にわ(縁側)・書斎を 絵にして、7人の個室に それぞれの 小物を 足す。
+/* bonroom_real2.js: おふろ・げんかん・にわ(縁側)・書斎を 絵にして、7体の個室に それぞれの 小物を 足す。
    家具ボタンの 反応は そのまま。絵だけ 足す。 */
 (function(){
 "use strict";
@@ -209,7 +209,7 @@ function init(){
  return true}
 if(!init()){var n=0,t=setInterval(function(){if(init()||++n>60)clearInterval(t)},500)}
 
-/* ===== 個室の 小物(7人ぶん) ===== */
+/* ===== 個室の 小物(7体ぶん) ===== */
 var PR={
 oko:function(){var o='';
  var _w=o;o='';

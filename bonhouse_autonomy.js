@@ -253,7 +253,7 @@
         member.lastMealSlot = todayKey(at) + "-snack";
       });
       state.chores.clutter = clamp(state.chores.clutter + 1);
-      addEvent("all", "もぐボンが用意したおやつを、七人で居間に集まって楽しんだ。", "living", at);
+      addEvent("all", "もぐボンが用意したおやつを、七体で居間に集まって楽しんだ。", "living", at);
       return;
     }
     if (key === "meal") {
@@ -279,7 +279,7 @@
       });
       state.chores.dishes = clamp(state.chores.dishes + 7);
       state.chores.clutter = clamp(state.chores.clutter + 1);
-      addEvent("all", meal + "を七人で囲んだ。食卓ににぎやかな時間が流れた", "dining", at);
+      addEvent("all", meal + "を七体で囲んだ。食卓ににぎやかな時間が流れた", "dining", at);
       return;
     }
     r.room = roomForAction(key, id);
@@ -868,9 +868,9 @@
     panel.className = "bha-panel";
     var title = document.createElement("h3"); title.textContent = "ボンたちの自律生活";
     var intro = document.createElement("p"); intro.className = "bha-intro";
-    intro.textContent = "七人はそれぞれの部屋で、自分の時間を過ごしている。生活状態は自動で変化し、この端末に保存される。";
+    intro.textContent = "七体はそれぞれの部屋で、自分の時間を過ごしている。生活状態は自動で変化し、この端末に保存される。";
     var residents = document.createElement("div"); residents.className = "bha-residents";
-    var profileTitle = document.createElement("h4"); profileTitle.textContent = "七人の個性とお気に入り";
+    var profileTitle = document.createElement("h4"); profileTitle.textContent = "七体の個性とお気に入り";
     var profiles = document.createElement("div"); profiles.className = "bha-profiles";
     var bondTitle = document.createElement("h4"); bondTitle.textContent = "仲良しの記録";
     var bonds = document.createElement("div"); bonds.className = "bha-bonds";

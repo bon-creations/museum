@@ -6,7 +6,7 @@ function toast(t,ms){if(!el){el=document.createElement("div");el.setAttribute("r
 el.textContent=t;el.style.display="block";clearTimeout(tm);tm=setTimeout(function(){el.style.display="none"},ms||3600)}
 function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){}}
 /* フッター豆知識 */
-var TR=["ボンたちの街の名前は「いろどり町」だぞ。","ボンは、何年たっても見た目が変わらないんだ。","ボンの国は「梵本(ぼんほん)」、首都は「梵京(ぼんきょう)」。","ひょえボンの名前は、最初に言えた言葉「ひょえ」からきているのだ。","ボンたちは、びっくりすると「ボン！？」、ごはんのときは「ボーン！」と言うよ。","7人のボンは、胡麻かけ飯とお赤飯が大好き。","ボンはごまを万能調味料だと思っていて、サラダやお肉にもかけるぞ。","似ている動物は、おこ=ネコ、にこ=イルカ、ひょえ=りす、もぐ=たぬき、ねむ=カピバラ、てれ=ヒツジ、にじ=フクロウ。","ボンたちのごはんに決まった時間はないぞ。作るのは、たいてい、もぐボン。","しょんぼりしたときは「しょボン……」って言うんだ。"];
+var TR=["ボンたちの街の名前は「いろどり町」だぞ。","ボンは、何年たっても見た目が変わらないんだ。","ボンの国は「梵本(ぼんほん)」、首都は「梵京(ぼんきょう)」。","ひょえボンの名前は、最初に言えた言葉「ひょえ」からきているのだ。","ボンたちは、びっくりすると「ボン！？」、ごはんのときは「ボーン！」と言うよ。","7体のボンは、胡麻かけ飯とお赤飯が大好き。","ボンはごまを万能調味料だと思っていて、サラダやお肉にもかけるぞ。","似ている動物は、おこ=ネコ、にこ=イルカ、ひょえ=りす、もぐ=たぬき、ねむ=カピバラ、てれ=ヒツジ、にじ=フクロウ。","ボンたちのごはんに決まった時間はないぞ。作るのは、たいてい、もぐボン。","しょんぼりしたときは「しょボン……」って言うんだ。"];
 var ft=document.querySelector("footer");
 if(ft){ft.style.cursor="pointer";ft.addEventListener("click",function(e){if(e.target.closest("a"))return;var k=Math.floor(Math.random()*TR.length);toast("ボンのまめ知識：\n"+TR[k],4800);el.style.whiteSpace="pre-line"})}
 if(f==="calendar"){try{var cn=new Date();localStorage.setItem("bm-cal",cn.getFullYear()+"-"+(cn.getMonth()+1))}catch(e){}}
