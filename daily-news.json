@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3235",
+      "text": "『すこしの きょり』章の題をかわいく直した",
+      "href": "novel19.html"
+    },
+    {
       "version": "v3234",
       "text": "『ボンの いいたい こと』章の題をかわいく直した",
       "href": "novel_iitai.html"
@@ -35,11 +40,6 @@
       "version": "v3228",
       "text": "『おけぼんざまの おしばい』章の題をかわいく直した",
       "href": "novel21.html"
-    },
-    {
-      "version": "v3227",
-      "text": "『はじめての おつかい』章の題をかわいく直した",
-      "href": "novel20.html"
     }
   ]
 }
