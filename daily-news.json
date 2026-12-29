@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3360",
+      "text": "song3 に第16章「すう と おひるね」と第17章「きらり と おそら」を足した",
+      "href": "novel_song3.html"
+    },
+    {
       "version": "v3359",
       "text": "小説一覧の「うたの しょうせつ」を ひょえボン先頭の順にそろえた",
       "href": "novels.html"
@@ -34,11 +39,6 @@
     {
       "version": "v3353",
       "text": "song3 第9章「ぽてぽて と おさんぽ」を足し、第5章の命名シーンを第1話に合わせて直した",
-      "href": "novel_song3.html"
-    },
-    {
-      "version": "v3352",
-      "text": "song3 第8〜10章に、のびのびひょえとほやほやひょえの場面をさらに足した",
       "href": "novel_song3.html"
     }
   ]
