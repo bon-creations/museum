@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-29T16:54:20.346888+09:00",
-  "site_version": "3147",
+  "generated_at": "2026-12-29T16:55:05.996202+09:00",
+  "site_version": "3148",
   "novels": {
     "count": 73,
     "latest": {
-      "path": "novel_sakusha2.html",
-      "title": "ボンって なあに ② ボンの こえ｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-29T16:53:40+09:00"
+      "path": "novel_sakusha3.html",
+      "title": "ボンって なあに ③ ボンの ほっぺ｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-29T16:54:57+09:00"
     },
     "recent": [
+      {
+        "path": "novel_sakusha3.html",
+        "title": "ボンって なあに ③ ボンの ほっぺ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T16:54:57+09:00"
+      },
       {
         "path": "novel_sakusha2.html",
         "title": "ボンって なあに ② ボンの こえ｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel_moshimo8.html",
         "title": "もしものおはなし⑧　もしも みんなが 植物に なったら｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-29T16:48:24+09:00"
-      },
-      {
-        "path": "novel_moshimo7.html",
-        "title": "もしものおはなし⑦　もしも 7体が ころころに なったら｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T16:47:48+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2515,
-    "latest_version": 3147,
+    "version_entries": 2516,
+    "latest_version": 3148,
     "latest_record_date": "2026-12-23"
   }
 }
