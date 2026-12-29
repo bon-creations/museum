@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3361",
+      "text": "song3 の章をまとめた(20章→17章。ごろん と ちゃぷ／ぎゅっ と ひょえ／すう と きらり)",
+      "href": "novel_song3.html"
+    },
+    {
       "version": "v3360",
       "text": "song3 に第16章「すう と おひるね」と第17章「きらり と おそら」を足した",
       "href": "novel_song3.html"
@@ -35,11 +40,6 @@
       "version": "v3354",
       "text": "ふにゃの場面を『ふにゃはおなかがすいた時だけ』の決まりに合わせて直した",
       "href": "novel_funya.html"
-    },
-    {
-      "version": "v3353",
-      "text": "song3 第9章「ぽてぽて と おさんぽ」を足し、第5章の命名シーンを第1話に合わせて直した",
-      "href": "novel_song3.html"
     }
   ]
 }
