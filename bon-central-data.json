@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-29T12:01:48.494896+09:00",
-  "site_version": "2996",
+  "generated_at": "2026-12-29T12:03:18.754996+09:00",
+  "site_version": "2997",
   "novels": {
     "count": 73,
     "latest": {
-      "path": "novel_bondail.html",
-      "title": "夢の つづき、ボンダイルへ｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-29T12:01:33+09:00"
+      "path": "novel_bondail2.html",
+      "title": "ボンダイルから やってきた｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-29T12:03:05+09:00"
     },
     "recent": [
+      {
+        "path": "novel_bondail2.html",
+        "title": "ボンダイルから やってきた｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T12:03:05+09:00"
+      },
       {
         "path": "novel_bondail.html",
         "title": "夢の つづき、ボンダイルへ｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel_puzzle.html",
         "title": "ゲームの おはなし②　にこボンと ひびく ボンの うた｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-29T11:43:30+09:00"
-      },
-      {
-        "path": "novel_onigiri.html",
-        "title": "ゲームの おはなし⑦　もぐボンと ぼんぼんおにぎり｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T11:35:48+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2364,
-    "latest_version": 2996,
+    "version_entries": 2365,
+    "latest_version": 2997,
     "latest_record_date": "2026-12-23"
   }
 }
