@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-29T16:43:58.117591+09:00",
-  "site_version": "3137",
+  "generated_at": "2026-12-29T16:44:11.735361+09:00",
+  "site_version": "3138",
   "novels": {
     "count": 73,
     "latest": {
-      "path": "novel_moshimo3.html",
-      "title": "もしものおはなし③　もしも 7体の 性格が 入れ替わったら｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-29T16:42:58+09:00"
+      "path": "novel_moshimo4.html",
+      "title": "もしものおはなし④　もしも ボン界が はんたいの せかいだったら｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-29T16:44:07+09:00"
     },
     "recent": [
+      {
+        "path": "novel_moshimo4.html",
+        "title": "もしものおはなし④　もしも ボン界が はんたいの せかいだったら｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T16:44:07+09:00"
+      },
       {
         "path": "novel_moshimo3.html",
         "title": "もしものおはなし③　もしも 7体の 性格が 入れ替わったら｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel_song1.html",
         "title": "アタシはアタシ｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-29T16:40:56+09:00"
-      },
-      {
-        "path": "novel_song3.html",
-        "title": "ボンは ひょえボン｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T16:40:56+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2505,
-    "latest_version": 3137,
+    "version_entries": 2506,
+    "latest_version": 3138,
     "latest_record_date": "2026-12-23"
   }
 }
