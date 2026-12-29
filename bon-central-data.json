@@ -1,14 +1,24 @@
 {
-  "generated_at": "2026-12-29T14:27:06.927553+09:00",
-  "site_version": "3029",
+  "generated_at": "2026-12-29T14:28:42.986894+09:00",
+  "site_version": "3031",
   "novels": {
     "count": 73,
     "latest": {
-      "path": "novel_song3.html",
-      "title": "ボンは ひょえボン｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-29T14:26:15+09:00"
+      "path": "novel16.html",
+      "title": "ひょえボンの はじめての のびのび｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-29T14:28:22+09:00"
     },
     "recent": [
+      {
+        "path": "novel16.html",
+        "title": "ひょえボンの はじめての のびのび｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T14:28:22+09:00"
+      },
+      {
+        "path": "novel_song2.html",
+        "title": "きらきら☆ハーモニー｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T14:28:22+09:00"
+      },
       {
         "path": "novel_song3.html",
         "title": "ボンは ひょえボン｜ボンちゃんの小さな博物館",
@@ -20,25 +30,15 @@
         "updated_at": "2026-12-29T14:23:08+09:00"
       },
       {
-        "path": "novel_song2.html",
-        "title": "きらきら☆ハーモニー｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T14:23:08+09:00"
-      },
-      {
         "path": "novel_song4.html",
         "title": "おかわり いいよ〜｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T14:23:08+09:00"
-      },
-      {
-        "path": "novel_song5.html",
-        "title": "ゆめの なかで あおう｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-29T14:23:08+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2397,
-    "latest_version": 3029,
+    "version_entries": 2399,
+    "latest_version": 3031,
     "latest_record_date": "2026-12-23"
   }
 }
