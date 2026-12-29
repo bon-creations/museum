@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3357",
+      "text": "song3 に第12章「ごろん と ねがえり」と第13章「ちゃぷ と たらい」を足した(ほやほやひょえと のびのびひょえの夢)",
+      "href": "novel_song3.html"
+    },
+    {
       "version": "v3356",
       "text": "song3 第5章を3つの章に分けた(ぽふぽふ と だっこ／ぱたぱた と おにわ)。読む時間の表示も直した",
       "href": "novel_song3.html"
@@ -35,11 +40,6 @@
       "version": "v3350",
       "text": "ふにゃの全章に、いまのひょえと ほやほやひょえの場面を足した",
       "href": "novel_funya.html"
-    },
-    {
-      "version": "v3349",
-      "text": "song3 第8〜10章に、のびのびひょえとほやほやひょえの場面を足した",
-      "href": "novel_song3.html"
     }
   ]
 }
