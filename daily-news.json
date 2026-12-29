@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3146",
+      "text": "『ボンって なあに②』：章の重なり・鳴き声の『』・我輩/お主・呼び方の矛盾直し",
+      "href": "novel_sakusha2.html"
+    },
+    {
       "version": "v3145",
       "text": "『ボンって なあに①』：章の頭の重なり・鳴き声の『』・呼び方の矛盾直し",
       "href": "novel_sakusha1.html"
@@ -35,11 +40,6 @@
       "version": "v3139",
       "text": "『もしも 7体が おとなに なったら』：商店街のボン・呼び方・一体表記の矛盾直し",
       "href": "novel_moshimo5.html"
-    },
-    {
-      "version": "v3138",
-      "text": "『もしも ボン界が はんたいの せかいだったら』：呼び方・町のボン・血縁っぽい言い方の矛盾直し",
-      "href": "novel_moshimo4.html"
     }
   ]
 }
