@@ -64,7 +64,7 @@ def extract_page(path: Path) -> dict:
         return {}
     title = " ".join(parser.title_parts).strip() or path.stem
     body = re.sub(r"\s+", " ", " ".join(parser.text_parts)).strip()
-    return {"title": title[:240], "text": body[:16000]}
+    return {"title": title[:240], "text": body[:100000]}
 
 
 def main() -> None:
