@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3233",
+      "text": "『りりちゃんの おとまり』章の題をかわいく直した",
+      "href": "novel_riri_otomari.html"
+    },
+    {
       "version": "v3232",
       "text": "『はじめての てがみ』章の題をかわいく直した",
       "href": "novel25.html"
@@ -35,11 +40,6 @@
       "version": "v3226",
       "text": "『ほやほやごころ』章の題をかわいく直した",
       "href": "novel18.html"
-    },
-    {
-      "version": "v3225",
-      "text": "『はじめての お作法』章の題をかわいく直した",
-      "href": "novel17.html"
     }
   ]
 }
