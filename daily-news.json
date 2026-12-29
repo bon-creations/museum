@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3221",
+      "text": "『たこやき パーティ』章の題をかわいく直した",
+      "href": "novel13.html"
+    },
+    {
       "version": "v3220",
       "text": "『あいさつ れんしゅう』章の題をかわいく直した",
       "href": "novel_aisatsu.html"
@@ -35,11 +40,6 @@
       "version": "v3214",
       "text": "『てくてくな 日々』章の題をかわいく直した",
       "href": "novel_tekuteku.html"
-    },
-    {
-      "version": "v3213",
-      "text": "『はじめての お赤飯』章の題をかわいく直した",
-      "href": "novel2.html"
     }
   ]
 }
