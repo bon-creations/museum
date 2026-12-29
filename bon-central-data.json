@@ -1,14 +1,29 @@
 {
-  "generated_at": "2026-12-29T10:55:02.562859+09:00",
-  "site_version": "2985",
+  "generated_at": "2026-12-29T11:07:54.595971+09:00",
+  "site_version": "2986",
   "novels": {
-    "count": 72,
+    "count": 73,
     "latest": {
-      "path": "novel_song1.html",
-      "title": "アタシはアタシ｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-29T10:54:13+09:00"
+      "path": "novel_bondail.html",
+      "title": "夢の つづき、ボンダイルへ｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-29T11:07:39+09:00"
     },
     "recent": [
+      {
+        "path": "novel_bondail.html",
+        "title": "夢の つづき、ボンダイルへ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T11:07:39+09:00"
+      },
+      {
+        "path": "novel_bondail2.html",
+        "title": "ボンダイルから やってきた｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T11:07:39+09:00"
+      },
+      {
+        "path": "novels.html",
+        "title": "ボンの しょうせつ",
+        "updated_at": "2026-12-29T11:07:39+09:00"
+      },
       {
         "path": "novel_song1.html",
         "title": "アタシはアタシ｜ボンちゃんの小さな博物館",
@@ -18,27 +33,12 @@
         "path": "novel_song2.html",
         "title": "きらきら☆ハーモニー｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-29T10:54:13+09:00"
-      },
-      {
-        "path": "novel_song4.html",
-        "title": "おかわり いいよ〜｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T10:54:13+09:00"
-      },
-      {
-        "path": "novel_song5.html",
-        "title": "ゆめの なかで あおう｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T10:54:13+09:00"
-      },
-      {
-        "path": "novel_song6.html",
-        "title": "ことばの ページ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T10:54:13+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2353,
-    "latest_version": 2985,
+    "version_entries": 2354,
+    "latest_version": 2986,
     "latest_record_date": "2026-12-23"
   }
 }
