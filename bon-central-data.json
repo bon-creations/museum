@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-29T16:00:35.954464+09:00",
-  "site_version": "3126",
+  "generated_at": "2026-12-29T16:01:03.975245+09:00",
+  "site_version": "3127",
   "novels": {
     "count": 73,
     "latest": {
-      "path": "novel_hijoushoku.html",
-      "title": "もぐボンと みんなの 非常食｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-29T16:00:21+09:00"
+      "path": "novel_nyanko.html",
+      "title": "ゲームの おはなし④　おこボンと ゆうやけの ゆーふぉー｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-29T16:00:55+09:00"
     },
     "recent": [
+      {
+        "path": "novel_nyanko.html",
+        "title": "ゲームの おはなし④　おこボンと ゆうやけの ゆーふぉー｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T16:00:55+09:00"
+      },
       {
         "path": "novel_hijoushoku.html",
         "title": "もぐボンと みんなの 非常食｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel_puzzle.html",
         "title": "ゲームの おはなし②　にこボンと ひびく ボンの うた｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-29T15:58:46+09:00"
-      },
-      {
-        "path": "novel_farm.html",
-        "title": "ゲームの おはなし①　もぐボンと みんなの お米づくり｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T15:57:14+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2494,
-    "latest_version": 3126,
+    "version_entries": 2495,
+    "latest_version": 3127,
     "latest_record_date": "2026-12-23"
   }
 }
