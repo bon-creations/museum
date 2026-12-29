@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3243",
+      "text": "『さくしゃ⑥』章の題をかわいく直した",
+      "href": "novel_sakusha6.html"
+    },
+    {
       "version": "v3242",
       "text": "『さくしゃ⑤』章の題をかわいく直した",
       "href": "novel_sakusha5.html"
@@ -35,11 +40,6 @@
       "version": "v3236",
       "text": "『ボンダイルから やってきた』章の題をかわいく直した",
       "href": "novel_bondail2.html"
-    },
-    {
-      "version": "v3235",
-      "text": "『すこしの きょり』章の題をかわいく直した",
-      "href": "novel19.html"
     }
   ]
 }
