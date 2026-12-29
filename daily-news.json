@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3214",
+      "text": "『てくてくな 日々』章の題をかわいく直した",
+      "href": "novel_tekuteku.html"
+    },
+    {
       "version": "v3213",
       "text": "『はじめての お赤飯』章の題をかわいく直した",
       "href": "novel2.html"
@@ -35,11 +40,6 @@
       "version": "v3207",
       "text": "『ぷにぷに ほっぺ』章の題をかわいく直した",
       "href": "novel_punihoppe.html"
-    },
-    {
-      "version": "v3206",
-      "text": "『はじめての ほんのう』章の題を直した",
-      "href": "novel6.html"
     }
   ]
 }
