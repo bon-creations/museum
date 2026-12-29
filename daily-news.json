@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3291",
+      "text": "『ボンは ひょえボン』章の題を直した",
+      "href": "novel_song3.html"
+    },
+    {
       "version": "v3290",
       "text": "『もしも 7体が もちもちに なったら』章の題を、擬音をやめて やさしい ことばで 直した",
       "href": "novel_moshimo6.html"
@@ -35,11 +40,6 @@
       "version": "v3284",
       "text": "『ボンの いいたい こと』章の題を、擬音をやめて やさしい ことばで 直した",
       "href": "novel_iitai.html"
-    },
-    {
-      "version": "v3283",
-      "text": "『もしも 7体が ほやほや返りしたら』章の題を、擬音をやめて やさしい ことばで 直した",
-      "href": "novel_moshimo2.html"
     }
   ]
 }
