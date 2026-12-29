@@ -1,44 +1,44 @@
 {
-  "generated_at": "2026-12-29T18:12:05.510853+09:00",
-  "site_version": "3175",
+  "generated_at": "2026-12-29T18:14:33.157691+09:00",
+  "site_version": "3176",
   "novels": {
     "count": 73,
     "latest": {
-      "path": "novel.html",
-      "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-29T18:10:32+09:00"
+      "path": "novel10.html",
+      "title": "ひょえと みのボン｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-29T18:14:28+09:00"
     },
     "recent": [
       {
+        "path": "novel10.html",
+        "title": "ひょえと みのボン｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T18:14:28+09:00"
+      },
+      {
+        "path": "novel14.html",
+        "title": "ひょえボンと いっしょに まるまる夜｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T18:14:28+09:00"
+      },
+      {
+        "path": "novel_moshimo2.html",
+        "title": "もしものおはなし②　もしも 7体が ほやほや返りしたら｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T18:14:28+09:00"
+      },
+      {
+        "path": "novel_moshimo5.html",
+        "title": "もしものおはなし⑤　もしも 7体が おとなに なったら｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T18:14:28+09:00"
+      },
+      {
         "path": "novel.html",
         "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T18:10:32+09:00"
-      },
-      {
-        "path": "novel11.html",
-        "title": "ひょえボンの はじめての ようちえん｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T18:10:32+09:00"
-      },
-      {
-        "path": "novel12.html",
-        "title": "ひょえボンと わらいごえの ばんぐみ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T18:10:32+09:00"
-      },
-      {
-        "path": "novel15.html",
-        "title": "ひょえボンと はじめての しんりょうじょ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T18:10:32+09:00"
-      },
-      {
-        "path": "novel18.html",
-        "title": "ひょえボンの ほやほやごころ｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-29T18:10:32+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2543,
-    "latest_version": 3175,
+    "version_entries": 2544,
+    "latest_version": 3176,
     "latest_record_date": "2026-12-23"
   }
 }
