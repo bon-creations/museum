@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "page_count": 149,
+  "page_count": 150,
   "pages": [
     {
       "path": "aisatsu.html",
@@ -405,6 +405,11 @@
     {
       "path": "novel_bondail.html",
       "url": "https://bon-creations.github.io/museum/novel_bondail.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel_bondail2.html",
+      "url": "https://bon-creations.github.io/museum/novel_bondail2.html",
       "category": "museum"
     },
     {
