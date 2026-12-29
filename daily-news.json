@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3304",
+      "text": "『せいちょう の しるし』章の題を「ざぶん と ひょえ」みたいな 「おと と だれか」の かたちに 直した",
+      "href": "novel9.html"
+    },
+    {
       "version": "v3303",
       "text": "『ぷにぷに ほっぺ』章の題を「ざぶん と ひょえ」みたいな 「おと と だれか」の かたちに 直した",
       "href": "novel_punihoppe.html"
@@ -35,11 +40,6 @@
       "version": "v3297",
       "text": "『さくしゃ⑥』章の題を、擬音をやめて やさしい ことばで 直した",
       "href": "novel_sakusha6.html"
-    },
-    {
-      "version": "v3296",
-      "text": "『さくしゃ⑤』章の題を、擬音をやめて やさしい ことばで 直した",
-      "href": "novel_sakusha5.html"
     }
   ]
 }
