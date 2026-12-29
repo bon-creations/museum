@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3022",
+      "text": "うたの小説(第1話)：章ごとのもくじボタンを、ほかの小説と同じ形で足した",
+      "href": "novel_song1.html"
+    },
+    {
       "version": "v3021",
       "text": "小説『ボンは ひょえボン』：もくじを、ほかの小説と同じ章ボタンの形に直した",
       "href": "novel_song3.html"
@@ -35,11 +40,6 @@
       "version": "v3015",
       "text": "小説の一覧：「▶ 続きから読む」のボタンを消した",
       "href": "novels-real.js"
-    },
-    {
-      "version": "v3014",
-      "text": "小説の一覧：「つづきから」の帯を出さないようにした",
-      "href": "museum.js"
     }
   ]
 }
