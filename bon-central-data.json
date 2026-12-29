@@ -1,14 +1,24 @@
 {
-  "generated_at": "2026-12-29T17:09:02.917981+09:00",
-  "site_version": "3161",
+  "generated_at": "2026-12-29T17:09:41.395738+09:00",
+  "site_version": "3162",
   "novels": {
     "count": 73,
     "latest": {
-      "path": "novel_sakusha5.html",
-      "title": "ボンって なあに ⑤ ボンの なまえ｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-29T17:08:17+09:00"
+      "path": "novel_moshimo7.html",
+      "title": "もしものおはなし⑦　もしも 7体が ころころに なったら｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-29T17:09:31+09:00"
     },
     "recent": [
+      {
+        "path": "novel_moshimo7.html",
+        "title": "もしものおはなし⑦　もしも 7体が ころころに なったら｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T17:09:31+09:00"
+      },
+      {
+        "path": "novel_moshimo8.html",
+        "title": "もしものおはなし⑧　もしも みんなが 植物に なったら｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T17:09:31+09:00"
+      },
       {
         "path": "novel_sakusha5.html",
         "title": "ボンって なあに ⑤ ボンの なまえ｜ボンちゃんの小さな博物館",
@@ -23,22 +33,12 @@
         "path": "novel_sakusha6.html",
         "title": "ボンって なあに ⑥ ボンの いる わけ｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-29T17:01:27+09:00"
-      },
-      {
-        "path": "novel_sakusha4.html",
-        "title": "ボンって なあに ④ ボンの にとうしんと ころころ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T17:00:01+09:00"
-      },
-      {
-        "path": "novel_sakusha7.html",
-        "title": "ボンって なあに ⑦ ボンって よぶ わけ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T16:58:30+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2529,
-    "latest_version": 3161,
+    "version_entries": 2530,
+    "latest_version": 3162,
     "latest_record_date": "2026-12-23"
   }
 }
