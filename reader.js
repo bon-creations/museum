@@ -79,7 +79,7 @@ addEventListener("scroll",calc,{passive:true});addEventListener("pagehide",save)
 
 /* しおり: 「ここまで読んだ」を押すと、この端末に保存。次に開いたとき、つづきから読める */
 (function(){
-var secs=document.querySelectorAll('section[aria-labelledby]');return; /* しおり機能は ぜんぶ やめた */
+var secs=[].filter.call(document.querySelectorAll('section[aria-labelledby]'),function(s){var h=s.querySelector('h2[id]');return h&&/^n\d+$/.test(h.id)&&h.parentNode===s});if(!secs.length)return; /* 小説の本文ページだけ。一覧ページには出さない */
 var K="bm-shiori:"+location.pathname.split("/").pop(),cur=-1;
 try{var v=localStorage.getItem(K);if(v!==null)cur=parseInt(v,10)}catch(e){}
 function title(i){var h=secs[i].querySelector(".t");return h?h.textContent.trim():"第"+(i+1)+"章"}
