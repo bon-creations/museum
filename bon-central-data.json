@@ -1,44 +1,44 @@
 {
-  "generated_at": "2026-12-29T19:44:29.280087+09:00",
-  "site_version": "3328",
+  "generated_at": "2026-12-29T19:45:25.831688+09:00",
+  "site_version": "3333",
   "novels": {
     "count": 73,
     "latest": {
-      "path": "novel_riri_otomari.html",
-      "title": "ひょえボンと りりちゃんの おとまり｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-29T19:44:22+09:00"
+      "path": "novel_moshimo2.html",
+      "title": "もしものおはなし②　もしも 7体が ほやほや返りしたら｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-29T19:45:19+09:00"
     },
     "recent": [
       {
-        "path": "novel_riri_otomari.html",
-        "title": "ひょえボンと りりちゃんの おとまり｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T19:44:22+09:00"
+        "path": "novel_moshimo2.html",
+        "title": "もしものおはなし②　もしも 7体が ほやほや返りしたら｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T19:45:19+09:00"
       },
       {
-        "path": "novel25.html",
-        "title": "ひょえボンの はじめての てがみ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T19:44:14+09:00"
+        "path": "novel_moshimo1.html",
+        "title": "もしものおはなし①　もしも 二頭身じゃなくなったら｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T19:45:10+09:00"
       },
       {
-        "path": "novel24.html",
-        "title": "ひょえボンの はじめての おとまりほいく｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T19:44:06+09:00"
+        "path": "novel_bondail2.html",
+        "title": "ボンダイルから やってきた｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T19:45:02+09:00"
       },
       {
-        "path": "novel22.html",
-        "title": "ひょえボンの はじめての うそ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T19:43:57+09:00"
+        "path": "novel19.html",
+        "title": "ひょえボンと すこしの きょり｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T19:44:54+09:00"
       },
       {
-        "path": "novel21.html",
-        "title": "ひょえボンと おけぼんざまの おしばい｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T19:43:49+09:00"
+        "path": "novel_iitai.html",
+        "title": "ボンの いいたい こと｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T19:44:46+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2696,
-    "latest_version": 3328,
+    "version_entries": 2701,
+    "latest_version": 3333,
     "latest_record_date": "2026-12-23"
   }
 }
