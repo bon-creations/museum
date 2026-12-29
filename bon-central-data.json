@@ -1,14 +1,24 @@
 {
-  "generated_at": "2026-12-29T14:00:35.273342+09:00",
-  "site_version": "3015",
+  "generated_at": "2026-12-29T14:12:16.616973+09:00",
+  "site_version": "3017",
   "novels": {
     "count": 73,
     "latest": {
-      "path": "novel_bondail.html",
-      "title": "夢の つづき、ボンダイルへ｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-29T13:49:17+09:00"
+      "path": "novel16.html",
+      "title": "ひょえボンの はじめての のびのび｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-29T14:11:52+09:00"
     },
     "recent": [
+      {
+        "path": "novel16.html",
+        "title": "ひょえボンの はじめての のびのび｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T14:11:52+09:00"
+      },
+      {
+        "path": "novel_hijoushoku.html",
+        "title": "もぐボンと みんなの 非常食｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T14:11:52+09:00"
+      },
       {
         "path": "novel_bondail.html",
         "title": "夢の つづき、ボンダイルへ｜ボンちゃんの小さな博物館",
@@ -23,22 +33,12 @@
         "path": "novel.html",
         "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-29T13:42:18+09:00"
-      },
-      {
-        "path": "novel_song3.html",
-        "title": "ボンは ひょえボン｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T13:35:42+09:00"
-      },
-      {
-        "path": "novel_nechigai.html",
-        "title": "ねむボンと ひだまりの はり｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T11:52:26+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2383,
-    "latest_version": 3015,
+    "version_entries": 2385,
+    "latest_version": 3017,
     "latest_record_date": "2026-12-23"
   }
 }
