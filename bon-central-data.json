@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-29T18:00:08.752529+09:00",
-  "site_version": "3170",
+  "generated_at": "2026-12-29T18:00:54.576150+09:00",
+  "site_version": "3171",
   "novels": {
     "count": 73,
     "latest": {
-      "path": "novel_sakusha1.html",
-      "title": "ボンって なあに ① ボンが うまれた ひ｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-29T17:59:25+09:00"
+      "path": "novel_nakayoshi.html",
+      "title": "なかよしな 日々｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-29T18:00:44+09:00"
     },
     "recent": [
+      {
+        "path": "novel_nakayoshi.html",
+        "title": "なかよしな 日々｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T18:00:44+09:00"
+      },
       {
         "path": "novel_sakusha1.html",
         "title": "ボンって なあに ① ボンが うまれた ひ｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel_nechigai.html",
         "title": "ねむボンと ひだまりの はり｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-29T17:52:46+09:00"
-      },
-      {
-        "path": "novel_iitai.html",
-        "title": "ボンの いいたい こと｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T17:51:42+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2538,
-    "latest_version": 3170,
+    "version_entries": 2539,
+    "latest_version": 3171,
     "latest_record_date": "2026-12-23"
   }
 }
