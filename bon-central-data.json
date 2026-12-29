@@ -1,44 +1,44 @@
 {
-  "generated_at": "2026-12-29T19:31:08.368657+09:00",
-  "site_version": "3277",
+  "generated_at": "2026-12-29T19:32:04.351837+09:00",
+  "site_version": "3282",
   "novels": {
     "count": 73,
     "latest": {
-      "path": "novel_riri_otomari.html",
-      "title": "ひょえボンと りりちゃんの おとまり｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-29T19:31:03+09:00"
+      "path": "novel_moshimo1.html",
+      "title": "もしものおはなし①　もしも 二頭身じゃなくなったら｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-29T19:31:56+09:00"
     },
     "recent": [
       {
-        "path": "novel_riri_otomari.html",
-        "title": "ひょえボンと りりちゃんの おとまり｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T19:31:03+09:00"
+        "path": "novel_moshimo1.html",
+        "title": "もしものおはなし①　もしも 二頭身じゃなくなったら｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T19:31:56+09:00"
       },
       {
-        "path": "novel25.html",
-        "title": "ひょえボンの はじめての てがみ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T19:30:55+09:00"
+        "path": "novel_bondail2.html",
+        "title": "ボンダイルから やってきた｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T19:31:47+09:00"
       },
       {
-        "path": "novel24.html",
-        "title": "ひょえボンの はじめての おとまりほいく｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T19:30:47+09:00"
+        "path": "novel19.html",
+        "title": "ひょえボンと すこしの きょり｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T19:31:39+09:00"
       },
       {
-        "path": "novel22.html",
-        "title": "ひょえボンの はじめての うそ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T19:30:39+09:00"
+        "path": "novel_iitai.html",
+        "title": "ボンの いいたい こと｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T19:31:30+09:00"
       },
       {
         "path": "novel21.html",
         "title": "ひょえボンと おけぼんざまの おしばい｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T19:30:30+09:00"
+        "updated_at": "2026-12-29T19:31:23+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2645,
-    "latest_version": 3277,
+    "version_entries": 2650,
+    "latest_version": 3282,
     "latest_record_date": "2026-12-23"
   }
 }
