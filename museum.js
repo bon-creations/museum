@@ -174,7 +174,7 @@ if(h>=5&&h<11)M.push("おはよう。朝の博物館は、静かで、空気が�
 if(h>=11&&h<14)M.push("昼どきだぞ。「ボーン！」の声が聞こえる刻限だ。腹ごしらえも、見学のうちである。");
 if(h>=14&&h<18)M.push("午後の光が、展示室をやさしく照らしている。いまが、いちばん見学に向く時間かもしれないな。");
 if(h>=18&&h<23)M.push("夜の博物館は、ひっそりとして、いいものだな。ボンたちも、そろそろ丸くなる時刻であるな。");
-if(h>=23||h<5)M.push("夜ふかしだな。ボンも夜はまるまって眠る。そなたも、そろそろ休んではどうだ？");
+if(h>=23||h<5)M.push("夜ふかしだな。ボンも夜はまるまって眠る。お主も、そろそろ休んではどうだ？");
 var g=document.getElementById("tdGreet");
 if(g){var td=document.getElementById("today");
 var box=document.createElement("div");box.className="bm-ann";box.setAttribute("role","region");box.setAttribute("aria-label","館内アナウンス");box.style.cssText="align-items:center;margin:14px 0";
