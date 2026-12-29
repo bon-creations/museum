@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3222",
+      "text": "『まるまる夜』章の題をかわいく直した",
+      "href": "novel14.html"
+    },
+    {
       "version": "v3221",
       "text": "『たこやき パーティ』章の題をかわいく直した",
       "href": "novel13.html"
@@ -35,11 +40,6 @@
       "version": "v3215",
       "text": "『はじめての ひとりでできた』章の題をかわいく直した",
       "href": "novel4.html"
-    },
-    {
-      "version": "v3214",
-      "text": "『てくてくな 日々』章の題をかわいく直した",
-      "href": "novel_tekuteku.html"
     }
   ]
 }
