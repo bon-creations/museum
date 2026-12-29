@@ -1,44 +1,44 @@
 {
-  "generated_at": "2026-12-29T19:20:02.482076+09:00",
-  "site_version": "3232",
+  "generated_at": "2026-12-29T19:20:55.627698+09:00",
+  "site_version": "3236",
   "novels": {
     "count": 73,
     "latest": {
-      "path": "novel25.html",
-      "title": "ひょえボンの はじめての てがみ｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-29T19:19:55+09:00"
+      "path": "novel_bondail2.html",
+      "title": "ボンダイルから やってきた｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-29T19:20:50+09:00"
     },
     "recent": [
+      {
+        "path": "novel_bondail2.html",
+        "title": "ボンダイルから やってきた｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T19:20:50+09:00"
+      },
+      {
+        "path": "novel19.html",
+        "title": "ひょえボンと すこしの きょり｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T19:20:41+09:00"
+      },
+      {
+        "path": "novel_iitai.html",
+        "title": "ボンの いいたい こと｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T19:20:32+09:00"
+      },
+      {
+        "path": "novel_riri_otomari.html",
+        "title": "ひょえボンと りりちゃんの おとまり｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T19:20:30+09:00"
+      },
       {
         "path": "novel25.html",
         "title": "ひょえボンの はじめての てがみ｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-29T19:19:55+09:00"
-      },
-      {
-        "path": "novel24.html",
-        "title": "ひょえボンの はじめての おとまりほいく｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T19:19:46+09:00"
-      },
-      {
-        "path": "novel22.html",
-        "title": "ひょえボンの はじめての うそ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T19:19:37+09:00"
-      },
-      {
-        "path": "novel21.html",
-        "title": "ひょえボンと おけぼんざまの おしばい｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T19:19:29+09:00"
-      },
-      {
-        "path": "novel20.html",
-        "title": "ひょえボンの はじめての おつかい｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T19:19:04+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2600,
-    "latest_version": 3232,
+    "version_entries": 2604,
+    "latest_version": 3236,
     "latest_record_date": "2026-12-23"
   }
 }
