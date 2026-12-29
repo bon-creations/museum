@@ -119,16 +119,19 @@ function copy(txt,done){
  h.parentNode.insertBefore(b,h.nextSibling)});
 })();
 
-/* 章のおわりに「次の章へ」ボタン(長い小説でも、スクロールせずに次へ進める) */
+/* 章のおわりに「← まえの 章 / つぎの 章 →」(ないページにも、おなじ形で足す) */
 (function(){
-var secs=[].filter.call(document.querySelectorAll('section[aria-labelledby]'),function(s){return s.querySelector("h2[id]")&&/^n\d+$/.test(s.querySelector("h2[id]").id)});
+var cs=document.createElement("style");cs.textContent=".chnav{padding-right:36px;align-items:center}.chnav a{display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;border:2px solid #5E7A1E;border-radius:999px;color:#5E7A1E!important;background:rgba(255,255,255,.85);font-weight:700;text-decoration:none!important;font-size:14px}";document.head.appendChild(cs);
+var secs=[].filter.call(document.querySelectorAll('section[aria-labelledby]'),function(s){var h=s.querySelector("h2[id]");return h&&/^n\d+$/.test(h.id)&&h.parentNode===s});
 if(secs.length<2)return;
-secs.forEach(function(s,i){var nx=secs[i+1];if(!nx)return;
- var b=document.createElement("button");b.type="button";b.textContent="次の章へ ▼";
- b.style.cssText="display:block;margin:10px auto 0;font:inherit;font-size:14px;min-height:44px;padding:4px 22px;border-radius:999px;border:2px solid #5E7A1E;background:#fff;color:#5E7A1E;font-weight:700;cursor:pointer";
- b.onclick=function(){var r=false;try{r=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
-  nx.querySelector("h2[id]").scrollIntoView({block:"start",behavior:r?"auto":"smooth"})};
- s.appendChild(b)});
+var ato=document.querySelector('section[aria-labelledby="ato"],section[aria-labelledby="atogaki"]');
+secs.forEach(function(s,i){if(s.querySelector(".chnav"))return;
+ var p=secs[i-1],n=secs[i+1]||ato;
+ var d=document.createElement("p");d.className="chnav";d.style.cssText="display:flex;justify-content:space-between;gap:10px;margin:14px 0 0;font-size:15px";
+ function mk(sec,txt){var a=document.createElement("a");a.href="#"+sec.getAttribute("aria-labelledby");a.textContent=txt;return a}
+ d.appendChild(p?mk(p,"← まえの 章"):document.createElement("span"));
+ if(n)d.appendChild(mk(n,n===ato?"あとがき →":"つぎの 章 →"));
+ s.appendChild(d)});
 })();
 
 /* 「あと 約N分」: いま読んでいる場所から、おわりまでの目安(1分=500字) */
