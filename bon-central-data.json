@@ -1,28 +1,28 @@
 {
-  "generated_at": "2026-12-29T22:24:03.456865+09:00",
-  "site_version": "3357",
+  "generated_at": "2026-12-29T22:47:25.122695+09:00",
+  "site_version": "3358",
   "novels": {
     "count": 73,
     "latest": {
       "path": "novel_charasong.html",
       "title": "ボンたちの うたの おはなし｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-29T22:23:16+09:00"
+      "updated_at": "2026-12-29T22:47:13+09:00"
     },
     "recent": [
       {
         "path": "novel_charasong.html",
         "title": "ボンたちの うたの おはなし｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T22:23:16+09:00"
+        "updated_at": "2026-12-29T22:47:13+09:00"
       },
       {
         "path": "novel_song3.html",
         "title": "ボンは ひょえボン｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T22:23:16+09:00"
+        "updated_at": "2026-12-29T22:47:13+09:00"
       },
       {
         "path": "novels.html",
         "title": "ボンの しょうせつ",
-        "updated_at": "2026-12-29T22:23:16+09:00"
+        "updated_at": "2026-12-29T22:47:13+09:00"
       },
       {
         "path": "novel_funya.html",
@@ -37,8 +37,8 @@
     ]
   },
   "archive": {
-    "version_entries": 2725,
-    "latest_version": 3357,
+    "version_entries": 2726,
+    "latest_version": 3358,
     "latest_record_date": "2026-12-23"
   }
 }
