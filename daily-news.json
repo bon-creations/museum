@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3241",
+      "text": "『さくしゃ④』章の題をかわいく直した",
+      "href": "novel_sakusha4.html"
+    },
+    {
       "version": "v3240",
       "text": "『もしも 7体が もちもちに なったら』章の題をかわいく直した",
       "href": "novel_moshimo6.html"
@@ -35,11 +40,6 @@
       "version": "v3234",
       "text": "『ボンの いいたい こと』章の題をかわいく直した",
       "href": "novel_iitai.html"
-    },
-    {
-      "version": "v3233",
-      "text": "『りりちゃんの おとまり』章の題をかわいく直した",
-      "href": "novel_riri_otomari.html"
     }
   ]
 }
