@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-29T17:52:44.036122+09:00",
-  "site_version": "3164",
+  "generated_at": "2026-12-29T17:52:56.361160+09:00",
+  "site_version": "3165",
   "novels": {
     "count": 73,
     "latest": {
-      "path": "novel_iitai.html",
-      "title": "ボンの いいたい こと｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-29T17:51:42+09:00"
+      "path": "novel_nechigai.html",
+      "title": "ねむボンと ひだまりの はり｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-29T17:52:46+09:00"
     },
     "recent": [
+      {
+        "path": "novel_nechigai.html",
+        "title": "ねむボンと ひだまりの はり｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T17:52:46+09:00"
+      },
       {
         "path": "novel_iitai.html",
         "title": "ボンの いいたい こと｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel_moshimo8.html",
         "title": "もしものおはなし⑧　もしも みんなが 植物に なったら｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-29T17:09:31+09:00"
-      },
-      {
-        "path": "novel_sakusha5.html",
-        "title": "ボンって なあに ⑤ ボンの なまえ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T17:08:17+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2532,
-    "latest_version": 3164,
+    "version_entries": 2533,
+    "latest_version": 3165,
     "latest_record_date": "2026-12-23"
   }
 }
