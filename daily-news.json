@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v2962",
+      "text": "小説一覧：「読書記録を リセット」ボタンを追加",
+      "href": "novels.html"
+    },
+    {
       "version": "v2961",
       "text": "小説：読んでいる途中に「あと 約N分」の目安を表示",
       "href": "novels.html"

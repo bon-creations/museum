@@ -15,6 +15,11 @@ var w=document.createElement("div");w.className="nr-box";
 var pct=Math.round(done/tot*100);
 w.innerHTML='<div class="nr-h"><b>あなたの 読書記録</b><span>'+done+' / '+tot+' 話 読了</span></div><div class="nr-bar"><i style="width:'+pct+'%"></i></div>'+(last?'<a class="nr-go" href="'+last.f+(last.s?'#shiori':'')+'">▶ 続きから読む<small>'+last.n.replace(/</g,"&lt;")+'（'+Math.round(last.p*100)+'%）</small></a>':'<p class="nr-s">記録は この端末の ブラウザだけに 保存されるぞ。</p>')+(done?'<img class="nr-st" src="st_niko2.webp" alt="いいね〜♪と言うにこボン" width="72" height="72">':'');
 host.parentNode.insertBefore(w,host.nextSibling);
+/* 読書記録のリセット(この端末のきろくだけ) */
+if(done||last){var rs=document.createElement("button");rs.type="button";rs.textContent="読書記録を リセット";
+rs.style.cssText="font:inherit;font-size:13px;min-height:44px;margin:8px 0 8px 8px;padding:4px 14px;border-radius:999px;border:2px solid #999;background:#fff;color:#666;cursor:pointer";
+rs.onclick=function(){if(!confirm("この端末の 読書記録と しおりを ぜんぶ消すよ。いい？"))return;try{var ks=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k==="bm-nread"||k.indexOf("bm-shiori:")===0)ks.push(k)}ks.forEach(function(k){localStorage.removeItem(k)})}catch(e){}location.reload()};
+w.appendChild(rs)}
 /* おまかせで1話: まだ読み終わってない話から、ランダムに1つ */
 var pool=[];cards.forEach(function(c){var a=c.querySelector('a[href^="novel"]');if(!a)return;var f=a.getAttribute("href");var k=f.split("#")[0].split("?")[0];var r=o[k];if(!r||r.p<0.9)pool.push(f)});
 if(pool.length){var rb=document.createElement("button");rb.type="button";rb.textContent="🎲 おまかせで 1話 よむ";
