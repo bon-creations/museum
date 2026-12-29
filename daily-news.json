@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3171",
+      "text": "『ボンたちの なかよし』：ボンを数える「ふたり」を「二体」に直した",
+      "href": "novel_nakayoshi.html"
+    },
+    {
       "version": "v3170",
       "text": "『ボンって なあに①』第1章：館長が作る物を「絵と おはなし」に直した",
       "href": "novel_sakusha1.html"
@@ -35,11 +40,6 @@
       "version": "v3164",
       "text": "『ボンの いいたい こと』：ほやほやのおせんべいをぼうろに・水とうをミルクに・おこのめがねをヘアバンドに",
       "href": "novel_iitai.html"
-    },
-    {
-      "version": "v3163",
-      "text": "『ぼんぼんおにぎり』：手紙の町名を「いろどり町」に",
-      "href": "novel_onigiri.html"
     }
   ]
 }
