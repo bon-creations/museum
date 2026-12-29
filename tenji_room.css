@@ -29,3 +29,7 @@ html[data-view="tenji"] footer,html[data-view="tenji"] .lead{color:#fbeed0}
 html[data-tjlist="tenji"] #hubp-novels section[aria-labelledby]:has(.ncard){display:none}
 html[data-tjlist="tenji"] #hubp-novels .tj-room{display:block}
 html:not([data-tjlist="tenji"]) .tj-room{display:none}
+.tj-prep{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font:800 24px/1 serif;letter-spacing:.3em;color:var(--tj-gold2);background:repeating-linear-gradient(45deg,#fffdf6 0 14px,#f8efd8 14px 28px)}
+.tj-frame,.tj-frame:hover{text-decoration:none}
+.tj-nav button{display:flex;align-items:center;justify-content:center;line-height:1;font-size:18px;text-indent:0;letter-spacing:0}
+.tj-nav button{color:#6d2b35!important}
