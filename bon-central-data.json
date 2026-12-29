@@ -1,44 +1,44 @@
 {
-  "generated_at": "2026-12-29T19:23:17.090127+09:00",
-  "site_version": "3244",
+  "generated_at": "2026-12-29T19:26:11.378048+09:00",
+  "site_version": "3249",
   "novels": {
     "count": 73,
     "latest": {
-      "path": "novel_sakusha7.html",
-      "title": "ボンって なあに ⑦ ボンって よぶ わけ｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-29T19:22:08+09:00"
+      "path": "novel_punihoppe.html",
+      "title": "第4話　ひょえボンの ぷにぷに ほっぺ｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-29T19:26:02+09:00"
     },
     "recent": [
       {
-        "path": "novel_sakusha7.html",
-        "title": "ボンって なあに ⑦ ボンって よぶ わけ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T19:22:08+09:00"
+        "path": "novel_punihoppe.html",
+        "title": "第4話　ひょえボンの ぷにぷに ほっぺ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T19:26:02+09:00"
       },
       {
-        "path": "novel_sakusha6.html",
-        "title": "ボンって なあに ⑥ ボンの いる わけ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T19:22:00+09:00"
+        "path": "novel6.html",
+        "title": "ひょえボンの はじめての ほんのう｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T19:25:54+09:00"
       },
       {
-        "path": "novel_sakusha5.html",
-        "title": "ボンって なあに ⑤ ボンの なまえ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T19:21:51+09:00"
+        "path": "novel5.html",
+        "title": "ひょえボンの はじめての おふろ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T19:25:34+09:00"
       },
       {
-        "path": "novel_sakusha4.html",
-        "title": "ボンって なあに ④ ボンの にとうしんと ころころ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T19:21:49+09:00"
+        "path": "novel_funya.html",
+        "title": "ひょえボンの ふにゃ ふにゃ の いちにち｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T19:25:25+09:00"
       },
       {
-        "path": "novel_moshimo6.html",
-        "title": "もしものおはなし⑥　もしも 7体が もちもちに なったら｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T19:21:23+09:00"
+        "path": "novel.html",
+        "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T19:25:17+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2612,
-    "latest_version": 3244,
+    "version_entries": 2617,
+    "latest_version": 3249,
     "latest_record_date": "2026-12-23"
   }
 }
