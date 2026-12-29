@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3169",
+      "text": "『ボンって なあに①』第1章：作品づくりを紙の展示・すごろく・なぞなぞに直した",
+      "href": "novel_sakusha1.html"
+    },
+    {
       "version": "v3168",
       "text": "『ボンって なあに①』第1章：館長の部屋をボン界の中の机・ランプ・ペンに直した",
       "href": "novel_sakusha1.html"
@@ -35,11 +40,6 @@
       "version": "v3162",
       "text": "『もしも⑦⑧』：ころころの季節・台所の決まり・ほやほやの言葉の順番・僕の表記を直した",
       "href": "novel_moshimo8.html"
-    },
-    {
-      "version": "v3161",
-      "text": "『ボンって なあに⑤』：第4章・第15章の同じ場面のくり返しを整理",
-      "href": "novel_sakusha5.html"
     }
   ]
 }
