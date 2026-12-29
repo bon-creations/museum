@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-29T17:11:14.976001+09:00",
-  "site_version": "3163",
+  "generated_at": "2026-12-29T17:51:53.910426+09:00",
+  "site_version": "3164",
   "novels": {
     "count": 73,
     "latest": {
-      "path": "novel_onigiri.html",
-      "title": "ゲームの おはなし⑦　もぐボンと ぼんぼんおにぎり｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-29T17:10:12+09:00"
+      "path": "novel_iitai.html",
+      "title": "ボンの いいたい こと｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-29T17:51:42+09:00"
     },
     "recent": [
+      {
+        "path": "novel_iitai.html",
+        "title": "ボンの いいたい こと｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T17:51:42+09:00"
+      },
       {
         "path": "novel_onigiri.html",
         "title": "ゲームの おはなし⑦　もぐボンと ぼんぼんおにぎり｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel_sakusha5.html",
         "title": "ボンって なあに ⑤ ボンの なまえ｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-29T17:08:17+09:00"
-      },
-      {
-        "path": "novel_sakusha1.html",
-        "title": "ボンって なあに ① ボンが うまれた ひ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T17:03:26+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2531,
-    "latest_version": 3163,
+    "version_entries": 2532,
+    "latest_version": 3164,
     "latest_record_date": "2026-12-23"
   }
 }
