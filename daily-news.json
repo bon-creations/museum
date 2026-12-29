@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3130",
+      "text": "『我輩は副管理ボンである』：もぐの口調・ふみボンの呼び方・おこのため息の矛盾直し",
+      "href": "novel_fukukanri.html"
+    },
+    {
       "version": "v3129",
       "text": "『我輩は副管理ボンである』：ひょえの口調・にじさんの呼び方の矛盾直し",
       "href": "novel_fukukanri.html"
@@ -34,11 +39,6 @@
     {
       "version": "v3123",
       "text": "『にこボンと ひびく ボンの うた』：第6章ににじの島の説明を足した",
-      "href": "novel_puzzle.html"
-    },
-    {
-      "version": "v3122",
-      "text": "『にこボンと ひびく ボンの うた』：呼び方・数え方・国の説明などの矛盾直し",
       "href": "novel_puzzle.html"
     }
   ]
