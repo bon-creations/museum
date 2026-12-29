@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v2963",
+      "text": "小説一覧：「読み終わった話を かくす」チェックを追加",
+      "href": "novels.html"
+    },
+    {
       "version": "v2962",
       "text": "小説一覧：「読書記録を リセット」ボタンを追加",
       "href": "novels.html"

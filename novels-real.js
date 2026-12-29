@@ -20,6 +20,11 @@ if(done||last){var rs=document.createElement("button");rs.type="button";rs.textC
 rs.style.cssText="font:inherit;font-size:13px;min-height:44px;margin:8px 0 8px 8px;padding:4px 14px;border-radius:999px;border:2px solid #999;background:#fff;color:#666;cursor:pointer";
 rs.onclick=function(){if(!confirm("この端末の 読書記録と しおりを ぜんぶ消すよ。いい？"))return;try{var ks=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k==="bm-nread"||k.indexOf("bm-shiori:")===0)ks.push(k)}ks.forEach(function(k){localStorage.removeItem(k)})}catch(e){}location.reload()};
 w.appendChild(rs)}
+/* 「読み終わった話をかくす」(この端末のきろくだけ) */
+if(done){var lb=document.createElement("label");lb.style.cssText="display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:8px 0 8px 8px;font-size:14px;font-weight:700;color:#5E7A1E;cursor:pointer";
+var cb=document.createElement("input");cb.type="checkbox";cb.style.cssText="width:20px;height:20px";lb.appendChild(cb);lb.appendChild(document.createTextNode("読み終わった話を かくす"));
+cb.onchange=function(){cards.forEach(function(c){var a=c.querySelector('a[href^="novel"]');if(!a)return;var k=a.getAttribute("href").split("#")[0].split("?")[0];var r=o[k];if(r&&r.p>=0.9)c.style.display=cb.checked?"none":""})};
+w.appendChild(lb)}
 /* おまかせで1話: まだ読み終わってない話から、ランダムに1つ */
 var pool=[];cards.forEach(function(c){var a=c.querySelector('a[href^="novel"]');if(!a)return;var f=a.getAttribute("href");var k=f.split("#")[0].split("?")[0];var r=o[k];if(!r||r.p<0.9)pool.push(f)});
 if(pool.length){var rb=document.createElement("button");rb.type="button";rb.textContent="🎲 おまかせで 1話 よむ";
