@@ -79,7 +79,7 @@ addEventListener("scroll",calc,{passive:true});addEventListener("pagehide",save)
 
 /* しおり: 「ここまで読んだ」を押すと、この端末に保存。次に開いたとき、つづきから読める */
 (function(){
-var secs=document.querySelectorAll('section[aria-labelledby]');if(!secs.length)return;
+var secs=document.querySelectorAll('section[aria-labelledby]');return; /* しおり機能は ぜんぶ やめた */
 var K="bm-shiori:"+location.pathname.split("/").pop(),cur=-1;
 try{var v=localStorage.getItem(K);if(v!==null)cur=parseInt(v,10)}catch(e){}
 function title(i){var h=secs[i].querySelector(".t");return h?h.textContent.trim():"第"+(i+1)+"章"}
@@ -112,11 +112,7 @@ function copy(txt,done){
  function fb(){try{var a=document.createElement("textarea");a.value=txt;a.setAttribute("readonly","");a.style.cssText="position:fixed;left:-999px;top:0;opacity:0";document.body.appendChild(a);a.select();var ok=document.execCommand("copy");document.body.removeChild(a);done(ok)}catch(e){done(false)}}
  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){done(true)},fb);return}}catch(e){}
  fb()}
-[].forEach.call(secs,function(s){var h=s.querySelector("h2[id]");if(!h||h.parentNode!==s)return;
- var b=document.createElement("button");b.type="button";b.textContent="この章の リンクを コピー";
- b.style.cssText="font:inherit;font-size:13px;min-height:36px;margin:2px 0 0;padding:2px 12px;border-radius:999px;border:2px solid #5E7A1E;background:transparent;color:#5E7A1E;font-weight:700;cursor:pointer";
- b.onclick=function(){var u=location.href.split("#")[0]+"#"+h.id;copy(u,function(ok){b.textContent=ok?"コピーしたよ":"コピーできなかったよ";setTimeout(function(){b.textContent="この章の リンクを コピー"},1800)})};
- h.parentNode.insertBefore(b,h.nextSibling)});
+
 })();
 
 /* 章のおわりに「← まえの 章 / つぎの 章 →」(ないページにも、おなじ形で足す) */
