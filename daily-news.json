@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3359",
+      "text": "小説一覧の「うたの しょうせつ」を ひょえボン先頭の順にそろえた",
+      "href": "novels.html"
+    },
+    {
       "version": "v3358",
       "text": "song3 に第14章「ぎゅっ と ぴょん」と第15章「ひょえ と はじめて」を足した(ぴょんをつかむ・はじめてのことば)",
       "href": "novel_song3.html"
@@ -35,11 +40,6 @@
       "version": "v3352",
       "text": "song3 第8〜10章に、のびのびひょえとほやほやひょえの場面をさらに足した",
       "href": "novel_song3.html"
-    },
-    {
-      "version": "v3351",
-      "text": "ふにゃに、のびのびひょえとほやほやひょえの場面をさらに足した",
-      "href": "novel_funya.html"
     }
   ]
 }
