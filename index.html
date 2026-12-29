@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="site-version" content="20261229-3378">
+<meta name="site-version" content="20261229-3379">
 <script id="bm-auto-update">(function(){if(window.__bmAutoUpdate)return;window.__bmAutoUpdate=true;var meta=document.querySelector('meta[name="site-version"]');var m=meta&&meta.content.match(/-(\d+)$/);var local=m?Number(m[1]):0;var checking=false;function check(){if(checking||!navigator.onLine)return;checking=true;fetch("version.txt?auto_check="+Date.now(),{cache:"no-store",credentials:"same-origin"}).then(function(r){if(!r.ok)throw new Error("version check failed");return r.text()}).then(function(v){var latest=parseInt(v.trim(),10);if(Number.isFinite(latest)&&latest>local){var u=new URL(location.href);u.searchParams.set("_bmupdate",String(latest));location.replace(u.toString())}}).catch(function(){}).finally(function(){checking=false})}check();window.addEventListener("pageshow",function(e){if(e.persisted)check()});document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});})();</script>
 <meta name="site-build" content="v1732">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -759,6 +759,12 @@ vb.textContent="博物館のバージョン "+fm(m.content);
 vb.style.cssText="display:block;width:100%;margin:0 auto 10px;text-align:center;font:700 13px/1.5 sans-serif;color:#7a6a58;letter-spacing:.05em";
 })();
 </script>
+<script>(function(){var lg=document.getElementById("museumTopLogo"),vb=document.getElementById("bcver");
+var ics=["09_BONアイコン.png","08_BONアイコン.png","18_BONアイコン.png"];
+function toast(h,ms){var o=document.getElementById("bmEgg");if(o)o.remove();var d=document.createElement("div");d.id="bmEgg";d.setAttribute("role","status");d.style.cssText="position:fixed;left:50%;bottom:22px;transform:translate(-50%,40px);opacity:0;transition:transform .35s,opacity .35s;z-index:9999;display:flex;align-items:center;gap:10px;max-width:min(92vw,360px);padding:8px 14px 8px 8px;background:#fffaf0;border:2px solid #7a6a58;border-radius:16px;box-shadow:0 3px 0 rgba(46,36,28,.25);font:700 14px/1.6 sans-serif;color:#4a3d30";d.innerHTML=h;document.body.appendChild(d);requestAnimationFrame(function(){d.style.transform="translate(-50%,0)";d.style.opacity="1"});setTimeout(function(){d.style.transform="translate(-50%,40px)";d.style.opacity="0";setTimeout(function(){d.remove()},400)},ms||2600)}
+if(lg){var n=0,tm=0;lg.addEventListener("click",function(){n++;clearTimeout(tm);tm=setTimeout(function(){n=0},900);if(n>=5){n=0;var s=ics[Math.floor(Math.random()*ics.length)];toast('<img src="'+s+'" alt="" width="44" height="44" style="border-radius:50%;display:block"><span>『ボン』</span>')}})}
+if(vb){var L=["ここまで見つけたとは、なかなかやるのう。我輩とのひみつだぞ。","ぽん、ぽん。……バージョンが上がるたび、博物館はちょっとずつ育っておるのだ。","ふふ、押したな？ 館内を、ゆっくり巡っていくがよい。"],k=0;vb.style.cursor="pointer";vb.addEventListener("click",function(){toast('<span>'+L[k%L.length]+'</span>',3600);k++})}
+})();</script>
 <script src="autoupdate.js?v=2237"></script>
 <script>(function(){var sa=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true||location.search.indexOf("btn=1")>=0;
 if(!sa)return;
