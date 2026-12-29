@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3302",
+      "text": "『はじめての ほんのう』章の題を「ざぶん と ひょえ」みたいな 「おと と だれか」の かたちに 直した",
+      "href": "novel6.html"
+    },
+    {
       "version": "v3301",
       "text": "『はじめての おふろ』章の題を「ざぶん と ひょえ」みたいな 「おと と だれか」の かたちに 直した",
       "href": "novel5.html"
@@ -34,11 +39,6 @@
     {
       "version": "v3295",
       "text": "『さくしゃ④』章の題を、擬音をやめて やさしい ことばで 直した",
-      "href": "novel_sakusha4.html"
-    },
-    {
-      "version": "v3294",
-      "text": "x",
       "href": "novel_sakusha4.html"
     }
   ]
