@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-29T15:58:05.805790+09:00",
-  "site_version": "3121",
+  "generated_at": "2026-12-29T15:58:14.440402+09:00",
+  "site_version": "3122",
   "novels": {
     "count": 73,
     "latest": {
-      "path": "novel_farm.html",
-      "title": "ゲームの おはなし①　もぐボンと みんなの お米づくり｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-29T15:57:14+09:00"
+      "path": "novel_puzzle.html",
+      "title": "ゲームの おはなし②　にこボンと ひびく ボンの うた｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-29T15:58:07+09:00"
     },
     "recent": [
+      {
+        "path": "novel_puzzle.html",
+        "title": "ゲームの おはなし②　にこボンと ひびく ボンの うた｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T15:58:07+09:00"
+      },
       {
         "path": "novel_farm.html",
         "title": "ゲームの おはなし①　もぐボンと みんなの お米づくり｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel_nakayoshi.html",
         "title": "なかよしな 日々｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-29T15:53:07+09:00"
-      },
-      {
-        "path": "novel_zosui.html",
-        "title": "ひょえボンの ほやほや雑炊の はじまり｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T15:52:35+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2489,
-    "latest_version": 3121,
+    "version_entries": 2490,
+    "latest_version": 3122,
     "latest_record_date": "2026-12-23"
   }
 }
