@@ -1,44 +1,44 @@
 {
-  "generated_at": "2026-12-29T18:34:17.608969+09:00",
-  "site_version": "3179",
+  "generated_at": "2026-12-29T18:34:33.988658+09:00",
+  "site_version": "3180",
   "novels": {
     "count": 73,
     "latest": {
-      "path": "novel10.html",
-      "title": "ひょえと みのボン｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-29T18:14:28+09:00"
+      "path": "novel12.html",
+      "title": "ひょえボンと わらいごえの ばんぐみ｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-29T18:34:28+09:00"
     },
     "recent": [
       {
-        "path": "novel10.html",
-        "title": "ひょえと みのボン｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T18:14:28+09:00"
+        "path": "novel12.html",
+        "title": "ひょえボンと わらいごえの ばんぐみ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T18:34:28+09:00"
       },
       {
-        "path": "novel14.html",
-        "title": "ひょえボンと いっしょに まるまる夜｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T18:14:28+09:00"
+        "path": "novel13.html",
+        "title": "ひょえボンと たこやき パーティ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T18:34:28+09:00"
       },
       {
-        "path": "novel_moshimo2.html",
-        "title": "もしものおはなし②　もしも 7体が ほやほや返りしたら｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T18:14:28+09:00"
+        "path": "novel15.html",
+        "title": "ひょえボンと はじめての しんりょうじょ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T18:34:28+09:00"
       },
       {
-        "path": "novel_moshimo5.html",
-        "title": "もしものおはなし⑤　もしも 7体が おとなに なったら｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T18:14:28+09:00"
+        "path": "novel_aisatsu.html",
+        "title": "ひょえボンの あいさつ れんしゅう｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T18:34:28+09:00"
       },
       {
-        "path": "novel.html",
-        "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T18:10:32+09:00"
+        "path": "novel_bondail.html",
+        "title": "夢の つづき、ボンダイルへ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T18:34:28+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2547,
-    "latest_version": 3179,
+    "version_entries": 2548,
+    "latest_version": 3180,
     "latest_record_date": "2026-12-23"
   }
 }
