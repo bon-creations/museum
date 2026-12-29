@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3372",
+      "text": "ほやほやの声の『ボーン』を、ふだんの『ボン』に直した(はじめてのおうち・novel18・novel20・さくしゃ⑦)",
+      "href": "novel.html"
+    },
+    {
       "version": "v3371",
       "text": "ふにゃ小説: 前回足した「あの ころの ボンが だきしめ返す」3場面を取りやめた(元にもどした)",
       "href": "novel_funya.html"
@@ -34,11 +39,6 @@
     {
       "version": "v3365",
       "text": "song3 に ほやほやひょえの ○△○(びっくり顔)の場面を足した(第12章・第13章)",
-      "href": "novel_song3.html"
-    },
-    {
-      "version": "v3364",
-      "text": "song3 の ほやほやひょえを もっと赤ちゃんっぽく直した(第12〜14章)",
       "href": "novel_song3.html"
     }
   ]
