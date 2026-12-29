@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3123",
+      "text": "『にこボンと ひびく ボンの うた』：第6章ににじの島の説明を足した",
+      "href": "novel_puzzle.html"
+    },
+    {
       "version": "v3122",
       "text": "『にこボンと ひびく ボンの うた』：呼び方・数え方・国の説明などの矛盾直し",
       "href": "novel_puzzle.html"
@@ -35,11 +40,6 @@
       "version": "v3116",
       "text": "『ほやほや雑炊』：呼び方・おちょこ→さじ・きのうの夕ごはんなど矛盾直し",
       "href": "novel_zosui.html"
-    },
-    {
-      "version": "v3115",
-      "text": "『ふにゃふにゃの いちにち』：章の題を「さん」に／鳴き声を『』に／呼び方の矛盾直し(一部)",
-      "href": "novel_funya.html"
     }
   ]
 }
