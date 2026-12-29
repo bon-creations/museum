@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3343",
+      "text": "song3の章の題を「おと と だれか」の形にそろえた",
+      "href": "novel_song3.html"
+    },
+    {
       "version": "v3342",
       "text": "『さくしゃ⑦』章の題を「ざぶん と ひょえ」みたいな 「おと と だれか」の かたちに 直した",
       "href": "novel_sakusha7.html"
@@ -35,11 +40,6 @@
       "version": "v3336",
       "text": "『ボンは ひょえボン』章の題を「ざぶん と ひょえ」みたいな 「おと と だれか」の かたちに 直した",
       "href": "novel_song3.html"
-    },
-    {
-      "version": "v3335",
-      "text": "『もしも 7体が もちもちに なったら』章の題を「ざぶん と ひょえ」みたいな 「おと と だれか」の かたちに 直した",
-      "href": "novel_moshimo6.html"
     }
   ]
 }
