@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3201",
+      "text": "『ふにゃ ふにゃ の いちにち』章の題をかわいく直した",
+      "href": "novel_funya.html"
+    },
+    {
       "version": "v3200",
       "text": "『さくしゃ③』章の題をかわいく直した",
       "href": "novel_sakusha3.html"
@@ -34,11 +39,6 @@
     {
       "version": "v3194",
       "text": "『ボンは ひょえボン』第8章：ほやほやのボンがひょえボンに甘える場面をさらに足した",
-      "href": "novel_song3.html"
-    },
-    {
-      "version": "v3193",
-      "text": "『ボンは ひょえボン』第8章：ほやほやのボンがのびのびのひょえボンに甘える場面を足した",
       "href": "novel_song3.html"
     }
   ]
