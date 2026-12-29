@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3155",
+      "text": "『ボンって なあに⑥』：おこの言い直しの重なりを整理",
+      "href": "novel_sakusha6.html"
+    },
+    {
       "version": "v3154",
       "text": "『ボンって なあに④⑥』：七つの かせつの数え方・ごはんの一文をやさしく",
       "href": "novel_sakusha4.html"
@@ -35,11 +40,6 @@
       "version": "v3148",
       "text": "『ボンって なあに③』：手入れの説明・うさぎと日記の削除・鳴き声の『』など矛盾直し",
       "href": "novel_sakusha3.html"
-    },
-    {
-      "version": "v3147",
-      "text": "『ボンって なあに②』：すべりだいの一文・館長の部屋をボン界の中に直す",
-      "href": "novel_sakusha2.html"
     }
   ]
 }
