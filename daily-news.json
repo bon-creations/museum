@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3210",
+      "text": "『ちいさな日々』章の題をかわいく直した",
+      "href": "novel7.html"
+    },
+    {
       "version": "v3209",
       "text": "『ほやほや雑炊の はじまり』章の題をかわいく直した",
       "href": "novel_zosui.html"
@@ -35,11 +40,6 @@
       "version": "v3203",
       "text": "『ふにゃ ふにゃ の いちにち』章の題をさらにかわいく直した",
       "href": "novel_funya.html"
-    },
-    {
-      "version": "v3202",
-      "text": "『はじめての おふろ』章の題をかわいく直した",
-      "href": "novel5.html"
     }
   ]
 }
