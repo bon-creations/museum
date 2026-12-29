@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3245",
+      "text": "『はじめての おうち』章の題を、擬音をやめて やさしい ことばで 直した",
+      "href": "novel.html"
+    },
+    {
       "version": "v3244",
       "text": "『さくしゃ⑦』章の題をかわいく直した",
       "href": "novel_sakusha7.html"
@@ -35,11 +40,6 @@
       "version": "v3238",
       "text": "『もしも 7体が ほやほや返りしたら』章の題をかわいく直した",
       "href": "novel_moshimo2.html"
-    },
-    {
-      "version": "v3237",
-      "text": "『もしも 二頭身じゃなくなったら』章の題をかわいく直した",
-      "href": "novel_moshimo1.html"
     }
   ]
 }
