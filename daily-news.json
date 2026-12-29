@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3206",
+      "text": "『はじめての ほんのう』章の題を直した",
+      "href": "novel6.html"
+    },
+    {
       "version": "v3205",
       "text": "『はじめての ほんのう』章の題をかわいく直した",
       "href": "novel6.html"
@@ -35,11 +40,6 @@
       "version": "v3199",
       "text": "『さくしゃ②』章の題をかわいく直した",
       "href": "novel_sakusha2.html"
-    },
-    {
-      "version": "v3198",
-      "text": "『ひょえボンの はじめての おうち』章の題をかわいく直した（全20章）",
-      "href": "novel.html"
     }
   ]
 }
