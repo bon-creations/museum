@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3227",
+      "text": "『はじめての おつかい』章の題をかわいく直した",
+      "href": "novel20.html"
+    },
+    {
       "version": "v3226",
       "text": "『ほやほやごころ』章の題をかわいく直した",
       "href": "novel18.html"
@@ -35,11 +40,6 @@
       "version": "v3220",
       "text": "『あいさつ れんしゅう』章の題をかわいく直した",
       "href": "novel_aisatsu.html"
-    },
-    {
-      "version": "v3219",
-      "text": "『わらいごえの ばんぐみ』章の題をかわいく直した",
-      "href": "novel12.html"
     }
   ]
 }
