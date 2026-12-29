@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3356",
+      "text": "song3 第5章を3つの章に分けた(ぽふぽふ と だっこ／ぱたぱた と おにわ)。読む時間の表示も直した",
+      "href": "novel_song3.html"
+    },
+    {
       "version": "v3355",
       "text": "ふにゃの小説を『ふにゃはおなかがすいた時だけ』に合わせて直した(さみしい声は『しょボン』)",
       "href": "novel_funya.html"
@@ -34,11 +39,6 @@
     {
       "version": "v3349",
       "text": "song3 第8〜10章に、のびのびひょえとほやほやひょえの場面を足した",
-      "href": "novel_song3.html"
-    },
-    {
-      "version": "v3348",
-      "text": "トップに『ボンは ひょえボン』のバナーを足した",
       "href": "novel_song3.html"
     }
   ]
