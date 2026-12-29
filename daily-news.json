@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3285",
+      "text": "『すこしの きょり』章の題を、擬音をやめて やさしい ことばで 直した",
+      "href": "novel19.html"
+    },
+    {
       "version": "v3284",
       "text": "『ボンの いいたい こと』章の題を、擬音をやめて やさしい ことばで 直した",
       "href": "novel_iitai.html"
@@ -35,11 +40,6 @@
       "version": "v3278",
       "text": "『おけぼんざまの おしばい』章の題を直した",
       "href": "novel21.html"
-    },
-    {
-      "version": "v3277",
-      "text": "『りりちゃんの おとまり』章の題を、擬音をやめて やさしい ことばで 直した",
-      "href": "novel_riri_otomari.html"
     }
   ]
 }
