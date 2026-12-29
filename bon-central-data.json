@@ -1,44 +1,44 @@
 {
-  "generated_at": "2026-12-29T14:32:39.651088+09:00",
-  "site_version": "3034",
+  "generated_at": "2026-12-29T14:38:19.098881+09:00",
+  "site_version": "3041",
   "novels": {
     "count": 73,
     "latest": {
       "path": "novel.html",
       "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-29T14:31:09+09:00"
+      "updated_at": "2026-12-29T14:37:22+09:00"
     },
     "recent": [
       {
         "path": "novel.html",
         "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T14:31:09+09:00"
+        "updated_at": "2026-12-29T14:37:22+09:00"
+      },
+      {
+        "path": "novel10.html",
+        "title": "ひょえと みのボン｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T14:37:22+09:00"
+      },
+      {
+        "path": "novel12.html",
+        "title": "ひょえボンと わらいごえの ばんぐみ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T14:37:22+09:00"
       },
       {
         "path": "novel13.html",
         "title": "ひょえボンと たこやき パーティ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T14:31:09+09:00"
+        "updated_at": "2026-12-29T14:37:22+09:00"
       },
       {
-        "path": "novel16.html",
-        "title": "ひょえボンの はじめての のびのび｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T14:28:22+09:00"
-      },
-      {
-        "path": "novel_song2.html",
-        "title": "きらきら☆ハーモニー｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T14:28:22+09:00"
-      },
-      {
-        "path": "novel_song3.html",
-        "title": "ボンは ひょえボン｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T14:26:15+09:00"
+        "path": "novel17.html",
+        "title": "ひょえボンの はじめての お作法｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T14:37:22+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2402,
-    "latest_version": 3034,
+    "version_entries": 2409,
+    "latest_version": 3041,
     "latest_record_date": "2026-12-23"
   }
 }
