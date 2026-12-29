@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-29T14:14:46.098880+09:00",
-  "site_version": "3018",
+  "generated_at": "2026-12-29T14:16:07.898031+09:00",
+  "site_version": "3019",
   "novels": {
     "count": 73,
     "latest": {
       "path": "novel16.html",
       "title": "ひょえボンの はじめての のびのび｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-29T14:14:06+09:00"
+      "updated_at": "2026-12-29T14:15:53+09:00"
     },
     "recent": [
       {
         "path": "novel16.html",
         "title": "ひょえボンの はじめての のびのび｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T14:14:06+09:00"
+        "updated_at": "2026-12-29T14:15:53+09:00"
       },
       {
         "path": "novel_hijoushoku.html",
@@ -37,8 +37,8 @@
     ]
   },
   "archive": {
-    "version_entries": 2386,
-    "latest_version": 3018,
+    "version_entries": 2387,
+    "latest_version": 3019,
     "latest_record_date": "2026-12-23"
   }
 }
