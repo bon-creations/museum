@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3350",
+      "text": "ふにゃの全章に、いまのひょえと ほやほやひょえの場面を足した",
+      "href": "novel_funya.html"
+    },
+    {
       "version": "v3349",
       "text": "song3 第8〜10章に、のびのびひょえとほやほやひょえの場面を足した",
       "href": "novel_song3.html"
@@ -35,11 +40,6 @@
       "version": "v3343",
       "text": "song3の章の題を「おと と だれか」の形にそろえた",
       "href": "novel_song3.html"
-    },
-    {
-      "version": "v3342",
-      "text": "『さくしゃ⑦』章の題を「ざぶん と ひょえ」みたいな 「おと と だれか」の かたちに 直した",
-      "href": "novel_sakusha7.html"
     }
   ]
 }
