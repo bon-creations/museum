@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3254",
+      "text": "『ほやほや雑炊の はじまり』章の題を直した",
+      "href": "novel_zosui.html"
+    },
+    {
       "version": "v3253",
       "text": "『ほやほや雑炊の はじまり』章の題を、擬音をやめて やさしい ことばで 直した",
       "href": "novel_zosui.html"
@@ -35,11 +40,6 @@
       "version": "v3247",
       "text": "『はじめての おふろ』章の題を、擬音をやめて やさしい ことばで 直した",
       "href": "novel5.html"
-    },
-    {
-      "version": "v3246",
-      "text": "『ふにゃ ふにゃ の いちにち』章の題を、擬音をやめて やさしい ことばで 直した",
-      "href": "novel_funya.html"
     }
   ]
 }
