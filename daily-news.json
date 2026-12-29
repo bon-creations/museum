@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3174",
+      "text": "ボンを数える「一人」を「一体」に直した（サクシャ④ほか）",
+      "href": "novel4.html"
+    },
+    {
       "version": "v3173",
       "text": "ボンを数える「ふたり」を「二体」に直した（ほぼ全作品）",
       "href": "novel.html"
@@ -34,11 +39,6 @@
     {
       "version": "v3167",
       "text": "『ぷにの ものがたり』第12章：「一人で」を「一体で」に直した",
-      "href": "novel_puni.html"
-    },
-    {
-      "version": "v3166",
-      "text": "『ぷにの ものがたり』：「一人で」を「一体で」に直した",
       "href": "novel_puni.html"
     }
   ]
