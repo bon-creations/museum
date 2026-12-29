@@ -8,7 +8,7 @@ function set(v){view=v;try{localStorage.setItem(K,v)}catch(e){}
 H.setAttribute("data-view",v);H.setAttribute("data-tjlist",v);
 var b=document.querySelectorAll(".tj-switch button");for(var i=0;i<b.length;i++)b[i].setAttribute("aria-pressed",String(b[i].getAttribute("data-v")===v))}
 H.setAttribute("data-view",view);
-if(!document.getElementById("tjcss")){var l=document.createElement("link");l.id="tjcss";l.rel="stylesheet";l.href="tenji_room.css?v=1";document.head.appendChild(l)}
+if(!document.getElementById("tjcss")){var l=document.createElement("link");l.id="tjcss";l.rel="stylesheet";l.href="tenji_room.css?v=3";document.head.appendChild(l)}
 window.addEventListener("DOMContentLoaded",function(){
 var panel=document.getElementById("hubp-novels");
 if(!panel){return}

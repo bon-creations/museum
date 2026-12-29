@@ -17,14 +17,14 @@ html[data-view="tenji"] footer,html[data-view="tenji"] .lead{color:#fbeed0}
 .tj-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .tj-track::-webkit-scrollbar{display:none}
 .tj-slide{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;padding:4px 0}
-.tj-frame{width:min(72vw,280px);aspect-ratio:1;background:#fffdf6;border:16px solid var(--tj-gold);border-radius:8px;box-shadow:0 0 0 3px var(--tj-gold2),inset 0 0 0 3px var(--tj-gold2),0 8px 16px rgba(0,0,0,.4);display:block;overflow:hidden;box-sizing:content-box}
-.tj-frame img{width:100%;height:100%;object-fit:contain;display:block}
+.tj-frame{width:min(78vw,340px);aspect-ratio:16/9;background:#fffdf6;border:16px solid var(--tj-gold);border-radius:8px;box-shadow:0 0 0 3px var(--tj-gold2),inset 0 0 0 3px var(--tj-gold2),0 8px 16px rgba(0,0,0,.4);display:block;overflow:hidden;box-sizing:content-box}
+.tj-frame img{width:100%;height:100%;object-fit:contain;display:block;background:#fffdf6}
 .tj-plate{margin-top:14px;width:min(86%,420px);box-sizing:border-box;text-align:center;background:var(--tj-cream);border:3px solid var(--tj-gold2);border-radius:8px;padding:8px 10px 10px;box-shadow:0 3px 0 rgba(0,0,0,.3);color:var(--tj-ink);text-decoration:none;display:block}
 .tj-no{font:700 13px/1.4 serif;color:var(--tj-gold2)}
 .tj-name{font-weight:800;font-size:17px;line-height:1.5;margin:2px 0}
 .tj-go{font-weight:800;font-size:15px;color:var(--tj-wine)}
 .tj-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px}
-.tj-nav button{min-width:48px;min-height:48px;font-size:20px;border:3px solid var(--tj-gold2);border-radius:50%;background:var(--tj-cream);color:var(--tj-wine);cursor:pointer}
+.tj-nav button{width:52px;height:52px;padding:0;font-size:20px;border:3px solid var(--tj-gold2);border-radius:50%;background:var(--tj-cream);color:var(--tj-wine);cursor:pointer}
 .tj-nav span{color:#fbeed0;font-weight:700;min-width:5em;text-align:center}
 html[data-tjlist="tenji"] #hubp-novels section[aria-labelledby]:has(.ncard){display:none}
 html[data-tjlist="tenji"] #hubp-novels .tj-room{display:block}
