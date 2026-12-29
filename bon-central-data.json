@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-29T18:35:13.904709+09:00",
-  "site_version": "3180",
+  "generated_at": "2026-12-29T18:37:08.009098+09:00",
+  "site_version": "3181",
   "novels": {
     "count": 73,
     "latest": {
-      "path": "novel12.html",
-      "title": "ひょえボンと わらいごえの ばんぐみ｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-29T18:34:28+09:00"
+      "path": "novel_funya.html",
+      "title": "ひょえボンの ふにゃ ふにゃ の いちにち｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-29T18:37:02+09:00"
     },
     "recent": [
+      {
+        "path": "novel_funya.html",
+        "title": "ひょえボンの ふにゃ ふにゃ の いちにち｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T18:37:02+09:00"
+      },
       {
         "path": "novel12.html",
         "title": "ひょえボンと わらいごえの ばんぐみ｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel_aisatsu.html",
         "title": "ひょえボンの あいさつ れんしゅう｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-29T18:34:28+09:00"
-      },
-      {
-        "path": "novel_bondail.html",
-        "title": "夢の つづき、ボンダイルへ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T18:34:28+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2548,
-    "latest_version": 3180,
+    "version_entries": 2549,
+    "latest_version": 3181,
     "latest_record_date": "2026-12-23"
   }
 }
