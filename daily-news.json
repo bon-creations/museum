@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3156",
+      "text": "『ボンって なあに⑥』：おこの言い直しの直し(前の誤削除を元に戻して整理)",
+      "href": "novel_sakusha6.html"
+    },
+    {
       "version": "v3155",
       "text": "『ボンって なあに⑥』：おこの言い直しの重なりを整理",
       "href": "novel_sakusha6.html"
@@ -35,11 +40,6 @@
       "version": "v3149",
       "text": "『ボンって なあに④』：ころころの説明・階段の文の削除・あかく・呼び方・鳴き声の『』など矛盾直し",
       "href": "novel_sakusha4.html"
-    },
-    {
-      "version": "v3148",
-      "text": "『ボンって なあに③』：手入れの説明・うさぎと日記の削除・鳴き声の『』など矛盾直し",
-      "href": "novel_sakusha3.html"
     }
   ]
 }
