@@ -1,23 +1,28 @@
 {
-  "generated_at": "2026-12-29T19:09:11.510429+09:00",
-  "site_version": "3196",
+  "generated_at": "2026-12-29T19:09:51.530862+09:00",
+  "site_version": "3197",
   "novels": {
     "count": 73,
     "latest": {
-      "path": "novel_song3.html",
-      "title": "ボンは ひょえボン｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-29T19:08:14+09:00"
+      "path": "novel_charasong.html",
+      "title": "ボンたちの うたの おはなし｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-29T19:09:44+09:00"
     },
     "recent": [
       {
-        "path": "novel_song3.html",
-        "title": "ボンは ひょえボン｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T19:08:14+09:00"
-      },
-      {
         "path": "novel_charasong.html",
         "title": "ボンたちの うたの おはなし｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T18:45:04+09:00"
+        "updated_at": "2026-12-29T19:09:44+09:00"
+      },
+      {
+        "path": "novel_song3.html",
+        "title": "ボンは ひょえボン｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T19:09:44+09:00"
+      },
+      {
+        "path": "novels.html",
+        "title": "ボンの しょうせつ",
+        "updated_at": "2026-12-29T19:09:44+09:00"
       },
       {
         "path": "novel_song2.html",
@@ -28,17 +33,12 @@
         "path": "novel_song4.html",
         "title": "おかわり いいよ〜｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-29T18:45:04+09:00"
-      },
-      {
-        "path": "novel_funya.html",
-        "title": "ひょえボンの ふにゃ ふにゃ の いちにち｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T18:40:16+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2564,
-    "latest_version": 3196,
+    "version_entries": 2565,
+    "latest_version": 3197,
     "latest_record_date": "2026-12-23"
   }
 }
