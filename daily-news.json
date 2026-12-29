@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3139",
+      "text": "『もしも 7体が おとなに なったら』：商店街のボン・呼び方・一体表記の矛盾直し",
+      "href": "novel_moshimo5.html"
+    },
+    {
       "version": "v3138",
       "text": "『もしも ボン界が はんたいの せかいだったら』：呼び方・町のボン・血縁っぽい言い方の矛盾直し",
       "href": "novel_moshimo4.html"
@@ -35,11 +40,6 @@
       "version": "v3132",
       "text": "『夢の つづき、ボンダイルへ』：ボン界の言い方・呼び方・人→ボンの矛盾直し",
       "href": "novel_bondail.html"
-    },
-    {
-      "version": "v3131",
-      "text": "『我輩は副編集長である』：祖先の言い方・にこの一人称・呼び方の矛盾直し",
-      "href": "novel_hensyu.html"
     }
   ]
 }
