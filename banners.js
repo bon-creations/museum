@@ -7,6 +7,7 @@ var BANNERS=[
  {id:"hyoe-hoppe",img:"hyoe-hoppe-banner.webp",w:1200,h:675,alt:"ひょえボンが鏡の前で自分のほっぺをむにっと伸ばしているイラスト。ボンのほっぺの記事へ",href:"https://bon-creations.github.io/bonpedia/bp_g3-hoppe.html"},
  {id:"nanabon",img:"nanabon-logo.webp",w:1200,h:675,alt:"架空アニメ企画『ななぼん！～ボンたちのいろどりライフ～』のロゴ。実際のアニメ化予定はありません。特設サイトへ",href:"nanabon.html"},
  {id:"charasong",img:"bn_charasong.webp",w:1200,h:675,alt:"ボンたちの キャラソン。8体のボンが それぞれの うたを うたっているバナー",href:"music.html#allsongs"},
+ {id:"song3",img:"bn_song3.webp",w:1200,h:675,alt:"ボンは ひょえボン、うたの しょうせつ。おおきなひょえボンが、おくるみの ほやほやひょえボンを だっこしているバナー。小説へ",href:"novel_song3.html"},
  {id:"funya",img:"bn_funya.webp?v=1848",w:1200,h:675,alt:"ふにゃ ふにゃ の いちにち。ほやほやひょえの「ふにゃ」に、6体のボンがびっくりしているバナー",href:"novel_funya.html"},
  {id:"stamp",img:"bn_stamp.webp",w:1200,h:675,alt:"ボンちゃん LINEスタンプ。LINE STOREで発売中。スマホのトーク画面とカメラロール風のスタンプ一覧のバナー",href:"tenji.html#t-line"},
  {id:"house",img:"bn_house.webp",w:1200,h:675,alt:"ボンたちのおうち。2階建ての家の中で、7体のボンがくつろいでいるバナー",href:"house.html?m=r"},
