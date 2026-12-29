@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-29T16:37:05.498977+09:00",
-  "site_version": "3131",
+  "generated_at": "2026-12-29T16:37:41.280991+09:00",
+  "site_version": "3132",
   "novels": {
     "count": 73,
     "latest": {
-      "path": "novel_hensyu.html",
-      "title": "我輩は副編集長である｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-29T16:36:52+09:00"
+      "path": "novel_bondail.html",
+      "title": "夢の つづき、ボンダイルへ｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-29T16:37:32+09:00"
     },
     "recent": [
+      {
+        "path": "novel_bondail.html",
+        "title": "夢の つづき、ボンダイルへ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T16:37:32+09:00"
+      },
       {
         "path": "novel_hensyu.html",
         "title": "我輩は副編集長である｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel_nyanko.html",
         "title": "ゲームの おはなし④　おこボンと ゆうやけの ゆーふぉー｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-29T16:00:55+09:00"
-      },
-      {
-        "path": "novel_hijoushoku.html",
-        "title": "もぐボンと みんなの 非常食｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T16:00:21+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2499,
-    "latest_version": 3131,
+    "version_entries": 2500,
+    "latest_version": 3132,
     "latest_record_date": "2026-12-23"
   }
 }
