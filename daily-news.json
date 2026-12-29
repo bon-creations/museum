@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3355",
+      "text": "ふにゃの小説を『ふにゃはおなかがすいた時だけ』に合わせて直した(さみしい声は『しょボン』)",
+      "href": "novel_funya.html"
+    },
+    {
       "version": "v3354",
       "text": "ふにゃの場面を『ふにゃはおなかがすいた時だけ』の決まりに合わせて直した",
       "href": "novel_funya.html"
@@ -34,11 +39,6 @@
     {
       "version": "v3348",
       "text": "トップに『ボンは ひょえボン』のバナーを足した",
-      "href": "novel_song3.html"
-    },
-    {
-      "version": "v3347",
-      "text": "song3 第9・10章に、場面を足した",
       "href": "novel_song3.html"
     }
   ]
