@@ -208,7 +208,7 @@ window.BonShare={WALK:WALK,APPR:APPR,
  todayGesture:function(k,date){var d=date||new Date(),g=TG[k];if(!g)return null;var i=tgIdx(k,d,g.length),y=new Date(d.getTime()-86400000);if(i===tgIdx(k,y,g.length))i=(i+1)%g.length;var rare=hsh("r"+dkey(d)+k)%11===0,x=rare?TR[k]:g[i];var mi=hsh("m"+dkey(d)+k)%TM[k].length;return{act:x.a,anim:x.m,text:x.t,rare:rare,mood:TM[k][mi],season:SEAS[d.getMonth()]}},
  PROP:PROP,
  prop:function(id,k){var p=PROP[id];return p&&p.L[k]?{nm:p.nm,act:p.act,anim:p.anim,text:Array.isArray(p.L[k])?p.L[k][Math.random()*p.L[k].length|0]:p.L[k]}:null},
- /* ほかのボンを 1人えらぶ。type: call(よぶ) / sad(泣いている子に寄る) / akubi(あくびが うつる) */
+ /* ほかのボンを 1体えらぶ。type: call(よぶ) / sad(泣いている子に寄る) / akubi(あくびが うつる) */
  visit:function(host,type){var o=R.filter(function(x){return x.id!==host});var g=pick(o);var me=byId(host);var tx,a;
   if(type==="sad"){a=g.nm+"が そばに よってきた";tx=g.nm+"「"+VS[g.id]+"」"}
   else if(type==="akubi"){var ak=INST.filter(function(x){return x.id==="akubi"})[0];a=g.nm+"にも あくびが うつった";tx=g.nm+"「"+ak.L[g.id]+"」"}
