@@ -1,44 +1,44 @@
 {
-  "generated_at": "2026-12-29T19:21:44.027609+09:00",
-  "site_version": "3240",
+  "generated_at": "2026-12-29T19:22:31.558203+09:00",
+  "site_version": "3244",
   "novels": {
     "count": 73,
     "latest": {
-      "path": "novel_moshimo6.html",
-      "title": "もしものおはなし⑥　もしも 7体が もちもちに なったら｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-29T19:21:23+09:00"
+      "path": "novel_sakusha7.html",
+      "title": "ボンって なあに ⑦ ボンって よぶ わけ｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-29T19:22:08+09:00"
     },
     "recent": [
+      {
+        "path": "novel_sakusha7.html",
+        "title": "ボンって なあに ⑦ ボンって よぶ わけ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T19:22:08+09:00"
+      },
+      {
+        "path": "novel_sakusha6.html",
+        "title": "ボンって なあに ⑥ ボンの いる わけ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T19:22:00+09:00"
+      },
+      {
+        "path": "novel_sakusha5.html",
+        "title": "ボンって なあに ⑤ ボンの なまえ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T19:21:51+09:00"
+      },
+      {
+        "path": "novel_sakusha4.html",
+        "title": "ボンって なあに ④ ボンの にとうしんと ころころ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T19:21:49+09:00"
+      },
       {
         "path": "novel_moshimo6.html",
         "title": "もしものおはなし⑥　もしも 7体が もちもちに なったら｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-29T19:21:23+09:00"
-      },
-      {
-        "path": "novel_moshimo5.html",
-        "title": "もしものおはなし⑤　もしも 7体が おとなに なったら｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T19:21:15+09:00"
-      },
-      {
-        "path": "novel_moshimo2.html",
-        "title": "もしものおはなし②　もしも 7体が ほやほや返りしたら｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T19:21:07+09:00"
-      },
-      {
-        "path": "novel_moshimo1.html",
-        "title": "もしものおはなし①　もしも 二頭身じゃなくなったら｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T19:20:59+09:00"
-      },
-      {
-        "path": "novel_bondail2.html",
-        "title": "ボンダイルから やってきた｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T19:20:50+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2608,
-    "latest_version": 3240,
+    "version_entries": 2612,
+    "latest_version": 3244,
     "latest_record_date": "2026-12-23"
   }
 }
