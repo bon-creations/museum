@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3207",
+      "text": "『ぷにぷに ほっぺ』章の題をかわいく直した",
+      "href": "novel_punihoppe.html"
+    },
+    {
       "version": "v3206",
       "text": "『はじめての ほんのう』章の題を直した",
       "href": "novel6.html"
@@ -35,11 +40,6 @@
       "version": "v3200",
       "text": "『さくしゃ③』章の題をかわいく直した",
       "href": "novel_sakusha3.html"
-    },
-    {
-      "version": "v3199",
-      "text": "『さくしゃ②』章の題をかわいく直した",
-      "href": "novel_sakusha2.html"
     }
   ]
 }
