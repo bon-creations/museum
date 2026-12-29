@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3248",
+      "text": "『はじめての ほんのう』章の題を、擬音をやめて やさしい ことばで 直した",
+      "href": "novel6.html"
+    },
+    {
       "version": "v3247",
       "text": "『はじめての おふろ』章の題を、擬音をやめて やさしい ことばで 直した",
       "href": "novel5.html"
@@ -35,11 +40,6 @@
       "version": "v3241",
       "text": "『さくしゃ④』章の題をかわいく直した",
       "href": "novel_sakusha4.html"
-    },
-    {
-      "version": "v3240",
-      "text": "『もしも 7体が もちもちに なったら』章の題をかわいく直した",
-      "href": "novel_moshimo6.html"
     }
   ]
 }
