@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3299",
+      "text": "『はじめての おうち』章の題を「ざぶん と ひょえ」みたいな 「おと と だれか」の かたちに 直した",
+      "href": "novel.html"
+    },
+    {
       "version": "v3298",
       "text": "『さくしゃ⑦』章の題を、擬音をやめて やさしい ことばで 直した",
       "href": "novel_sakusha7.html"
@@ -35,11 +40,6 @@
       "version": "v3292",
       "text": "『さくしゃ②』章の題を、擬音をやめて やさしい ことばで 直した",
       "href": "novel_sakusha2.html"
-    },
-    {
-      "version": "v3291",
-      "text": "『ボンは ひょえボン』章の題を直した",
-      "href": "novel_song3.html"
     }
   ]
 }
