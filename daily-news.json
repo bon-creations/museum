@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3127",
+      "text": "『おこボンと ゆうやけの ゆーふぉー』：呼び方・数え方・表記の矛盾直し",
+      "href": "novel_nyanko.html"
+    },
+    {
       "version": "v3126",
       "text": "『もぐボンと みんなの 非常食』：呼び方・言い方の矛盾直し",
       "href": "novel_hijoushoku.html"
@@ -35,11 +40,6 @@
       "version": "v3120",
       "text": "『にじボンと ちゃぶ台の ビンゴ大会』：数字の重なり・呼び方・表記の矛盾直し",
       "href": "novel_bingo.html"
-    },
-    {
-      "version": "v3119",
-      "text": "『ぷにの いちにち』：章の数・呼び方・ポケット・リボンの場面などの矛盾直し",
-      "href": "novel_puni.html"
     }
   ]
 }
