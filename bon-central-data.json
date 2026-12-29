@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-29T15:54:05.438112+09:00",
-  "site_version": "3118",
+  "generated_at": "2026-12-29T15:54:33.452182+09:00",
+  "site_version": "3119",
   "novels": {
     "count": 73,
     "latest": {
-      "path": "novel_nakayoshi.html",
-      "title": "なかよしな 日々｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-29T15:53:07+09:00"
+      "path": "novel_puni.html",
+      "title": "ぷにの いちにち｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-29T15:54:25+09:00"
     },
     "recent": [
+      {
+        "path": "novel_puni.html",
+        "title": "ぷにの いちにち｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T15:54:25+09:00"
+      },
       {
         "path": "novel_nakayoshi.html",
         "title": "なかよしな 日々｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel_pi_yo.html",
         "title": "第12話　ひょえボンと ちいさな おともだち｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-29T15:49:10+09:00"
-      },
-      {
-        "path": "novel19.html",
-        "title": "ひょえボンと すこしの きょり｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T15:48:41+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2486,
-    "latest_version": 3118,
+    "version_entries": 2487,
+    "latest_version": 3119,
     "latest_record_date": "2026-12-23"
   }
 }
