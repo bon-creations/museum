@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-29T15:58:14.440402+09:00",
-  "site_version": "3122",
+  "generated_at": "2026-12-29T15:58:54.577190+09:00",
+  "site_version": "3123",
   "novels": {
     "count": 73,
     "latest": {
       "path": "novel_puzzle.html",
       "title": "ゲームの おはなし②　にこボンと ひびく ボンの うた｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-29T15:58:07+09:00"
+      "updated_at": "2026-12-29T15:58:46+09:00"
     },
     "recent": [
       {
         "path": "novel_puzzle.html",
         "title": "ゲームの おはなし②　にこボンと ひびく ボンの うた｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T15:58:07+09:00"
+        "updated_at": "2026-12-29T15:58:46+09:00"
       },
       {
         "path": "novel_farm.html",
@@ -37,8 +37,8 @@
     ]
   },
   "archive": {
-    "version_entries": 2490,
-    "latest_version": 3122,
+    "version_entries": 2491,
+    "latest_version": 3123,
     "latest_record_date": "2026-12-23"
   }
 }
