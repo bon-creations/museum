@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3131",
+      "text": "『我輩は副編集長である』：祖先の言い方・にこの一人称・呼び方の矛盾直し",
+      "href": "novel_hensyu.html"
+    },
+    {
       "version": "v3130",
       "text": "『我輩は副管理ボンである』：もぐの口調・ふみボンの呼び方・おこのため息の矛盾直し",
       "href": "novel_fukukanri.html"
@@ -35,11 +40,6 @@
       "version": "v3124",
       "text": "『もぐボンと ぼんぼんおにぎり』：呼び方・数え方・新米・血縁っぽい言い方などの矛盾直し",
       "href": "novel_onigiri.html"
-    },
-    {
-      "version": "v3123",
-      "text": "『にこボンと ひびく ボンの うた』：第6章ににじの島の説明を足した",
-      "href": "novel_puzzle.html"
     }
   ]
 }
