@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3237",
+      "text": "『もしも 二頭身じゃなくなったら』章の題をかわいく直した",
+      "href": "novel_moshimo1.html"
+    },
+    {
       "version": "v3236",
       "text": "『ボンダイルから やってきた』章の題をかわいく直した",
       "href": "novel_bondail2.html"
@@ -35,11 +40,6 @@
       "version": "v3230",
       "text": "『はじめての うそ』章の題をかわいく直した",
       "href": "novel22.html"
-    },
-    {
-      "version": "v3229",
-      "text": "『おけぼんざまの おしばい』章の題の誤字を直した",
-      "href": "novel21.html"
     }
   ]
 }
