@@ -1,44 +1,44 @@
 {
-  "generated_at": "2026-12-29T19:13:33.866200+09:00",
-  "site_version": "3203",
+  "generated_at": "2026-12-29T19:14:34.287750+09:00",
+  "site_version": "3208",
   "novels": {
     "count": 73,
     "latest": {
-      "path": "novel_funya.html",
-      "title": "ひょえボンの ふにゃ ふにゃ の いちにち｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-29T19:13:27+09:00"
+      "path": "novel9.html",
+      "title": "ひょえボンの せいちょう の しるし｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-29T19:14:19+09:00"
     },
     "recent": [
       {
-        "path": "novel_funya.html",
-        "title": "ひょえボンの ふにゃ ふにゃ の いちにち｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T19:13:27+09:00"
+        "path": "novel9.html",
+        "title": "ひょえボンの せいちょう の しるし｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T19:14:19+09:00"
+      },
+      {
+        "path": "novel_punihoppe.html",
+        "title": "第4話　ひょえボンの ぷにぷに ほっぺ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T19:14:11+09:00"
+      },
+      {
+        "path": "novel6.html",
+        "title": "ひょえボンの はじめての ほんのう｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T19:14:04+09:00"
       },
       {
         "path": "novel5.html",
         "title": "ひょえボンの はじめての おふろ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T19:13:06+09:00"
+        "updated_at": "2026-12-29T19:13:36+09:00"
       },
       {
-        "path": "novel_sakusha3.html",
-        "title": "ボンって なあに ③ ボンの ほっぺ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T19:12:22+09:00"
-      },
-      {
-        "path": "novel_sakusha2.html",
-        "title": "ボンって なあに ② ボンの こえ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T19:12:15+09:00"
-      },
-      {
-        "path": "novel.html",
-        "title": "ひょえボンの はじめての おうち｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T19:11:48+09:00"
+        "path": "novel_funya.html",
+        "title": "ひょえボンの ふにゃ ふにゃ の いちにち｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T19:13:27+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2571,
-    "latest_version": 3203,
+    "version_entries": 2576,
+    "latest_version": 3208,
     "latest_record_date": "2026-12-23"
   }
 }
