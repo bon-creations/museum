@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3126",
+      "text": "『もぐボンと みんなの 非常食』：呼び方・言い方の矛盾直し",
+      "href": "novel_hijoushoku.html"
+    },
+    {
       "version": "v3125",
       "text": "『ねむボンと ひだまりの はり』：重なったせりふ・呼び方・よもぎの葉の矛盾直し",
       "href": "novel_nechigai.html"
@@ -35,11 +40,6 @@
       "version": "v3119",
       "text": "『ぷにの いちにち』：章の数・呼び方・ポケット・リボンの場面などの矛盾直し",
       "href": "novel_puni.html"
-    },
-    {
-      "version": "v3118",
-      "text": "『なかよしな 日々』：呼び方の矛盾直し(てれ→にじさん、もぐ→ねむっち・おこっち、にこ→もぐちゃん)",
-      "href": "novel_nakayoshi.html"
     }
   ]
 }
