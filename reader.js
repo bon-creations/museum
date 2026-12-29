@@ -143,3 +143,18 @@ function upd(){tk=false;var de=document.documentElement,max=de.scrollHeight-inne
  var m=Math.ceil(len*(1-p)/500);el.textContent=m<=0?"もうすぐ おわり":"あと 約"+m+"分";el.style.display="block"}
 addEventListener("scroll",function(){if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});
 })();
+
+/* 検索から来たとき: さがしたことばに しるし(マーカー)をつけて、そこまで進む */
+(function(){
+var h=null;try{h=JSON.parse(sessionStorage.getItem("bm-hl")||"null");sessionStorage.removeItem("bm-hl")}catch(e){}
+if(!h||!h.q||Date.now()-h.t>60000)return;
+var f=location.pathname.split("/").pop()||"";if(h.p!==f)return;
+var q=String(h.q).toLowerCase();if(q.length<1)return;
+var roots=document.querySelectorAll("article.sheet");
+for(var i=0;i<roots.length;i++){var w=document.createTreeWalker(roots[i],NodeFilter.SHOW_TEXT,null);var n;
+ while((n=w.nextNode())){var k=n.nodeValue.toLowerCase().indexOf(q);if(k<0)continue;
+  var par=n.parentNode;if(par&&/^(SCRIPT|STYLE|BUTTON)$/.test(par.nodeName))continue;
+  var r=n.splitText(k);r.splitText(q.length);var m=document.createElement("mark");m.style.cssText="background:#FFE680;color:inherit;border-radius:3px;padding:0 1px";
+  r.parentNode.replaceChild(m,r);m.appendChild(r);
+  setTimeout(function(){m.scrollIntoView({block:"center"})},500);return}}
+})();
