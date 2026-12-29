@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3132",
+      "text": "『夢の つづき、ボンダイルへ』：ボン界の言い方・呼び方・人→ボンの矛盾直し",
+      "href": "novel_bondail.html"
+    },
+    {
       "version": "v3131",
       "text": "『我輩は副編集長である』：祖先の言い方・にこの一人称・呼び方の矛盾直し",
       "href": "novel_hensyu.html"
@@ -35,11 +40,6 @@
       "version": "v3125",
       "text": "『ねむボンと ひだまりの はり』：重なったせりふ・呼び方・よもぎの葉の矛盾直し",
       "href": "novel_nechigai.html"
-    },
-    {
-      "version": "v3124",
-      "text": "『もぐボンと ぼんぼんおにぎり』：呼び方・数え方・新米・血縁っぽい言い方などの矛盾直し",
-      "href": "novel_onigiri.html"
     }
   ]
 }
