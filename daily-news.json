@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3404",
+      "text": "展示室に14つめの絵(ひょえボンの せいちょう の しるし)をかざったよ",
+      "href": "tenji_room.js"
+    },
+    {
       "version": "v3403",
       "text": "展示室に13つめの絵(ひょえボンの ぷにぷに ほっぺ)をかざったよ",
       "href": "tenji_room.js"
@@ -34,11 +39,6 @@
     {
       "version": "v3397",
       "text": "展示室に6つめの絵(ボンって なあに ⑤)をかざったよ",
-      "href": "tenji_room.js"
-    },
-    {
-      "version": "v3396",
-      "text": "展示室に5つめの絵(ボンって なあに ④)をかざったよ",
       "href": "tenji_room.js"
     }
   ]
