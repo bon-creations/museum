@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-29T13:47:48.246821+09:00",
-  "site_version": "3012",
+  "generated_at": "2026-12-29T13:49:31.942847+09:00",
+  "site_version": "3013",
   "novels": {
     "count": 73,
     "latest": {
       "path": "novel_bondail.html",
       "title": "夢の つづき、ボンダイルへ｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-29T13:45:47+09:00"
+      "updated_at": "2026-12-29T13:49:17+09:00"
     },
     "recent": [
       {
         "path": "novel_bondail.html",
         "title": "夢の つづき、ボンダイルへ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T13:45:47+09:00"
+        "updated_at": "2026-12-29T13:49:17+09:00"
       },
       {
         "path": "novel_bondail2.html",
@@ -37,8 +37,8 @@
     ]
   },
   "archive": {
-    "version_entries": 2380,
-    "latest_version": 3012,
+    "version_entries": 2381,
+    "latest_version": 3013,
     "latest_record_date": "2026-12-23"
   }
 }
