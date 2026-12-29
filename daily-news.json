@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3170",
+      "text": "『ボンって なあに①』第1章：館長が作る物を「絵と おはなし」に直した",
+      "href": "novel_sakusha1.html"
+    },
+    {
       "version": "v3169",
       "text": "『ボンって なあに①』第1章：作品づくりを紙の展示・すごろく・なぞなぞに直した",
       "href": "novel_sakusha1.html"
@@ -35,11 +40,6 @@
       "version": "v3163",
       "text": "『ぼんぼんおにぎり』：手紙の町名を「いろどり町」に",
       "href": "novel_onigiri.html"
-    },
-    {
-      "version": "v3162",
-      "text": "『もしも⑦⑧』：ころころの季節・台所の決まり・ほやほやの言葉の順番・僕の表記を直した",
-      "href": "novel_moshimo8.html"
     }
   ]
 }
