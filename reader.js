@@ -130,3 +130,16 @@ secs.forEach(function(s,i){var nx=secs[i+1];if(!nx)return;
   nx.querySelector("h2[id]").scrollIntoView({block:"start",behavior:r?"auto":"smooth"})};
  s.appendChild(b)});
 })();
+
+/* 「あと 約N分」: いま読んでいる場所から、おわりまでの目安(1分=500字) */
+(function(){
+var art=document.querySelectorAll("article.sheet");if(!art.length)return;
+var len=0;[].forEach.call(art,function(a){len+=(a.textContent||"").length});if(len<3000)return;
+var el=document.createElement("div");el.setAttribute("aria-hidden","true");
+el.style.cssText="position:fixed;left:10px;bottom:10px;z-index:40;background:rgba(255,255,255,.92);color:#5E7A1E;border:2px solid #5E7A1E;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;pointer-events:none;display:none";
+document.body.appendChild(el);var tk=false;
+function upd(){tk=false;var de=document.documentElement,max=de.scrollHeight-innerHeight;if(max<=0)return;var p=Math.min(1,Math.max(0,(window.pageYOffset||de.scrollTop)/max));
+ if(p<0.02){el.style.display="none";return}
+ var m=Math.ceil(len*(1-p)/500);el.textContent=m<=0?"もうすぐ おわり":"あと 約"+m+"分";el.style.display="block"}
+addEventListener("scroll",function(){if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});
+})();
