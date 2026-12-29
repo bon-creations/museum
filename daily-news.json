@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3212",
+      "text": "『はじめての おはよう』章の題をかわいく直した",
+      "href": "novel1b.html"
+    },
+    {
       "version": "v3211",
       "text": "『ちいさな からだ』章の題をかわいく直した",
       "href": "novel23.html"
@@ -35,11 +40,6 @@
       "version": "v3205",
       "text": "『はじめての ほんのう』章の題をかわいく直した",
       "href": "novel6.html"
-    },
-    {
-      "version": "v3204",
-      "text": "『はじめての おふろ』章の題をさらにかわいく直した",
-      "href": "novel5.html"
     }
   ]
 }
