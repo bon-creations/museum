@@ -158,3 +158,19 @@ for(var i=0;i<roots.length;i++){var w=document.createTreeWalker(roots[i],NodeFil
   r.parentNode.replaceChild(m,r);m.appendChild(r);
   setTimeout(function(){m.scrollIntoView({block:"center"})},500);return}}
 })();
+
+/* 小説のおわりに「まえの話 / つぎの話」(一覧のならびの、となりの話) */
+(function(){
+var f=location.pathname.split("/").pop();if(!/^novel[\w]*\.html$/.test(f)||f==="novels.html")return;
+var arts=document.querySelectorAll("article.sheet");if(!arts.length)return;
+var host=arts[arts.length-1].parentNode;
+try{fetch("novels.html").then(function(r){return r.text()}).then(function(tx){
+ var d=new DOMParser().parseFromString(tx,"text/html"),cs=[].slice.call(d.querySelectorAll(".ncard")),L=[];
+ cs.forEach(function(c){var a=c.querySelector('a[href^="novel"]');if(!a)return;var h=a.getAttribute("href").split("#")[0];var t=c.querySelector("h3");L.push([h,t?t.textContent.replace(/\s+/g," ").trim():h])});
+ var i=-1;for(var j=0;j<L.length;j++)if(L[j][0]===f){i=j;break}if(i<0)return;
+ var box=document.createElement("nav");box.setAttribute("aria-label","となりの話");box.style.cssText="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:18px 0 6px";
+ function mk(x,lab){var a=document.createElement("a");a.href=x[0];a.textContent=lab+" "+x[1].slice(0,24);a.style.cssText="flex:1 1 150px;max-width:260px;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 12px;border-radius:14px;border:2px solid #5E7A1E;color:#5E7A1E;background:#fff;font-weight:700;font-size:14px;text-decoration:none";box.appendChild(a)}
+ if(i>0)mk(L[i-1],"◀ まえの話");if(i<L.length-1)mk(L[i+1],"つぎの話 ▶");
+ if(box.childNodes.length)host.insertBefore(box,arts[arts.length-1].nextSibling)
+}).catch(function(){})}catch(e){}
+})();
