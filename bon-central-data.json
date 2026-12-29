@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-29T16:49:26.420387+09:00",
-  "site_version": "3144",
+  "generated_at": "2026-12-29T16:50:01.065291+09:00",
+  "site_version": "3145",
   "novels": {
     "count": 73,
     "latest": {
-      "path": "novel_sakusha0.html",
-      "title": "ボンって なあに ⓪ さくしゃボンが うまれた よる｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-29T16:49:16+09:00"
+      "path": "novel_sakusha1.html",
+      "title": "ボンって なあに ① ボンが うまれた ひ｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-29T16:49:52+09:00"
     },
     "recent": [
+      {
+        "path": "novel_sakusha1.html",
+        "title": "ボンって なあに ① ボンが うまれた ひ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T16:49:52+09:00"
+      },
       {
         "path": "novel_sakusha0.html",
         "title": "ボンって なあに ⓪ さくしゃボンが うまれた よる｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel_bondail2.html",
         "title": "ボンダイルから やってきた｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-29T16:47:13+09:00"
-      },
-      {
-        "path": "novel_moshimo2.html",
-        "title": "もしものおはなし②　もしも 7体が ほやほや返りしたら｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T16:47:13+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2512,
-    "latest_version": 3144,
+    "version_entries": 2513,
+    "latest_version": 3145,
     "latest_record_date": "2026-12-23"
   }
 }
