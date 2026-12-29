@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-29T11:12:21.651592+09:00",
-  "site_version": "2987",
+  "generated_at": "2026-12-29T11:19:44.729450+09:00",
+  "site_version": "2988",
   "novels": {
     "count": 73,
     "latest": {
       "path": "novel_bondail2.html",
       "title": "ボンダイルから やってきた｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-29T11:10:57+09:00"
+      "updated_at": "2026-12-29T11:19:30+09:00"
     },
     "recent": [
       {
         "path": "novel_bondail2.html",
         "title": "ボンダイルから やってきた｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T11:10:57+09:00"
+        "updated_at": "2026-12-29T11:19:30+09:00"
       },
       {
         "path": "novels.html",
         "title": "ボンの しょうせつ",
-        "updated_at": "2026-12-29T11:10:57+09:00"
+        "updated_at": "2026-12-29T11:19:30+09:00"
       },
       {
         "path": "novel_bondail.html",
@@ -37,8 +37,8 @@
     ]
   },
   "archive": {
-    "version_entries": 2355,
-    "latest_version": 2987,
+    "version_entries": 2356,
+    "latest_version": 2988,
     "latest_record_date": "2026-12-23"
   }
 }
