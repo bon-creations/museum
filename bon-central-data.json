@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-29T21:42:33.249019+09:00",
-  "site_version": "3349",
+  "generated_at": "2026-12-29T21:43:57.408772+09:00",
+  "site_version": "3350",
   "novels": {
     "count": 73,
     "latest": {
-      "path": "novel_song3.html",
-      "title": "ボンは ひょえボン｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-29T21:41:39+09:00"
+      "path": "novel_funya.html",
+      "title": "ひょえボンの ふにゃ ふにゃ の いちにち｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-29T21:43:48+09:00"
     },
     "recent": [
+      {
+        "path": "novel_funya.html",
+        "title": "ひょえボンの ふにゃ ふにゃ の いちにち｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T21:43:48+09:00"
+      },
       {
         "path": "novel_song3.html",
         "title": "ボンは ひょえボン｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel_sakusha5.html",
         "title": "ボンって なあに ⑤ ボンの なまえ｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-29T19:46:31+09:00"
-      },
-      {
-        "path": "novel_sakusha4.html",
-        "title": "ボンって なあに ④ ボンの にとうしんと ころころ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T19:46:22+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2717,
-    "latest_version": 3349,
+    "version_entries": 2718,
+    "latest_version": 3350,
     "latest_record_date": "2026-12-23"
   }
 }
