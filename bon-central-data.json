@@ -1,14 +1,24 @@
 {
-  "generated_at": "2026-12-29T16:47:10.931082+09:00",
-  "site_version": "3140",
+  "generated_at": "2026-12-29T16:47:22.022334+09:00",
+  "site_version": "3141",
   "novels": {
     "count": 73,
     "latest": {
-      "path": "novel_moshimo6.html",
-      "title": "もしものおはなし⑥　もしも 7体が もちもちに なったら｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-29T16:45:52+09:00"
+      "path": "novel_bondail2.html",
+      "title": "ボンダイルから やってきた｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-29T16:47:13+09:00"
     },
     "recent": [
+      {
+        "path": "novel_bondail2.html",
+        "title": "ボンダイルから やってきた｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T16:47:13+09:00"
+      },
+      {
+        "path": "novel_moshimo2.html",
+        "title": "もしものおはなし②　もしも 7体が ほやほや返りしたら｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T16:47:13+09:00"
+      },
       {
         "path": "novel_moshimo6.html",
         "title": "もしものおはなし⑥　もしも 7体が もちもちに なったら｜ボンちゃんの小さな博物館",
@@ -23,22 +33,12 @@
         "path": "novel_moshimo4.html",
         "title": "もしものおはなし④　もしも ボン界が はんたいの せかいだったら｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-29T16:44:07+09:00"
-      },
-      {
-        "path": "novel_moshimo3.html",
-        "title": "もしものおはなし③　もしも 7体の 性格が 入れ替わったら｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T16:42:58+09:00"
-      },
-      {
-        "path": "novel_moshimo2.html",
-        "title": "もしものおはなし②　もしも 7体が ほやほや返りしたら｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T16:42:09+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2508,
-    "latest_version": 3140,
+    "version_entries": 2509,
+    "latest_version": 3141,
     "latest_record_date": "2026-12-23"
   }
 }
