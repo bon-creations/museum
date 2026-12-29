@@ -22,7 +22,7 @@ for(var s=0;s<secs.length;s++){var sec=secs[s],cards=sec.querySelectorAll(".ncar
 var h=sec.querySelector("h2 .t"),room=document.createElement("section");room.className="tj-room";
 var tt=document.createElement("div");tt.className="tj-title";tt.textContent=(h?h.textContent:"")+" 展示室";room.appendChild(tt);
 var tr=document.createElement("div");tr.className="tj-track";
-for(var c=0;c<cards.length;c++){var a=cards[c].querySelector("h3 a");if(!a)continue;n++;var href=a.getAttribute("href"),var im=MAP[href]||PH,img=Array.isArray(im)?im[0]:im;
+for(var c=0;c<cards.length;c++){var a=cards[c].querySelector("h3 a");if(!a)continue;n++;var href=a.getAttribute("href"),im=MAP[href]||PH,img=Array.isArray(im)?im[0]:im;
 var sl=document.createElement("div");sl.className="tj-slide";
 sl.innerHTML='<a class="tj-frame" href="'+href+'" aria-label="'+a.textContent.replace(/"/g,"")+'"><img loading="lazy" decoding="async" src="'+img+'" alt=""></a><a class="tj-plate" href="'+href+'"><div class="tj-no">展示 No.'+n+'</div><div class="tj-name"></div><div class="tj-go">よむ ▶</div></a>';
 sl.querySelector(".tj-name").textContent=a.textContent;if(Array.isArray(im)&&im.length>1){(function(ie,L){var k=0;setInterval(function(){k=(k+1)%L.length;ie.src=L[k]},2200)})(sl.querySelector("img"),im)}tr.appendChild(sl)}
