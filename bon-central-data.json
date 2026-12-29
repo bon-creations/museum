@@ -1,14 +1,19 @@
 {
-  "generated_at": "2026-12-29T11:43:44.909606+09:00",
-  "site_version": "2993",
+  "generated_at": "2026-12-29T11:48:28.283637+09:00",
+  "site_version": "2994",
   "novels": {
     "count": 73,
     "latest": {
-      "path": "novel_puzzle.html",
-      "title": "ゲームの おはなし②　にこボンと ひびく ボンの うた｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-29T11:43:30+09:00"
+      "path": "novel_nyanko.html",
+      "title": "ゲームの おはなし④　おこボンと ゆうやけの ゆーふぉー｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-29T11:48:14+09:00"
     },
     "recent": [
+      {
+        "path": "novel_nyanko.html",
+        "title": "ゲームの おはなし④　おこボンと ゆうやけの ゆーふぉー｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-29T11:48:14+09:00"
+      },
       {
         "path": "novel_puzzle.html",
         "title": "ゲームの おはなし②　にこボンと ひびく ボンの うた｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novels.html",
         "title": "ボンの しょうせつ",
         "updated_at": "2026-12-29T11:19:30+09:00"
-      },
-      {
-        "path": "novel_bondail.html",
-        "title": "夢の つづき、ボンダイルへ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-29T11:07:39+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2361,
-    "latest_version": 2993,
+    "version_entries": 2362,
+    "latest_version": 2994,
     "latest_record_date": "2026-12-23"
   }
 }
