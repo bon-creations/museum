@@ -240,7 +240,7 @@ if(/^novel\d*b?\.html$/.test(p)){var secs=[].slice.call(document.querySelectorAl
   if(!cur)return;var id=cur.getAttribute("aria-labelledby"),t=cur.querySelector("h2 .t");
   try{localStorage.setItem(K,JSON.stringify({p:p,id:id,ct:t?t.textContent.trim():"",t:document.title.split("｜")[0]}))}catch(e){}};
   addEventListener("scroll",function(){clearTimeout(tm);tm=setTimeout(sv,400)},{passive:true})}}
-if(p==="novels.html"){var r=null;try{r=JSON.parse(localStorage.getItem(K)||"null")}catch(e){}
+if(false&&p==="novels.html"){var r=null;try{r=JSON.parse(localStorage.getItem(K)||"null")}catch(e){}
  var lst=document.querySelector("section[aria-labelledby=\"k1\"]");
  if(r&&r.p&&r.id&&lst){var a=document.createElement("a");a.href=r.p+"#"+r.id;a.className="bm-resume";
   a.setAttribute("style","display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);background:var(--card);border:3px solid var(--khaki);border-radius:10px;padding:12px 16px;min-height:56px;margin:0 0 14px;line-height:1.5");
