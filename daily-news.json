@@ -2,6 +2,11 @@
   "date": "2026-12-29",
   "entries": [
     {
+      "version": "v3252",
+      "text": "『せいちょう の しるし』章の題を、擬音をやめて やさしい ことばで 直した",
+      "href": "novel9.html"
+    },
+    {
       "version": "v3251",
       "text": "『ほやほや雑炊の はじまり』章の題を、擬音をやめて やさしい ことばで 直した",
       "href": "novel_zosui.html"
@@ -35,11 +40,6 @@
       "version": "v3245",
       "text": "『はじめての おうち』章の題を、擬音をやめて やさしい ことばで 直した",
       "href": "novel.html"
-    },
-    {
-      "version": "v3244",
-      "text": "『さくしゃ⑦』章の題をかわいく直した",
-      "href": "novel_sakusha7.html"
     }
   ]
 }
