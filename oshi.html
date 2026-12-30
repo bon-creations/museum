@@ -11,6 +11,32 @@
 .panel{background:var(--card);border:2px solid var(--khaki);border-radius:18px;padding:18px;margin:16px 0;box-shadow:3px 3px 0 rgba(85,96,42,.18)}h2{font-size:22px;color:var(--khaki);margin:0 0 12px}.main-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,300px) minmax(0,1fr);align-items:center;gap:12px;min-height:300px}.main-card{grid-column:2;text-align:center;border:3px solid var(--ochre);border-radius:20px;background:linear-gradient(160deg,#fffdf6,#f2e4c7);padding:16px;box-shadow:0 8px 24px rgba(46,36,28,.12)}.main-card img{width:100%;height:210px;object-fit:contain;display:block}.main-card h3{font-size:25px;margin:6px 0 2px}.main-card p{font-size:14px;margin:0}.side-note{font-size:14px;color:var(--mute);text-align:center;padding:12px}.sub-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.bon{--c:var(--khaki);border:2px solid var(--c);border-radius:14px;background:#fffdf6;padding:10px;text-align:center;min-width:0}.bon img{width:100%;height:125px;object-fit:contain;display:block}.bon h3{font-size:17px;margin:4px 0}.bon p{font-size:12px;line-height:1.5;min-height:36px;margin:0 0 8px;color:var(--mute)}.actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}button{font:inherit;cursor:pointer;border:2px solid var(--khaki);border-radius:999px;padding:7px 12px;min-height:44px;min-width:44px;background:var(--card);color:var(--ink);font-size:13px;font-weight:700}button.primary{background:var(--vermilion);border-color:var(--vermilion);color:white}button[aria-pressed=true]{background:var(--khaki);color:white}button:focus-visible,a:focus-visible{outline:3px solid var(--vermilion);outline-offset:3px}.line{margin:14px auto 0;padding:12px 16px;background:#fffdf6;border-left:5px solid var(--ochre);border-radius:8px;max-width:700px;text-align:center}.line b{display:block;color:var(--vermilion);margin-bottom:3px}.status{text-align:center;font-size:14px;color:var(--khaki);font-weight:700;min-height:1.7em}.empty{border:2px dashed var(--ochre);border-radius:14px;padding:18px;text-align:center;color:var(--mute);grid-column:1/-1}.tag{font-size:12px;font-weight:700;color:var(--mute);margin:0 0 4px;line-height:1.4}.tag.tmain{color:var(--vermilion)}.tag.tsub{color:var(--khaki)}.bon.is-main{border-width:4px;background:#fff1d6}.bon.is-sub{border-width:3px;border-style:dashed}.note{font-size:13px;color:var(--mute);text-align:center;margin:10px auto 0;max-width:700px}footer{text-align:center;margin:24px 0 0;font-size:14px}
 @media(max-width:650px){.main-stage{grid-template-columns:1fr;min-height:0}.main-card{grid-column:1;grid-row:1;max-width:290px;width:100%;justify-self:center}.main-card img{height:190px}.side-note{padding:4px}.sub-list{grid-template-columns:repeat(2,minmax(0,1fr))}.bon img{height:110px}.panel{padding:14px 10px}}
 @media(prefers-reduced-motion:no-preference){.main-card{animation:arrive .45s ease both}@keyframes arrive{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}}
+
+/* 2026-12-30: 推しボン画面を舞台付きキャラクター選抜ボードに */
+body{background:#e7dfce;background-image:radial-gradient(#b8aa8e .65px,transparent .65px);background-size:8px 8px;padding-top:34px}
+main{max-width:1020px;padding:22px;background:#c9b995;border:1px solid #8f7a55;border-radius:9px;box-shadow:0 8px 24px #33281735,inset 0 0 0 5px #ded0ae}
+.top{position:relative;margin:0 auto 24px;padding:20px 18px 17px;background:#f8f0dd;border:3px double #8c7956;box-shadow:0 4px 0 #ad9b77}
+.top:before{content:"BON MUSEUM  /  CHARACTER SELECTION";display:block;width:max-content;max-width:100%;margin:0 auto 10px;padding:5px 12px;background:#4d5931;color:#fff8ea;border:1px solid #d5c18f;font:700 11px/1.5 sans-serif;letter-spacing:.12em}
+.top h1{color:#4d5931}
+.top .band{max-width:360px;margin:16px auto 0}
+.panel{position:relative;margin:20px 0;padding:20px;background:#f7f0df;border:2px solid #927d58;border-radius:5px;box-shadow:inset 0 0 0 4px #eadfc5,0 3px 0 #b4a17c}
+.panel h2{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:3px double #b69d6d;color:#53613a}
+.panel h2:after{content:"";height:8px;flex:1;background:repeating-linear-gradient(90deg,#a68e5f 0 12px,transparent 12px 18px)}
+.main-stage{position:relative;min-height:350px;padding:25px 12px;background:linear-gradient(180deg,#e8e0c9 0 68%,#c6b58f 68% 72%,#eee5d1 72%);border:2px solid #a18c63;border-radius:4px}
+.main-card{border:4px double #9b7a3e;border-radius:4px;background:#fffaf0;box-shadow:0 7px 0 #b5a17b,0 12px 22px #46351e26,inset 0 0 0 5px #f0e5ce}
+.main-card img{height:230px}
+.side-note{background:#f8f0dd;border:1px solid #c3b28c;border-radius:3px;padding:12px 8px;box-shadow:0 2px 0 #c8b995}
+#quote{margin-top:15px;padding:12px 15px;background:#e8eddf;border:1px solid #9da886;border-left:6px solid #687647;border-radius:3px}
+.sub-list{gap:14px}
+.bon{position:relative;border:2px solid #9a8967;border-radius:4px;background:#fffaf0;padding:12px 10px 13px;box-shadow:0 3px 0 #d0c1a3,inset 0 0 0 3px #f0e6d1}
+.bon:before{content:"";display:block;height:5px;margin:-2px 4px 8px;background:var(--c);opacity:.85}
+.bon img{height:138px}
+.bon h3{color:#3f4b2c}
+.bon .actions button{border-radius:3px}
+.note{padding:10px 13px;background:#f7f0df;border:1px dashed #9c8963;border-left:5px solid #a77c43}
+footer{padding:14px 4px;border-top:2px dashed #8f7a55}
+@media(max-width:620px){main{padding:13px 10px} .panel{padding:14px}.main-stage{grid-template-columns:1fr;gap:8px;min-height:0}.main-card{grid-column:1;grid-row:1}.side-note{padding:7px}.top{padding:16px 10px}}
+
 </style></head><body><main>
 <header class="top"><div class="kicker">BON CREATIONS CHARACTER SELECT</div><h1>推しボン</h1><p>きみの「好き」を、ここで選ぼう。</p><div class="band"></div></header>
 <section class="panel" aria-labelledby="mainTitle"><h2 id="mainTitle">メイン推し</h2><div class="main-stage"><div class="side-note">いちばん好きなボンを<br>ここに迎えよう。</div><div class="main-card" id="mainCard"><div class="empty">メイン推しはまだ選ばれていないよ。</div></div><div class="side-note">メイン推しは<br>いつでも変更できるよ。</div></div><div class="line" id="quote" aria-live="polite">ボンを選ぶと、専用のひとことがここに表示されるよ。</div></section>
