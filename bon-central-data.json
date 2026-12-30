@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-30T09:20:12.183849+09:00",
-  "site_version": "3424",
+  "generated_at": "2026-12-30T09:21:15.247064+09:00",
+  "site_version": "3425",
   "novels": {
     "count": 73,
     "latest": {
       "path": "novels.html",
       "title": "ボンの しょうせつ",
-      "updated_at": "2026-12-30T09:20:03+09:00"
+      "updated_at": "2026-12-30T09:21:07+09:00"
     },
     "recent": [
       {
         "path": "novels.html",
         "title": "ボンの しょうせつ",
-        "updated_at": "2026-12-30T09:20:03+09:00"
+        "updated_at": "2026-12-30T09:21:07+09:00"
       },
       {
         "path": "novel.html",
@@ -37,8 +37,8 @@
     ]
   },
   "archive": {
-    "version_entries": 2792,
-    "latest_version": 3424,
+    "version_entries": 2793,
+    "latest_version": 3425,
     "latest_record_date": "2026-12-23"
   }
 }
