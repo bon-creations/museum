@@ -2,6 +2,11 @@
   "date": "2026-12-30",
   "entries": [
     {
+      "version": "v3434",
+      "text": "夜モード(ダーク・おやすみ)を やめて、いつも あかるい 画面に したよ",
+      "href": "theme.js"
+    },
+    {
       "version": "v3433",
       "text": "題を 見なおしたよ(7体、「と」が ふしぜんな ところは「の」に)",
       "href": "novels.html"
@@ -34,11 +39,6 @@
     {
       "version": "v3427",
       "text": "展示室に41番めの絵をかざったよ",
-      "href": "tenji_room.js"
-    },
-    {
-      "version": "v3426",
-      "text": "展示室に40番めの絵をかざったよ",
       "href": "tenji_room.js"
     }
   ]
