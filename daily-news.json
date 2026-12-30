@@ -2,6 +2,16 @@
   "date": "2026-12-30",
   "entries": [
     {
+      "version": "v3477",
+      "text": "サイトバージョン更新",
+      "href": "koushin.html"
+    },
+    {
+      "version": "v3476",
+      "text": "サイトバージョン更新",
+      "href": "koushin.html"
+    },
+    {
       "version": "v3475",
       "text": "サイトバージョン更新",
       "href": "koushin.html"
@@ -29,16 +39,6 @@
     {
       "version": "v3470",
       "text": "Bump site version to 3470",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v3469",
-      "text": "Bump site version to 3469",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v3468",
-      "text": "Bump site version to 3468",
       "href": "koushin.html"
     }
   ]
