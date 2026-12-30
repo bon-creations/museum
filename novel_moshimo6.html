@@ -289,8 +289,9 @@ sb.setAttribute("data-bmsb","1");sb.addEventListener("click",function(){var g=do
 var o=pn.style.display==="none";pn.style.display=o?"block":"none";sb.setAttribute("aria-expanded",o?"true":"false")});
 w.style.justifyContent="space-between";w.appendChild(sb);
 w.appendChild(t);
-function run(){b.textContent=t.textContent="更新中…";b.disabled=t.disabled=true;var go=function(){location.reload()};
-try{fetch(location.href.split("#")[0],{cache:"reload"}).then(go,go)}catch(e){go()}}
+function run(){b.textContent=t.textContent="更新中…";b.disabled=t.disabled=true;var go=function(){var u=location.href.split("#")[0].replace(/([?&])_bmr=\d+&?/,"$1").replace(/[?&]$/,"");location.replace(u+(u.indexOf("?")<0?"?":"&")+"_bmr="+Date.now()+(location.hash||""))};
+var fin=false,tm=setTimeout(function(){if(!fin){fin=true;go()}},3500),end=function(){if(!fin){fin=true;clearTimeout(tm);go()}};
+try{var P=[];if(window.caches&&caches.keys)P.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}));if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)P.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update().catch(function(){})}))}));Promise.all(P.map(function(p){return p.catch(function(){})})).then(end,end)}catch(e){end()}}
 b.addEventListener("click",run);t.addEventListener("click",run);
 document.body.insertBefore(w,document.body.firstChild);var fx=function(){var bar=document.getElementById("bmcopylink");if(!bar)return;var need=bar.getBoundingClientRect().bottom+4-(w.getBoundingClientRect().top+(window.pageYOffset||0)-(parseFloat(w.style.marginTop)||0));w.style.marginTop=Math.max(0,need)+"px"};[100,500,1200,2500].forEach(function(t){setTimeout(fx,t)});window.addEventListener("resize",fx);})();</script>
 <script src="bgm.js"></script><script>window.bmNijiExtra=[{k:"bondaily",n:"ボンの日常",t:"ボンの日常",g:"ボンたちの 日常の 音楽",f:"bon_daily.mp3",nd:1}];window.bmNijiScenes=[{id:"n1",k:"bondaily"}]</script><script src="nijibgm.js"></script>
