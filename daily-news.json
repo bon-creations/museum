@@ -2,6 +2,11 @@
   "date": "2026-12-30",
   "entries": [
     {
+      "version": "v3433",
+      "text": "題を 見なおしたよ(7体、「と」が ふしぜんな ところは「の」に)",
+      "href": "novels.html"
+    },
+    {
       "version": "v3432",
       "text": "推しボンごとの 文字色を やめて、文字は 黒に そろえたよ。にじボンの3本の 題は もとに もどしたよ",
       "href": "theme.js"
@@ -34,11 +39,6 @@
     {
       "version": "v3426",
       "text": "展示室に40番めの絵をかざったよ",
-      "href": "tenji_room.js"
-    },
-    {
-      "version": "v3425",
-      "text": "展示室に39番めの絵をかざったよ",
       "href": "tenji_room.js"
     }
   ]
