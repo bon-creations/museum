@@ -2,6 +2,11 @@
   "date": "2026-12-30",
   "entries": [
     {
+      "version": "v3452",
+      "text": "Bump museum version to 3452",
+      "href": "koushin.html"
+    },
+    {
       "version": "v3451",
       "text": "おうちの ボン一覧を マンションから 屋根つきの 一軒家の 見た目に",
       "href": "real_skin.css"
@@ -35,11 +40,6 @@
       "version": "v3445",
       "text": "ホーム画面アプリの「ページを最新に更新」ボタンが 効かなかったのを 直した(保存してある古いデータを消して、ほんとうに 読みこみなおす)",
       "href": "art.html"
-    },
-    {
-      "version": "v3444",
-      "text": "BON MUSICの 暗い部屋で、もくじや曲カードの 文字が 黒くて 見えなかったのを、明るい色に 直した",
-      "href": "music-stream.css"
     }
   ]
 }
