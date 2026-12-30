@@ -60,7 +60,7 @@ function renderResume(){
     h+='<details class="rc-more"><summary>せつめいと けしかた</summary><p class="rc-note">ゲームは、この博物館から ひらいた「さいきん あそんだ」だけ 出るよ(ゲームの セーブは、それぞれの ゲームの中に あるよ)。</p><button type="button" class="rc-del" id="rcDel">れきしを けす</button></details>';
   }else{
     h+='<p class="rc-note">まだ れきしが ないぞ。まずは ここから どうぞ。</p>';
-    [["novel.html","book","小説 第1話","ひょえボンの はじめての おうち"],["games.html","game","ゲーム","BON GAMES"]].forEach(function(r){h+='<a class="rc-row" href="'+r[0]+'"><span class="rc-k">'+ic(r[1])+r[2]+'</span><span class="rc-t">'+r[3]+'</span><span class="rc-g">ひらく →</span></a>'});
+    [["novel.html","book","小説 第1話","ひょえボンと はじめての おうち"],["games.html","game","ゲーム","BON GAMES"]].forEach(function(r){h+='<a class="rc-row" href="'+r[0]+'"><span class="rc-k">'+ic(r[1])+r[2]+'</span><span class="rc-t">'+r[3]+'</span><span class="rc-g">ひらく →</span></a>'});
   }
   box.innerHTML=h;
   var d=document.getElementById("rcDel");
@@ -79,7 +79,7 @@ var TOURS=[
   ["novel5.html","第2話 はじめての おふろ","ほやほやのころの、にぎやかな おはなし。"],
   ["novel6.html","第3話 はじめての ほんのう","名前を もらって、1〜2週間ごろ。"],
   ["novel9.html","第5話 せいちょう の しるし","できることが ふえていく おはなし。"],
-  ["novel_punihoppe.html","第7話 ひょえボンの ぷにぷに ほっぺ","ことばが ほとんど でない ころ、ほっぺを めぐる おはなし。"],   ["novel1b.html","第9話 はじめての おはよう","ことばを おぼえて、「にこちゃん」と 呼ぶまで。"],
+  ["novel_punihoppe.html","第7話 ひょえボンと ぷにぷに ほっぺ","ことばが ほとんど でない ころ、ほっぺを めぐる おはなし。"],   ["novel1b.html","第9話 はじめての おはよう","ことばを おぼえて、「にこちゃん」と 呼ぶまで。"],
   ["novel2.html","第10話 はじめての お赤飯","お赤飯の日。ちびボン期に 入るのだ。"],
   ["novel4.html","第12話 はじめての ひとりでできた","ちびボンが、ひとりで おにぎりを にぎるぞ。"],["novel_pi_yo.html","第13話 ひょえボンと ちいさな おともだち","ぬいぐるみの ぴよと すごす、ちいさな おはなし。"],
   ["novel10.html","第14話 ひょえボンと みのボン","みのボンと ともだちに なる おはなし。"],

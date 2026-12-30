@@ -2,6 +2,11 @@
   "date": "2026-12-30",
   "entries": [
     {
+      "version": "v3430",
+      "text": "小説の題を「ひょえボンと ○○」の形にそろえたよ(ひょえボンの話22本)",
+      "href": "novels.html"
+    },
+    {
       "version": "v3429",
       "text": "展示室に43番めの絵をかざったよ",
       "href": "tenji_room.js"
@@ -34,11 +39,6 @@
     {
       "version": "v3423",
       "text": "展示室に37番めの絵をかざったよ",
-      "href": "tenji_room.js"
-    },
-    {
-      "version": "v3422",
-      "text": "展示室に36番めの絵をかざったよ",
       "href": "tenji_room.js"
     }
   ]
