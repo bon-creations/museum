@@ -225,6 +225,34 @@ h2{font-size:20px;margin-bottom:12px}
 .nbon-cap{display:block;clear:none}
 @media(max-width:380px){.nbon{height:100px}}
 .zk .zposes{flex-wrap:nowrap}.zk .zposes img{max-width:23%;height:120px;width:auto;object-fit:contain}.zk.zk .zposes img{max-width:23%;height:auto;width:auto}@media (max-width:520px){.zk.zk .zposes img{height:auto;max-width:23%}}.zk .zslot>img.zimg{height:260px;width:auto;max-width:none}@media (max-width:520px){.zk.zk .zslot>img.zimg{height:240px;max-width:75%}}.zk .zslot.zpair{gap:6px}.zk .zslot.zpair>img.zimg{height:240px;width:auto;max-width:none}@media (max-width:520px){.zk.zk .zslot.zpair{justify-content:center;flex-wrap:nowrap}.zk.zk .zslot.zpair>img.zimg{height:auto;width:auto;max-width:48%;max-height:240px}}/* 長押し保存の防止 */img,svg,video{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}img{-webkit-user-drag:none}
+
+/* 2026-12-30: 年表を壁掛けの展示年表パネルに */
+body{background:#e5dfd0;background-image:linear-gradient(90deg,rgba(86,76,55,.05) 1px,transparent 1px),linear-gradient(rgba(86,76,55,.05) 1px,transparent 1px);background-size:22px 22px}
+body::before,body::after{display:none}
+.corner{opacity:.18}
+main{max-width:56rem;padding:22px 22px 28px;background:#bcae8e;border:1px solid #8b7959;border-radius:8px;box-shadow:0 8px 24px #382e1e38,inset 0 0 0 5px #d1c3a4;gap:26px}
+main:before{content:"BON MUSEUM  /  ARCHIVE";display:block;width:min(100%,22rem);margin:-8px auto 0;padding:8px 14px;text-align:center;background:#424d2c;color:#fff8ea;border:3px double #d4c08d;letter-spacing:.2em;font:700 12px/1.5 sans-serif;box-shadow:0 3px 0 #30391f}
+main>.band{display:none}
+header{padding:20px 22px;background:#f8f1df;border:2px solid #8d7958;border-radius:4px;box-shadow:inset 0 0 0 5px #e9ddc2}
+header .back{display:inline-block;padding:4px 12px;background:#eee4cc;border:1px solid #8d7958;border-radius:3px;color:#3d432b;text-decoration:none}
+header .kicker{margin-top:10px;color:#7a2434}
+header h1{font-size:clamp(30px,7vw,46px)}
+header .band{display:none}
+#t1{padding:20px;background:#eee5d0;border:2px solid #8e7d5c;border-radius:4px;box-shadow:inset 0 0 0 4px #e2d5b9}
+#t1 h2{padding:0 0 12px;border-bottom:3px double #a58d61}
+#t1>.sheet{background:#f9f2df;border:1px solid #9e8d6a;border-radius:3px;padding:22px 20px 20px;box-shadow:0 3px 0 #c4b696,inset 0 0 0 4px #f0e7d2}
+#t1>.sheet:before{content:"MUSEUM CHRONICLE  •  2026";display:block;margin:-4px 0 18px;padding:7px 10px;text-align:center;background:#53603a;color:#fff8ea;font:700 11px/1.5 sans-serif;letter-spacing:.18em;border:2px solid #d1bd8a;outline:1px solid #53603a;outline-offset:2px}
+#t1>.sheet ol{position:relative;gap:0!important;padding:0 0 0 18px!important}
+#t1>.sheet ol:before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:4px;background:linear-gradient(#7a2434,#b07a3c 48%,#59663a);border-radius:3px}
+#t1>.sheet ol li{position:relative;margin:0 0 13px;padding:10px 13px 11px 17px!important;border:1px solid #c8b994;border-left:5px solid #78834c!important;border-radius:3px;background:linear-gradient(100deg,#fffaf0,#f4ead2);box-shadow:0 2px 0 #d8c9a9;line-height:1.65}
+#t1>.sheet ol li:before{content:"";position:absolute;left:-23px;top:17px;width:10px;height:10px;border-radius:50%;background:#8a2e3d;border:3px solid #eee5d0;box-shadow:0 0 0 1px #8a2e3d}
+#t1>.sheet ol li b{display:inline-block;margin:0 0 5px;padding:2px 9px;background:#e6dfc8;border:1px solid #b9a77d;border-radius:2px;color:#7a2434;font:700 14px/1.5 sans-serif;letter-spacing:.04em}
+#t1>.sheet ol li:last-child{margin-bottom:0}
+#tl{padding:18px;background:#eee5d0;border:2px solid #8e7d5c}
+#tl .sheet{background:#f9f2df}
+footer{border-top:2px dashed #8e7d5c;padding-top:14px!important}
+@media(max-width:520px){main{padding:15px 11px 20px}#t1{padding:13px}#t1>.sheet{padding:17px 13px}#t1>.sheet ol{padding-left:15px!important}}
+
 </style>
 <script src="theme.js"></script>
 <link rel="stylesheet" href="rooms.css">
