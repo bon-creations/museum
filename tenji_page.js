@@ -1,10 +1,10 @@
-/* 展示風(絵本・ゲーム・音楽・アート・スタンプ)。ページごとに壁と額の色をかえる。「ふつうの一覧」にもどせる */
+/* 各ページの見た目切り替え。展示室表示は選択肢から除外 */
 (function(){try{
 var P=window.TJP_PAGE||(location.pathname.split("/").pop()||"index.html");
 var TH={"ehon.html":"ehon","games.html":"games","music.html":"music","art.html":"art"}[P];
 if(!TH)return;
 var K="bm-tjpage",H=document.documentElement,view="real";
-try{var v=localStorage.getItem(K);if(v==="list"||v==="tenji"||v==="real")view=v}catch(e){}
+try{var v=localStorage.getItem(K);if(v==="list"||v==="real")view=v}catch(e){}
 H.setAttribute("data-tjp",TH);
 function set(v){view=v;try{localStorage.setItem(K,v)}catch(e){}
 H.setAttribute("data-view",v==="real"?"list":v);H.setAttribute("data-tjlist",v);
@@ -56,7 +56,7 @@ window.addEventListener("DOMContentLoaded",function(){try{
 var R=rooms();if(!R.length)return;var n=0;
 var first=R[0].anchor;var host=first;while(host.parentNode&&host.parentNode!==(document.querySelector("main")||document.body))host=host.parentNode;
 var sw=document.createElement("div");sw.className="tj-switch";sw.setAttribute("role","group");sw.setAttribute("aria-label","見た目のきりかえ");
-var RL={games:"ストア風",music:"音楽アプリ風",ehon:"ほんだな",art:"イラストSNS風"}[TH];sw.innerHTML='<button type="button" data-v="real">'+RL+'</button><button type="button" data-v="tenji">展示室</button><button type="button" data-v="list">ふつうの一覧</button>';
+var RL={games:"ストア風",music:"音楽アプリ風",ehon:"ほんだな",art:"イラストSNS風"}[TH];sw.innerHTML='<button type="button" data-v="real">'+RL+'</button><button type="button" data-v="list">ふつうの一覧</button>';
 sw.addEventListener("click",function(e){var b=e.target.closest("button");if(b)set(b.getAttribute("data-v"))});
 host.parentNode.insertBefore(sw,host);var rb=buildReal(R);rb.className+=" rl-wrap";host.parentNode.insertBefore(rb,host);
 R.forEach(function(r){var room=document.createElement("section");room.className="tj-room";
