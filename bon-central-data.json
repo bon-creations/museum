@@ -1,44 +1,44 @@
 {
-  "generated_at": "2026-12-30T10:00:15.856717+09:00",
-  "site_version": "3444",
+  "generated_at": "2026-12-30T10:02:05.986169+09:00",
+  "site_version": "3445",
   "novels": {
     "count": 73,
     "latest": {
-      "path": "novels.html",
-      "title": "ボンの しょうせつ",
-      "updated_at": "2026-12-30T09:50:46+09:00"
+      "path": "novel.html",
+      "title": "ひょえボンと はじめての おうち｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-30T10:02:00+09:00"
     },
     "recent": [
       {
-        "path": "novels.html",
-        "title": "ボンの しょうせつ",
-        "updated_at": "2026-12-30T09:50:46+09:00"
+        "path": "novel.html",
+        "title": "ひょえボンと はじめての おうち｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-30T10:02:00+09:00"
+      },
+      {
+        "path": "novel10.html",
+        "title": "ひょえと みのボン｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-30T10:02:00+09:00"
+      },
+      {
+        "path": "novel11.html",
+        "title": "ひょえボンと はじめての ようちえん｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-30T10:02:00+09:00"
       },
       {
         "path": "novel12.html",
         "title": "ひょえボンと わらいごえの ばんぐみ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-30T09:37:14+09:00"
+        "updated_at": "2026-12-30T10:02:00+09:00"
       },
       {
-        "path": "novel1b.html",
-        "title": "ひょえボンと はじめての おはよう｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-30T09:37:14+09:00"
-      },
-      {
-        "path": "novel23.html",
-        "title": "ひょえボンの ちいさな からだ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-30T09:37:14+09:00"
-      },
-      {
-        "path": "novel7.html",
-        "title": "ひょえボンの ちいさな日々｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-30T09:37:14+09:00"
+        "path": "novel13.html",
+        "title": "ひょえボンと たこやき パーティ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-30T10:02:00+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2812,
-    "latest_version": 3444,
+    "version_entries": 2813,
+    "latest_version": 3445,
     "latest_record_date": "2026-12-23"
   }
 }
