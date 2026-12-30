@@ -1,7 +1,7 @@
 /* 展示風(絵本・ゲーム・音楽・アート・スタンプ)。ページごとに壁と額の色をかえる。「ふつうの一覧」にもどせる */
 (function(){try{
 var P=window.TJP_PAGE||(location.pathname.split("/").pop()||"index.html");
-var TH={"ehon.html":"ehon","games.html":"games","music.html":"music","art.html":"art","nijibon-stamps.html":"stamp"}[P];
+var TH={"ehon.html":"ehon","games.html":"games","music.html":"music","art.html":"art"}[P];
 if(!TH)return;
 var K="bm-tjpage",H=document.documentElement,view="tenji";
 try{var v=localStorage.getItem(K);if(v==="list"||v==="tenji")view=v}catch(e){}
