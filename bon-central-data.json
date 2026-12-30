@@ -1,44 +1,44 @@
 {
-  "generated_at": "2026-12-30T09:36:50.320602+09:00",
-  "site_version": "3432",
+  "generated_at": "2026-12-30T09:37:21.638321+09:00",
+  "site_version": "3433",
   "novels": {
     "count": 73,
     "latest": {
-      "path": "novel_fukukanri.html",
-      "title": "我輩は副管理ボンである｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-30T09:36:42+09:00"
+      "path": "novel12.html",
+      "title": "ひょえボンと わらいごえの ばんぐみ｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-30T09:37:14+09:00"
     },
     "recent": [
       {
-        "path": "novel_fukukanri.html",
-        "title": "我輩は副管理ボンである｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-30T09:36:42+09:00"
+        "path": "novel12.html",
+        "title": "ひょえボンと わらいごえの ばんぐみ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-30T09:37:14+09:00"
       },
       {
-        "path": "novel_hensyu.html",
-        "title": "我輩は副編集長である｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-30T09:36:42+09:00"
+        "path": "novel1b.html",
+        "title": "ひょえボンと はじめての おはよう｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-30T09:37:14+09:00"
       },
       {
-        "path": "novel_niji.html",
-        "title": "番外編　我輩は副館長である｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-30T09:36:42+09:00"
+        "path": "novel23.html",
+        "title": "ひょえボンの ちいさな からだ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-30T09:37:14+09:00"
       },
       {
-        "path": "novels.html",
-        "title": "ボンの しょうせつ",
-        "updated_at": "2026-12-30T09:36:42+09:00"
+        "path": "novel7.html",
+        "title": "ひょえボンの ちいさな日々｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-30T09:37:14+09:00"
       },
       {
-        "path": "novel_sakusha0.html",
-        "title": "ボンって なあに ⓪ さくしゃボンの うまれた よる｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-30T09:34:15+09:00"
+        "path": "novel9.html",
+        "title": "ひょえボンの せいちょう の しるし｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-30T09:37:14+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2800,
-    "latest_version": 3432,
+    "version_entries": 2801,
+    "latest_version": 3433,
     "latest_record_date": "2026-12-23"
   }
 }
