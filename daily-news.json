@@ -2,6 +2,11 @@
   "date": "2026-12-30",
   "entries": [
     {
+      "version": "v3432",
+      "text": "推しボンごとの 文字色を やめて、文字は 黒に そろえたよ。にじボンの3本の 題は もとに もどしたよ",
+      "href": "theme.js"
+    },
+    {
       "version": "v3431",
       "text": "小説の題を そろえたよ(ボンって なあに⓪〜⑦・にじボンの3本)",
       "href": "novels.html"
@@ -34,11 +39,6 @@
     {
       "version": "v3425",
       "text": "展示室に39番めの絵をかざったよ",
-      "href": "tenji_room.js"
-    },
-    {
-      "version": "v3424",
-      "text": "展示室に38番めの絵をかざったよ",
       "href": "tenji_room.js"
     }
   ]

@@ -317,7 +317,7 @@ var tries=0;(function add(){var row=document.getElementById("bmcopylink");if(!ro
 function firstOshi(){return window.bmOshi.first("")}
 function apply(){var on=firstOshi()==="oko";document.documentElement.classList.toggle("bm-oko-baito",on);if(!on)return;
 if(!document.getElementById("bmOkoMarkerFont")){var l=document.createElement("link");l.id="bmOkoMarkerFont";l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Yomogi&display=swap";document.head.appendChild(l)}
-if(!document.getElementById("bmOkoMarkerStyle")){var st=document.createElement("style");st.id="bmOkoMarkerStyle";st.textContent='html.bm-oko-baito h1,html.bm-oko-baito h2,html.bm-oko-baito h3,html.bm-oko-baito .top-title,html.bm-oko-baito .section-title{font-family:"Yomogi",sans-serif!important;font-weight:900!important;color:#c92d27!important;letter-spacing:.015em;text-shadow:1px 0 0 #a91f1b,-.7px .5px 0 #ed6b45,1.5px 1.5px 0 rgba(177,37,31,.22);-webkit-text-stroke:.25px #a91f1b}html.bm-oko-baito h1,html.bm-oko-baito h2{transform:rotate(-.35deg);transform-origin:left center}html.bm-oko-baito #museumLead,html.bm-oko-baito #museumSocialNote{font-family:"Yomogi",sans-serif!important;font-weight:700;color:#9f2925}html.bm-oko-baito .tdtrial-note{border-left-color:#d52d26!important;background:rgba(213,45,38,.10)!important}';document.head.appendChild(st)}
+if(!document.getElementById("bmOkoMarkerStyle")){var st=document.createElement("style");st.id="bmOkoMarkerStyle";st.textContent='html.bm-oko-baito h1,html.bm-oko-baito h2,html.bm-oko-baito h3,html.bm-oko-baito .top-title,html.bm-oko-baito .section-title{font-family:"Yomogi",sans-serif!important;font-weight:900!important;color:#000!important;letter-spacing:.015em;text-shadow:none}html.bm-oko-baito h1,html.bm-oko-baito h2{transform:rotate(-.35deg);transform-origin:left center}html.bm-oko-baito #museumLead,html.bm-oko-baito #museumSocialNote{font-family:"Yomogi",sans-serif!important;font-weight:700;color:#9f2925}html.bm-oko-baito .tdtrial-note{border-left-color:#d52d26!important;background:rgba(213,45,38,.10)!important}';document.head.appendChild(st)}
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",apply,{once:true});else apply();
 window.addEventListener("storage",function(e){if(e.key==="bm-oshis"||e.key==="bm-oshi")apply()});
@@ -376,7 +376,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
  function firstOshi(){return window.bmOshi.first("")}
  function apply(){var on=firstOshi()==="hyoe";document.documentElement.classList.toggle("bm-hyoe-crayon",on);if(!on)return;
   if(!document.getElementById("bmHyoeCrayonFont")){var l=document.createElement("link");l.id="bmHyoeCrayonFont";l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Yomogi&display=swap";document.head.appendChild(l)}
-  if(!document.getElementById("bmHyoeCrayonStyle")){var st=document.createElement("style");st.id="bmHyoeCrayonStyle";st.textContent='html.bm-hyoe-crayon body,html.bm-hyoe-crayon h1,html.bm-hyoe-crayon h2,html.bm-hyoe-crayon h3,html.bm-hyoe-crayon h4,html.bm-hyoe-crayon p,html.bm-hyoe-crayon li,html.bm-hyoe-crayon dd,html.bm-hyoe-crayon dt,html.bm-hyoe-crayon summary,html.bm-hyoe-crayon a,html.bm-hyoe-crayon label,html.bm-hyoe-crayon blockquote,html.bm-hyoe-crayon figcaption,html.bm-hyoe-crayon .sheet,html.bm-hyoe-crayon .card,html.bm-hyoe-crayon .lead,html.bm-hyoe-crayon .fine,html.bm-hyoe-crayon footer{font-family:"Yomogi",sans-serif!important;color:#263B87!important;text-shadow:.45px .35px 0 #8BA8DC,-.35px .2px 0 #A8B9E6,.25px -.35px 0 #6D86C7!important}';document.head.appendChild(st)}
+  if(!document.getElementById("bmHyoeCrayonStyle")){var st=document.createElement("style");st.id="bmHyoeCrayonStyle";st.textContent='html.bm-hyoe-crayon body,html.bm-hyoe-crayon h1,html.bm-hyoe-crayon h2,html.bm-hyoe-crayon h3,html.bm-hyoe-crayon h4,html.bm-hyoe-crayon p,html.bm-hyoe-crayon li,html.bm-hyoe-crayon dd,html.bm-hyoe-crayon dt,html.bm-hyoe-crayon summary,html.bm-hyoe-crayon a,html.bm-hyoe-crayon label,html.bm-hyoe-crayon blockquote,html.bm-hyoe-crayon figcaption,html.bm-hyoe-crayon .sheet,html.bm-hyoe-crayon .card,html.bm-hyoe-crayon .lead,html.bm-hyoe-crayon .fine,html.bm-hyoe-crayon footer{font-family:"Yomogi",sans-serif!important;color:#000!important;text-shadow:none!important}';document.head.appendChild(st)}
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",apply,{once:true});else apply();
  window.addEventListener("storage",function(e){if(e.key==="bm-oshis"||e.key==="bm-oshi")apply()});
@@ -388,13 +388,13 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 (function(){
 var IDS=["oko","niko","hyoe","mogu","nemu","tere","niji"];
 var CFG={
- oko:{font:"'Mochiy Pop One','Yomogi',sans-serif",color:"#C8402F",shadow:""},
- niko:{font:"'M PLUS Rounded 1c','Yomogi',sans-serif",color:"#B98516",shadow:""},
- hyoe:{font:"'Yomogi',sans-serif",color:"#263B87",shadow:"text-shadow:.45px .35px 0 #8BA8DC,-.35px .2px 0 #A8B9E6,.25px -.35px 0 #6D86C7"},
- mogu:{font:"'Kiwi Maru','Yomogi',sans-serif",color:"#3F7B4C",shadow:""},
- nemu:{font:"'Zen Kurenaido','Yomogi',sans-serif",color:"#7A4DB0",shadow:""},
- tere:{font:"'Klee One','Yomogi',sans-serif",color:"#D4527F",shadow:""},
- niji:{font:"'Shippori Mincho','Yomogi',serif",color:"#6F6F6F",shadow:""}
+ oko:{font:"'Mochiy Pop One','Yomogi',sans-serif",color:"#000",shadow:""},
+ niko:{font:"'M PLUS Rounded 1c','Yomogi',sans-serif",color:"#000",shadow:""},
+ hyoe:{font:"'Yomogi',sans-serif",color:"#000",shadow:""},
+ mogu:{font:"'Kiwi Maru','Yomogi',sans-serif",color:"#000",shadow:""},
+ nemu:{font:"'Zen Kurenaido','Yomogi',sans-serif",color:"#000",shadow:""},
+ tere:{font:"'Klee One','Yomogi',sans-serif",color:"#000",shadow:""},
+ niji:{font:"'Shippori Mincho','Yomogi',serif",color:"#000",shadow:""}
 };
 function selected(){return window.bmOshi.first("niji")}
 var font=document.createElement("link");font.rel="stylesheet";font.href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Klee+One&family=Kiwi+Maru&family=M+PLUS+Rounded+1c:wght@500;700&family=Shippori+Mincho:wght@500;600;700&family=Yomogi&family=Zen+Kurenaido&display=swap";font.id="bmOshiFonts";if(!document.getElementById(font.id))document.head.appendChild(font);
