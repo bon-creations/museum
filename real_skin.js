@@ -6,7 +6,7 @@ if(!SK)return;
 var H=document.documentElement,K="bm-skin",on=true;
 try{on=localStorage.getItem(K)!=="off"}catch(e){}
 function apply(){if(on)H.setAttribute("data-skin",SK);else H.removeAttribute("data-skin");var b=document.getElementById("rsToggle");if(b){b.textContent=on?"ふつうの 見た目にする":"本物風にする";b.setAttribute("aria-pressed",String(on))}var t=document.getElementById("rsTicket");if(t)t.style.display=(on&&SK==="top")?"":"none"}
-if(!document.getElementById("rscss")){var l=document.createElement("link");l.id="rscss";l.rel="stylesheet";l.href="real_skin.css?v=13";document.head.appendChild(l)}
+if(!document.getElementById("rscss")){var l=document.createElement("link");l.id="rscss";l.rel="stylesheet";l.href="real_skin.css?v=14";document.head.appendChild(l)}
 apply();
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
 window.addEventListener("DOMContentLoaded",function(){try{
