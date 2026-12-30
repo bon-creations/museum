@@ -2,6 +2,11 @@
   "date": "2026-12-30",
   "entries": [
     {
+      "version": "v3422",
+      "text": "展示室に36番めの絵をかざったよ",
+      "href": "tenji_room.js"
+    },
+    {
       "version": "v3421",
       "text": "展示室に35番めの絵をかざったよ",
       "href": "tenji_room.js"
@@ -34,11 +39,6 @@
     {
       "version": "v3415",
       "text": "展示室に27・28番めの絵をかざったよ",
-      "href": "tenji_room.js"
-    },
-    {
-      "version": "v3414",
-      "text": "展示室に26番めの絵(あいさつ)をかざったよ",
       "href": "tenji_room.js"
     }
   ]
