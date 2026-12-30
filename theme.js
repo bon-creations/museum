@@ -459,3 +459,6 @@ st.textContent='html body a.go,html body a.go *,html body .go,html body .go *,ht
 'html body [style*="color:transparent"],html body [style*="background-clip"],html body [style*="-webkit-text-fill-color"]{text-shadow:none!important}';
 (document.head||document.documentElement).appendChild(st)})();
 ;(function(){try{var s=document.createElement("style");s.textContent="body:has(#bmNotice) #bmgreet{bottom:232px!important}";document.head.appendChild(s)}catch(e){}})();
+
+/* 設定パネルの見た目(スマホの設定アプリ風) */
+(function(){try{if(document.getElementById("rscss"))return;var l=document.createElement("link");l.id="rscss";l.rel="stylesheet";l.href="real_skin.css?v=9";document.head.appendChild(l)}catch(e){}})();
