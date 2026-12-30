@@ -2,6 +2,11 @@
   "date": "2026-12-30",
   "entries": [
     {
+      "version": "v3453",
+      "text": "Bump site version",
+      "href": "koushin.html"
+    },
+    {
       "version": "v3452",
       "text": "Bump museum version to 3452",
       "href": "koushin.html"
@@ -35,11 +40,6 @@
       "version": "v3446",
       "text": "BON GALLERY・特別展示室・館内巡回・さくしゃボンの すきなもの・ガイドツアー・よびかた一覧・しりとり・ぷに・ボンの ほんのう・BON CENTRALも 本物風の 見た目に(写真アプリ・点検レポート・プロフィール帳・旅行アプリ・連絡先・トーク・育成アプリ・ヘルプ・ダッシュボード)。「ふつうの 見た目にする」で もどせます",
       "href": "real_skin.js"
-    },
-    {
-      "version": "v3445",
-      "text": "ホーム画面アプリの「ページを最新に更新」ボタンが 効かなかったのを 直した(保存してある古いデータを消して、ほんとうに 読みこみなおす)",
-      "href": "art.html"
     }
   ]
 }
