@@ -17,3 +17,82 @@ html[data-tjp] .tj-switch button[aria-pressed="false"]{color:var(--tj-ink)!impor
 html[data-tjp] .tj-go{color:var(--tj-ink)!important;text-decoration:underline}
 html[data-tjp] .tj-no{color:var(--tj-ink)!important;opacity:.7}
 html[data-tjp] .tj-nav button:disabled{opacity:.4}
+/* 本物風(real) */
+.rl-wrap{display:none;margin:14px 0 22px}
+html[data-tjlist="real"] .rl-wrap{display:block}
+html[data-tjlist="real"][data-tjp="art"] .tjp-orig{display:none}
+.rl{color:#111;text-align:left}
+.rl a{text-decoration:none;color:inherit}
+/* ゲーム: アプリストア風 */
+.rl-games{background:#f2f2f7;border-radius:18px;padding:14px 12px 8px;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+.rl-top span{display:block;font-size:12px;font-weight:700;color:#8e8e93;text-transform:uppercase;letter-spacing:.04em}
+.rl-top h2{margin:0 0 10px;font-size:30px;font-weight:800;color:#111!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+.rl-hero{display:block;position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:#222;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.rl-hero img{width:100%;height:100%;object-fit:cover;display:block}
+.rl-hcap{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff}
+.rl-hcap small{display:block;font-size:12px;opacity:.85;font-weight:700}
+.rl-hcap b{font-size:22px;line-height:1.3;color:#fff!important}
+.rl-sec{margin:18px 2px 4px;font-size:21px;font-weight:800;color:#111!important}
+.rl-rows{list-style:none;margin:0;padding:0;background:#fff;border-radius:14px}
+.rl-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-bottom:1px solid #ececf0}
+.rl-row:last-child{border-bottom:0}
+.rl-ic{flex:0 0 62px;height:62px;border-radius:14px;overflow:hidden;background:#ddd;border:1px solid rgba(0,0,0,.08)}
+.rl-ic img{width:100%;height:100%;object-fit:cover;display:block}
+.rl-mid{flex:1;min-width:0;display:flex;flex-direction:column}
+.rl-mid b{font-size:16px;line-height:1.3;color:#111!important}
+.rl-mid span{font-size:12px;color:#8e8e93!important}
+.rl-mid em{font-style:normal;font-size:12px;color:#6c6c70!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rl-get{flex:0 0 auto;min-width:64px;text-align:center;padding:7px 16px;border-radius:999px;background:#eef0f6;color:#0a63e6!important;font-weight:800;font-size:15px}
+/* 音楽: 音楽アプリ風 */
+.rl-music{background:linear-gradient(#3b2a52,#14111b 260px);border-radius:18px;padding:18px 12px 8px;color:#fff;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+.rl-album{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:10px}
+.rl-cover{width:min(62vw,240px);aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:#2a2238;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+.rl-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.rl-at h2{margin:14px 0 2px;font-size:24px;color:#fff!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+.rl-at p{margin:0;font-size:13px;color:#b9b2c7!important}
+.rl-tracks{list-style:none;margin:0;padding:0}
+.rl-trl{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.08)}
+.rl-trl i{flex:0 0 22px;text-align:center;font-style:normal;color:#9a93a8;font-size:14px}
+.rl-tc{flex:0 0 48px;height:48px;border-radius:6px;overflow:hidden;background:#2f2640;display:flex;align-items:center;justify-content:center;color:#b9b2c7}
+.rl-tc img{width:100%;height:100%;object-fit:cover;display:block}
+.rl-tn{flex:1;min-width:0;display:flex;flex-direction:column}
+.rl-tn b{font-size:15px;color:#fff!important;line-height:1.35}
+.rl-tn em{font-style:normal;font-size:12px;color:#9a93a8!important}
+.rl-trl u{text-decoration:none;color:#1ed760;font-size:18px;padding:0 6px}
+/* 絵本: ほんだな */
+.rl-ehon{background:linear-gradient(#f7ecd6,#efdcb8);border-radius:16px;padding:14px 10px 0;border:3px solid #b98a4a}
+.rl-bh{margin:0 0 8px;text-align:center;font-size:22px;color:#6b4423!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+.rl-shelf{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 6px 22px;background:linear-gradient(transparent calc(100% - 16px),#a97a42 calc(100% - 16px),#8a5f2e);border-radius:0 0 8px 8px;scrollbar-width:none}
+.rl-shelf::-webkit-scrollbar{display:none}
+.rl-book{flex:0 0 46%;max-width:210px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center}
+.rl-cv{display:block;width:100%;aspect-ratio:3/4;border-radius:4px 10px 10px 4px;overflow:hidden;background:#fff;box-shadow:-4px 0 0 #c94f4f,3px 6px 10px rgba(0,0,0,.35),inset 8px 0 8px -6px rgba(0,0,0,.35);position:relative}
+.rl-cv img{width:100%;height:100%;object-fit:cover;display:block}
+.rl-cv:after{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:linear-gradient(90deg,rgba(0,0,0,.28),transparent)}
+.rl-bt{margin-top:8px;text-align:center;font-size:13px;font-weight:800;line-height:1.4;color:#4b3320!important}
+.rl-bt small{display:block;font-size:11px;font-weight:700;color:#a0663a!important}
+.rl-bn{margin:0;text-align:center;font-size:12px;color:#7a5a38!important;padding-bottom:8px}
+/* アート: イラストSNS風 */
+.rl-art{background:#fff;border-radius:16px;border:1px solid #e6e6e6;padding:14px 0 6px;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+.rl-prof{display:flex;align-items:center;gap:12px;padding:0 14px 12px}
+.rl-prof>img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid #e8e8e8}
+.rl-prof div{flex:1;display:flex;flex-direction:column}
+.rl-prof b{font-size:17px;color:#111!important}
+.rl-prof span{font-size:13px;color:#8a8a8a!important}
+.rl-prof dl{margin:0;text-align:center}.rl-prof dt{font-weight:800;font-size:18px;color:#111}.rl-prof dd{margin:0;font-size:11px;color:#8a8a8a}
+.rl-tabs{display:flex;overflow-x:auto;border-top:1px solid #efefef;border-bottom:1px solid #efefef;scrollbar-width:none}
+.rl-tabs::-webkit-scrollbar{display:none}
+.rl-tabs button{flex:0 0 auto;min-height:44px;padding:0 14px;border:0;border-bottom:2px solid transparent;background:none;font:inherit;font-weight:700;font-size:13px;color:#8a8a8a;cursor:pointer}
+.rl-tabs button[aria-selected=true]{color:#111;border-bottom-color:#111}
+.rl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.rl-tile{position:relative;aspect-ratio:1/1;padding:0;border:0;background:#f0f0f0;cursor:pointer;overflow:hidden}
+.rl-tile img{width:100%;height:100%;object-fit:cover;display:block}
+.rl-tile i{position:absolute;right:4px;top:2px;color:#ff3b6b;font-style:normal;font-size:14px}
+.rl-lb{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:14px}
+.rl-lbs{width:min(96vw,520px);background:#fff;border-radius:14px;padding:10px;text-align:center}
+.rl-lbs img{width:100%;max-height:62vh;object-fit:contain;display:block;background:#f5f5f5;border-radius:8px}
+.rl-lbs p{margin:8px 0 2px}.rl-lbs b{display:block;font-size:15px;color:#111}.rl-lbs small{color:#8a8a8a}
+.rl-lbn{display:flex;gap:8px;justify-content:center;margin-top:8px}
+.rl-lbn button{min-width:52px;min-height:46px;border-radius:999px;border:1px solid #ddd;background:#fff;font-size:18px;cursor:pointer;color:#111}
+.rl-lbn .lk{color:#ff3b6b;font-size:22px}
+.rl-lbn .cl{padding:0 18px;font-size:14px;font-weight:700}
+.rl-top h2::before,.rl-top h2::after,.rl-at h2::before,.rl-at h2::after,.rl-bh::before,.rl-bh::after{display:none!important;content:none!important}

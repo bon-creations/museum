@@ -3,20 +3,48 @@
 var P=window.TJP_PAGE||(location.pathname.split("/").pop()||"index.html");
 var TH={"ehon.html":"ehon","games.html":"games","music.html":"music","art.html":"art"}[P];
 if(!TH)return;
-var K="bm-tjpage",H=document.documentElement,view="tenji";
-try{var v=localStorage.getItem(K);if(v==="list"||v==="tenji")view=v}catch(e){}
+var K="bm-tjpage",H=document.documentElement,view="real";
+try{var v=localStorage.getItem(K);if(v==="list"||v==="tenji"||v==="real")view=v}catch(e){}
 H.setAttribute("data-tjp",TH);
 function set(v){view=v;try{localStorage.setItem(K,v)}catch(e){}
-H.setAttribute("data-view",v);H.setAttribute("data-tjlist",v);
+H.setAttribute("data-view",v==="real"?"list":v);H.setAttribute("data-tjlist",v);
 var b=document.querySelectorAll(".tj-switch button");for(var i=0;i<b.length;i++)b[i].setAttribute("aria-pressed",String(b[i].getAttribute("data-v")===v))}
-H.setAttribute("data-view",view);H.setAttribute("data-tjlist",view);
-["tenji_room.css?v=6","tenji_page.css?v=2"].forEach(function(h,i){var id="tjpcss"+i;if(!document.getElementById(id)){var l=document.createElement("link");l.id=id;l.rel="stylesheet";l.href=h;document.head.appendChild(l)}});
+H.setAttribute("data-view",view==="real"?"list":view);H.setAttribute("data-tjlist",view);
+["tenji_room.css?v=6","tenji_page.css?v=4"].forEach(function(h,i){var id="tjpcss"+i;if(!document.getElementById(id)){var l=document.createElement("link");l.id=id;l.rel="stylesheet";l.href=h;document.head.appendChild(l)}});
 function txt(e){return(e?e.textContent:"").replace(/\s+/g," ").trim()}
 function ytThumb(card){var f=card.querySelector("iframe");if(!f)return"";var m=(f.getAttribute("src")||"").match(/embed\/([\w-]{6,})/);return m?"https://i.ytimg.com/vi/"+m[1]+"/hqdefault.jpg":""}
+
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function esc(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function go(it,e){if(it.ext)return;var t=it.scroll&&it.href&&it.href.length>1&&document.querySelector(it.href);if(t){e.preventDefault();set("list");setTimeout(function(){t.scrollIntoView({behavior:"smooth",block:"start"})},50)}}
+function buildReal(R){var box=el("section","rl rl-"+TH);var r=R[0],it=r.items;
+if(TH==="games"){box.innerHTML='<div class="rl-top"><span>Today</span><h2>ゲーム</h2></div>';
+ var h=it[0];var hero=el("a","rl-hero");hero.href=h.ext||h.href||"#";if(h.ext){hero.target="_blank";hero.rel="noopener"}
+ hero.innerHTML=(h.img?'<img src="'+esc(h.img)+'" alt="">':'')+'<div class="rl-hcap"><small>きょうの おすすめ</small><b>'+esc(h.name)+'</b></div>';hero.addEventListener("click",function(e){go(h,e)});box.appendChild(hero);
+ box.appendChild(el("h3","rl-sec","ぜんぶの ゲーム"));var ul=el("ul","rl-rows");
+ it.forEach(function(g){var li=el("li","rl-row");var a=el("a","rl-ic");a.href=g.href||"#";a.innerHTML=g.img?'<img loading="lazy" src="'+esc(g.img)+'" alt="">':"";a.addEventListener("click",function(e){go(g,e)});
+  var mid=el("div","rl-mid",'<b>'+esc(g.name)+'</b><span>'+esc(g.tag||"BON CREATIONS")+'</span><em>'+esc((g.desc||"").slice(0,44))+'</em>');
+  var b=el("a","rl-get",g.ext?"あそぶ":"みる");b.href=g.ext||g.href||"#";if(g.ext){b.target="_blank";b.rel="noopener"}b.addEventListener("click",function(e){go(g,e)});
+  li.appendChild(a);li.appendChild(mid);li.appendChild(b);ul.appendChild(li)});box.appendChild(ul)}
+else if(TH==="music"){var c0=it[0];box.innerHTML='<div class="rl-album"><div class="rl-cover">'+(c0.img?'<img src="'+esc(c0.img)+'" alt="">':'')+'</div><div class="rl-at"><h2>BON MUSIC</h2><p>BON CREATIONS ・ '+it.length+'曲</p></div></div>';
+ var ul=el("ol","rl-tracks");it.forEach(function(g,i){var li=el("li","rl-tr");var a=el("a","rl-trl");a.href=g.href||"#";a.innerHTML='<i>'+(i+1)+'</i><span class="rl-tc">'+(g.img?'<img loading="lazy" src="'+esc(g.img)+'" alt="" onerror="this.parentNode.textContent=\'♪\'">':'♪')+'</span><span class="rl-tn"><b>'+esc(g.name)+'</b><em>BON CREATIONS</em></span><u>▶</u>';a.addEventListener("click",function(e){go(g,e)});li.appendChild(a);ul.appendChild(li)});box.appendChild(ul)}
+else if(TH==="ehon"){box.innerHTML='<h2 class="rl-bh">ボンの ほんだな</h2>';var sh=el("div","rl-shelf");
+ it.forEach(function(g){var a=el("a","rl-book");a.href=g.href;a.innerHTML='<span class="rl-cv">'+(g.img?'<img loading="lazy" src="'+esc(g.img)+'" alt="">':'')+'</span><span class="rl-bt">'+(g.tag?'<small>'+esc(g.tag)+'</small>':'')+esc(g.name)+'</span>';sh.appendChild(a)});box.appendChild(sh);box.appendChild(el("p","rl-bn","ひょうしを おすと、えほんが ひらくよ。"))}
+else if(TH==="art"){var all=[];R.forEach(function(rr){rr.items.forEach(function(x){all.push({n:x.name,src:x.img,s:rr.title.replace(/ 展示室$/,"")})})});
+ box.innerHTML='<div class="rl-prof"><img src="icon_round_niji.png" alt=""><div><b>ボンちゃんの アート</b><span>@BON_CREATIONS</span></div><dl><dt>'+all.length+'</dt><dd>さくひん</dd></dl></div>';
+ var tabs=el("div","rl-tabs"),gr=el("div","rl-grid"),cur=0,names=["すべて"].concat(R.map(function(rr){return rr.title.replace(/ 展示室$/,"")}));
+ var likes={};try{likes=JSON.parse(localStorage.getItem("bm-artlike")||"{}")}catch(e){}
+ function lb(i,L){var x=L[i];var o=el("div","rl-lb");var on=likes[x.src];o.innerHTML='<div class="rl-lbs"><img src="'+esc(x.src)+'" alt=""><p><b>'+esc(x.n)+'</b><small>'+esc(x.s)+'</small></p><div class="rl-lbn"><button type="button" class="pv">◀</button><button type="button" class="lk" aria-pressed="'+(!!on)+'">'+(on?"♥":"♡")+'</button><button type="button" class="cl">とじる</button><button type="button" class="nx">▶</button></div></div>';
+  o.addEventListener("click",function(e){if(e.target===o)o.remove()});
+  o.querySelector(".cl").onclick=function(){o.remove()};o.querySelector(".pv").onclick=function(){o.remove();lb((i+L.length-1)%L.length,L)};o.querySelector(".nx").onclick=function(){o.remove();lb((i+1)%L.length,L)};
+  var k=o.querySelector(".lk");k.onclick=function(){likes[x.src]=!likes[x.src];try{localStorage.setItem("bm-artlike",JSON.stringify(likes))}catch(e){}k.textContent=likes[x.src]?"♥":"♡";k.setAttribute("aria-pressed",String(!!likes[x.src]))};document.body.appendChild(o)}
+ function draw(k){cur=k;[].forEach.call(tabs.children,function(b,i){b.setAttribute("aria-selected",String(i===k))});var L=k===0?all:all.filter(function(x){return x.s===names[k]});gr.innerHTML="";L.forEach(function(x,i){var b=el("button","rl-tile");b.type="button";b.setAttribute("aria-label",x.n);b.innerHTML='<img loading="lazy" src="'+esc(x.src)+'" alt="">'+(likes[x.src]?'<i>♥</i>':'');b.onclick=function(){lb(i,L)};gr.appendChild(b)})}
+ names.forEach(function(t,i){var b=el("button","",esc(t));b.type="button";b.onclick=function(){draw(i)};tabs.appendChild(b)});box.appendChild(tabs);box.appendChild(gr);draw(0)}
+return box}
 function rooms(){var R=[],main=document.querySelector("main")||document.body;
-if(TH==="ehon"){var it=[].slice.call(document.querySelectorAll(".ehcard")).map(function(c){var a=c.querySelector("h3 a"),im=c.querySelector("img");return a&&{name:txt(a),img:im&&im.getAttribute("src"),href:a.getAttribute("href"),go:"よむ ▶"}}).filter(Boolean);
+if(TH==="ehon"){var it=[].slice.call(document.querySelectorAll(".ehcard")).map(function(c){var a=c.querySelector("h3 a"),im=c.querySelector("img");var tg=c.querySelector(".tags .tag.on");return a&&{name:txt(a),img:im&&im.getAttribute("src"),href:a.getAttribute("href"),go:"よむ ▶",tag:tg?txt(tg):""}}).filter(Boolean);
  if(it.length)R.push({title:"ボンの えほん 展示室",sub:"ひょえボンの えほんを、ずらっと かざったよ。",items:it,anchor:document.querySelector(".ehcard"),flat:1})}
-else if(TH==="games"){var it=[].slice.call(document.querySelectorAll("main article.sheet")).map(function(c){var h=c.querySelector("h3");if(!h)return null;var im=c.querySelector("img.shot");return{name:txt(h),img:im&&im.getAttribute("src"),href:h.id?"#"+h.id:"",go:"くわしく ▶",scroll:1}}).filter(Boolean);
+else if(TH==="games"){var it=[].slice.call(document.querySelectorAll("main article.sheet")).map(function(c){var h=c.querySelector("h3");if(!h)return null;var im=c.querySelector("img.shot");var ps=[].slice.call(c.querySelectorAll("p")).filter(function(p){return!p.classList.contains("oshi")&&!p.classList.contains("fine")&&txt(p).length>6}),g=c.querySelector("a.go[href^=http]"),tg=c.querySelector(".tags .tag:not(.on):not(.st-upd):not(.st-done)");return{name:txt(h),img:im&&im.getAttribute("src"),href:h.id?"#"+h.id:"",go:"くわしく ▶",scroll:1,desc:ps[0]?txt(ps[0]):"",ext:g&&g.href,tag:tg?txt(tg):""}}).filter(Boolean);
  if(it.length)R.push({title:"ボンたちの ゲーム 展示室",sub:"がめんの 額から、あそびたい ゲームを えらんでね。",items:it,anchor:document.querySelector("main article.sheet"),flat:1})}
 else if(TH==="music"){var it=[].slice.call(document.querySelectorAll("article.sheet.track")).map(function(c){var h=c.querySelector("h3");if(!h)return null;var im=c.querySelector("figure img");return{name:txt(h),img:(im&&im.getAttribute("src"))||ytThumb(c),href:c.id?"#"+c.id:"",go:"きく ▶",scroll:1}}).filter(Boolean);
  if(it.length)R.push({title:"BON MUSIC 展示室",sub:"ジャケットの 額から、きょくへ とべるよ。",items:it,anchor:document.querySelector("article.sheet.track"),flat:1})}
@@ -28,9 +56,9 @@ window.addEventListener("DOMContentLoaded",function(){try{
 var R=rooms();if(!R.length)return;var n=0;
 var first=R[0].anchor;var host=first;while(host.parentNode&&host.parentNode!==(document.querySelector("main")||document.body))host=host.parentNode;
 var sw=document.createElement("div");sw.className="tj-switch";sw.setAttribute("role","group");sw.setAttribute("aria-label","見た目のきりかえ");
-sw.innerHTML='<button type="button" data-v="tenji">展示室</button><button type="button" data-v="list">ふつうの一覧</button>';
+var RL={games:"ストア風",music:"音楽アプリ風",ehon:"ほんだな",art:"イラストSNS風"}[TH];sw.innerHTML='<button type="button" data-v="real">'+RL+'</button><button type="button" data-v="tenji">展示室</button><button type="button" data-v="list">ふつうの一覧</button>';
 sw.addEventListener("click",function(e){var b=e.target.closest("button");if(b)set(b.getAttribute("data-v"))});
-host.parentNode.insertBefore(sw,host);
+host.parentNode.insertBefore(sw,host);var rb=buildReal(R);rb.className+=" rl-wrap";host.parentNode.insertBefore(rb,host);
 R.forEach(function(r){var room=document.createElement("section");room.className="tj-room";
 var tt=document.createElement("div");tt.className="tj-title";tt.textContent=r.title;room.appendChild(tt);
 if(r.sub){var sb=document.createElement("p");sb.className="tj-sub";sb.textContent=r.sub.length>120?r.sub.slice(0,118)+"…":r.sub;room.appendChild(sb)}
