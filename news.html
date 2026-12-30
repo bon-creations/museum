@@ -275,7 +275,24 @@ h2{font-size:20px;margin-bottom:12px}
 .news summary{flex-wrap:wrap}
 .news .latest{flex-basis:100%;order:3;font-size:15px;line-height:1.5;padding-right:24px}
 .news .latest time{color:var(--khaki);margin-right:6px}
-.news[open] .latest{display:none}.nweb h2{font-size:20px}.nweb .newband{margin:6px 0}</style></head>
+.news[open] .latest{display:none}.nweb h2{font-size:20px}.nweb .newband{margin:6px 0}</style><style>
+/* お知らせ：木枠つきコルク掲示板 */
+body{background:#d8c69f;background-image:repeating-linear-gradient(0deg,rgba(82,59,31,.045) 0 1px,transparent 1px 7px),linear-gradient(120deg,#e7d6b2,#c8b184)}
+main{max-width:52rem;padding:clamp(20px,4vw,38px);background:linear-gradient(135deg,#8a623c,#563a25 48%,#9a7048);border:7px solid #4b3422;border-radius:12px;box-shadow:0 5px 0 #2f241a,0 16px 30px rgba(35,25,15,.32),inset 0 0 0 3px #c49a65}
+main>.band:first-child{height:9px;margin:0 2px 18px;opacity:.9}
+main>header{background:#f2e4c8;border:1px solid #a98b5d;border-radius:3px;padding:18px 20px 16px;box-shadow:0 3px 7px rgba(30,20,10,.22);transform:rotate(-.25deg)}
+main>header .back{margin-bottom:5px}
+.njg{box-shadow:2px 4px 0 rgba(35,25,15,.2);border-radius:3px!important}
+.newband a.nbc,.news,.bmfold{border-radius:3px 5px 3px 5px;box-shadow:2px 4px 0 rgba(35,25,15,.2),inset 0 0 0 1px rgba(176,122,60,.12)}
+.newband a.nbc:nth-of-type(odd){transform:rotate(-.35deg)}
+.newband a.nbc:nth-of-type(even){transform:rotate(.3deg)}
+.news{border-left:7px solid var(--khaki);background:repeating-linear-gradient(0deg,#fff8ea 0 31px,#eadfca 31px 32px)}
+.news>summary{background:rgba(255,248,234,.9)}
+.news ul{padding-top:8px}
+.bmfold{background:#fff8ea}
+footer{background:#f2e4c8;padding:14px 16px!important;border:1px solid #a98b5d;border-radius:3px;box-shadow:2px 3px 0 rgba(35,25,15,.18)}
+@media(max-width:560px){main{padding:14px;border-width:5px;border-radius:8px}main>header{padding:14px}.newband a.nbc{transform:none!important}}
+</style></head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
