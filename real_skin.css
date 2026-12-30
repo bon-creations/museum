@@ -216,3 +216,34 @@ html[data-skin="dex"] .char p{color:#333!important}
 #bmsetpanel button.sb[aria-pressed=true]{background:#34c759!important;color:#fff!important}
 #bmsetpanel .sec *{color:inherit}
 #bmsetpanel .sec .small,#bmsetpanel .sec small,#bmsetpanel .sec p{color:#6c6c70!important}
+
+/* おうち = トモダチコレクション風(明るい水色・ぷっくりボタン・太いふち) */
+html[data-skin="home"] .band{display:none}
+html[data-skin="home"] body{background:radial-gradient(circle,#fff 2px,transparent 2.5px) 0 0/28px 28px,linear-gradient(#bfe8ff,#e6f7ff 45%,#fff6d8)!important;background-image:radial-gradient(circle,#fff 2px,transparent 2.5px),linear-gradient(#bfe8ff,#e6f7ff 45%,#fff6d8)!important}
+html[data-skin="home"] main>header{background:#fff;border:4px solid #ffb300;border-radius:28px;padding:10px 14px;box-shadow:0 6px 0 #ff9100;margin-top:8px;text-align:center}
+html[data-skin="home"] main>header h1{color:#e65100!important;font-size:26px}
+html[data-skin="home"] section>h2,html[data-skin="home"] h2{display:inline-block;background:#ff7043!important;color:#fff!important;border:3px solid #fff!important;border-radius:999px!important;padding:2px 16px!important;box-shadow:0 3px 0 #d84315!important;font-size:18px!important;text-shadow:0 1px 0 rgba(0,0,0,.2)}
+html[data-skin="home"] h2::after{display:none}
+html[data-skin="home"] h2 svg{display:none}
+html[data-skin="home"] .ohbtn,html[data-skin="home"] .go,html[data-skin="home"] button.hmgo,html[data-skin="home"] .acts button{background:linear-gradient(#ffe066,#ffb300)!important;color:#5a3300!important;border:3px solid #fff!important;border-radius:999px!important;box-shadow:0 4px 0 #e08a00,0 0 0 2px #ffb300!important;font-weight:800!important;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+html[data-skin="home"] .ohbtn:active,html[data-skin="home"] .go:active{transform:translateY(3px);box-shadow:0 1px 0 #e08a00,0 0 0 2px #ffb300!important}
+html[data-skin="home"] .ohbtn.ghost{background:linear-gradient(#e3f6ff,#9fd8f5)!important;color:#0b4a6e!important;box-shadow:0 4px 0 #5fb0d8,0 0 0 2px #7cc6ea!important}
+html[data-skin="home"] .ohbtn[aria-pressed=true]{background:linear-gradient(#a5f08a,#4cc23a)!important;color:#134d08!important;box-shadow:0 4px 0 #2e9a22,0 0 0 2px #4cc23a!important}
+html[data-skin="home"] .sheet,html[data-skin="home"] .hmc,html[data-skin="home"] .hmcare-baby,html[data-skin="home"] .hmlog,html[data-skin="home"] .hmev,html[data-skin="home"] .hmoshi-card,html[data-skin="home"] .ohpanel,html[data-skin="home"] details.bmfold,html[data-skin="home"] details.ohrel{background:#fff!important;border:4px solid #7cc6ea!important;border-radius:24px!important;box-shadow:0 5px 0 #5fb0d8!important}
+html[data-skin="home"] .sheet::before,html[data-skin="home"] .sheet::after{display:none!important}
+html[data-skin="home"] .ohstage{border:5px solid #ffb300!important;border-radius:26px!important;box-shadow:0 6px 0 #e08a00!important;overflow:hidden}
+html[data-skin="home"] .ohsay{background:#fff!important;border:4px solid #ff7043!important;border-radius:24px!important;box-shadow:0 4px 0 #d84315!important;color:#3a2a20!important}
+html[data-skin="home"] .ohname{color:#e65100!important;text-align:center;background:none!important}
+html[data-skin="home"] .ohtab{border-radius:16px 16px 0 0!important;border:3px solid #7cc6ea!important;background:#e3f6ff!important;color:#0b4a6e!important}
+html[data-skin="home"] .ohtab[aria-selected=true]{background:#fff!important;color:#e65100!important}
+html[data-skin="home"] .ohlv{background:#fff0f6;border-radius:999px;padding:4px 12px;border:3px solid #ff8fb8}
+html[data-skin="home"] .back{color:#0b4a6e!important}
+html[data-skin="home"] .hmcare-head,html[data-skin="home"] .hmcare-group,html[data-skin="home"] .hmcare-status,html[data-skin="home"] .hmcare-grid>*{background:#fff!important;border:4px solid #7cc6ea!important;border-radius:24px!important;box-shadow:0 5px 0 #5fb0d8!important}
+html[data-skin="home"] .hmcare-head h2{margin:2px 0!important}
+html[data-skin="home"] .hmcare-count{background:#ff8fb8!important;color:#fff!important;border:3px solid #fff;box-shadow:0 3px 0 #e0508a}
+html[data-skin="home"] .hmcare-group button,html[data-skin="home"] .hmcare-grid button,html[data-skin="home"] .hmcare-baby button,html[data-skin="home"] .hmchips button,html[data-skin="home"] [role=tab],html[data-skin="home"] .hmb,html[data-skin="home"] .hmgo{background:linear-gradient(#ffe066,#ffb300)!important;color:#5a3300!important;border:3px solid #fff!important;border-radius:999px!important;box-shadow:0 4px 0 #e08a00,0 0 0 2px #ffb300!important;font-weight:800!important}
+html[data-skin="home"] .hmcare-group button:active{transform:translateY(3px)}
+html[data-skin="home"] .hmcare-section-title b{color:#e65100!important}
+html[data-skin="home"] #hmNav{background:#fff!important;border:4px solid #ffb300!important;border-radius:26px!important;box-shadow:0 5px 0 #e08a00!important;padding:6px!important;gap:6px}
+html[data-skin="home"] #hmNav button{background:#e3f6ff!important;color:#0b4a6e!important;border:3px solid #7cc6ea!important;border-radius:18px!important;font-weight:800!important;box-shadow:0 3px 0 #5fb0d8!important}
+html[data-skin="home"] #hmNav button[aria-selected=true]{background:linear-gradient(#ffe066,#ffb300)!important;color:#5a3300!important;border-color:#fff!important;box-shadow:0 3px 0 #e08a00,0 0 0 2px #ffb300!important}

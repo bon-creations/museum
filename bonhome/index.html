@@ -2,7 +2,7 @@
 <html lang="ja" data-room="home">
 <head>
 <meta charset="utf-8">
-<meta name="site-version" content="20261230-3447">
+<meta name="site-version" content="20261230-3448">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <base href="../">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -1076,5 +1076,6 @@ function go(){if(!pn("gohan")||!pn("koryu")||!document.querySelector('.ohtab[dat
 var mo=new MutationObserver(sync);["sugo","fure"].forEach(function(t){mo.observe(pn(t),{attributes:true,attributeFilter:["hidden"]})});sync();return true}
 var k=0,iv=setInterval(function(){if(go()||++k>30)clearInterval(iv)},300)})();</script>
 <script src="bonicons.js?v=1"></script>
+<script src="real_skin.js?v=2" defer></script>
 </body>
 </html>
