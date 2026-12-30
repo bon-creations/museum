@@ -57,4 +57,5 @@ function run(){b.textContent=t.textContent="更新中…";b.disabled=t.disabled=
 try{fetch(location.href.split("#")[0],{cache:"reload"}).then(go,go)}catch(e){go()}}
 b.addEventListener("click",run);t.addEventListener("click",run);
 document.body.insertBefore(w,document.body.firstChild);var fx=function(){var bar=document.getElementById("bmcopylink");if(!bar)return;var need=bar.getBoundingClientRect().bottom+4-(w.getBoundingClientRect().top+(window.pageYOffset||0)-(parseFloat(w.style.marginTop)||0));w.style.marginTop=Math.max(0,need)+"px"};[100,500,1200,2500].forEach(function(t){setTimeout(fx,t)});window.addEventListener("resize",fx);})();</script>
+<script src="real_skin.js?v=2" defer></script>
 </body></html>

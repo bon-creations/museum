@@ -109,3 +109,41 @@ html[data-skin="wp"] .hubtabs a.go{color:#fff!important}
 html[data-skin="chat"] .sheet h3,html[data-skin="chat"] .sheet p{color:#111}
 html[data-skin="wp"] main>header{background:#fff;border-radius:16px;padding:10px 14px;margin-top:8px}
 html[data-skin="wp"] main>header h1,html[data-skin="wp"] main>header .kicker,html[data-skin="wp"] main>header a.back{color:#000!important}
+/* 共通ベース */
+html[data-skin="cal"] .band,html[data-skin="fan"] .band,html[data-skin="idc"] .band,html[data-skin="mail"] .band,html[data-skin="srch"] .band,html[data-skin="zzz"] .band,html[data-skin="job"] .band{display:none}
+html[data-skin="cal"] .sheet::before,html[data-skin="cal"] .sheet::after,html[data-skin="fan"] .sheet::before,html[data-skin="fan"] .sheet::after,html[data-skin="idc"] .sheet::before,html[data-skin="idc"] .sheet::after,html[data-skin="mail"] .sheet::before,html[data-skin="mail"] .sheet::after,html[data-skin="srch"] .sheet::before,html[data-skin="srch"] .sheet::after,html[data-skin="zzz"] .sheet::before,html[data-skin="zzz"] .sheet::after,html[data-skin="job"] .sheet::before,html[data-skin="job"] .sheet::after{display:none!important}
+html[data-skin="cal"] h2,html[data-skin="fan"] h2,html[data-skin="idc"] h2,html[data-skin="mail"] h2,html[data-skin="srch"] h2,html[data-skin="zzz"] h2,html[data-skin="job"] h2{background:none!important;border:0!important;box-shadow:none!important}
+/* カレンダーアプリ風 */
+html[data-skin="cal"] body{background:#fff!important;background-image:none!important}
+html[data-skin="cal"] main>header{border-top:6px solid #ff3b30;padding-top:8px}
+html[data-skin="cal"] .sheet{background:#fff!important;border:0!important;border-bottom:1px solid #e5e5ea!important;border-left:5px solid #ff3b30!important;border-radius:6px!important;box-shadow:none!important}
+html[data-skin="cal"] h2{color:#ff3b30!important}
+/* 推し活アプリ風 */
+html[data-skin="fan"] body{background:linear-gradient(#fff0f6,#fff)!important;background-image:linear-gradient(#fff0f6,#fff)!important}
+html[data-skin="fan"] .sheet{background:#fff!important;border:0!important;border-radius:20px!important;box-shadow:0 4px 16px rgba(255,90,150,.22)!important}
+html[data-skin="fan"] h2{color:#e5367a!important}
+html[data-skin="fan"] .go,html[data-skin="fan"] button.go{background:#ff5a9a!important;border:0!important;border-radius:999px!important;color:#fff!important;box-shadow:none!important}
+/* 会員証・ICカード風 */
+html[data-skin="idc"] body{background:#e8f0f0!important;background-image:none!important}
+html[data-skin="idc"] .sheet{background:linear-gradient(135deg,#fff,#eaf6f2)!important;border:1px solid #b8d8cf!important;border-radius:18px!important;box-shadow:0 6px 16px rgba(40,100,90,.2)!important}
+html[data-skin="idc"] h2{color:#1f6f5f!important}
+/* メール風 */
+html[data-skin="mail"] body{background:#f6f6f6!important;background-image:none!important}
+html[data-skin="mail"] .sheet{background:#fff!important;border:0!important;border-bottom:1px solid #ddd!important;border-radius:0!important;box-shadow:none!important;padding:14px 12px!important}
+html[data-skin="mail"] h2{color:#1a73e8!important}
+html[data-skin="mail"] h3{color:#202124!important}
+/* 検索風 */
+html[data-skin="srch"] body{background:#fff!important;background-image:none!important}
+html[data-skin="srch"] .sheet{background:#fff!important;border:0!important;border-bottom:1px solid #ebebeb!important;border-radius:0!important;box-shadow:none!important}
+html[data-skin="srch"] input[type=search],html[data-skin="srch"] input[type=text]{border-radius:999px!important;border:1px solid #dfe1e5!important;box-shadow:0 1px 6px rgba(32,33,36,.2)!important;min-height:46px;padding:0 16px}
+html[data-skin="srch"] h2{color:#202124!important}
+/* 睡眠アプリ風 */
+html[data-skin="zzz"] body{background:linear-gradient(#141a3a,#2a2f66)!important;background-image:linear-gradient(#141a3a,#2a2f66)!important}
+html[data-skin="zzz"] main>header{background:#fff;border-radius:16px;padding:10px 14px;margin-top:8px}
+html[data-skin="zzz"] main>header *{color:#000!important}
+html[data-skin="zzz"] .sheet{background:rgba(255,255,255,.95)!important;border:0!important;border-radius:20px!important;box-shadow:0 6px 20px rgba(0,0,0,.35)!important}
+html[data-skin="zzz"] h2{color:#fff!important}
+/* 求人アプリ風 */
+html[data-skin="job"] body{background:#f4f7f2!important;background-image:none!important}
+html[data-skin="job"] .sheet{background:#fff!important;border:0!important;border-left:6px solid #3aa655!important;border-radius:10px!important;box-shadow:0 2px 8px rgba(0,0,0,.1)!important}
+html[data-skin="job"] h2{color:#2a7d3f!important}
