@@ -1,0 +1,19 @@
+/* 展示風(絵本・ゲーム・音楽・アート・スタンプ)のページごとの色 */
+html[data-tjp]{--tj-txt:#fbeed0}
+html[data-tjp="ehon"]{--tj-wine:#4f86c4;--tj-wine2:#5b92cf;--tj-gold:#f4c95d;--tj-gold2:#b8892b;--tj-cream:#fffaf0;--tj-ink:#2d3b52;--tj-txt:#ffffff}
+html[data-tjp="games"]{--tj-wine:#1c2541;--tj-wine2:#243158;--tj-gold:#3dd6e8;--tj-gold2:#1a8d9e;--tj-cream:#e9f6ff;--tj-ink:#10203a;--tj-txt:#dff3ff}
+html[data-tjp="music"]{--tj-wine:#4b2850;--tj-wine2:#583160;--tj-gold:#e6b85c;--tj-gold2:#94702a;--tj-cream:#fbeefa;--tj-ink:#3a2140;--tj-txt:#f7e6f5}
+html[data-tjp="art"]{--tj-wine:#ece8df;--tj-wine2:#e4dfd4;--tj-gold:#222;--tj-gold2:#666;--tj-cream:#fff;--tj-ink:#222;--tj-txt:#222}
+html[data-tjp="stamp"]{--tj-wine:#f7c6d4;--tj-wine2:#f3b9cb;--tj-gold:#6dc3a1;--tj-gold2:#3e8f72;--tj-cream:#fffdf6;--tj-ink:#3b2a33;--tj-txt:#5a2a3c}
+html[data-tjp] .tj-sub,html[data-tjp] .tj-nav span,html[data-view="tenji"][data-tjp] footer,html[data-view="tenji"][data-tjp] .lead,html[data-view="tenji"][data-tjp] .gl-lead{color:var(--tj-txt)!important}
+html[data-tjp] .tj-nav button{color:var(--tj-ink)!important}
+html[data-tjp="art"][data-view="tenji"] body,html[data-tjp="stamp"][data-view="tenji"] body{background-attachment:scroll}
+html[data-tjp="games"] .tj-frame img,html[data-tjp="music"] .tj-frame img{object-fit:cover}
+html[data-tjlist="tenji"] .tjp-orig{display:none}
+html[data-tjp][data-view="tenji"] header h1,html[data-tjp][data-view="tenji"] .kicker{color:var(--tj-txt)!important}
+html[data-tjp][data-view="tenji"] .back{color:var(--tj-txt)!important}
+html[data-tjp] .tj-switch button[aria-pressed="true"]{background:var(--tj-ink)!important;color:var(--tj-cream)!important;border-color:var(--tj-gold)!important}
+html[data-tjp] .tj-switch button[aria-pressed="false"]{color:var(--tj-ink)!important}
+html[data-tjp] .tj-go{color:var(--tj-ink)!important;text-decoration:underline}
+html[data-tjp] .tj-no{color:var(--tj-ink)!important;opacity:.7}
+html[data-tjp] .tj-nav button:disabled{opacity:.4}
