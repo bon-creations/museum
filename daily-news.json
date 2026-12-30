@@ -2,6 +2,16 @@
   "date": "2026-12-30",
   "entries": [
     {
+      "version": "v3474",
+      "text": "サイト更新番号を更新",
+      "href": "koushin.html"
+    },
+    {
+      "version": "v3473",
+      "text": "サイト更新番号を更新",
+      "href": "koushin.html"
+    },
+    {
       "version": "v3472",
       "text": "サイト更新番号を更新",
       "href": "koushin.html"
@@ -29,16 +39,6 @@
     {
       "version": "v3459",
       "text": "絵本・ゲーム・音楽・アートの3つの見た目切り替えから「展示室」を削除。2つの選択肢に整理",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v3458",
-      "text": "小説一覧の「展示室」切り替えを削除。「ブックストア風」と「ふつうの一覧」はそのまま",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v3457",
-      "text": "更新番号を3457に更新",
       "href": "koushin.html"
     }
   ]
