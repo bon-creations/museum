@@ -227,6 +227,32 @@ h2{font-size:20px;margin-bottom:12px}
 .zk .zposes{flex-wrap:nowrap}.zk .zposes img{max-width:23%;height:120px;width:auto;object-fit:contain}.zk.zk .zposes img{max-width:23%;height:auto;width:auto}@media (max-width:520px){.zk.zk .zposes img{height:auto;max-width:23%}}.zk .zslot>img.zimg{height:260px;width:auto;max-width:none}@media (max-width:520px){.zk.zk .zslot>img.zimg{height:240px;max-width:75%}}.zk .zslot.zpair{gap:6px}.zk .zslot.zpair>img.zimg{height:240px;width:auto;max-width:none}@media (max-width:520px){.zk.zk .zslot.zpair{justify-content:center;flex-wrap:nowrap}.zk.zk .zslot.zpair>img.zimg{height:auto;width:auto;max-width:48%;max-height:240px}}/* 長押し保存の防止 */img,svg,video{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}img{-webkit-user-drag:none}
 </style>
 <script src="theme.js"></script>
+
+<style id="membership-card-redesign">
+body{background:radial-gradient(ellipse at 50% 8%,#e7dcc7 0,#c7b99c 70%,#a99a7e 100%);padding-block:28px 52px}
+main{max-width:48rem;padding:clamp(20px,4vw,38px);gap:30px;background:linear-gradient(145deg,#fffdf5,#f4ead7);border:1px solid #9b8969;border-radius:6px 6px 12px 12px;box-shadow:0 14px 32px rgba(49,37,22,.27),inset 0 0 0 7px rgba(255,255,255,.4)}
+main:before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:repeating-linear-gradient(90deg,#7A2434 0 16px,#fff8ea 16px 32px,#55602A 32px 48px,#fff8ea 48px 64px);border-radius:6px 6px 0 0}
+header{padding:8px 10px 16px;border-bottom:1px dashed #b9a783}
+header .back{padding:6px 12px;border:1px solid #82734f;border-radius:3px;background:#f4ead4;box-shadow:1px 2px 0 #c4b18e}
+.kicker{font-family:Arial,sans-serif;font-weight:700;letter-spacing:.22em;color:#7A2434}
+h1{font-family:"Yomogi","Zen Kurenaido",sans-serif;letter-spacing:.06em}
+h2{color:#6c5638;border-bottom:1px solid #c8b995;padding-bottom:8px}
+.gl-lead{background:rgba(239,229,207,.7);border:1px solid #c8b995;border-left:5px solid #7A2434;border-radius:2px}
+#bmcard{position:relative;margin-top:18px;padding:clamp(16px,3vw,26px);background:linear-gradient(135deg,#e8dfcc,#d9cdb5);border:1px solid #b8a783;border-radius:5px;box-shadow:inset 0 2px 5px rgba(55,42,25,.12),0 3px 8px rgba(55,42,25,.1)}
+#bmcard:before{content:"BON MUSEUM  /  MEMBERSHIP DESK";display:block;margin:0 0 14px;padding:7px 10px;background:#58633a;color:#fff8ea;font:700 11px/1.4 Arial,sans-serif;letter-spacing:.16em;text-align:center;border-radius:2px}
+#bmcard>div{margin-bottom:12px}
+#bmcard label{font-weight:700;color:#51442f}
+#bmcard input,#bmcard select{max-width:100%;min-height:44px;padding:8px 11px;border:1.5px solid #a89570;border-radius:3px;background:#fffdf7;color:#2E241C;font:inherit;box-shadow:inset 0 1px 3px rgba(50,40,25,.08)}
+#bmcard button{font:inherit;border-radius:3px;cursor:pointer}
+#bmcard canvas,#bmcard img{max-width:100%;height:auto}
+#bmcard button:focus-visible,#bmcard input:focus-visible,#bmcard select:focus-visible{outline:3px solid #7A2434;outline-offset:3px}
+#bmcard .card,#bmcard [class*="preview"],#bmcard [class*="Preview"]{border-radius:5px;box-shadow:0 5px 12px rgba(52,39,22,.16)}
+#bmcard button{border:1.5px solid #6b583b;padding:9px 14px;background:#f8efdd;color:#493d2b;box-shadow:1px 2px 0 rgba(75,58,34,.2)}
+#bmcard button:hover{background:#e9ddc4}
+#bmcard button:active{transform:translateY(1px);box-shadow:none}
+footer{border-top:1px dashed #b9a783;padding-top:16px}
+@media(max-width:560px){body{padding:12px 7px 34px}main{padding:22px 15px;gap:25px}#bmcard{padding:13px 10px}}
+</style>
 </head>
 <body>
 
