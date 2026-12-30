@@ -23,3 +23,9 @@ html[data-room="music"] .track figcaption{color:#cfc4b0}
 html[data-room="music"] .track .say .note,html[data-room="music"] .track .say>.note{background:#2f2a22;border-left-color:#B9D36A;color:#F1E4CC}
 html[data-room="music"] .track .say .note b,html[data-room="music"] .track .note>b{color:#B9D36A!important}
 html[data-room="music"] .track p.small{background:transparent;color:#F1E4CC}
+/* 文字を黒に固定したので、暗い部屋の中は明るい色を強制 */
+html[data-room="music"] .mtoc a,html[data-room="music"] .mtoc small,html[data-room="music"] .mtoc li{color:#F1E4CC!important}
+html[data-room="music"] .mtoc b{color:#B9D36A!important}
+html[data-room="music"] .track h3,html[data-room="music"] .track p,html[data-room="music"] .track small,html[data-room="music"] .track li,html[data-room="music"] .track summary,html[data-room="music"] .track dt,html[data-room="music"] .track dd,html[data-room="music"] .track .note,html[data-room="music"] .track .fine,html[data-room="music"] .track span:not(.tag):not(.chip),html[data-room="music"] .track a:not(.go){color:#F1E4CC!important}
+html[data-room="music"] .track .go{color:#fff!important}
+html[data-room="music"] .track h3::before{color:#B9D36A!important}
