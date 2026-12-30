@@ -1,14 +1,24 @@
 {
-  "generated_at": "2026-12-30T22:08:19.637977+09:00",
-  "site_version": "3479",
+  "generated_at": "2026-12-30T22:11:51.661127+09:00",
+  "site_version": "3480",
   "novels": {
     "count": 73,
     "latest": {
-      "path": "novel_punihoppe.html",
-      "title": "第4話　ひょえボンの ぷにぷに ほっぺ｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-30T22:06:35+09:00"
+      "path": "novel_funya.html",
+      "title": "ひょえボンの ふにゃ ふにゃ の いちにち｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-30T22:11:30+09:00"
     },
     "recent": [
+      {
+        "path": "novel_funya.html",
+        "title": "ひょえボンの ふにゃ ふにゃ の いちにち｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-30T22:11:30+09:00"
+      },
+      {
+        "path": "novel_sakusha1.html",
+        "title": "ボンって なあに ① 7体のボンの うまれた ひ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-30T22:10:56+09:00"
+      },
       {
         "path": "novel_punihoppe.html",
         "title": "第4話　ひょえボンの ぷにぷに ほっぺ｜ボンちゃんの小さな博物館",
@@ -23,16 +33,6 @@
         "path": "novel5.html",
         "title": "ひょえボンと はじめての おふろ｜ボンちゃんの小さな博物館",
         "updated_at": "2026-12-30T22:06:25+09:00"
-      },
-      {
-        "path": "novel23.html",
-        "title": "ひょえボンの ちいさな からだ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-30T22:06:03+09:00"
-      },
-      {
-        "path": "novel_zosui.html",
-        "title": "ひょえボンの ほやほや雑炊の はじまり｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-30T22:05:35+09:00"
       }
     ]
   },
