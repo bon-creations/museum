@@ -33,3 +33,27 @@ html:not([data-tjlist="tenji"]) .tj-room{display:none}
 .tj-frame,.tj-frame:hover{text-decoration:none}
 .tj-nav button{display:flex;align-items:center;justify-content:center;line-height:1;font-size:18px;text-indent:0;letter-spacing:0}
 .tj-nav button{color:#6d2b35!important}
+
+/* 電子書籍ストア風 */
+.eb{display:none;margin:12px 0 24px;background:#fff;border-radius:16px;padding:14px 0 10px;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:#111}
+html[data-tjlist="real"] .eb{display:block}
+html[data-tjlist="real"] #hubp-novels section[aria-labelledby]:has(.ncard){display:none}
+.eb a{text-decoration:none;color:inherit}
+.eb-top{display:flex;align-items:baseline;justify-content:space-between;padding:0 14px 10px}
+.eb-top b{font-size:22px;font-weight:800}.eb-top span{font-size:12px;color:#888;font-weight:700;letter-spacing:.08em}
+.eb-hero{position:relative;display:block;margin:0 12px;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#222}
+.eb-hero img{width:100%;height:100%;object-fit:cover;display:block}
+.eb-hc{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;display:flex;flex-direction:column;gap:2px}
+.eb-hc small{font-size:12px;opacity:.85}.eb-hc b{font-size:19px;line-height:1.35;color:#fff}
+.eb-hc i{align-self:flex-start;margin-top:4px;font-style:normal;font-size:13px;font-weight:800;background:#fff;color:#111;border-radius:999px;padding:4px 12px}
+.eb-sh{margin:18px 14px 8px;font-size:18px;font-weight:800;color:#111!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;display:flex;align-items:baseline;justify-content:space-between}
+.eb-sh small{font-size:12px;color:#888;font-weight:700}
+.eb-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 14px 12px;scrollbar-width:none}
+.eb-row::-webkit-scrollbar{display:none}
+.eb-bk{flex:0 0 112px;scroll-snap-align:start;display:flex;flex-direction:column}
+.eb-cv{display:block;aspect-ratio:3/4;border-radius:3px 8px 8px 3px;overflow:hidden;background:linear-gradient(160deg,#f4d9a8,#e6a8a8);box-shadow:2px 4px 8px rgba(0,0,0,.28);position:relative}
+.eb-cv:after{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:linear-gradient(90deg,rgba(0,0,0,.25),transparent)}
+.eb-cv img{width:100%;height:100%;object-fit:cover;display:block}
+.eb-no{display:flex;align-items:center;justify-content:center;height:100%;padding:8px;text-align:center;font-weight:800;font-size:13px;line-height:1.4;color:#6a3b2b}
+.eb-nm{margin-top:6px;font-size:12px;font-weight:700;line-height:1.4;color:#111}
+.eb-nm small{display:block;font-size:10px;color:#888;font-weight:700}
