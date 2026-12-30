@@ -2,6 +2,11 @@
   "date": "2026-12-30",
   "entries": [
     {
+      "version": "v3459",
+      "text": "絵本・ゲーム・音楽・アートの3つの見た目切り替えから「展示室」を削除。2つの選択肢に整理",
+      "href": "koushin.html"
+    },
+    {
       "version": "v3458",
       "text": "小説一覧の「展示室」切り替えを削除。「ブックストア風」と「ふつうの一覧」はそのまま",
       "href": "koushin.html"
@@ -35,11 +40,6 @@
       "version": "v3452",
       "text": "Bump museum version to 3452",
       "href": "koushin.html"
-    },
-    {
-      "version": "v3451",
-      "text": "おうちの ボン一覧を マンションから 屋根つきの 一軒家の 見た目に",
-      "href": "real_skin.css"
     }
   ]
 }
