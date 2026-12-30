@@ -1,0 +1,61 @@
+.rs-toggle{display:block;margin:8px auto 0;min-height:36px;padding:0 14px;border:1px solid #bbb;border-radius:999px;background:#fff;color:#333;font:700 12px/1 sans-serif;cursor:pointer}
+html:not([data-skin]) .rs-search,html:not([data-skin]) .rs-prof,html:not([data-skin]) .rs-setbar{display:block}
+/* --- ヘルプセンター風 --- */
+html[data-skin="help"] body{background:#f4f6fa!important;background-image:none!important}
+html[data-skin="help"] main>header{background:linear-gradient(#2f6fed,#2557c4);color:#fff;border-radius:0 0 18px 18px;padding:18px 14px 22px;margin:0 -4px 0}
+html[data-skin="help"] main>header h1,html[data-skin="help"] main>header .kicker,html[data-skin="help"] main>header .back{color:#fff!important}
+html[data-skin="help"] main>header .band{display:none}
+html[data-skin="help"] .band{display:none}
+html[data-skin="help"] .rs-search{margin:-14px 12px 14px;padding:12px;background:#fff;border-radius:14px;box-shadow:0 4px 14px rgba(20,40,90,.14);position:relative;z-index:2}
+html[data-skin="help"] .rs-search label{display:block;font-weight:800;font-size:14px;color:#222;margin:0 0 6px}
+html[data-skin="help"] .rs-search input{width:100%;min-height:46px;padding:0 14px;border:2px solid #cfd8ee;border-radius:999px;font:inherit;font-size:16px;color:#222;background:#fff}
+html[data-skin="help"] .rs-search p{margin:6px 4px 0;font-size:13px;color:#2f6fed}
+html[data-skin="help"] section .sheet,html[data-skin="help"] section>div.sheet{background:#fff!important;border:1px solid #e3e8f2!important;border-radius:14px!important;box-shadow:none!important}
+html[data-skin="help"] details{background:#fff;border:1px solid #e3e8f2;border-radius:12px;margin:8px 0;overflow:hidden}
+html[data-skin="help"] details>summary{list-style:none;cursor:pointer;padding:14px 38px 14px 14px;font-weight:700;position:relative;min-height:48px;color:#222}
+html[data-skin="help"] details>summary::-webkit-details-marker{display:none}
+html[data-skin="help"] details>summary::after{content:"";position:absolute;right:16px;top:50%;width:9px;height:9px;border-right:2.5px solid #2f6fed;border-bottom:2.5px solid #2f6fed;transform:translateY(-70%) rotate(45deg);transition:transform .15s}
+html[data-skin="help"] details[open]>summary::after{transform:translateY(-30%) rotate(-135deg)}
+html[data-skin="help"] details.rs-hide{display:none}
+html[data-skin="help"] h2{color:#222!important;border:0!important;background:none!important;box-shadow:none!important}
+html[data-skin="help"] .hubtabs button{border-radius:999px}
+/* --- プロフィール風 --- */
+html[data-skin="prof"] body{background:#fafafa!important;background-image:none!important}
+html[data-skin="prof"] .band{display:none}
+html[data-skin="prof"] main>header{padding-bottom:0}
+html[data-skin="prof"] .rs-prof{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:10px 0 14px;padding:16px;background:#fff;border:1px solid #e6e6e6;border-radius:16px}
+html[data-skin="prof"] .rs-prof>img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 0 0 2px #e0e0e0}
+html[data-skin="prof"] .rs-pn{flex:1;min-width:0;display:flex;flex-direction:column}
+html[data-skin="prof"] .rs-pn b{font-size:20px;color:#111}
+html[data-skin="prof"] .rs-pn span{font-size:13px;color:#8a8a8a}
+html[data-skin="prof"] .rs-pn p{margin:6px 0 0;font-size:14px;color:#333}
+html[data-skin="prof"] .rs-prof .rs-toggle{flex:0 0 100%}
+html[data-skin="prof"] section .sheet,html[data-skin="prof"] article.sheet{background:#fff!important;border:1px solid #e6e6e6!important;border-radius:16px!important;box-shadow:none!important}
+html[data-skin="prof"] h2{color:#111!important;background:none!important;border:0!important;box-shadow:none!important}
+html[data-skin="prof"] details{background:#fff;border:1px solid #e6e6e6;border-radius:12px;margin:8px 0}
+html[data-skin="prof"] details>summary{min-height:46px;padding:12px 14px;font-weight:700;cursor:pointer}
+/* --- 設定アプリ風 --- */
+html[data-skin="set"] body{background:#f2f2f7!important;background-image:none!important}
+html[data-skin="set"] .band{display:none}
+html[data-skin="set"] main>header h1{font-size:30px;font-weight:800}
+html[data-skin="set"] .rs-setbar{margin:4px 0 8px}
+html[data-skin="set"] .hubtabs{display:flex;overflow-x:auto;gap:0;background:#e3e3e8;border-radius:10px;padding:2px;margin:8px 0 14px;scrollbar-width:none}
+html[data-skin="set"] .hubtabs::-webkit-scrollbar{display:none}
+html[data-skin="set"] .hubtabs button{flex:1 0 auto;min-height:36px;padding:0 12px;border:0;border-radius:8px;background:none;color:#111;font:inherit;font-size:13px;font-weight:700;cursor:pointer;box-shadow:none}
+html[data-skin="set"] .hubtabs button[aria-selected=true]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+html[data-skin="set"] section .sheet,html[data-skin="set"] section>.sheet{background:#fff!important;border:0!important;border-radius:12px!important;box-shadow:none!important}
+html[data-skin="set"] h2{font-size:13px!important;text-transform:uppercase;color:#6c6c70!important;background:none!important;border:0!important;box-shadow:none!important;margin:14px 6px 6px!important;padding:0!important}
+html[data-skin="set"] h2 svg{display:none}
+/* --- 入館チケット --- */
+.rs-ticket{display:none}
+html[data-skin="top"] .rs-ticket{display:grid;grid-template-columns:1fr 112px;margin:12px auto;max-width:560px;background:#fff7e0;border:2px solid #b07a3c;border-radius:12px;position:relative;box-shadow:0 4px 0 rgba(0,0,0,.14);color:#2e241c}
+html[data-skin="top"] .rs-ticket:before,html[data-skin="top"] .rs-ticket:after{content:"";position:absolute;left:calc(100% - 112px - 9px);width:18px;height:18px;border-radius:50%;background:#f1e4cc;border:2px solid #b07a3c}
+html[data-skin="top"] .rs-ticket:before{top:-10px;clip-path:inset(50% 0 0 0)}
+html[data-skin="top"] .rs-ticket:after{bottom:-10px;clip-path:inset(0 0 50% 0)}
+.rs-tl,.rs-tr{padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.rs-tr{border-left:2px dashed #b07a3c;text-align:center;justify-content:center}
+.rs-ticket small{font-size:11px;letter-spacing:.2em;color:#7a2434;font-weight:800}
+.rs-tl b{font-size:24px;line-height:1.2}
+.rs-tl span{font-size:13px}
+.rs-tr b{font-size:15px}.rs-tr em{font-style:normal;font-size:12px;margin-top:4px}
+html[data-skin="top"] .rs-ticket .rs-toggle{grid-column:1/-1;margin:0 auto 8px;min-height:30px;font-size:11px}
