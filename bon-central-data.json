@@ -1,44 +1,44 @@
 {
-  "generated_at": "2026-12-30T09:31:16.362197+09:00",
-  "site_version": "3430",
+  "generated_at": "2026-12-30T09:34:23.409816+09:00",
+  "site_version": "3431",
   "novels": {
     "count": 73,
     "latest": {
-      "path": "novel.html",
-      "title": "ひょえボンと はじめての おうち｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-30T09:30:23+09:00"
+      "path": "novel_fukukanri.html",
+      "title": "にじボンと 我輩は副管理ボンである｜ボンちゃんの小さな博物館",
+      "updated_at": "2026-12-30T09:34:15+09:00"
     },
     "recent": [
       {
-        "path": "novel.html",
-        "title": "ひょえボンと はじめての おうち｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-30T09:30:23+09:00"
+        "path": "novel_fukukanri.html",
+        "title": "にじボンと 我輩は副管理ボンである｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-30T09:34:15+09:00"
       },
       {
-        "path": "novel11.html",
-        "title": "ひょえボンと はじめての ようちえん｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-30T09:30:23+09:00"
+        "path": "novel_hensyu.html",
+        "title": "にじボンと 我輩は副編集長である｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-30T09:34:15+09:00"
       },
       {
-        "path": "novel12.html",
-        "title": "ひょえボンと わらいごえの ばんぐみ｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-30T09:30:23+09:00"
+        "path": "novel_niji.html",
+        "title": "番外編　にじボンと 我輩は副館長である｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-30T09:34:15+09:00"
       },
       {
-        "path": "novel16.html",
-        "title": "ひょえボンと はじめての のびのび｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-30T09:30:23+09:00"
+        "path": "novel_sakusha0.html",
+        "title": "ボンって なあに ⓪ さくしゃボンと うまれた よる｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-30T09:34:15+09:00"
       },
       {
-        "path": "novel17.html",
-        "title": "ひょえボンと はじめての お作法｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-30T09:30:23+09:00"
+        "path": "novel_sakusha1.html",
+        "title": "ボンって なあに ① 七体のボンと うまれた ひ｜ボンちゃんの小さな博物館",
+        "updated_at": "2026-12-30T09:34:15+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2798,
-    "latest_version": 3430,
+    "version_entries": 2799,
+    "latest_version": 3431,
     "latest_record_date": "2026-12-23"
   }
 }
