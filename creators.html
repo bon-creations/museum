@@ -296,7 +296,48 @@ h2{font-size:20px;margin-bottom:12px}
 .tl.future{border-left:3px dashed #7A2434;margin-bottom:0}.tl.future .dot{background:#fff;border:3px solid #7A2434}.chg{margin:0 0 12px}.chg>b{color:#7A2434;display:block;margin-bottom:2px}.chg p{margin:0 0 4px;font-size:15px;line-height:1.8}</style><style>.rcard{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;padding:0 0 12px;border-bottom:1px dashed #E3C79A}.rimg{width:64px;height:64px;object-fit:contain;flex:none;border-radius:8px}.rbody{flex:1;min-width:0}.rchip{font-size:12px;background:#F3E3C6;border-radius:10px;padding:1px 8px}.rt{font-weight:700;color:#7A2434;margin-top:3px;font-size:16px}.rd{font-size:14px;line-height:1.7}.rf{font-size:14px;margin-top:4px}.rf ul{margin:2px 0 0;padding-left:1.2em;line-height:1.8}.rl2{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px}.rlk{display:inline-block;min-height:32px;line-height:32px;font-size:14px}.rcredit{font-size:13px;line-height:1.8}.rcredit p{margin:2px 0 6px}</style><link rel="stylesheet" href="rooms.css">
 <link rel="stylesheet" href="creators-atelier.css">
 <link rel="stylesheet" href="contrast-fix.css">
-<link rel="stylesheet" href="bonpedia_wiki.css"></head>
+<link rel="stylesheet" href="bonpedia_wiki.css"><style id="creators-page-refine">
+
+/* 制作紹介: 長い記録をめぐるための目次と見出し */
+html[data-room="gallery"] #tocd>summary{
+  min-height:48px;
+  display:flex;
+  align-items:center;
+  padding:8px 12px;
+  cursor:pointer;
+  border-radius:8px;
+}
+html[data-room="gallery"] #toc a{
+  display:flex!important;
+  align-items:center;
+  min-height:42px!important;
+  padding:6px 8px!important;
+  border-radius:6px;
+  line-height:1.5;
+  text-decoration:none;
+  overflow-wrap:anywhere;
+}
+html[data-room="gallery"] #toc a:focus-visible{
+  outline:3px solid var(--vermilion,#7A2434);
+  outline-offset:2px;
+}
+html[data-room="gallery"] #toc li>ul{
+  margin:2px 0 6px!important;
+}
+html[data-room="gallery"] main section[id],
+html[data-room="gallery"] main [id^="c"]{
+  scroll-margin-top:18px;
+}
+html[data-room="gallery"] #toc{
+  box-shadow:2px 3px 0 rgba(85,96,42,.12);
+}
+@media(max-width:520px){
+  html[data-room="gallery"] #toc{padding:10px!important}
+  html[data-room="gallery"] #toc a{font-size:14px!important}
+}
+
+</style>
+</head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
