@@ -234,6 +234,46 @@ h2{font-size:20px;margin-bottom:12px}
 </style>
 <script src="theme.js"></script>
 <link rel="stylesheet" href="rooms.css">
+<style id="mini-page-refine">
+
+/* ボンたたき: 盤面とスコア表示を押しやすく */
+#mnG{
+  width:min(100%,420px,62vh);
+  gap:clamp(7px,2.3vw,12px);
+}
+#mnG .mnh{
+  min-width:0;
+  min-height:44px;
+  border-width:3px;
+  box-shadow:0 3px 0 rgba(46,36,28,.18);
+  touch-action:manipulation;
+}
+#mnG .mnh:focus-visible{
+  outline:3px solid var(--vermilion,#7A2434);
+  outline-offset:3px;
+}
+#mnG .mnh:active{filter:brightness(1.08)}
+#mnGo{
+  width:100%;
+  min-height:52px;
+  border-radius:12px;
+  font-weight:700;
+  box-shadow:0 3px 0 rgba(85,96,42,.2);
+}
+#mnGo:focus-visible{
+  outline:3px solid var(--vermilion,#7A2434);
+  outline-offset:3px;
+}
+#mnM{line-height:1.8}
+@media(max-width:380px){
+  #mnG{width:min(100%,62vh);gap:7px}
+  #mnG .mnh{border-width:2px}
+}
+@media(prefers-reduced-motion:reduce){
+  #mnG .mnh img{transition:none}
+}
+
+</style>
 </head>
 <body>
 
