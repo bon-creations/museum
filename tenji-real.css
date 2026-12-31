@@ -126,3 +126,91 @@
 /* v1127 展示一覧: 小説の本棚にあらすじを添える */
 #t-novel .tjs .tjl li{width:176px}
 #t-novel .tjs .tjl li span{padding:7px 9px 10px;font-size:12px;line-height:1.55;color:var(--mute,#5B4C3E);background:rgba(255,248,234,.82)}
+
+
+/* v1128 展示一覧: ジャンルごとの色帯と展示室の意匠 */
+#t-bon{
+  --tj-accent:#718044;
+  --tj-soft:#EEF1E3;
+  --tj-line:rgba(113,128,68,.42);
+}
+#t-game{
+  --tj-accent:#344B67;
+  --tj-soft:#E9EEF5;
+  --tj-line:rgba(52,75,103,.42);
+}
+#t-novel{
+  --tj-accent:#7A3548;
+  --tj-soft:#F5E9EC;
+  --tj-line:rgba(122,53,72,.42);
+}
+#t-music{
+  --tj-accent:#376B5B;
+  --tj-soft:#E7F1EC;
+  --tj-line:rgba(55,107,91,.42);
+}
+#t-world{
+  --tj-accent:#3B7475;
+  --tj-soft:#E7F1F0;
+  --tj-line:rgba(59,116,117,.42);
+}
+#t-gallery{
+  --tj-accent:#A56B2C;
+  --tj-soft:#F7EFE1;
+  --tj-line:rgba(165,107,44,.42);
+}
+#t-mine{
+  --tj-accent:#70568A;
+  --tj-soft:#F0EBF6;
+  --tj-line:rgba(112,86,138,.42);
+}
+#t-info{
+  --tj-accent:#765743;
+  --tj-soft:#F3ECE5;
+  --tj-line:rgba(118,87,67,.42);
+}
+.tj{
+  border-color:var(--tj-line,var(--khaki,#55602A));
+}
+.tj>summary{
+  border-left:7px solid var(--tj-accent,var(--khaki,#55602A));
+  border-radius:7px;
+  padding-left:12px;
+  background:linear-gradient(90deg,var(--tj-soft,rgba(234,217,178,.28)) 0%,rgba(255,248,234,.18) 78%);
+}
+.tj>summary b{
+  color:var(--tj-accent,var(--ink,#2E241C));
+}
+.tj>summary small{
+  padding-left:1px;
+}
+.tj[open]{
+  border-color:var(--tj-accent,var(--ochre,#B07A3C));
+}
+.tj[open]>summary{
+  color:var(--tj-accent,var(--vermilion,#7A2434));
+  border-bottom:1px solid var(--tj-line,rgba(85,96,42,.3));
+}
+.tj>.tjb>.njg2{
+  border-left-color:var(--tj-accent,var(--ochre,#B07A3C));
+  background:linear-gradient(90deg,var(--tj-soft,rgba(234,217,178,.28)),rgba(255,248,234,.45));
+}
+.tj .tjs{
+  border-color:var(--tj-line,rgba(85,96,42,.55));
+}
+.tj .tjs>summary{
+  color:var(--tj-accent,var(--ink,#2E241C));
+}
+.tj .tjs[open]{
+  background:var(--tj-soft,rgba(234,217,178,.2));
+}
+.tj .tjl li{
+  border-color:var(--tj-line,rgba(85,96,42,.35));
+}
+.tj .tjl li:has(a:hover),.tj .tjl li:has(a:focus-visible){
+  border-color:var(--tj-accent,var(--vermilion,#7A2434));
+  background:var(--tj-soft,#FFFDF7);
+}
+@media(max-width:520px){
+  .tj>summary{padding-left:10px}
+}
