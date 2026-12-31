@@ -278,6 +278,7 @@ footer{border-top:1px dashed #b9a783;padding-top:16px}
 }
 
 </style>
+<style id="card-creation-refine">#bmcard .cd-bgs{display:flex;flex-wrap:wrap;gap:7px}#bmcard .cd-b{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:0}#bmcard .cd-b img{width:34px;height:34px;object-fit:cover;border-radius:50%;flex:none}#bmcard .cd-b[aria-pressed="true"]{background:#59633a;color:#fff;border-color:#354126}#bmcard .cd-swatch{width:22px;height:22px;border:1px solid rgba(46,36,28,.4);border-radius:50%;flex:none}#bmcard .cd-preview{margin:18px 0 10px;padding:clamp(8px,2vw,16px);background:#f3ead8;border:1px dashed #a89570;border-radius:4px}#bmcard #cdCanvas{display:block;width:100%;height:auto;border:1px solid #b8a783;box-shadow:0 4px 10px rgba(52,39,22,.13)}#bmcard .cd-act{display:flex;justify-content:center;margin-top:12px}#bmcard #cdSave{min-height:50px;min-width:min(100%,260px);font-weight:700}#bmcard #cdSave:disabled{opacity:.55;cursor:wait;transform:none;box-shadow:none}#bmcard #cdSaveMsg{min-height:1.7em;margin:8px 0 0;text-align:center;font-size:14px;line-height:1.6}#bmcard .cd-disclaimer{margin:12px 0 0;padding:8px 10px;border-left:4px solid #7A2434;background:rgba(122,36,52,.07);font-size:13px;line-height:1.6}@media(max-width:560px){#bmcard .cd-b{flex:1 1 calc(50% - 7px);padding-inline:8px}#bmcard .cd-act #cdSave{width:100%}}</style>
 </head>
 <body>
 
@@ -304,12 +305,138 @@ footer{border-top:1px dashed #b9a783;padding-top:16px}
 <h1>マイ来館カード</h1>
 <div class="band thin" aria-hidden="true"></div>
 </header>
-<section aria-labelledby="ct"><h2 id="ct"><svg class="i fl" width="24" height="24" aria-hidden="true"><use href="#leaf"/></svg><span class="t">つくる</span></h2><div class="gl-lead"><p>カードに 入るのは、画面に 見えている 文字だけ。ブラウザの 中の データや 個人情報は 入らないぞ。</p></div><div id="bmcard"></div></section>
+<section aria-labelledby="ct"><h2 id="ct"><svg class="i fl" width="24" height="24" aria-hidden="true"><use href="#leaf"/></svg><span class="t">つくる</span></h2><div class="gl-lead"><p>カードに入るのは、入力したおなまえと選んだボン・背景だけ。内容は外部へ送信されず、このページの中で記念画像を作るぞ。</p></div><div id="bmcard"><div class="cd-ctl"><label for="cdName">カードに入れる おなまえ（なくても いいよ）</label><input id="cdName" type="text" maxlength="12" autocomplete="nickname" placeholder="例：ななしボン"></div><div class="cd-lbl" id="cdBonLabel">いっしょに入れるボン</div><div class="cd-bgs" id="cdBonOptions" role="group" aria-labelledby="cdBonLabel"></div><div class="cd-lbl" id="cdThemeLabel">カードの背景・織り柄</div><div class="cd-bgs" id="cdThemeOptions" role="group" aria-labelledby="cdThemeLabel"></div><div class="cd-preview"><canvas id="cdCanvas" width="960" height="600" role="img" aria-label="マイ来館カードのプレビュー">マイ来館カードのプレビュー</canvas></div><div class="cd-act"><button id="cdSave" type="button" disabled>カード画像を保存</button></div><p id="cdSaveMsg" role="status" aria-live="polite">ボンの絵を読み込んでいるぞ。</p><p class="cd-disclaimer">これは博物館の来館記念カードです。会員登録や入館認証には使えません。</p></div></section>
 <div class="bmstk" aria-hidden="true" style="display:flex;justify-content:center;align-items:flex-end;gap:4px;margin:22px 0 4px"><img src="stk_tere.webp" alt="" width="104" height="102" loading="lazy" decoding="async" style="width:104px;height:auto;transform:rotate(4deg);pointer-events:none"></div>
 <div class="band" aria-hidden="true"></div>
 <footer><div><div><b>かんがえた ひと</b>　BON CREATIONS</div><div class="fine">© BON CREATIONS</div></div></footer>
 <p style="margin:24px 0 8px"><a class="back" href="index.html">← 博物館に戻る</a></p>
 </main>
+<script id="membership-card-app">
+(function(){
+"use strict";
+var root=document.getElementById("bmcard");
+if(!root)return;
+var staff=[
+{id:"oko",name:"おこボン",icon:"icon_round_oko.png",color:"#b74639"},
+{id:"hyoe",name:"ひょえボン",icon:"icon_round_hyoe.png",color:"#4d73b8"},
+{id:"niko",name:"にこボン",icon:"icon_round_niko.png",color:"#c99b2f"},
+{id:"mogu",name:"もぐボン",icon:"icon_round_mogu.png",color:"#5b8757"},
+{id:"nemu",name:"ねむボン",icon:"icon_round_nemu.png",color:"#7862a7"},
+{id:"tere",name:"てれボン",icon:"icon_round_tere.png",color:"#d67e9a"},
+{id:"niji",name:"にじボン",icon:"icon_round_niji.png",color:"#758044"}
+];
+var themes=[
+{id:"woven",name:"草木の織り",base:"#efe4cd",panel:"#fff8e9",ink:"#33291f",accent:"#59633a",red:"#96344a",gold:"#b07a3c"},
+{id:"sunset",name:"夕焼け布",base:"#f2dfca",panel:"#fff4e6",ink:"#492c2a",accent:"#a34d3c",red:"#764b63",gold:"#c38b4c"},
+{id:"night",name:"夜の展示室",base:"#dfe2dc",panel:"#f6f4ea",ink:"#293342",accent:"#4b6276",red:"#826b91",gold:"#b08d58"}
+];
+var selectedBon="niji",selectedTheme="woven",portraits={};
+try{
+ var saved=JSON.parse(localStorage.getItem("bm-oshis")||"[]");
+ if(Array.isArray(saved)&&staff.some(function(x){return x.id===saved[0]}))selectedBon=saved[0];
+ else{var one=localStorage.getItem("bm-oshi")||"";if(staff.some(function(x){return x.id===one}))selectedBon=one}
+}catch(e){}
+var canvas=document.getElementById("cdCanvas"),ctx=canvas&&canvas.getContext("2d");
+var nameInput=document.getElementById("cdName"),saveButton=document.getElementById("cdSave"),saveMsg=document.getElementById("cdSaveMsg");
+if(!canvas||!ctx||!nameInput||!saveButton||!saveMsg){root.textContent="カード作成の準備ができなかった。ページを読み直してほしい。";return}
+function roundRect(c,x,y,w,h,r){
+ c.beginPath();c.moveTo(x+r,y);c.lineTo(x+w-r,y);c.quadraticCurveTo(x+w,y,x+w,y+r);
+ c.lineTo(x+w,y+h-r);c.quadraticCurveTo(x+w,y+h,x+w-r,y+h);c.lineTo(x+r,y+h);
+ c.quadraticCurveTo(x,y+h,x,y+h-r);c.lineTo(x,y+r);c.quadraticCurveTo(x,y,x+r,y);c.closePath();
+}
+function diamond(c,x,y,size,color){
+ c.beginPath();c.moveTo(x,y-size);c.lineTo(x+size,y);c.lineTo(x,y+size);c.lineTo(x-size,y);c.closePath();c.fillStyle=color;c.fill();
+}
+function drawCard(portrait){
+ var t=themes.find(function(x){return x.id===selectedTheme})||themes[0];
+ var person=staff.find(function(x){return x.id===selectedBon})||staff[6];
+ var name=nameInput.value.trim()||"ななしボン";
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ ctx.fillStyle=t.base;ctx.fillRect(0,0,canvas.width,canvas.height);
+ ctx.save();ctx.globalAlpha=.18;ctx.strokeStyle=t.accent;ctx.lineWidth=2;
+ for(var i=-600;i<1500;i+=34){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i+600,600);ctx.stroke()}
+ ctx.restore();
+ roundRect(ctx,22,22,916,556,22);ctx.fillStyle=t.panel;ctx.fill();ctx.lineWidth=5;ctx.strokeStyle=t.accent;ctx.stroke();
+ roundRect(ctx,40,40,880,520,14);ctx.lineWidth=2;ctx.strokeStyle=t.gold;ctx.stroke();
+ ctx.fillStyle=t.accent;ctx.fillRect(42,42,876,18);
+ for(var x=58;x<908;x+=48){diamond(ctx,x,51,8,t.gold)}
+ ctx.fillStyle=t.ink;ctx.textAlign="left";ctx.textBaseline="alphabetic";
+ ctx.font='700 25px Arial,"Hiragino Kaku Gothic ProN",sans-serif';ctx.fillText("BON CREATIONS",78,112);
+ ctx.font='700 16px Arial,sans-serif';ctx.fillStyle=t.accent;ctx.fillText("MUSEUM  /  VISITOR CARD",80,142);
+ ctx.fillStyle=t.red;ctx.fillRect(78,164,470,3);
+ ctx.fillStyle=t.ink;ctx.font='700 52px "Yomogi","Zen Kurenaido","Hiragino Kaku Gothic ProN",sans-serif';ctx.fillText("マイ来館カード",78,242);
+ ctx.font='700 45px "Yomogi","Zen Kurenaido","Hiragino Kaku Gothic ProN",sans-serif';ctx.fillStyle=t.ink;ctx.fillText(name,82,326,540);
+ ctx.font='700 23px "Yomogi","Zen Kurenaido",sans-serif';ctx.fillStyle=t.accent;ctx.fillText("推しボン",82,392);
+ ctx.font='700 30px "Yomogi","Zen Kurenaido",sans-serif';ctx.fillStyle=t.ink;ctx.fillText(person.name,82,432);
+ ctx.font='16px "Yomogi","Zen Kurenaido",sans-serif';ctx.fillStyle=t.ink;ctx.fillText("ボンたちの博物館へ ようこそ",82,488);
+ ctx.font='14px Arial,sans-serif';ctx.fillStyle=t.accent;ctx.fillText("BON MUSEUM  •  A LITTLE PLACE FULL OF BON",82,526);
+ var cx=748,cy=330,r=112;
+ ctx.beginPath();ctx.arc(cx,cy,r+12,0,Math.PI*2);ctx.fillStyle=t.gold;ctx.fill();
+ ctx.beginPath();ctx.arc(cx,cy,r+3,0,Math.PI*2);ctx.fillStyle=t.accent;ctx.fill();
+ ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.clip();ctx.fillStyle=t.base;ctx.fillRect(cx-r,cy-r,r*2,r*2);
+ if(portrait&&portrait.complete&&portrait.naturalWidth){ctx.drawImage(portrait,cx-r,cy-r,r*2,r*2)}
+ else{ctx.fillStyle=t.ink;ctx.textAlign="center";ctx.font='700 25px "Yomogi","Zen Kurenaido",sans-serif';ctx.fillText(person.name,cx,cy+8)}
+ ctx.restore();
+ ctx.beginPath();ctx.arc(cx,cy,r+5,0,Math.PI*2);ctx.lineWidth=3;ctx.strokeStyle=t.panel;ctx.stroke();
+ for(var q=0;q<8;q++){var a=q*Math.PI/4;diamond(ctx,cx+Math.cos(a)*(r+25),cy+Math.sin(a)*(r+25),7,t.red)}
+ ctx.fillStyle=t.gold;ctx.fillRect(42,540,876,18);
+ for(var xx=58;xx<908;xx+=48){diamond(ctx,xx,549,8,t.accent)}
+ canvas.setAttribute("aria-label",name+"のマイ来館カード。推しボンは"+person.name+"。背景は"+t.name+"。");
+}
+function updatePressed(container,attribute,value){
+ Array.prototype.forEach.call(container.querySelectorAll("button"),function(b){b.setAttribute("aria-pressed",b.getAttribute(attribute)===value?"true":"false")});
+}
+var bonBox=document.getElementById("cdBonOptions"),themeBox=document.getElementById("cdThemeOptions");
+staff.forEach(function(person){
+ var button=document.createElement("button");button.type="button";button.className="cd-b";button.setAttribute("data-bon",person.id);button.setAttribute("aria-pressed",person.id===selectedBon?"true":"false");
+ var img=document.createElement("img");img.src=person.icon;img.alt="";img.width=34;img.height=34;
+ var label=document.createElement("span");label.textContent=person.name;button.appendChild(img);button.appendChild(label);
+ button.addEventListener("click",function(){selectedBon=person.id;updatePressed(bonBox,"data-bon",selectedBon);render()});bonBox.appendChild(button);
+ var portrait=new Image();portraits[person.id]=portrait;
+ portrait.onload=function(){if(selectedBon===person.id)render()};
+ portrait.onerror=function(){if(selectedBon===person.id){saveButton.disabled=true;saveMsg.textContent="ボンの絵を読み込めなかった。通信状態を確かめてほしい。"}};
+ portrait.src=person.icon;
+});
+themes.forEach(function(theme){
+ var button=document.createElement("button");button.type="button";button.className="cd-b";button.setAttribute("data-theme",theme.id);button.setAttribute("aria-pressed",theme.id===selectedTheme?"true":"false");
+ var swatch=document.createElement("span");swatch.className="cd-swatch";swatch.style.background=theme.base;swatch.style.boxShadow="inset 0 0 0 4px "+theme.accent;
+ var label=document.createElement("span");label.textContent=theme.name;button.appendChild(swatch);button.appendChild(label);
+ button.addEventListener("click",function(){selectedTheme=theme.id;updatePressed(themeBox,"data-theme",selectedTheme);render()});themeBox.appendChild(button);
+});
+function render(){
+ var portrait=portraits[selectedBon],ready=!!(portrait&&portrait.complete&&portrait.naturalWidth>0);
+ saveButton.disabled=!ready;
+ if(!ready)saveMsg.textContent="ボンの絵を読み込んでいるぞ。";
+ else if(saveMsg.textContent==="ボンの絵を読み込んでいるぞ。")saveMsg.textContent="名前と背景を選んだら、カード画像を保存できるぞ。";
+ drawCard(ready?portrait:null);
+}
+nameInput.addEventListener("input",render);
+function saveDataUrl(filename){
+ try{
+  var a=document.createElement("a");a.href=canvas.toDataURL("image/png");a.download=filename;a.style.display="none";document.body.appendChild(a);a.click();a.remove();
+  saveMsg.textContent="カード画像の保存操作を始めたぞ。ブラウザの保存先を確認してくれ。";
+ }catch(e){saveMsg.textContent="画像を作れなかった。もう一度読み込んで試してほしい。"}
+}
+saveButton.addEventListener("click",function(){
+ if(saveButton.disabled)return;
+ var safe=(nameInput.value.trim()||"visitor").replace(/[\\/:*?"<>|]/g,"_").replace(/\s+/g,"_");
+ var filename="bon-museum-card-"+safe+".png";
+ if(!canvas.toBlob){saveDataUrl(filename);return}
+ try{
+  canvas.toBlob(function(blob){
+   if(!blob){saveDataUrl(filename);return}
+   try{
+    var url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=filename;a.style.display="none";document.body.appendChild(a);a.click();a.remove();
+    window.setTimeout(function(){URL.revokeObjectURL(url)},2500);
+    saveMsg.textContent="カード画像の保存操作を始めたぞ。ブラウザの保存先を確認してくれ。";
+   }catch(e){saveDataUrl(filename)}
+  },"image/png");
+ }catch(e){saveDataUrl(filename)}
+});
+updatePressed(bonBox,"data-bon",selectedBon);updatePressed(themeBox,"data-theme",selectedTheme);render();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(render);
+})();
+</script>
 <script src="koneta.js"></script><script src="stamp.js"></script><script src="museum.js"></script>
 <script>(function(){var sa=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true||location.search.indexOf("btn=1")>=0;
 if(!sa)return;
