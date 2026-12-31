@@ -231,7 +231,26 @@ h2{font-size:20px;margin-bottom:12px}
 <link rel="stylesheet" href="rooms.css">
 <link rel="stylesheet" href="contrast-fix.css">
 <style id="calendar-layout-fix">#hubp-calendar .cal-wrap{position:relative!important;left:auto!important;top:auto!important;width:100%!important;max-width:560px!important;margin:0 auto!important}</style>
-<style>main img{pointer-events:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}</style></head>
+<style>main img{pointer-events:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}</style><style id="art-view-controls">
+main{max-width:58rem}
+main details>summary{display:flex;align-items:center;justify-content:center;min-height:44px;margin:10px auto 14px!important;padding:8px 18px!important;border:2px solid var(--khaki)!important;border-radius:999px!important;background:var(--card)!important;color:var(--ink)!important;text-align:center;font-size:15px;font-weight:700;box-shadow:1px 2px 0 rgba(85,96,42,.2);cursor:pointer;list-style:none}
+main details>summary::-webkit-details-marker{display:none}
+main details[open]>summary{background:var(--vermilion)!important;border-color:var(--vermilion)!important;color:var(--card)!important}
+main details img{pointer-events:auto!important;cursor:zoom-in;border:2px solid var(--khaki);background:var(--card)}
+main details img:focus-visible{outline:3px solid var(--vermilion);outline-offset:4px}
+.art-viewer{position:fixed;inset:0;z-index:10050;display:none;flex-direction:column;gap:12px;overflow:auto;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:rgba(46,36,28,.97);color:#FFF8EA}
+.art-viewer.on{display:flex}
+.art-viewer .av-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:9px;flex:none}
+.art-viewer .av-button,.art-viewer .av-save{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:86px;padding:10px 18px;border:2px solid #FFF8EA;border-radius:999px;background:#55602A;color:#FFF8EA;font:700 15px/1.2 sans-serif;text-decoration:none;cursor:pointer}
+.art-viewer .av-save{background:#7A2434;border-color:#7A2434;color:#fff}
+.art-viewer .av-stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;margin:0}
+.art-viewer .av-stage img{display:block;max-width:100%;max-height:calc(100dvh - 132px);width:auto;height:auto;object-fit:contain;border:3px solid #FFF8EA;border-radius:8px;background:#FFF8EA}
+.art-viewer .av-caption{max-width:48rem;margin:0;color:#FFF8EA;font-size:14px;line-height:1.5;text-align:center}
+.art-viewer .av-button:focus-visible,.art-viewer .av-save:focus-visible{outline:3px solid #B07A3C;outline-offset:3px}
+@media(max-width:560px){main details div[style*="width:calc(50% - 6px)"]{width:100%!important;max-width:min(100%,420px)!important;margin-inline:auto!important}main details div[style*="width:calc(50% - 6px)"] img{width:100%;height:auto}.art-viewer .av-stage img{max-height:calc(100dvh - 145px)}}
+@media(prefers-reduced-motion:reduce){main details img{transition:none!important}}
+</style>
+</head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -386,5 +405,48 @@ if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[
 }catch(e){}})();</script>
 
 <script src="tenji_page.js?v=3" defer></script>
+<script id="art-image-viewer">
+(function(){
+  var images=[].slice.call(document.querySelectorAll('main details img'));
+  if(!images.length)return;
+  var layer=document.createElement('div');
+  layer.className='art-viewer';
+  layer.setAttribute('role','dialog');
+  layer.setAttribute('aria-modal','true');
+  layer.setAttribute('aria-label','アート作品を拡大表示');
+  var bar=document.createElement('div');bar.className='av-bar';
+  var closeButton=document.createElement('button');closeButton.type='button';closeButton.className='av-button';closeButton.textContent='閉じる';
+  var save=document.createElement('a');save.className='av-save';save.textContent='画像を保存';save.href='#';save.setAttribute('download','');
+  var stage=document.createElement('figure');stage.className='av-stage';
+  var large=document.createElement('img');large.alt='';
+  var caption=document.createElement('figcaption');caption.className='av-caption';
+  stage.appendChild(large);stage.appendChild(caption);bar.appendChild(closeButton);bar.appendChild(save);layer.appendChild(bar);layer.appendChild(stage);document.body.appendChild(layer);
+  var activeImage=null,oldOverflow='';
+  function open(image){
+    activeImage=image;
+    var src=image.currentSrc||image.src;
+    large.src=src;large.alt=image.alt||'';
+    caption.textContent=image.alt||'BON CREATIONSのアート作品';
+    var raw=image.getAttribute('src')||'art-image';
+    save.href=src;save.download=raw.split('/').pop().split('?')[0]||'art-image';
+    oldOverflow=document.body.style.overflow;document.body.style.overflow='hidden';
+    layer.classList.add('on');closeButton.focus();
+  }
+  function close(){
+    if(!layer.classList.contains('on'))return;
+    layer.classList.remove('on');document.body.style.overflow=oldOverflow;
+    if(activeImage){activeImage.focus();activeImage=null}
+  }
+  closeButton.addEventListener('click',close);
+  layer.addEventListener('click',function(e){if(e.target===layer)close()});
+  images.forEach(function(image){
+    image.setAttribute('tabindex','0');image.setAttribute('role','button');
+    image.setAttribute('aria-label',(image.alt||'アート作品')+'を大きく見る');
+    image.addEventListener('click',function(){open(image)});
+    image.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(image)}});
+  });
+  document.addEventListener('keydown',function(e){if(layer.classList.contains('on')&&e.key==='Escape')close()});
+})();
+</script>
 </body>
 </html>
