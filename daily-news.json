@@ -1,44 +1,9 @@
 {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "entries": [
     {
-      "version": "v3505",
-      "text": "Bump version to 3505",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v3504",
-      "text": "Bump version to 3504",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v3503",
-      "text": "Bump version to 3503",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v3502",
-      "text": "Bump version to 3502",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v3501",
-      "text": "Bump version to 3501",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v3500",
-      "text": "Bump version to 3500",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v3499",
-      "text": "Bump version to 3499",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v3498",
-      "text": "Bump version to 3498",
+      "version": "v3506",
+      "text": "アート・ギャラリー・壁紙／配布の画像表示と操作を改善。アートの拡大・保存、ギャラリーの写真保存、タブの表示、壁紙画像一覧の見やすさを整え、ひょえボンとおこボンの保存先を修正。",
       "href": "koushin.html"
     }
   ]
