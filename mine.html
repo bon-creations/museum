@@ -249,7 +249,43 @@ main:before{content:"";position:absolute;left:5px;top:18px;bottom:18px;width:5px
 .hubtabs button{border-radius:3px!important;box-shadow:1px 2px 0 rgba(65,48,24,.2)}
 .hubpanel{background:rgba(255,248,234,.62);border:1px solid #c8b486;border-radius:4px;padding:clamp(12px,3vw,20px)}
 @media(max-width:560px){main{padding:22px 14px 30px 25px;border-radius:5px 12px 12px 5px;box-shadow:6px 8px 0 rgba(0,0,0,.25)}main:before{left:4px}.hubpanel{padding:10px}}
-</style></head>
+</style><style id="mine-page-refine">
+
+/* 来館記録: タブの選択と内容の対応を明確に */
+.hubtabs button{min-height:46px;transition:background-color .15s ease,box-shadow .15s ease}
+.hubtabs button[aria-selected="true"]{
+  background:#7A2434;
+  border-color:#7A2434;
+  color:#fff;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.2),0 2px 0 rgba(65,48,24,.18);
+}
+.hubtabs button:focus-visible{
+  outline:3px solid #7A2434;
+  outline-offset:3px;
+  position:relative;
+  z-index:1;
+}
+.hubpanel{scroll-margin-top:18px}
+.hubpanel>section{scroll-margin-top:18px}
+#mnSum{
+  padding:9px 12px;
+  border:1px solid rgba(139,117,72,.45);
+  border-left:5px solid #7A2434;
+  border-radius:4px;
+  background:rgba(255,248,234,.8);
+  line-height:1.65;
+}
+#hubp-stamp .gl-lead,#hubp-badge .gl-lead,#hubp-fav .gl-lead,#hubp-memory .gl-lead{
+  border-left-color:#8B7548;
+}
+@media(max-width:560px){
+  .hubtabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .hubtabs button{width:100%;padding:8px 7px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.hubtabs button{transition:none}}
+
+</style>
+</head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
