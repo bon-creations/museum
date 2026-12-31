@@ -544,3 +544,153 @@ html[data-room="library"]:has(#ehls) .ehcard .sk-link a{
   html[data-room="library"]:has(#ehls) #ehls>.ehv button{padding:8px 6px;font-size:14px}
   html[data-room="library"]:has(#ehls) .ehcard{padding:11px 10px 13px}
 }
+
+
+/* v1134 小説目録: 検索・期別絞り込み・作品カードを整理 */
+html[data-room="library"]:has(#hubp-novels) .hubtabs{
+  gap:8px;
+  padding:8px;
+  border:1.5px solid rgba(85,96,42,.28);
+  border-radius:12px;
+  background:rgba(255,248,234,.72);
+}
+html[data-room="library"]:has(#hubp-novels) .hubtabs button{
+  min-height:48px;
+  border-radius:9px;
+  line-height:1.45;
+}
+html[data-room="library"]:has(#hubp-novels) .hubtabs button.on,
+html[data-room="library"]:has(#hubp-novels) .hubtabs button[aria-selected="true"]{
+  background:var(--vermilion,#7A2434);
+  border-color:var(--vermilion,#7A2434);
+  color:#fff;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.16),0 2px 0 rgba(85,36,52,.15);
+}
+html[data-room="library"]:has(#hubp-novels) .hubtabs button:focus-visible,
+html[data-room="library"]:has(#hubp-novels) .nfd>summary:focus-visible,
+html[data-room="library"]:has(#hubp-novels) .nflt button:focus-visible,
+html[data-room="library"]:has(#hubp-novels) .ncard a:focus-visible,
+html[data-room="library"]:has(#hubp-novels) #nrmore:focus-visible{
+  outline:3px solid var(--vermilion,#7A2434);
+  outline-offset:3px;
+  position:relative;
+  z-index:1;
+}
+html[data-room="library"]:has(#hubp-novels) #nrecent{
+  border-color:rgba(176,122,60,.62);
+  box-shadow:2px 3px 0 rgba(85,96,42,.1);
+}
+html[data-room="library"]:has(#hubp-novels) #nrecent>summary{
+  min-height:50px;
+  padding:8px 10px;
+}
+html[data-room="library"]:has(#hubp-novels) #nrlist{
+  padding-left:1.5em;
+}
+html[data-room="library"]:has(#hubp-novels) #nrlist li{
+  padding:7px 0;
+  border-top:1px dashed rgba(85,96,42,.22);
+  line-height:1.7;
+  overflow-wrap:anywhere;
+}
+html[data-room="library"]:has(#hubp-novels) #nrlist li:first-child{border-top:0}
+html[data-room="library"]:has(#hubp-novels) #nrlist a{
+  color:var(--ink,#2E241C);
+  font-weight:700;
+  text-decoration-thickness:1px;
+  text-underline-offset:3px;
+}
+html[data-room="library"]:has(#hubp-novels) #nrmore{
+  min-height:44px;
+  padding:7px 16px!important;
+  border-radius:8px!important;
+  font-weight:700;
+}
+html[data-room="library"]:has(#hubp-novels) .nsearch{
+  padding:12px;
+  border:1.5px solid rgba(176,122,60,.42);
+  border-radius:12px;
+  background:rgba(255,248,234,.72);
+}
+html[data-room="library"]:has(#hubp-novels) #nq{
+  min-height:50px;
+  border-radius:10px;
+  padding:10px 13px;
+  background:#fffefa;
+}
+html[data-room="library"]:has(#hubp-novels) #nq:focus-visible{
+  outline:3px solid var(--vermilion,#7A2434);
+  outline-offset:2px;
+}
+html[data-room="library"]:has(#hubp-novels) .nflt{
+  gap:7px;
+}
+html[data-room="library"]:has(#hubp-novels) .nflt button{
+  min-height:44px;
+  padding:7px 12px;
+  line-height:1.4;
+}
+html[data-room="library"]:has(#hubp-novels) .nflt button.on{
+  background:var(--vermilion,#7A2434);
+  color:#fff;
+  border-color:var(--vermilion,#7A2434);
+}
+html[data-room="library"]:has(#hubp-novels) #nn{
+  min-height:1.6em;
+  margin:9px 0 0;
+  line-height:1.6;
+}
+html[data-room="library"]:has(#hubp-novels) .nfd{
+  border-radius:12px;
+  box-shadow:2px 3px 0 rgba(85,96,42,.09);
+}
+html[data-room="library"]:has(#hubp-novels) .nfd>summary{
+  padding:8px 10px;
+}
+html[data-room="library"]:has(#hubp-novels) .ncard{
+  padding:14px 14px 15px;
+  border-radius:12px;
+  box-shadow:2px 3px 0 rgba(85,96,42,.12),inset 0 0 0 3px rgba(176,122,60,.06);
+}
+html[data-room="library"]:has(#hubp-novels) .ncard h3{
+  font-size:18px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+html[data-room="library"]:has(#hubp-novels) .ncard h3 a{
+  text-decoration-thickness:1px;
+  text-underline-offset:4px;
+}
+html[data-room="library"]:has(#hubp-novels) .ncard .tags{
+  gap:5px;
+  row-gap:6px;
+}
+html[data-room="library"]:has(#hubp-novels) .ncard .tag{
+  line-height:1.5;
+  padding:3px 9px;
+}
+html[data-room="library"]:has(#hubp-novels) .ncard .sk-link a{
+  display:inline-flex;
+  align-items:center;
+  min-height:42px;
+  padding:5px 4px;
+}
+@media(max-width:520px){
+  html[data-room="library"]:has(#hubp-novels) .hubtabs{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:6px;
+  }
+  html[data-room="library"]:has(#hubp-novels) .hubtabs button{
+    min-width:0;
+    padding:8px 6px;
+    font-size:14px;
+  }
+  html[data-room="library"]:has(#hubp-novels) .nsearch{padding:10px}
+  html[data-room="library"]:has(#hubp-novels) .nflt button{
+    flex:1 1 calc(50% - 7px);
+    padding-inline:7px;
+    font-size:13px;
+  }
+  html[data-room="library"]:has(#hubp-novels) .ncard{padding:11px 10px 12px}
+}
