@@ -121,3 +121,8 @@
  .tjb{padding-bottom:14px}
  .tjs{margin-top:14px;padding-inline:10px}
 }
+
+
+/* v1127 展示一覧: 小説の本棚にあらすじを添える */
+#t-novel .tjs .tjl li{width:176px}
+#t-novel .tjs .tjl li span{padding:7px 9px 10px;font-size:12px;line-height:1.55;color:var(--mute,#5B4C3E);background:rgba(255,248,234,.82)}
