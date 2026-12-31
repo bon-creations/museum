@@ -266,6 +266,19 @@ h2{font-size:20px;margin-bottom:12px}
 }
 
 </style>
+<style id="events-season-filters">
+.event-filter-wrap{display:flex;flex-direction:column;gap:8px;margin:14px 0 12px}
+.event-filters{display:flex;flex-wrap:wrap;gap:8px}
+.event-filters .fbtn{min-height:44px;min-width:64px;padding:9px 16px;border-radius:999px;font-size:15px;line-height:1.25}
+.event-filters .fbtn[aria-pressed="true"]{background:var(--vermilion);border-color:var(--vermilion);color:var(--card);box-shadow:none}
+.event-filter-count{margin:0;color:var(--mute);font-size:14px}
+#evL .jbc[hidden]{display:none!important}
+#evL .jbc.is-active{border-color:var(--vermilion);background:linear-gradient(110deg,#FFF8EA,#F2E3D1)}
+#evL .jbc.is-active .s{background:var(--vermilion);color:#fff8ea;border-color:var(--vermilion)}
+#evL .jbc.is-soon .s{background:var(--ochre-soft);color:var(--ink);border-color:var(--ochre)}
+#evL .jbc .s{padding:2px 8px;border:1px solid var(--khaki);border-radius:999px}
+@media(max-width:520px){.event-filters .fbtn{flex:1 1 calc(50% - 8px)}}
+</style>
 </head>
 <body>
 
@@ -296,7 +309,7 @@ h2{font-size:20px;margin-bottom:12px}
 <section aria-labelledby="ev0">
 <h2 id="ev0"><svg class="i fl" width="24" height="24" aria-hidden="true"><use href="#star"/></svg><span class="t">きせつの イベント</span></h2>
 <div class="gl-lead zintro"><p>一年の きせつの イベントに あわせて、トップに ボンの ひとことが 出るのだ。いつ なにが あるか、ここで 見られるぞ。</p><p class="small">いまの イベントは「いま」と 出て、30日まえからは「あと ○にち」と カウントダウンするよ。日にちは、あなたの 端末の 日にちだよ。</p></div>
-<div class="sheet" style="gap:12px"><div class="jbl" id="evL"></div></div>
+<div class="event-filter-wrap"><nav class="event-filters" id="event-filters" role="group" aria-label="季節で行事をしぼりこむ"><button class="fbtn event-filter" type="button" data-season="all" aria-pressed="true">すべて</button><button class="fbtn event-filter" type="button" data-season="spring" aria-pressed="false">春</button><button class="fbtn event-filter" type="button" data-season="summer" aria-pressed="false">夏</button><button class="fbtn event-filter" type="button" data-season="autumn" aria-pressed="false">秋</button><button class="fbtn event-filter" type="button" data-season="winter" aria-pressed="false">冬</button></nav><p class="event-filter-count" id="event-filter-count" aria-live="polite">行事を読み込んでおるぞ。</p></div><div class="sheet" style="gap:12px"><div class="jbl" id="evL" role="list" aria-label="季節の行事一覧"></div></div>
 </section>
 <div class="bmstk" aria-hidden="true" style="display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:6px;margin:22px 0 4px"><img src="stk_niko.webp" alt="" width="104" height="99" loading="lazy" decoding="async" style="width:104px;height:auto;transform:rotate(-2deg);pointer-events:none"></div>
 <div class="band" aria-hidden="true"></div>
@@ -307,10 +320,25 @@ h2{font-size:20px;margin-bottom:12px}
 <script src="events.js"></script>
 <script>
 (function(){
-var E=window.bmEvents,l=document.getElementById("evL"),a=E.active(E.now()).map(function(e){return e[2]});
-E.list.slice().sort(function(x,y){return x[0]-y[0]}).forEach(function(e){var c=document.createElement("div");c.className="jbc";
-c.innerHTML='<img src="icon_round_'+e[3]+'.png" alt="" width="56" height="56"><div><p class="n"></p><span class="s"></span><p class="l"></p></div>';
-c.querySelector(".n").textContent=e[2]+"（"+E.names[e[3]]+"）";var u=E.until(e,E.now()),cdn=(a.indexOf(e[2])<0&&u>0&&u<=30&&!E.nocd(e))?E.cd(u)+"・":"";c.querySelector(".s").textContent=(a.indexOf(e[2])>=0?"いま・":cdn)+E.range(e);c.querySelector(".l").textContent=e[4];l.appendChild(c)})
+var E=window.bmEvents,l=document.getElementById("evL"),a=E.active(E.now()).map(function(e){return e[2]}),buttons=[].slice.call(document.querySelectorAll(".event-filter")),count=document.getElementById("event-filter-count"),cards=[];
+function seasonFor(mm){if(mm===12||mm<=2)return "winter";if(mm<=5)return "spring";if(mm<=8)return "summer";return "autumn"}
+E.list.slice().sort(function(x,y){return x[0]-y[0]||x[2].localeCompare(y[2],"ja")}).forEach(function(e){
+ var c=document.createElement("article"),isActive=a.indexOf(e[2])>=0,u=E.until(e,E.now()),isSoon=!isActive&&u>0&&u<=30&&!E.nocd(e),cdn=isSoon?E.cd(u)+"・":"";
+ c.className="jbc"+(isActive?" is-active":"")+(isSoon?" is-soon":"");
+ c.setAttribute("role","listitem");c.setAttribute("data-season",seasonFor(Math.floor(e[0]/100)));
+ c.innerHTML='<img src="icon_round_'+e[3]+'.png" alt="" width="56" height="56"><div><p class="n"></p><span class="s"></span><p class="l"></p></div>';
+ c.querySelector(".n").textContent=e[2]+"（"+E.names[e[3]]+"）";
+ c.querySelector(".s").textContent=(isActive?"いま・":cdn)+E.range(e);
+ c.querySelector(".l").textContent=e[4];l.appendChild(c);cards.push(c)
+});
+function applySeason(key){
+ var visible=0;
+ cards.forEach(function(card){var show=key==="all"||card.getAttribute("data-season")===key;card.hidden=!show;if(show)visible++});
+ buttons.forEach(function(button){button.setAttribute("aria-pressed",button.getAttribute("data-season")===key?"true":"false")});
+ count.textContent=(key==="all"?"すべて":({spring:"春",summer:"夏",autumn:"秋",winter:"冬"}[key]))+"の行事 "+visible+"件";
+}
+buttons.forEach(function(button){button.addEventListener("click",function(){applySeason(button.getAttribute("data-season"))})});
+applySeason("all");
 })();
 </script>
 <script>(function(){var sa=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true||location.search.indexOf("btn=1")>=0;
