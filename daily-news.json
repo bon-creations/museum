@@ -2,6 +2,11 @@
   "date": "2026-12-31",
   "entries": [
     {
+      "version": "v3494",
+      "text": "Bump version to 3494",
+      "href": "koushin.html"
+    },
+    {
       "version": "v3493",
       "text": "Bump version to 3493",
       "href": "koushin.html"
@@ -34,11 +39,6 @@
     {
       "version": "v3487",
       "text": "Bump site version to 3487",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v3486",
-      "text": "Bump site version to 3486",
       "href": "koushin.html"
     }
   ]
