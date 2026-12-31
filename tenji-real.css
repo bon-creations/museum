@@ -97,3 +97,27 @@
   .tjl{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+
+/* v1126 展示一覧: 開閉操作を明確にし、状態を読み上げる */
+.tjbar{align-items:center;gap:10px}
+.tjbar .go{min-height:48px;padding:11px 17px;border-radius:10px;font-weight:700;touch-action:manipulation}
+.tjbar .go:focus-visible{outline:3px solid var(--vermilion,#7A2434);outline-offset:3px}
+.tjbar #tjOpen{background:var(--khaki,#55602A);color:#fff}
+.tjbar #tjClose{border:2px solid var(--khaki,#55602A)}
+.tjstatus{flex:1 1 100%;min-height:1.5em;padding:3px 4px;color:var(--mute,#5B4C3E);font-size:13px;line-height:1.5}
+.tj[open]>summary{color:var(--vermilion,#7A2434)}
+.tj[open]>.tjb{padding-top:8px}
+.tjs[open]{padding-bottom:12px;background:rgba(234,217,178,.34);border-style:solid}
+.tjs>summary{min-height:50px;padding:9px 5px;font-weight:700}
+.tj summary{scroll-margin-top:16px}
+@media(max-width:520px){
+ .tjbar{gap:8px}
+ .tjbar .go{flex:1 1 calc(50% - 8px);min-width:0;padding:10px 8px;font-size:14px}
+ .tjbar .go[href]{flex-basis:100%}
+ .tjstatus{padding:5px 2px}
+ .tj>summary{padding-block:13px;min-height:68px}
+ .tj>summary small{padding-right:30px}
+ .tjb{padding-bottom:14px}
+ .tjs{margin-top:14px;padding-inline:10px}
+}
