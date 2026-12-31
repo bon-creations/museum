@@ -253,6 +253,31 @@ h2{color:#6c5638;border-bottom:1px solid #c8b995;padding-bottom:8px}
 footer{border-top:1px dashed #b9a783;padding-top:16px}
 @media(max-width:560px){body{padding:12px 7px 34px}main{padding:22px 15px;gap:25px}#bmcard{padding:13px 10px}}
 </style>
+<style id="card-page-refine">
+
+/* マイ来館カード: 入力・選択・保存の操作を明確に */
+#bmcard .cd-ctl{display:flex;flex-direction:column;align-items:stretch;gap:7px}
+#bmcard .cd-ctl>label{line-height:1.6}
+#bmcard .cd-lbl{margin-top:14px;padding-top:9px;border-top:1px dashed rgba(107,88,59,.35)}
+#bmcard .cd-bgs{gap:7px}
+#bmcard .cd-b{min-height:46px}
+#bmcard .cd-b[aria-pressed="true"]{
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.25),0 2px 0 rgba(75,58,34,.18);
+}
+#bmcard .cd-b:focus-visible,#bmcard #cdSave:focus-visible{
+  outline:3px solid #7A2434;
+  outline-offset:3px;
+}
+#bmcard #cdSave{min-height:50px;min-width:min(100%,260px);font-weight:700}
+#bmcard #cdSaveMsg{min-height:1.6em;line-height:1.6}
+#bmcard canvas{background:#fffdf7}
+@media(max-width:560px){
+  #bmcard{padding:14px 11px}
+  #bmcard .cd-b{flex:1 1 calc(50% - 7px);padding-inline:8px}
+  #bmcard .cd-act #cdSave{width:100%}
+}
+
+</style>
 </head>
 <body>
 
