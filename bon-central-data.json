@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-31T22:37:28.454972+09:00",
+  "generated_at": "2026-12-31T22:38:29.143198+09:00",
   "site_version": "3490",
   "novels": {
     "count": 73,
     "latest": {
       "path": "novel_song3.html",
       "title": "ボンは ひょえボン｜ボンちゃんの小さな博物館",
-      "updated_at": "2026-12-31T22:36:59+09:00"
+      "updated_at": "2026-12-31T22:37:52+09:00"
     },
     "recent": [
       {
         "path": "novel_song3.html",
         "title": "ボンは ひょえボン｜ボンちゃんの小さな博物館",
-        "updated_at": "2026-12-31T22:36:59+09:00"
+        "updated_at": "2026-12-31T22:37:52+09:00"
       },
       {
         "path": "novel.html",
@@ -37,8 +37,8 @@
     ]
   },
   "archive": {
-    "version_entries": 2857,
-    "latest_version": 3489,
+    "version_entries": 2858,
+    "latest_version": 3490,
     "latest_record_date": "2026-12-30"
   }
 }
