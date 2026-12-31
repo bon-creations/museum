@@ -215,6 +215,59 @@ h2{font-size:20px;margin-bottom:12px}
 .zk .zposes{flex-wrap:nowrap}.zk .zposes img{max-width:23%;height:120px;width:auto;object-fit:contain}.zk.zk .zposes img{max-width:23%;height:auto;width:auto}@media (max-width:520px){.zk.zk .zposes img{height:auto;max-width:23%}}.zk .zslot>img.zimg{height:260px;width:auto;max-width:none}@media (max-width:520px){.zk.zk .zslot>img.zimg{height:240px;max-width:75%}}.zk .zslot.zpair{gap:6px}.zk .zslot.zpair>img.zimg{height:240px;width:auto;max-width:none}@media (max-width:520px){.zk.zk .zslot.zpair{justify-content:center;flex-wrap:nowrap}.zk.zk .zslot.zpair>img.zimg{height:auto;width:auto;max-width:48%;max-height:240px}}/* 長押し保存の防止 */img,svg,video{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}img{-webkit-user-drag:none}
 </style>
 <script src="theme.js"></script>
+<style id="notfound-page-refine">
+
+/* 404ページ: 検索と戻り道を押しやすく */
+#nf{scroll-margin-top:18px}
+#nf form{align-items:stretch}
+#nf form input{
+  min-height:50px!important;
+  border-radius:10px!important;
+}
+#nf form input:focus-visible{
+  outline:3px solid #7A2434;
+  outline-offset:2px;
+}
+#nf form button{
+  min-width:84px;
+  min-height:50px!important;
+  border-radius:10px!important;
+  touch-action:manipulation;
+}
+#nf form button:focus-visible,
+#nf a:focus-visible,
+main>p>.go:focus-visible{
+  outline:3px solid #B07A3C;
+  outline-offset:3px;
+  position:relative;
+  z-index:1;
+}
+#nf>p:last-of-type{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+#nf>p:last-of-type a{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  line-height:1.4;
+}
+main>p>.go{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:48px;
+}
+@media(max-width:420px){
+  #nf form{flex-wrap:wrap}
+  #nf form input{flex:1 1 100%}
+  #nf form button{width:100%}
+  #nf>p:last-of-type a{flex:1 1 calc(50% - 8px);text-align:center}
+}
+
+</style>
 </head>
 <body>
 
