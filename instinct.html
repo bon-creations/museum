@@ -235,6 +235,65 @@ h2{font-size:20px;margin-bottom:12px}
 .ndgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.ndc{position:relative;background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:10px 8px 12px;text-align:center}.ndc button.ico{border:0;background:none;padding:0;cursor:pointer;display:block;margin:0 auto;width:96px;height:96px;border-radius:50%;-webkit-tap-highlight-color:transparent}.ndc img{width:96px;height:96px;border-radius:50%;display:block}.ndc.pop img{animation:ndpop .45s}.ndc b{display:block;margin-top:6px;font-size:17px}.ndh{letter-spacing:2px;font-size:19px;color:var(--vermilion);min-height:26px}.ndh .off{color:#C9B89A}.ndl{font-size:14px;color:var(--mute)}.ndsay{min-height:3.4em;font-size:15px;line-height:1.6;margin:6px 0 0}.ndfx{position:absolute;left:50%;top:30px;font-size:22px;pointer-events:none;animation:ndup 1s forwards;color:var(--vermilion)}@keyframes ndpop{0%{transform:scale(1)}30%{transform:scale(1.12) rotate(-4deg)}60%{transform:scale(.96) rotate(3deg)}100%{transform:scale(1)}}@keyframes ndup{0%{opacity:1;transform:translate(var(--x,0),0)}100%{opacity:0;transform:translate(var(--x,0),-60px)}}.pnw{text-align:center}.pnst{display:flex;flex-direction:column;gap:8px;max-width:420px;margin:0 auto}.pnbar{display:flex;align-items:center;gap:8px;font-size:15px}.pnbar span.l{width:4.5em;text-align:left}.pnbar i{flex:1;height:14px;border:2px solid var(--ink);border-radius:8px;background:var(--card);overflow:hidden}.pnbar i b{display:block;height:100%;background:var(--leaf);transition:width .4s}.pnbtn{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.pnbtn button{font:inherit;font-size:17px;font-weight:700;min-height:48px;padding:6px 18px;border:2px solid #5E7A1E;border-radius:999px;background:#fff8e8;color:#5E7A1E;cursor:pointer}.pnbtn button:active{background:#5E7A1E;color:#fff}#pnSvg{width:220px;height:220px}#pnBody.bounce{animation:pnb .5s}#pnBody.sleep{animation:pnz 2.4s infinite}@keyframes pnb{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px)}}@keyframes pnz{0%,100%{transform:scale(1)}50%{transform:scale(1.03,.97)}}.nkc{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:12px;display:flex;gap:12px;align-items:flex-start}.nkc img{width:72px;height:72px;border-radius:50%;flex:none}.nkc .d{font-size:14px;color:var(--mute);margin:0}.nkc .n{font-weight:700;margin:2px 0 4px}.nkc .tx{margin:0;line-height:1.9}.nkl{display:flex;flex-direction:column;gap:8px}.nkl .nkc{padding:8px 10px}.nkl .nkc img{width:48px;height:48px}</style>
 <script src="theme.js"></script>
 <link rel="stylesheet" href="rooms.css">
+<style id="instinct-page-refine">
+
+/* 本能ガイド: 三つの分類を見分けやすく */
+#in1,#in2,#in3{scroll-margin-top:18px}
+#in1+.sheet,
+#in2+.sheet,
+#in3+.sheet{
+  border-radius:12px;
+  box-shadow:3px 4px 0 rgba(85,96,42,.14),inset 0 0 0 3px rgba(176,122,60,.08);
+}
+section[aria-labelledby="in1"] .sheet{
+  gap:10px;
+  padding-top:16px;
+}
+section[aria-labelledby="in1"] .sheet p:nth-of-type(odd){
+  margin:8px 0 0!important;
+  padding:7px 11px;
+  border-left:5px solid var(--vermilion,#7A2434);
+  border-radius:0 8px 8px 0;
+  background:rgba(234,217,178,.38);
+  font-size:17px;
+  line-height:1.55;
+}
+section[aria-labelledby="in1"] .sheet p:nth-of-type(even){
+  margin:0 0 4px!important;
+  padding:0 8px 8px 12px;
+  line-height:1.9!important;
+}
+section[aria-labelledby="in1"] .sheet p:nth-of-type(3){border-left-color:#3F7B4C}
+section[aria-labelledby="in1"] .sheet p:nth-of-type(5){border-left-color:#3B7475}
+section[aria-labelledby="in2"] .sheet,
+section[aria-labelledby="in3"] .sheet{
+  padding:16px 17px;
+  line-height:1.9;
+}
+section[aria-labelledby="in3"] .sheet a{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:7px 13px;
+  border:1.5px solid var(--khaki,#55602A);
+  border-radius:8px;
+  background:var(--card,#FFF8EA);
+  color:var(--vermilion,#7A2434);
+  font-weight:700;
+  text-decoration:none;
+}
+section[aria-labelledby="in3"] .sheet a:focus-visible{
+  outline:3px solid var(--vermilion,#7A2434);
+  outline-offset:3px;
+}
+@media(max-width:520px){
+  section[aria-labelledby="in1"] .sheet,
+  section[aria-labelledby="in2"] .sheet,
+  section[aria-labelledby="in3"] .sheet{padding:13px 11px}
+  section[aria-labelledby="in1"] .sheet p:nth-of-type(odd){font-size:16px}
+}
+
+</style>
 </head>
 <body>
 
