@@ -264,6 +264,54 @@ section[aria-labelledby="lt0"]>.sheet:before{content:"";position:absolute;top:-1
 footer{border-top:1px dashed #b9a783;padding-top:16px}
 @media(max-width:560px){body{padding:12px 7px 34px}main{padding:22px 15px;gap:25px}.ltp{padding:24px 16px 18px 27px!important}.ltp:before{left:17px}.ltp:after{width:34px;height:34px;right:9px;top:9px}}
 </style>
+<style id="letter-page-refine">
+
+/* おてがみ: 入力・相手・文面の選択状態を明瞭に */
+#lt0{scroll-margin-top:18px}
+#ltName{
+  min-height:50px;
+  width:100%;
+  font-size:16px;
+  padding:10px 13px;
+}
+#ltName:focus-visible{
+  outline:3px solid #7A2434;
+  outline-offset:2px;
+  border-color:#7A2434!important;
+}
+#ltB,#ltK{gap:8px}
+#ltB button,#ltK button{
+  min-height:46px;
+  padding:8px 13px;
+  line-height:1.45;
+  touch-action:manipulation;
+}
+#ltB button[aria-pressed="true"],
+#ltK button[aria-pressed="true"]{
+  background:#657044!important;
+  color:#fff!important;
+  border-color:#4d5b31!important;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.18),0 2px 0 rgba(75,58,34,.16);
+}
+#ltB button:focus-visible,#ltK button:focus-visible,
+#ltGo:focus-visible,#ltCopy:focus-visible,#ltShare:focus-visible{
+  outline:3px solid #7A2434;
+  outline-offset:3px;
+  position:relative;
+  z-index:1;
+}
+#ltGo{min-height:50px!important}
+#ltOut{min-width:0}
+#ltOut .ltp{overflow-wrap:anywhere}
+#ltAct{align-items:center}
+#ltMsg{flex:1 1 100%;line-height:1.6}
+@media(max-width:520px){
+  #ltB button,#ltK button{flex:1 1 calc(50% - 8px);min-width:0}
+  #ltAct .go{flex:1 1 100%;justify-content:center;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){#ltB button,#ltK button{transition:none}}
+
+</style>
 </head>
 <body>
 
