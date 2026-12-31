@@ -173,7 +173,7 @@ var joined=eventLog.indexOf(thisEvent)>=0;
 document.getElementById("joinEvent").disabled=joined;
 document.getElementById("joinEvent").textContent=joined?"参加済み":"このお仕事に参加する";
 document.getElementById("eventStatus").textContent=joined?"今週のお仕事に参加した記録があるよ。":"参加すると、この端末に記録されるよ。";
-function drawEventHistory(){var ul=document.getElementById("eventHistory");ul.textContent="";if(!eventLog.length){var li=document.createElement("li");li.textContent="まだ参加記録はないよ。";ul.appendChild(li);return}eventLog.slice().reverse().slice(0,8).forEach(function(id){var li=document.createElement("li"),m=id.match(/^week-(\\d{4})-(\\d{2})$/);li.textContent=m?m[1]+"年 第"+Number(m[2])+"週のお仕事に参加":"過去のお仕事に参加";ul.appendChild(li)})}
+function drawEventHistory(){var ul=document.getElementById("eventHistory");ul.textContent="";if(!eventLog.length){var li=document.createElement("li");li.textContent="まだ参加記録はないよ。";ul.appendChild(li);return}eventLog.slice().reverse().slice(0,8).forEach(function(id){var li=document.createElement("li"),m=id.match(/^week-(\d{4})-(\d{2})$/);li.textContent=m?m[1]+"年 第"+Number(m[2])+"週のお仕事に参加":"過去のお仕事に参加";ul.appendChild(li)})}
 document.getElementById("joinEvent").addEventListener("click",function(){if(eventLog.indexOf(thisEvent)>=0)return;var nextLog=eventLog.concat([thisEvent]);if(!put("bm-baito-events",nextLog)){document.getElementById("eventStatus").textContent="参加記録を保存できなかったよ。ブラウザの保存設定を確認してね。";return}eventLog=nextLog;unlock("event1");if(eventLog.length>=3)unlock("event3");this.disabled=true;this.textContent="参加済み";document.getElementById("eventStatus").textContent="参加記録を保存したよ。お仕事おつかれさま！";drawEventHistory();refresh()});
 drawEventHistory();
 
