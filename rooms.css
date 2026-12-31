@@ -222,3 +222,118 @@ html[data-room="music"] .track .go{
 @media(prefers-reduced-motion:reduce){
   html[data-room="library"] .nr-go{transition:none}
 }
+
+
+/* v1131 小説各話: 目次と章間ナビゲーションを読みやすく */
+html[data-room="library"]:has(#pro-frame) main>nav[aria-label="もくじ"]{
+  padding:16px 18px;
+  border-color:rgba(58,100,168,.55);
+  border-radius:12px;
+  background:linear-gradient(145deg,#FFFDF7,#F1E8D6);
+  box-shadow:3px 4px 0 rgba(58,100,168,.12),inset 0 0 0 3px rgba(58,100,168,.07);
+}
+html[data-room="library"]:has(#pro-frame) main>nav[aria-label="もくじ"] h3{
+  margin:0 0 10px!important;
+  padding:0 0 8px;
+  border-bottom:2px solid rgba(58,100,168,.3);
+  color:#365A8C;
+}
+html[data-room="library"]:has(#pro-frame) main>nav[aria-label="もくじ"] ol{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:6px 8px;
+  margin:0!important;
+  padding:0!important;
+  list-style:none;
+  line-height:1.5!important;
+}
+html[data-room="library"]:has(#pro-frame) main>nav[aria-label="もくじ"] li{
+  min-width:0;
+  margin:0;
+}
+html[data-room="library"]:has(#pro-frame) main>nav[aria-label="もくじ"] a{
+  display:flex;
+  align-items:center;
+  min-height:44px;
+  padding:7px 10px;
+  border:1px solid rgba(58,100,168,.22);
+  border-left:4px solid rgba(58,100,168,.55);
+  border-radius:7px;
+  background:rgba(255,248,234,.88);
+  color:var(--ink,#2E241C);
+  font-size:14px;
+  line-height:1.5;
+  text-decoration:none;
+  overflow-wrap:anywhere;
+  transition:background-color .15s ease,border-color .15s ease;
+}
+html[data-room="library"]:has(#pro-frame) main>nav[aria-label="もくじ"] a:hover{
+  border-color:#365A8C;
+  background:#fff;
+}
+html[data-room="library"]:has(#pro-frame) main>nav[aria-label="もくじ"] a:focus-visible{
+  outline:3px solid var(--vermilion,#7A2434);
+  outline-offset:2px;
+}
+html[data-room="library"]:has(#pro-frame) main section[id^="n"],
+html[data-room="library"]:has(#pro-frame) main section[id="atogaki"]{
+  scroll-margin-top:18px;
+}
+html[data-room="library"]:has(#pro-frame) .chnav{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+  margin:16px 0 4px!important;
+}
+html[data-room="library"]:has(#pro-frame) .chnav a{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  max-width:100%;
+  padding:7px 12px;
+  border:1.5px solid rgba(58,100,168,.55);
+  border-radius:9px;
+  background:#F4F0E6;
+  color:#365A8C;
+  font-weight:700;
+  line-height:1.45;
+  text-decoration:none;
+  overflow-wrap:anywhere;
+}
+html[data-room="library"]:has(#pro-frame) .chnav a:focus-visible,
+html[data-room="library"]:has(#pro-frame) .gl-lead a.go:focus-visible{
+  outline:3px solid var(--vermilion,#7A2434);
+  outline-offset:3px;
+}
+html[data-room="library"]:has(#pro-frame) .gl-lead a.go{
+  display:inline-flex;
+  align-items:center;
+  min-height:46px;
+  line-height:1.5;
+}
+@media(max-width:520px){
+  html[data-room="library"]:has(#pro-frame) main>nav[aria-label="もくじ"]{
+    padding:13px 11px;
+  }
+  html[data-room="library"]:has(#pro-frame) main>nav[aria-label="もくじ"] ol{
+    grid-template-columns:minmax(0,1fr);
+    gap:6px;
+  }
+  html[data-room="library"]:has(#pro-frame) main>nav[aria-label="もくじ"] a{
+    min-height:46px;
+    font-size:14px;
+  }
+  html[data-room="library"]:has(#pro-frame) .chnav{
+    justify-content:space-between;
+  }
+  html[data-room="library"]:has(#pro-frame) .chnav a{
+    flex:1 1 calc(50% - 8px);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  html[data-room="library"]:has(#pro-frame) main>nav[aria-label="もくじ"] a{
+    transition:none;
+  }
+}
