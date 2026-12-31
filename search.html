@@ -227,6 +227,69 @@ h2{font-size:20px;margin-bottom:12px}
 .zk .zposes{flex-wrap:nowrap}.zk .zposes img{max-width:23%;height:120px;width:auto;object-fit:contain}.zk.zk .zposes img{max-width:23%;height:auto;width:auto}@media (max-width:520px){.zk.zk .zposes img{height:auto;max-width:23%}}.zk .zslot>img.zimg{height:260px;width:auto;max-width:none}@media (max-width:520px){.zk.zk .zslot>img.zimg{height:240px;max-width:75%}}.zk .zslot.zpair{gap:6px}.zk .zslot.zpair>img.zimg{height:240px;width:auto;max-width:none}@media (max-width:520px){.zk.zk .zslot.zpair{justify-content:center;flex-wrap:nowrap}.zk.zk .zslot.zpair>img.zimg{height:auto;width:auto;max-width:48%;max-height:240px}}/* 長押し保存の防止 */img,svg,video{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}img{-webkit-user-drag:none}
 </style>
 <script src="theme.js"></script>
+<style id="search-page-refine">
+/* 検索ページ: 結果カードと入力操作を整える */
+#sf{align-items:stretch}
+#sq:focus-visible,#ssort:focus-visible,#sf button:focus-visible,
+#ssg button:focus-visible,#sf2 button:focus-visible,#sf3 button:focus-visible{
+  outline:3px solid var(--vermilion,#7A2434);
+  outline-offset:3px;
+}
+#ssg button{
+  min-height:48px;
+  padding:8px 14px;
+  line-height:1.5;
+  text-align:left;
+}
+#ssg button+button{border-top:1px solid rgba(85,96,42,.18)}
+#sf2 button[aria-pressed="true"]{
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.3),0 2px 0 rgba(85,96,42,.2);
+}
+#sr{min-width:0}
+#sr .link{
+  width:100%;
+  min-width:0;
+  align-items:flex-start;
+  padding:12px 14px;
+  gap:8px;
+  border-radius:12px;
+  background:linear-gradient(135deg,var(--card,#FFF8EA),rgba(234,217,178,.48));
+  box-shadow:2px 3px 0 rgba(85,96,42,.18);
+  overflow-wrap:anywhere;
+  transition:border-color .16s ease,box-shadow .16s ease,background .16s ease;
+}
+#sr .link .lt{gap:4px;line-height:1.5}
+#sr .link .lt b{
+  font-size:clamp(17px,4vw,19px);
+  font-weight:700;
+  line-height:1.45;
+  color:var(--ink,#2E241C);
+}
+#sr .link .lt small:first-child{
+  color:var(--vermilion,#7A2434);
+  font-weight:700;
+}
+#sr .link .lt small:last-child{
+  font-size:13px;
+  line-height:1.65;
+  color:var(--mute,#5B4C3E);
+}
+#sr .link:hover,#sr .link:focus-visible{
+  border-color:var(--vermilion,#7A2434);
+  background:#FFFDF7;
+  box-shadow:0 0 0 2px rgba(122,36,52,.1),2px 3px 0 rgba(85,96,42,.16);
+}
+#sr .link:focus-visible{outline:3px solid var(--vermilion,#7A2434);outline-offset:3px}
+#sn{min-height:1.6em;line-height:1.65}
+@media(max-width:520px){
+  #sf{gap:7px}
+  #sf input{min-height:50px!important}
+  #sf button{min-width:84px;padding-inline:14px!important}
+  #sr .link{padding:11px 12px}
+  #sr .link .lt b{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){#sr .link{transition:none}}
+</style>
 </head>
 <body>
 
