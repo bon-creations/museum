@@ -256,6 +256,38 @@ footer{border-top:2px dashed #8e7d5c;padding-top:14px!important}
 </style>
 <script src="theme.js"></script>
 <link rel="stylesheet" href="rooms.css">
+<style id="timeline-page-refine">
+
+/* 博物館年表: 最新の節目を見つけやすく */
+#t1{scroll-margin-top:18px}
+#t1>.sheet ol li{
+  line-height:1.8;
+  overflow-wrap:anywhere;
+}
+#t1>.sheet ol li b{
+  min-width:7.4em;
+  text-align:center;
+}
+#t1>.sheet ol li.latest{
+  border-left-color:#7A2434!important;
+  background:linear-gradient(105deg,#FFF8EA,#F2E3D1);
+  box-shadow:0 3px 0 rgba(122,36,52,.16),inset 0 0 0 1px rgba(122,36,52,.08);
+}
+#t1>.sheet ol li.latest b{
+  background:#7A2434;
+  border-color:#7A2434;
+  color:#fff8ea;
+}
+#tl a.go:focus-visible{
+  outline:3px solid #7A2434;
+  outline-offset:3px;
+}
+@media(max-width:520px){
+  #t1>.sheet ol li{padding:10px 10px 11px 13px!important;font-size:14px}
+  #t1>.sheet ol li b{font-size:13px}
+}
+
+</style>
 </head>
 <body>
 
@@ -284,7 +316,7 @@ footer{border-top:2px dashed #8e7d5c;padding-top:14px!important}
 </header>
 
 <section aria-labelledby="t1" id="t1"><h2 id="t1"><svg class="i fl" width="24" height="24" aria-hidden="true"><use href="#flower"/></svg><span class="t">博物館の ねんぴょう</span></h2>
-<div class="sheet plain"><ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px"><li style="padding-left:12px;border-left:4px solid #B4485C"><b>2026/10/29</b><br>博物館が開設。ゲーム3種類・ギャラリー・LINEスタンプ・BON MUSICを公開。</li><li style="padding-left:12px;border-left:4px solid #B4485C"><b>2026/10/30</b><br>ボン♥こいを公開。</li><li style="padding-left:12px;border-left:4px solid #B4485C"><b>2026/11/02</b><br>BON UTOPIA(18歳以上)を追加。LINEスタンプ第二弾「色とりどりなボンちゃんたち♪」を公開。</li><li style="padding-left:12px;border-left:4px solid #B4485C"><b>2026/11/03</b><br>ゲームを専用ページにまとめた。トップに「今日の ボン」を追加。</li><li style="padding-left:12px;border-left:4px solid #B4485C"><b>2026/11/04</b><br>サイト全体のBGM「BON MEMORIA」と、「ボンと あそぼう」(診断・スタンプ帳・壁紙とアイコン・ボンたたき)を追加。</li><li style="padding-left:12px;border-left:4px solid #B4485C"><b>2026/11/09</b><br>クリエイター名義を「BON CREATIONS」に変更。サイトのURLを引っ越し。記念の壁紙を配布。</li><li style="padding-left:12px;border-left:4px solid #B4485C"><b>2026/11/11</b><br>小説を「ボンの しょうせつ」にまとめた。おこボンのLINEスタンプ「おこボンのぷんぷんスタンプ」を発売。</li><li style="padding-left:12px;border-left:4px solid #B4485C"><b>2026/11/12</b><br>ボン・ビンゴを追加。小説を増やした。</li><li style="padding-left:12px;border-left:4px solid #B4485C"><b>2026/11/13</b><br>小説第15話「ひょえボンと みのボン」、2027年の卓上カレンダー、新ページ(はじめての方へ・もらえるもの・ボンから さがす・更新のきろく)を追加。ゲームに状態タグを追加。</li></ol></div>
+<div class="sheet plain"><ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px"><li style="padding-left:12px;border-left:4px solid #B4485C"><b>2026/10/29</b><br>博物館が開設。ゲーム3種類・ギャラリー・LINEスタンプ・BON MUSICを公開。</li><li style="padding-left:12px;border-left:4px solid #B4485C"><b>2026/10/30</b><br>ボン♥こいを公開。</li><li style="padding-left:12px;border-left:4px solid #B4485C"><b>2026/11/02</b><br>BON UTOPIA(18歳以上)を追加。LINEスタンプ第二弾「色とりどりなボンちゃんたち♪」を公開。</li><li style="padding-left:12px;border-left:4px solid #B4485C"><b>2026/11/03</b><br>ゲームを専用ページにまとめた。トップに「今日の ボン」を追加。</li><li style="padding-left:12px;border-left:4px solid #B4485C"><b>2026/11/04</b><br>サイト全体のBGM「BON MEMORIA」と、「ボンと あそぼう」(診断・スタンプ帳・壁紙とアイコン・ボンたたき)を追加。</li><li style="padding-left:12px;border-left:4px solid #B4485C"><b>2026/11/09</b><br>クリエイター名義を「BON CREATIONS」に変更。サイトのURLを引っ越し。記念の壁紙を配布。</li><li style="padding-left:12px;border-left:4px solid #B4485C"><b>2026/11/11</b><br>小説を「ボンの しょうせつ」にまとめた。おこボンのLINEスタンプ「おこボンのぷんぷんスタンプ」を発売。</li><li style="padding-left:12px;border-left:4px solid #B4485C"><b>2026/11/12</b><br>ボン・ビンゴを追加。小説を増やした。</li><li style="padding-left:12px;border-left:4px solid #B4485C"><b>2026/11/13</b><br>小説第15話「ひょえボンと みのボン」、2027年の卓上カレンダー、新ページ(はじめての方へ・もらえるもの・ボンから さがす・更新のきろく)を追加。ゲームに状態タグを追加。</li><li class="latest" style="padding-left:12px;border-left:4px solid #B4485C"><b>2026/12/31</b><br>展示一覧を改装し、ゲーム・小説・音楽・アート・来館記録・案内など各ページの読みやすさと操作性を順次改善。展示の説明、カテゴリ別デザイン、章目次やスマートフォン表示を整えた。</li></ol></div>
 </section>
 
 
