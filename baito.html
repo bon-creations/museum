@@ -60,7 +60,8 @@ h2{padding:4px 9px 5px;border-left:5px solid #879064;background:rgba(225,215,188
 button{border-radius:3px;background:#e6e8d7;box-shadow:1px 2px 0 #b5ad8e}
 footer{border-top:2px solid #b6a582;padding-top:16px}
 @media(max-width:520px){body{padding:12px 6px 32px}main{padding:20px 12px 24px 27px}main:after{left:2px;width:15px}.staff{grid-template-columns:1fr}.diary{padding:13px 11px 13px 13px}}
-</style></head>
+</style><style id="baito-read-state-refine">#readAll:disabled,#joinEvent:disabled{opacity:.72;cursor:default;filter:saturate(.55)}#readAll:focus-visible,#joinEvent:focus-visible,#clearPatrolReports:focus-visible{outline:3px solid #7A2434;outline-offset:3px}#saveNote{min-height:1.6em}</style>
+</head>
 <body>
 <main>
 <header>
@@ -89,8 +90,8 @@ footer{border-top:2px solid #b6a582;padding-top:16px}
 <h2 id="todayTitle">今日の日誌</h2>
 <p id="dateLine" class="role"></p>
 <div id="diaryList" aria-live="polite"></div>
-<p style="text-align:center"><button type="button" id="readAll">今日の日誌を読んだ！</button></p>
-<p id="saveNote" class="role" role="status">読んだ記録は、この端末のブラウザに保存される。</p>
+<p style="text-align:center"><button type="button" id="readAll" aria-controls="diaryList" aria-describedby="saveNote">今日の日誌を読んだ！</button></p>
+<p id="saveNote" class="role" role="status" aria-live="polite">読了ボタンを押すと、この端末のブラウザに記録される。</p>
 </section>
 <section class="note" id="workEvent">
 <h2>今週のお仕事イベント</h2>
@@ -129,7 +130,7 @@ footer{border-top:2px solid #b6a582;padding-top:16px}
 <div id="achievements" class="achievements"></div>
 </section>
 <div class="bmstk" aria-hidden="true" style="display:flex;justify-content:center;align-items:flex-end;gap:4px;margin:22px 0 4px"><img src="stk_mogu.webp" alt="" width="104" height="101" loading="lazy" decoding="async" style="width:104px;height:auto;transform:rotate(-3deg);pointer-events:none"></div>
-<footer><a href="oheya.html">ボンのおへやへ</a>　・　<a href="index.html">博物館トップへ</a></footer>
+<footer><a href="house.html">ボンたちのおうちへ</a>　・　<a href="index.html">博物館トップへ</a></footer>
 </main>
 <script>
 (function(){
@@ -145,8 +146,10 @@ var staff=[
 var day=new Date(),date=day.getFullYear()+"-"+String(day.getMonth()+1).padStart(2,"0")+"-"+String(day.getDate()).padStart(2,"0");
 var keys={diary:"bm-baito-diary-days",all:"bm-baito-all-read",ach:"bm-baito-achievements"};
 function get(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
-function put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-var days=get(keys.diary,[]),all=get(keys.all,[]),earned=get(keys.ach,[]);
+function put(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+function stringList(v){return Array.isArray(v)?v.filter(function(x){return typeof x==="string"}):[]}
+var readState=get("bm-baito-read-state-v2",{});
+var days=stringList(readState.days),all=stringList(readState.all||get(keys.all,[])),earned=stringList(get(keys.ach,[]));
 var names={oko:"おこボン",niko:"にこボン",hyoe:"ひょえボン",mogu:"もぐボン",nemu:"ねむボン",tere:"てれボン",niji:"にじボン"};
 var oshi=get("bm-oshis",[]);if(!Array.isArray(oshi)||!oshi.length){var one="";try{one=localStorage.getItem("bm-oshi")||""}catch(e){}oshi=one?[one]:[]}
 var guide=names[oshi[0]]?oshi[0]:"niji";
@@ -159,7 +162,7 @@ var eventStaff=[
 {key:"tere",name:"てれボン",job:"来館者の感想・おたより整理",task:"展示を見て、心に残った作品をひとつ選んでみよう。感想は心の中にしまっておいても大丈夫。"}
 ];
 function weekStamp(d){var x=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));x.setUTCDate(x.getUTCDate()+4-(x.getUTCDay()||7));var y=new Date(Date.UTC(x.getUTCFullYear(),0,1));var w=Math.ceil((((x-y)/86400000)+1)/7);return x.getUTCFullYear()+"-"+String(w).padStart(2,"0")}
-var thisEvent="week-"+weekStamp(day),eventLog=get("bm-baito-events",[]),eventIndex=Math.floor(day.getTime()/604800000)%eventStaff.length;
+var thisWeek=weekStamp(day),thisEvent="week-"+thisWeek,eventLog=stringList(get("bm-baito-events",[])),weekParts=thisWeek.split("-"),eventIndex=(Number(weekParts[0])*53+Number(weekParts[1]))%eventStaff.length;
 var eventWorker=eventStaff[eventIndex];
 document.getElementById("eventFace").src="icon_round_"+eventWorker.key+".png";
 document.getElementById("eventFace").alt=eventWorker.name;
@@ -170,8 +173,8 @@ var joined=eventLog.indexOf(thisEvent)>=0;
 document.getElementById("joinEvent").disabled=joined;
 document.getElementById("joinEvent").textContent=joined?"参加済み":"このお仕事に参加する";
 document.getElementById("eventStatus").textContent=joined?"今週のお仕事に参加した記録があるよ。":"参加すると、この端末に記録されるよ。";
-function drawEventHistory(){var ul=document.getElementById("eventHistory");ul.textContent="";if(!eventLog.length){var li=document.createElement("li");li.textContent="まだ参加記録はないよ。";ul.appendChild(li);return}eventLog.slice().reverse().slice(0,8).forEach(function(id){var li=document.createElement("li");li.textContent=id.replace("week-","第")+"週のお仕事に参加";ul.appendChild(li)})}
-document.getElementById("joinEvent").addEventListener("click",function(){if(eventLog.indexOf(thisEvent)>=0)return;eventLog.push(thisEvent);put("bm-baito-events",eventLog);unlock("event1");if(eventLog.length>=3)unlock("event3");this.disabled=true;this.textContent="参加済み";document.getElementById("eventStatus").textContent="参加記録を保存したよ。お仕事おつかれさま！";drawEventHistory();refresh()});
+function drawEventHistory(){var ul=document.getElementById("eventHistory");ul.textContent="";if(!eventLog.length){var li=document.createElement("li");li.textContent="まだ参加記録はないよ。";ul.appendChild(li);return}eventLog.slice().reverse().slice(0,8).forEach(function(id){var li=document.createElement("li"),m=id.match(/^week-(\\d{4})-(\\d{2})$/);li.textContent=m?m[1]+"年 第"+Number(m[2])+"週のお仕事に参加":"過去のお仕事に参加";ul.appendChild(li)})}
+document.getElementById("joinEvent").addEventListener("click",function(){if(eventLog.indexOf(thisEvent)>=0)return;var nextLog=eventLog.concat([thisEvent]);if(!put("bm-baito-events",nextLog)){document.getElementById("eventStatus").textContent="参加記録を保存できなかったよ。ブラウザの保存設定を確認してね。";return}eventLog=nextLog;unlock("event1");if(eventLog.length>=3)unlock("event3");this.disabled=true;this.textContent="参加済み";document.getElementById("eventStatus").textContent="参加記録を保存したよ。お仕事おつかれさま！";drawEventHistory();refresh()});
 drawEventHistory();
 
 var img=document.getElementById("guideImg"),line=document.getElementById("guideLine");
@@ -217,12 +220,16 @@ defs.forEach(function(a){if(a.ok)unlock(a.id)});
 var box=document.getElementById("achievements");box.textContent="";
 defs.forEach(function(a){var d=document.createElement("div");d.className="achievement"+(earned.indexOf(a.id)>=0?" unlocked":"");var b=document.createElement("b");b.textContent=(earned.indexOf(a.id)>=0?"★ ":"？ ")+a.title;var sm=document.createElement("small");sm.textContent=a.desc;d.appendChild(b);d.appendChild(sm);box.appendChild(d)});
 }
-document.getElementById("readAll").addEventListener("click",function(){
-if(days.indexOf(date)<0)days.push(date);if(all.indexOf(date)<0)all.push(date);
-put(keys.diary,days);put(keys.all,all);refresh();
-document.getElementById("saveNote").textContent="今日の日誌を読んだ記録を保存したぞ。";
+var readButton=document.getElementById("readAll"),saveNote=document.getElementById("saveNote");
+function syncDiaryReadState(){var done=days.indexOf(date)>=0;readButton.disabled=done;readButton.textContent=done?"今日は読了済み":"今日の日誌を読んだ！";saveNote.textContent=done?"今日の日誌を読んだ記録は、この端末に保存済みだぞ。":"読了ボタンを押すと、今日の日誌の記録がこの端末に保存される。"}
+syncDiaryReadState();
+readButton.addEventListener("click",function(){
+if(days.indexOf(date)<0)days=days.concat([date]);
+if(all.indexOf(date)<0)all=all.concat([date]);
+if(!put("bm-baito-read-state-v2",{days:days,all:all})){saveNote.textContent="読了記録を保存できなかった。ブラウザの保存設定を確認してほしい。";return}
+refresh();syncDiaryReadState();
 });
-if(days.indexOf(date)<0)days.push(date);put(keys.diary,days);refresh();
+refresh();
 })();
 </script>
 <script src="real_skin.js?v=2" defer></script>
