@@ -231,6 +231,18 @@ h2{font-size:20px;margin-bottom:12px}
 <link rel="stylesheet" href="rooms.css">
 <link rel="stylesheet" href="contrast-fix.css">
 <style id="calendar-layout-fix">#hubp-calendar .cal-wrap{position:relative!important;left:auto!important;top:auto!important;width:100%!important;max-width:560px!important;margin:0 auto!important}</style>
+<style id="wallpaper-gallery-controls">
+main{max-width:58rem}
+.hubtabs{gap:8px}
+.hubtabs a.go,#plush-icons nav[aria-label="アイコンの種類"] a.go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:0;padding:8px 16px;border:2px solid var(--khaki);border-radius:999px;background:var(--card);color:var(--ink);font-size:15px;line-height:1.25;box-shadow:1px 2px 0 rgba(85,96,42,.2)}
+.hubtabs a.go[aria-current="location"]{background:var(--vermilion);border-color:var(--vermilion);color:#fff;box-shadow:none}
+a.go.dl{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:999px;font-size:15px;line-height:1.25}
+#kinen article.sheet a[download][style*="width:52px"]{width:78px!important;font-size:12px!important;line-height:1.35}
+#kinen article.sheet a[download] img[width="52"]{width:72px!important;height:auto!important}
+#kinen article.sheet a[download] img[width="46"]{width:60px!important;height:60px!important}
+.hubtabs a.go:focus-visible,#plush-icons nav[aria-label="アイコンの種類"] a.go:focus-visible,a.go.dl:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(max-width:560px){.hubtabs a.go,#plush-icons nav[aria-label="アイコンの種類"] a.go{flex:1 1 auto}.hubtabs{gap:7px}#kinen article.sheet a[download][style*="width:52px"]{width:72px!important}#kinen article.sheet a[download] img[width="52"]{width:66px!important}}
+</style>
 </head>
 <body>
 
@@ -265,10 +277,10 @@ h2{font-size:20px;margin-bottom:12px}
 <section aria-labelledby="plush-icons-title" id="plush-icons">
 <h2 id="plush-icons-title" data-new="2026-12-10"><svg class="i fl" width="24" height="24" aria-hidden="true"><use href="#star"/></svg><span class="t">ボンのあみぐるみ</span></h2>
 <div class="gl-lead zintro"><p>ボンのあみぐるみのアイコンだぞ。丸型と四角型、好きな形を選んで持ち帰るがよい！</p><p class="small">個人で楽しむ範囲で自由に使ってよいぞ。画像の再配布・販売・自作発言はご遠慮願いたい。</p></div>
-<nav aria-label="アイコンの種類" style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0"><a class="go dl" href="#round-icons">アイコン(●)</a><a class="go dl" href="#square-icons">アイコン(■)</a></nav>
+<nav aria-label="アイコンの種類" style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0"><a class="go" href="#round-icons">アイコン(●)</a><a class="go" href="#square-icons">アイコン(■)</a></nav>
 <div class="grid" id="round-icons" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:18px;margin:14px 0">
-<article class="sheet" style="text-align:center;align-items:center"><a href="hyoe.png" download style="display:block;color:inherit;text-decoration:none"><img src="hyoe.png" alt="ひょえボンのSNSプロフィールアイコン" loading="lazy" width="512" height="512" style="display:block;width:min(100%,220px);height:auto;aspect-ratio:1;object-fit:contain;background:#FFF8EA;border:2px solid var(--khaki);border-radius:50%;margin:0 auto 8px"><h3 style="margin:0">ひょえボン</h3><p>青</p></a><a class="go dl" href="oko.png" download style="font-size:15px;padding:9px 14px">アイコンを保存</a></article>
-<article class="sheet" style="text-align:center;align-items:center"><a href="oko.png" download style="display:block;color:inherit;text-decoration:none"><img src="oko.png" alt="おこボンのSNSプロフィールアイコン" loading="lazy" width="512" height="512" style="display:block;width:min(100%,220px);height:auto;aspect-ratio:1;object-fit:contain;background:#FFF8EA;border:2px solid var(--khaki);border-radius:50%;margin:0 auto 8px"><h3 style="margin:0">おこボン</h3><p>赤</p></a><a class="go dl" href="hyoe.png" download style="font-size:15px;padding:9px 14px">アイコンを保存</a></article>
+<article class="sheet" style="text-align:center;align-items:center"><a href="hyoe.png" download style="display:block;color:inherit;text-decoration:none"><img src="hyoe.png" alt="ひょえボンのSNSプロフィールアイコン" loading="lazy" width="512" height="512" style="display:block;width:min(100%,220px);height:auto;aspect-ratio:1;object-fit:contain;background:#FFF8EA;border:2px solid var(--khaki);border-radius:50%;margin:0 auto 8px"><h3 style="margin:0">ひょえボン</h3><p>青</p></a><a class="go dl" href="hyoe.png" download style="font-size:15px;padding:9px 14px">アイコンを保存</a></article>
+<article class="sheet" style="text-align:center;align-items:center"><a href="oko.png" download style="display:block;color:inherit;text-decoration:none"><img src="oko.png" alt="おこボンのSNSプロフィールアイコン" loading="lazy" width="512" height="512" style="display:block;width:min(100%,220px);height:auto;aspect-ratio:1;object-fit:contain;background:#FFF8EA;border:2px solid var(--khaki);border-radius:50%;margin:0 auto 8px"><h3 style="margin:0">おこボン</h3><p>赤</p></a><a class="go dl" href="oko.png" download style="font-size:15px;padding:9px 14px">アイコンを保存</a></article>
 <article class="sheet" style="text-align:center;align-items:center"><a href="niko.png" download style="display:block;color:inherit;text-decoration:none"><img src="niko.png" alt="にこボンのSNSプロフィールアイコン" loading="lazy" width="512" height="512" style="display:block;width:min(100%,220px);height:auto;aspect-ratio:1;object-fit:contain;background:#FFF8EA;border:2px solid var(--khaki);border-radius:50%;margin:0 auto 8px"><h3 style="margin:0">にこボン</h3><p>黄</p></a><a class="go dl" href="niko.png" download style="font-size:15px;padding:9px 14px">アイコンを保存</a></article>
 <article class="sheet" style="text-align:center;align-items:center"><a href="mogu.png" download style="display:block;color:inherit;text-decoration:none"><img src="mogu.png" alt="もぐボンのSNSプロフィールアイコン" loading="lazy" width="512" height="512" style="display:block;width:min(100%,220px);height:auto;aspect-ratio:1;object-fit:contain;background:#FFF8EA;border:2px solid var(--khaki);border-radius:50%;margin:0 auto 8px"><h3 style="margin:0">もぐボン</h3><p>緑</p></a><a class="go dl" href="mogu.png" download style="font-size:15px;padding:9px 14px">アイコンを保存</a></article>
 <article class="sheet" style="text-align:center;align-items:center"><a href="nemu.png" download style="display:block;color:inherit;text-decoration:none"><img src="nemu.png" alt="ねむボンのSNSプロフィールアイコン" loading="lazy" width="512" height="512" style="display:block;width:min(100%,220px);height:auto;aspect-ratio:1;object-fit:contain;background:#FFF8EA;border:2px solid var(--khaki);border-radius:50%;margin:0 auto 8px"><h3 style="margin:0">ねむボン</h3><p>紫</p></a><a class="go dl" href="nemu.png" download style="font-size:15px;padding:9px 14px">アイコンを保存</a></article>
@@ -461,5 +473,29 @@ if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[
 }catch(e){}})();</script>
 
 <script src="real_skin.js?v=2" defer></script>
+<script id="wallpaper-control-unification">
+(function(){
+  var nav=document.getElementById('top-nav');
+  if(nav){
+    var links=[].slice.call(nav.querySelectorAll('a[href^="#"]'));
+    function setCurrent(){
+      var hash=location.hash;
+      var chosen=links.find(function(a){return a.getAttribute('href')===hash});
+      if(!chosen)chosen=links[0];
+      links.forEach(function(a){if(a===chosen)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+    }
+    nav.addEventListener('click',function(e){
+      var link=e.target.closest&&e.target.closest('a[href^="#"]');
+      if(!link)return;
+      links.forEach(function(a){if(a===link)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+    });
+    window.addEventListener('hashchange',setCurrent);setCurrent();
+  }
+  document.querySelectorAll('a[download]').forEach(function(a){
+    var href=a.getAttribute('href')||'';
+    if(/\.(?:png|jpe?g|webp|gif|svg)(?:[?#]|$)/i.test(href))a.classList.add('dl');
+  });
+})();
+</script>
 </body>
 </html>
