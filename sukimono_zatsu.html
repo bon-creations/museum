@@ -250,6 +250,44 @@ h2{font-size:20px;margin-bottom:12px}
 <script src="theme.js"></script>
 <link rel="stylesheet" href="rooms.css">
 <link rel="stylesheet" href="contrast-fix.css">
+<style id="zatsu-page-refine">
+
+/* 雑学の資料カード: 由来・補足・ボンの解説を整理 */
+#zatsu{scroll-margin-top:18px}
+#zatsu~.grid{gap:16px}
+#zatsu~.grid .sk{
+  min-width:0;
+  border-radius:10px;
+  box-shadow:2px 4px 0 rgba(85,96,42,.14);
+}
+#zatsu~.grid .sk h3{
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+#zatsu~.grid .sk .zdesc{line-height:1.85}
+#zatsu~.grid .sk dl{
+  margin-top:8px;
+  padding:7px 10px;
+  border-radius:8px;
+  background:rgba(234,217,178,.36);
+}
+#zatsu~.grid .sk .say2{
+  padding:9px 11px;
+  border-left:4px solid var(--c,#55602A);
+  border-radius:0 8px 8px 0;
+  background:rgba(234,217,178,.22);
+  line-height:1.8;
+}
+#zatsu~.grid .sk:target{
+  outline:3px solid var(--vermilion,#7A2434);
+  outline-offset:4px;
+}
+@media(max-width:520px){
+  #zatsu~.grid{gap:12px}
+  #zatsu~.grid .sk{padding:17px 13px 14px}
+}
+
+</style>
 </head>
 <body>
 
