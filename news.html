@@ -292,7 +292,46 @@ main>header .back{margin-bottom:5px}
 .bmfold{background:#fff8ea}
 footer{background:#f2e4c8;padding:14px 16px!important;border:1px solid #a98b5d;border-radius:3px;box-shadow:2px 3px 0 rgba(35,25,15,.18)}
 @media(max-width:560px){main{padding:14px;border-width:5px;border-radius:8px}main>header{padding:14px}.newband a.nbc{transform:none!important}}
-</style></head>
+</style><style id="news-page-refine">
+
+/* お知らせ: 掲示物と折りたたみ記録を読みやすく */
+.newband{gap:12px}
+.newband a.nbc{
+  min-height:56px;
+  padding:10px 13px;
+  gap:10px;
+  line-height:1.6;
+  transition:box-shadow .15s ease,border-color .15s ease;
+}
+.newband a.nbc .d{line-height:1.6}
+.newband a.nbc:focus-visible{
+  outline:3px solid #2E241C;
+  outline-offset:3px;
+}
+.newband .nbm>summary,
+.news>summary,
+.bmfold>summary{
+  min-height:46px;
+  display:flex;
+  align-items:center;
+  padding:8px 10px;
+  cursor:pointer;
+}
+.news li{line-height:1.75}
+.news a:focus-visible,.bmfold a:focus-visible{
+  outline:3px solid #7A2434;
+  outline-offset:2px;
+}
+@media(max-width:560px){
+  .newband a.nbc{align-items:flex-start;gap:7px;padding:10px}
+  .newband a.nbc .k{font-size:12px}
+  .newband a.nbc .t{font-size:15px}
+  .newband a.nbc::after{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){.newband a.nbc{transition:none}}
+
+</style>
+</head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
