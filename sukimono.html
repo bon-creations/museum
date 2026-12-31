@@ -249,7 +249,41 @@ h2{font-size:20px;margin-bottom:12px}
 </style>
 <script src="theme.js"></script>
 <link rel="stylesheet" href="rooms.css">
-<link rel="stylesheet" href="bonpedia_wiki.css"></head>
+<link rel="stylesheet" href="bonpedia_wiki.css"><style id="sukimono-page-refine">
+
+/* 好きなもの資料室: 今日の項目とテーマ案内を整える */
+#h0+.sheet,#rd+.sheet{border-radius:10px}
+#h0+.sheet h3 a{
+  color:var(--ink,#2E241C);
+  text-decoration-thickness:1px;
+  text-underline-offset:4px;
+}
+#h0+.sheet .sk-link a,
+#rdL{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:6px 12px;
+  border:1.5px solid var(--khaki,#55602A);
+  border-radius:8px;
+  background:var(--card,#FFF8EA);
+  color:var(--vermilion,#7A2434);
+  font-weight:700;
+  text-decoration:none;
+}
+#rd+.sheet{
+  border-color:rgba(176,122,60,.65);
+  background:linear-gradient(145deg,#FFFDF5,#F2E5CA);
+}
+#rdT{font-size:19px;line-height:1.5}
+#rdB{min-height:46px}
+#rdB:focus-visible,#rdL:focus-visible,#h0+.sheet a:focus-visible{
+  outline:3px solid var(--vermilion,#7A2434);
+  outline-offset:3px;
+}
+
+</style>
+</head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
