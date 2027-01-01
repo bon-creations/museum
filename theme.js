@@ -67,7 +67,29 @@ o.style.cssText="position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bot
 document.body.appendChild(o);setTimeout(function(){if(o.parentNode)o.remove()},4200)}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(ui,0)});else setTimeout(ui,0);
 /* オフライン: 見たページを端末に覚えておく */
-try{if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}catch(e){}
+/* v3535: museum/sw.js は別用途のキャッシュ worker なので、博物館全体への登録を停止する。
+   以前の登録が残っている端末では、その worker だけを解除して新しい URL で読み直す。 */
+(function(){
+ try{
+  if(!("serviceWorker" in navigator)||(location.pathname.indexOf("/museum/")!==0&&location.pathname!=="/museum")||location.search.indexOf("_bm_swfix=3535")>=0)return;
+  navigator.serviceWorker.getRegistrations().then(function(regs){
+   var stale=regs.filter(function(reg){
+    return [reg.active,reg.waiting,reg.installing].some(function(worker){
+     if(!worker||!worker.scriptURL)return false;
+     try{var u=new URL(worker.scriptURL);return u.origin===location.origin&&u.pathname==="/museum/sw.js"}catch(e){return false}
+    });
+   });
+   if(!stale.length)return;
+   Promise.all(stale.map(function(reg){return reg.unregister()})).then(function(done){
+    if(!done.some(Boolean))return;
+    var next=new URL(location.href);
+    next.searchParams.set("_bm_swfix","3535");
+    next.searchParams.set("_bm_sw_ts",String(Date.now()));
+    location.replace(next.href);
+   }).catch(function(){});
+  }).catch(function(){});
+ }catch(e){}
+})();
 })();
 
 /* 全ページの上部に「リンクをコピー」。今のページの アドレスを コピーする */
