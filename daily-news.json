@@ -2,6 +2,11 @@
   "date": "2027-01-01",
   "entries": [
     {
+      "version": "v3544",
+      "text": "ひょえボンの「もふふ」スタンプを、新しい透過画像へ差し替えたぞ。会話中の自動リアクションと手動スタンプ一覧の両方で、全体がきれいに見えるようにしたのである。うむ！",
+      "href": "koushin.html"
+    },
+    {
       "version": "v3542",
       "text": "Bump museum version to 3542",
       "href": "koushin.html"
@@ -35,11 +40,6 @@
       "version": "v3536",
       "text": "てれボンの 一人称「私」を「わたくし」に(ふれあい・おうち・ぼんちゃっと・おしゃべりの セリフ)",
       "href": "bonfure.js"
-    },
-    {
-      "version": "v3535",
-      "text": "Bump museum version to 3535",
-      "href": "koushin.html"
     }
   ]
 }
