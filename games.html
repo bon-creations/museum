@@ -9,18 +9,18 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#55602A">
 <meta name="apple-mobile-web-app-title" content="ボンちゃんの博物館">
-<meta name="description" content="ボンたちの ゲームと、そのほかのゲーム14作品。公開中・制作中の ゲームを ぜんぶ ならべた 展示室です。">
+<meta name="description" content="ボンたちの ゲームと、メガリスシリーズなど全14作品。公開中・制作中の ゲームを ぜんぶ ならべた 展示室です。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BON GAMES｜ボンちゃんの小さな博物館">
 <meta property="og:title" content="BON GAMES｜ボンちゃんの小さな博物館">
-<meta property="og:description" content="ボンたちの ゲームと、そのほかのゲーム14作品。公開中・制作中の ゲームを ぜんぶ ならべた 展示室です。">
+<meta property="og:description" content="ボンたちの ゲームと、メガリスシリーズなど全14作品。公開中・制作中の ゲームを ぜんぶ ならべた 展示室です。">
 <meta property="og:url" content="https://bon-creations.github.io/museum/games.html">
 <meta property="og:image" content="https://bon-creations.github.io/museum/ogp_games.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="BON GAMES｜ボンちゃんの小さな博物館">
-<meta name="twitter:description" content="ボンたちの ゲームと、そのほかのゲーム14作品。公開中・制作中の ゲームを ぜんぶ ならべた 展示室です。">
+<meta name="twitter:description" content="ボンたちの ゲームと、メガリスシリーズなど全14作品。公開中・制作中の ゲームを ぜんぶ ならべた 展示室です。">
 <meta name="twitter:image" content="https://bon-creations.github.io/museum/ogp_games.png">
 <script src="theme.js"></script>
 <style>
@@ -39,6 +39,15 @@
 <link rel="stylesheet" href="rooms.css">
 <link rel="stylesheet" href="games-portal.css">
 <link rel="stylesheet" href="swipe.css">
+
+<style>
+.gcreators{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:10px;margin:0 0 22px}
+.gcreators a{position:relative;display:flex;flex-direction:column;gap:3px;min-width:0;min-height:76px;padding:11px 14px 11px 18px;border:2px solid var(--khaki);border-radius:9px;background:var(--card);color:var(--ink);text-decoration:none;box-shadow:2px 2px 0 rgba(85,96,42,.22)}
+.gcreators a::before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:repeating-linear-gradient(180deg,var(--vermilion) 0 8px,var(--ochre) 8px 13px,var(--khaki) 13px 21px)}
+.gcreators a:focus-visible{outline:3px solid var(--vermilion);outline-offset:3px}
+.gcreators b{font-size:17px}
+.gcreators small{font-size:12px;color:var(--mute);line-height:1.5}
+</style>
 </head>
 <body data-list-first=".gfilter" data-list-pos="end">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="hdw" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter><symbol id="hd-hammer" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 17l12-9 13 8-4 6-3-2-17 20c-2 2-6-1-4-4l16-20-4-3z"/><path d="M34 10l4 3"/></g></symbol><symbol id="hd-abc" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 36l8-22 8 22M9 29h10"/><path d="M28 14h8c4 0 5 5 1 6 5 1 5 8 0 8h-9z"/></g></symbol><symbol id="hd-turtle" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 30c0-9 7-15 16-15s14 6 14 15z"/><path d="M9 30h30M18 18l3 12M30 18l-3 12M39 24c4-3 7-1 6 3-1 3-4 3-6 1M14 30v6M33 30v6"/><circle cx="43" cy="25" r=".8"/></g></symbol><symbol id="hd-phone" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h20c1 0 2 1 2 2v34c0 1-1 2-2 2H14c-1 0-2-1-2-2V7c0-1 1-2 2-2z"/><path d="M21 38h6"/><path d="M24 14v12m-5-5l5 5 5-5"/></g></symbol><symbol id="hd-card" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 6h26v36H11z"/><path d="M24 14l2.5 7h7l-5.5 4 2 7-6-4-6 4 2-7-5.5-4h7z"/></g></symbol><symbol id="hd-num" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8l-4 32M32 8l-4 32M8 18h32M6 30h32"/></g></symbol><symbol id="hd-note" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5h26v38H11z"/><path d="M16 5v38M22 14h10M22 22h10"/></g></symbol><symbol id="hd-q" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 17c0-6 5-9 10-9s9 3 9 8c0 5-5 6-8 9-1 1-1 3-1 4"/><circle cx="24.5" cy="40" r="1.8"/></g></symbol><symbol id="hd-thought" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 10c-6 0-9 8-4 11-5 3-2 10 4 9 2 5 9 5 12 1 4 3 11 1 11-5 6-2 5-10-1-11 0-6-8-8-11-4-3-3-8-3-11-1z"/><circle cx="12" cy="37" r="2.5"/><circle cx="7" cy="43" r="1.6"/></g></symbol><symbol id="hd-point" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 6c-3 0-3 4-3 6v14l-4-4c-3-3-6 0-4 3l8 12c2 3 5 4 9 4 7 0 11-4 11-11V21c0-3-4-3-4 0v-3c0-3-4-3-4 0v-2c0-3-4-3-4 0v-4c0-2-3-6-5-6z"/></g></symbol><symbol id="hd-fist" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 20c0-3 4-3 5 0 1-3 5-3 6 0 1-3 5-3 6 0 1-2 5-1 5 2v10c0 6-4 10-11 10-6 0-10-4-10-9z"/><path d="M18 20v6M24 20v6M30 20v6"/></g></symbol><symbol id="hd-rainbow" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 38c0-18 9-28 20-28s20 10 20 28M11 38c0-13 6-20 13-20s13 7 13 20M18 38c0-8 3-12 6-12s6 4 6 12"/></g></symbol></defs></svg>
@@ -297,7 +306,10 @@ function st(a){return /公開中/.test((a.querySelector(".tags")||{}).textConten
 function mt(a,f){if(f==="play")return st(a)==="play";if(f==="upd")return !!a.querySelector(".tag.st-upd");if(f==="done")return !!a.querySelector(".tag.st-done");if(f==="app")return !!a.querySelector(".tag.app");if(f==="proto")return /試作版/.test((a.querySelector(".tags")||{}).textContent||"");if(f==="prep")return !!a.querySelector(".soon")||/制作中/.test((a.querySelector(".tags")||{}).textContent||"");return st(a)===f}
 function ap(f){var n=0;document.querySelectorAll("article.sheet").forEach(function(a){var ok=f==="all"||mt(a,f);a.style.display=ok?"":"none";if(ok)n++});bs.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.f===f?"true":"false");b.style.opacity=b.dataset.f===f?"1":".6"});document.getElementById("gfc").textContent=f==="all"?"":n+"作品"}
 bs.forEach(function(b){b.addEventListener("click",function(){ap(b.dataset.f)})});document.addEventListener("DOMContentLoaded",function(){ap("all")})})();</script>
-
+<nav class="gcreators" aria-label="作品・制作紹介への案内">
+<a href="creators.html#cwork"><b>全ジャンルの作品一覧</b><small>音楽・イラスト・小説・ウェブ作品も見る</small></a>
+<a href="creators.html#cback"><b>制作の裏側</b><small>企画から公開までの流れと道具を見る</small></a>
+</nav>
 <section aria-labelledby="s1">
 <h2 id="s1"><svg class="i" width="24" height="24" aria-hidden="true"><use href="#leaf"/></svg><span class="t">ボンたちの ゲーム</span></h2>
 <nav class="gtoc" aria-label="ゲームの目次" style="display:flex;flex-direction:column;gap:8px;margin:0 0 16px;padding:12px 14px;border:1px solid currentColor;border-radius:10px;font-size:14px"><strong>ゲームの目次</strong><div><b>ボンたちの ゲーム</b>：<a href="#g-utopia">BON UTOPIA</a> ・ <a href="#g-cardclub">BON CARD CLUB</a> ・ <a href="#g-nyanko">にゃんこガーディアン</a> ・ <a href="#g-nechigai">寝違え大騒動</a> ・ <a href="#g-bingo">ボン・ビンゴ</a> ・ <a href="#g-puzzle">ボン・パズル</a> ・ <a href="#g-koi">ボン♥こい</a> ・ <a href="#g-farm">BON FARM(制作中)</a> ・ <a href="#g-seigame">ボン生ゲーム(制作中)</a> ・ <a href="#g-onigiri">ぼんぼんおにぎり(制作中)</a> ・ <a href="#g-tsumi">つみつみ九梵城</a></div><div><b>そのほかのゲーム</b>：<a href="#g-danmaku">弾幕のメガリス</a> ・ <a href="#g-senryaku">戦略のメガリス</a> ・ <a href="#g-megalith">盤上のメガリス(番外編)</a></div><div><a href="https://bon-creations.github.io/bonpedia/">Bonpedia(ボン界の百科事典)を見る</a></div></nav>
@@ -390,7 +402,7 @@ bs.forEach(function(b){b.addEventListener("click",function(){ap(b.dataset.f)})})
 <img class="shot" style="float:none;width:100%;height:auto;aspect-ratio:16/9;object-position:50% 50%;margin:0 0 8px" src="g_farm2.webp" alt="BON FARMのサムネイル。「BON FARM」のロゴの下で、7体のボンたちが、野菜の収穫、にわとりのお世話、スープ作り、畑づくりをしている" width="960" height="541" loading="lazy">
 <h3 id="g-farm" data-new="2026-12-01">BON FARM</h3>
 <p>ボンたちが農家になって、農場を育てる経営ゲーム。畑や動物のお世話、お客さんの注文にこたえて、農場を大きくしていこう。まだ制作中なので、できることは少しずつ増やしていくよ。</p><p>アプリ(PWA)としても 遊べるように なったぞ。ブラウザで 開いて「ホーム画面に 追加」すると、アプリのように 使えるぞ。</p>
-<div class="tags"><span class="tag">農場経営</span><span class="tag">ブラウザ</span><span class="tag">アプリ(PWA)</span><span class="tag wip">制作中</span></div>
+<div class="tags"><span class="tag">農場経営</span><span class="tag">ブラウザ</span><span class="tag">アプリ(PWA)</span><span class="tag wip">制作中</span><span class="tag">試作版</span></div>
 <a class="play" href="https://bon-creations.github.io/farm/">ためしに あそぶ(制作中)</a>
 </article>
 
@@ -398,7 +410,7 @@ bs.forEach(function(b){b.addEventListener("click",function(){ap(b.dataset.f)})})
 <img class="shot" style="float:none;width:100%;height:auto;aspect-ratio:16/9;object-position:50% 50%;margin:0 0 8px" src="g_onigiri.webp" alt="ぼんぼんおにぎりのサムネイル" width="1200" height="675" loading="lazy">
 <h3 id="g-onigiri" data-new="2026-12-24">ぼんぼんおにぎり</h3>
 <p>おにぎりをタップして作って、お客さんに届けるおにぎり屋さんゲーム。お金でボンたちを仲間にして、メニューやお店を大きくしていこう。もぐボンの小説「ゲームの おはなし⑦」も あるよ。</p>
-<div class="tags"><span class="tag">お店経営</span><span class="tag">ブラウザ</span><span class="tag">アプリ(PWA)</span><span class="tag wip">制作中</span></div>
+<div class="tags"><span class="tag">お店経営</span><span class="tag">ブラウザ</span><span class="tag">アプリ(PWA)</span><span class="tag wip">制作中</span><span class="tag">試作版</span></div>
 <a class="play" href="https://bon-creations.github.io/onigiri/">ためしに あそぶ(制作中)</a>
 </article>
 
@@ -415,7 +427,7 @@ bs.forEach(function(b){b.addEventListener("click",function(){ap(b.dataset.f)})})
 <img class="shot" style="float:none;width:100%;height:auto;aspect-ratio:16/9;object-position:50% 50%;margin:0 0 8px" src="g_seigame.webp" alt="ボン生ゲームのサムネイル。にぎやかなすごろくの絵" width="959" height="540" loading="lazy">
 <h3 id="g-seigame" data-new="2026-11-04"><ruby>ボン生<rt>ぼんせい</rt></ruby>ゲーム</h3>
 <p>自分だけのボンちゃんで、生まれてから人生を歩む すごろく風ゲーム。舞台は「いろどり町」。7体のボンも登場して、案内役はにじボン。</p>
-<div class="tags"><span class="tag">人生ゲーム</span><span class="tag">ブラウザ</span><span class="tag wip">制作中</span></div>
+<div class="tags"><span class="tag">人生ゲーム</span><span class="tag">ブラウザ</span><span class="tag wip">制作中</span><span class="tag">試作版</span></div>
 <a class="play" href="https://bon-creations.github.io/bonsei/">ためしに あそぶ(制作中)</a>
 </article>
 </div>
