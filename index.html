@@ -2,9 +2,9 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="site-version" content="20270101-3548">
+<meta name="site-version" content="20270101-3549">
 <!-- 更新確認は autoupdate.js に一本化 -->
-<meta name="site-build" content="v1737">
+<meta name="site-build" content="v1738">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -216,7 +216,7 @@ header #bmReel video{
 @media(prefers-reduced-motion:reduce){#topTabs *{scroll-behavior:auto!important;transition:none!important}}
 </style>
 <style id="top-entry-quick-refine">.top-entry-quick{display:grid;grid-template-columns:1.15fr 1fr;gap:9px;width:min(100%,540px);margin:13px auto 10px}.top-entry-quick a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:58px;padding:9px 11px;border:2px solid var(--khaki,#55602A);border-radius:9px;background:var(--card,#FFF8EA);color:var(--ink,#2E241C);text-align:center;text-decoration:none;line-height:1.45;box-shadow:2px 2px 0 rgba(85,96,42,.18)}.top-entry-quick a b{font-size:16px}.top-entry-quick a span{font-size:12px;opacity:.9}.top-entry-quick .top-entry-main{border-color:var(--vermilion,#7A2434);background:var(--vermilion,#7A2434);color:#fff8ea}.top-entry-quick a:hover,.top-entry-quick a:focus-visible{outline:3px solid var(--ochre,#B07A3C);outline-offset:3px}.top-entry-quick a:active{transform:translateY(1px);box-shadow:1px 1px 0 rgba(85,96,42,.18)}#bmFirst{margin:12px auto 14px!important;max-width:760px}@media(max-width:380px){.top-entry-quick{grid-template-columns:1fr;gap:7px}.top-entry-quick a{min-height:52px}}@media(prefers-reduced-motion:reduce){.top-entry-quick a{transition:none}}</style>
-<script>(function(){try{var isHomeApp=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);if(isHomeApp)document.documentElement.classList.add("bm-home-app")}catch(e){}})();</script>
+<script>(function(){try{var isHomeApp=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||/[?&](?:app|btn)=1(?:&|$)/.test(location.search);if(isHomeApp)document.documentElement.classList.add("bm-home-app")}catch(e){}})();</script>
 </head>
 <body>
 
@@ -944,9 +944,8 @@ var seed=wk*2654435761>>>0;function rnd(){seed=(seed*1664525+1013904223)>>>0;ret
 var ord=[0,1,2,3,4,5,6];for(var q=6;q>0;q--){var w=Math.floor(rnd()*(q+1));var t=ord[q];ord[q]=ord[w];ord[w]=t}
 var dow=(d.getDay()+6)%7;
 var trialGuide=null,trialGuideSource="";(function(){var valid=function(x){return typeof x==="string"&&/^(oko|niko|hyoe|mogu|nemu|tere|niji)$/.test(x)},favorite="",once="",urlChoice="";try{urlChoice=new URL(location.href).searchParams.get("oshi")||""}catch(urlError){}if(valid(urlChoice)){favorite=urlChoice;try{var saved=JSON.parse(localStorage.getItem("bm-oshis")||"[]");if(!Array.isArray(saved))saved=[];saved=saved.filter(function(x,i){return valid(x)&&saved.indexOf(x)===i&&x!==urlChoice});saved.unshift(urlChoice);localStorage.setItem("bm-oshis",JSON.stringify(saved));localStorage.setItem("bm-oshi",urlChoice);localStorage.setItem("bp-favorite-bon",urlChoice)}catch(saveUrlChoiceError){}}
-var homeApp=false,appChoiceSaved=false;try{homeApp=document.documentElement.classList.contains("bm-home-app")||navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);appChoiceSaved=localStorage.getItem("bm-app-oshi-explicit")==="1"}catch(appPrefError){}
-if(homeApp&&!appChoiceSaved&&!valid(urlChoice)){favorite="hyoe";try{localStorage.setItem("bm-oshis",JSON.stringify(["hyoe"]));localStorage.setItem("bm-oshi","hyoe");localStorage.setItem("bp-favorite-bon","hyoe");localStorage.setItem("bm-app-oshi-explicit","1")}catch(appSaveError){}}
-if(valid(urlChoice)&&homeApp){try{localStorage.setItem("bm-app-oshi-explicit","1")}catch(appUrlSaveError){}}
+var homeApp=false,appChoiceV2="";try{homeApp=document.documentElement.classList.contains("bm-home-app")||navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||/[?&](?:app|btn)=1(?:&|$)/.test(location.search);appChoiceV2=localStorage.getItem("bm-app-oshi-choice-v2")||""}catch(appPrefError){}
+if(homeApp){if(valid(urlChoice)){favorite=urlChoice;try{localStorage.setItem("bm-app-oshi-choice-v2",urlChoice)}catch(appUrlSaveError){}}else if(valid(appChoiceV2)){favorite=appChoiceV2}else{favorite="hyoe";try{localStorage.setItem("bm-oshis",JSON.stringify(["hyoe"]));localStorage.setItem("bm-oshi","hyoe");localStorage.setItem("bp-favorite-bon","hyoe");localStorage.setItem("bm-app-oshi-choice-v2","hyoe")}catch(appSaveError){}}}
 if(!valid(favorite)){try{var raw=localStorage.getItem("bm-oshis"),oa=[];if(raw){try{oa=JSON.parse(raw)}catch(parseError){oa=valid(raw)?[raw]:[]}}if(Array.isArray(oa)&&valid(oa[0]))favorite=oa[0]}catch(listError){}}if(!valid(favorite)){try{var legacy=localStorage.getItem("bm-oshi");if(valid(legacy))favorite=legacy}catch(singleError){}}if(!valid(favorite)){try{var old=localStorage.getItem("bp-favorite-bon");if(valid(old))favorite=old}catch(oldError){}}try{once=localStorage.getItem("bm-trial-guide-once")||""}catch(onceError){}if(valid(urlChoice)){trialGuide=urlChoice;trialGuideSource="oshi"}else if(valid(favorite)){trialGuide=favorite;trialGuideSource="oshi"}else if(valid(once)){trialGuide=once;trialGuideSource="trial"}try{if(once)localStorage.removeItem("bm-trial-guide-once")}catch(removeError){}})();
 var TIME_GREET={
 oko:["まだ夜更かししてるの？ ……無理は禁物よ。","おはよう！ 朝から動くなんて、なかなかやるじゃない！","お昼ね。ちゃんと食べてる？ 空腹で勝負なんてできないわよ！","夕方ね。今日のこと、最後まで投げ出さずにいきなさいよ！"],
