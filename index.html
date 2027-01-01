@@ -2,9 +2,9 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="site-version" content="20270101-3559">
+<meta name="site-version" content="20270102-3560">
 <!-- 更新確認は autoupdate.js に一本化 -->
-<meta name="site-build" content="v1742">
+<meta name="site-build" content="v1743">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -946,27 +946,21 @@ var ord=[0,1,2,3,4,5,6];for(var q=6;q>0;q--){var w=Math.floor(rnd()*(q+1));var t
 var dow=(d.getDay()+6)%7;
 var trialGuide=null,trialGuideSource="";(function(){
 var valid=function(x){return typeof x==="string"&&/^(oko|niko|hyoe|mogu|nemu|tere|niji)$/.test(x)};
-var favorite="",once="",urlChoice="",explicitAppChoice=false,appChoiceV5="";
+var favorite="",once="",urlChoice="",setChoice=false;
 try{
- var search=String(location.search||"");
- var match=search.match(/[?&]oshi=(oko|niko|hyoe|mogu|nemu|tere|niji)(?:&|$)/);
- urlChoice=match?match[1]:"";
- explicitAppChoice=/[?&]app=1(?:&|$)/.test(search)&&/[?&]setoshi=1(?:&|$)/.test(search)&&valid(urlChoice);
- appChoiceV5=localStorage.getItem("bm-app-oshi-choice-v6")||"";
-}catch(prefReadError){}
-if(explicitAppChoice){
- favorite=urlChoice;
- try{localStorage.setItem("bm-app-oshi-choice-v6",urlChoice)}catch(explicitSaveError){}
-}else if(valid(appChoiceV5)){
- favorite=appChoiceV5;
-}else{
- favorite="hyoe";
- try{
-  localStorage.setItem("bm-oshis",JSON.stringify(["hyoe"]));
-  localStorage.setItem("bm-oshi","hyoe");
-  localStorage.setItem("bp-favorite-bon","hyoe");
-  localStorage.setItem("bm-app-oshi-choice-v6","hyoe");
- }catch(defaultSaveError){}
+ var params=new URL(location.href).searchParams;
+ urlChoice=params.get("oshi")||"";
+ setChoice=params.get("setoshi")==="1"&&valid(urlChoice);
+ favorite=localStorage.getItem("bm-main-favorite-v1")||"";
+ if(setChoice)favorite=urlChoice;
+ if(!valid(favorite))favorite="hyoe";
+ localStorage.setItem("bm-main-favorite-v1",favorite);
+ localStorage.setItem("bm-oshis",JSON.stringify([favorite]));
+ localStorage.setItem("bm-oshi",favorite);
+ localStorage.setItem("bp-favorite-bon",favorite);
+}catch(storageError){
+ if(setChoice&&valid(urlChoice))favorite=urlChoice;
+ if(!valid(favorite))favorite="hyoe";
 }
 try{once=localStorage.getItem("bm-trial-guide-once")||""}catch(onceError){}
 if(valid(favorite)){trialGuide=favorite;trialGuideSource="oshi"}
