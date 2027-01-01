@@ -2,6 +2,11 @@
   "date": "2027-01-01",
   "entries": [
     {
+      "version": "v3541",
+      "text": "Bump museum version to 3541",
+      "href": "koushin.html"
+    },
+    {
       "version": "v3540",
       "text": "Bump museum version to 3540",
       "href": "koushin.html"
@@ -34,11 +39,6 @@
     {
       "version": "v3534",
       "text": "サイト更新番号を3534へ",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v3533",
-      "text": "推しボン情報の読み込みを堅牢化。推しボン一覧が読めない場合も、旧保存キーから選択を復元できるようにしたぞ。",
       "href": "koushin.html"
     }
   ]
