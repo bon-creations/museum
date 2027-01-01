@@ -1,14 +1,19 @@
 {
-  "generated_at": "2027-01-01T23:34:54.485629+09:00",
+  "generated_at": "2027-01-01T23:36:08.111165+09:00",
   "site_version": "3551",
   "novels": {
     "count": 74,
     "latest": {
-      "path": "novel_song3.html",
-      "title": "ボンは ひょえボン｜ボンちゃんの小さな博物館",
-      "updated_at": "2027-01-01T19:46:27+09:00"
+      "path": "novel_moshimo1.html",
+      "title": "もしものおはなし①　もしも 二頭身じゃなくなったら｜ボンちゃんの小さな博物館",
+      "updated_at": "2027-01-01T23:35:54+09:00"
     },
     "recent": [
+      {
+        "path": "novel_moshimo1.html",
+        "title": "もしものおはなし①　もしも 二頭身じゃなくなったら｜ボンちゃんの小さな博物館",
+        "updated_at": "2027-01-01T23:35:54+09:00"
+      },
       {
         "path": "novel_song3.html",
         "title": "ボンは ひょえボン｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel_riri_otomari.html",
         "title": "ひょえボンと りりちゃんの おとまり｜ボンちゃんの小さな博物館",
         "updated_at": "2027-01-01T15:57:31+09:00"
-      },
-      {
-        "path": "novel12.html",
-        "title": "ひょえボンと わらいごえの ばんぐみ｜ボンちゃんの小さな博物館",
-        "updated_at": "2027-01-01T15:14:29+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2916,
-    "latest_version": 3550,
+    "version_entries": 2917,
+    "latest_version": 3551,
     "latest_record_date": "2026-12-30"
   }
 }
