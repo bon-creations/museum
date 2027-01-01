@@ -2,6 +2,11 @@
   "date": "2027-01-01",
   "entries": [
     {
+      "version": "v3546",
+      "text": "Bump museum version to 3546",
+      "href": "koushin.html"
+    },
+    {
       "version": "v3545",
       "text": "差し替えが済んだ旧ひょえボン「もふふ」スタンプ画像を削除し、新しい透過画像だけを残したぞ。不要な素材を整理したのである。うむ！",
       "href": "koushin.html"
@@ -34,11 +39,6 @@
     {
       "version": "v3538",
       "text": "Bump museum version to 3538",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v3537",
-      "text": "Bump museum version to 3537",
       "href": "koushin.html"
     }
   ]
