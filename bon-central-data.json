@@ -1,14 +1,19 @@
 {
-  "generated_at": "2027-01-02T00:08:29.459095+09:00",
+  "generated_at": "2027-01-02T00:09:27.539464+09:00",
   "site_version": "3557",
   "novels": {
     "count": 74,
     "latest": {
-      "path": "novel_moshimo5.html",
-      "title": "もしものおはなし⑤　もしも 7体が おとなに なったら｜ボンちゃんの小さな博物館",
-      "updated_at": "2027-01-02T00:07:24+09:00"
+      "path": "novel_moshimo6.html",
+      "title": "もしものおはなし⑥　もしも 7体が もちもちに なったら｜ボンちゃんの小さな博物館",
+      "updated_at": "2027-01-02T00:09:10+09:00"
     },
     "recent": [
+      {
+        "path": "novel_moshimo6.html",
+        "title": "もしものおはなし⑥　もしも 7体が もちもちに なったら｜ボンちゃんの小さな博物館",
+        "updated_at": "2027-01-02T00:09:10+09:00"
+      },
       {
         "path": "novel_moshimo5.html",
         "title": "もしものおはなし⑤　もしも 7体が おとなに なったら｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel_moshimo2.html",
         "title": "もしものおはなし②　もしも 7体が ほやほや返りしたら｜ボンちゃんの小さな博物館",
         "updated_at": "2027-01-01T23:58:38+09:00"
-      },
-      {
-        "path": "novel_moshimo1.html",
-        "title": "もしものおはなし①　もしも 二頭身じゃなくなったら｜ボンちゃんの小さな博物館",
-        "updated_at": "2027-01-01T23:52:45+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2922,
-    "latest_version": 3556,
+    "version_entries": 2923,
+    "latest_version": 3557,
     "latest_record_date": "2026-12-30"
   }
 }
