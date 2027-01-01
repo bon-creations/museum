@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "page_count": 151,
+  "page_count": 152,
   "pages": [
     {
       "path": "aisatsu.html",
@@ -680,6 +680,11 @@
     {
       "path": "quiz.html",
       "url": "https://bon-creations.github.io/museum/quiz.html",
+      "category": "museum"
+    },
+    {
+      "path": "refresh.html",
+      "url": "https://bon-creations.github.io/museum/refresh.html",
       "category": "museum"
     },
     {
