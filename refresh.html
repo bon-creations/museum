@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="site-version" content="20270101-3541">
+<meta name="site-version" content="20270101-3542">
 <meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -31,9 +31,13 @@ button{min-height:48px;padding:10px 20px;border:2px solid #2E241C;border-radius:
 "use strict";
 var state=document.getElementById("state"),button=document.getElementById("manual");
 function selected(){
+ var valid=/^(oko|niko|hyoe|mogu|nemu|tere|niji)$/;
+ try{
+  var forced=new URL(location.href).searchParams.get("oshi")||"";
+  if(valid.test(forced))return forced;
+ }catch(e){}
  try{
   var a=JSON.parse(localStorage.getItem("bm-oshis")||"[]");
-  var valid=/^(oko|niko|hyoe|mogu|nemu|tere|niji)$/;
   if(Array.isArray(a)&&valid.test(a[0]||""))return a[0];
   var old=localStorage.getItem("bm-oshi")||localStorage.getItem("bp-favorite-bon")||"";
   return valid.test(old)?old:"";
@@ -42,7 +46,7 @@ function selected(){
 function go(version){
  var u=new URL("./index.html",location.href);
  u.searchParams.set("__fresh_open",String(version)+"-"+Date.now());
- u.searchParams.set("layout","3540");
+ u.searchParams.set("layout","3542");
  var id=selected();
  if(id)u.searchParams.set("oshi",id);
  location.replace(u.href);
@@ -50,14 +54,14 @@ function go(version){
 function fail(){
  state.textContent="自動確認ができなかったため、下のボタンから最新版を開いてください。";
  button.hidden=false;
- button.addEventListener("click",function(){go("3541")},{once:true});
+ button.addEventListener("click",function(){go("3542")},{once:true});
 }
 var stamp=Date.now();
 fetch("./version.txt?fresh_open="+stamp,{cache:"no-store",credentials:"same-origin"})
  .then(function(r){if(!r.ok)throw Error("version check failed");return r.text()})
  .then(function(t){
   var n=Number(String(t).trim());
-  if(!Number.isFinite(n)||n<3541)throw Error("invalid version");
+  if(!Number.isFinite(n)||n<3542)throw Error("invalid version");
   state.textContent="最新版 v"+n+" を開いています……";
   go(n);
  })
