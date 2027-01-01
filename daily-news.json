@@ -2,6 +2,11 @@
   "date": "2027-01-01",
   "entries": [
     {
+      "version": "v3535",
+      "text": "Bump museum version to 3535",
+      "href": "koushin.html"
+    },
+    {
       "version": "v3534",
       "text": "サイト更新番号を3534へ",
       "href": "koushin.html"
@@ -34,11 +39,6 @@
     {
       "version": "v3528",
       "text": "かんづめちゃんねる本体の背景に使っている缶柄を、そのまま公開記念壁紙へ反映。ロゴなしのスマホ用・PC用を揃えたぞ。",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v3527",
-      "text": "全館更新番号を3527へ更新",
       "href": "koushin.html"
     }
   ]
