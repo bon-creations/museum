@@ -2,9 +2,9 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="site-version" content="20270101-3537">
-<script id="bm-auto-update">(function(){if(window.__bmAutoUpdate)return;window.__bmAutoUpdate=true;var meta=document.querySelector('meta[name="site-version"]');var m=meta&&meta.content.match(/-(\d+)$/);var local=m?Number(m[1]):0;var checking=false;function check(){if(checking||!navigator.onLine)return;checking=true;fetch("version.txt?auto_check="+Date.now(),{cache:"no-store",credentials:"same-origin"}).then(function(r){if(!r.ok)throw new Error("version check failed");return r.text()}).then(function(v){var latest=parseInt(v.trim(),10);if(Number.isFinite(latest)&&latest>local){var u=new URL(location.href);u.searchParams.set("_bmupdate",String(latest));location.replace(u.toString())}}).catch(function(){}).finally(function(){checking=false})}check();window.addEventListener("pageshow",function(e){if(e.persisted)check()});document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});})();</script>
-<meta name="site-build" content="v1732">
+<meta name="site-version" content="20270101-3538">
+<!-- 更新確認は autoupdate.js に一本化 -->
+<meta name="site-build" content="v1733">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -1054,7 +1054,7 @@ function toast(h,ms){var o=document.getElementById("bmEgg");if(o)o.remove();var 
 if(lg){var n=0,tm=0;lg.addEventListener("click",function(){n++;clearTimeout(tm);tm=setTimeout(function(){n=0},900);if(n>=5){n=0;var s=ics[Math.floor(Math.random()*ics.length)];toast('<img src="'+s+'" alt="" width="44" height="44" style="border-radius:50%;display:block"><span>『ボン』</span>')}})}
 if(vb){var L=["ここまで見つけたとは、なかなかやるのう。我輩とのひみつだぞ。","ぽん、ぽん。……バージョンが上がるたび、博物館はちょっとずつ育っておるのだ。","ふふ、押したな？ 館内を、ゆっくり巡っていくがよい。"],k=0;vb.style.cursor="pointer";vb.addEventListener("click",function(){toast('<span>'+L[k%L.length]+'</span>',3600);k++})}
 })();</script>
-<script src="autoupdate.js?v=2237"></script>
+<script src="autoupdate.js?v=2238"></script>
 <script>(function(){var sa=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true||location.search.indexOf("btn=1")>=0;
 if(!sa)return;
 var b=document.createElement("button");b.type="button";b.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.3 12.7C19.7 8.3 16.1 4.8 11.8 5C8.1 5.2 5.2 8 4.9 11.5C4.5 15.5 7.7 19 12 19.1C14.5 19.2 16.6 18.1 18 16.3"/><path d="M19.6 5.2L19.2 10.3L14.4 9.5"/></svg>';b.setAttribute("title","更新");b.setAttribute("aria-label","ページを最新に更新");
