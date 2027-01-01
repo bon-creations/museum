@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="site-version" content="20270101-3539">
+<meta name="site-version" content="20270101-3540">
 <!-- 更新確認は autoupdate.js に一本化 -->
 <meta name="site-build" content="v1733">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -648,6 +648,71 @@ document.getElementById("seasonTop").hidden=false}}catch(e){}})();</script>
 @media(prefers-reduced-motion:no-preference){#today .tdsay .tdportraits #tdImg{transition:transform .2s ease}}
 @media(prefers-reduced-motion:reduce){#today .tdsay .tdportraits #tdImg{transition:none}}
 @media(min-width:680px){#today #tdNowMood{font-size:14px}}
+
+/* v3540: スマホでもボンの顔と台詞を同時に見られる横並びカード */
+@media(max-width:679px){
+ #today .tdsay{
+  display:grid!important;
+  grid-template-columns:minmax(92px,31%) minmax(0,1fr);
+  align-items:start!important;
+  gap:9px!important;
+  padding:10px!important;
+ }
+ #today .tdsay .tdportraits{
+  width:100%!important;
+  min-width:0!important;
+  min-height:150px!important;
+  height:100%!important;
+  flex:none!important;
+  align-self:start;
+  padding:5px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+ }
+ #today .tdsay .tdportraits #tdImg{
+  display:block!important;
+  height:clamp(126px,39vw,154px)!important;
+  max-height:154px!important;
+  max-width:100%!important;
+  width:auto!important;
+  object-fit:contain!important;
+ }
+ #today .tdsay .tdportraits .tdsupervisor{max-height:76px!important;max-width:34%!important}
+ #today .tdsay .say-body{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  width:auto!important;
+  min-width:0!important;
+  gap:0!important;
+ }
+ #today .tdsay .say-body>p{margin:0 0 5px!important}
+ #today #tdName{min-height:29px!important;padding:2px 10px!important;font-size:13px!important}
+ #today .tdintro{margin:2px 0 6px!important;font-size:11px!important;line-height:1.45!important}
+ #today #tdHyoeModeWrap{margin:3px 0 5px!important;gap:4px!important}
+ #today #tdHyoeMode{min-height:34px!important;padding:4px 7px!important;font-size:11px!important}
+ #today #tdTrialNote{font-size:11px!important;line-height:1.4!important}
+ #today #tdGreet{font-size:12px!important;line-height:1.45!important;margin:0 0 5px!important}
+ #today .tdbubble{
+  font-size:14px!important;
+  line-height:1.62!important;
+  padding:9px 10px!important;
+  margin:4px 0 6px!important;
+  overflow-wrap:anywhere;
+ }
+ #today .tdbubble:before{left:12px!important}
+ #today .tdmore-wrap{margin:4px 0 0!important}
+ #today #tdMore{min-height:38px!important;padding:6px 8px!important;font-size:12px!important}
+}
+@media(max-width:360px){
+ #today .tdsay{grid-template-columns:minmax(82px,29%) minmax(0,1fr);gap:7px!important;padding:8px!important}
+ #today .tdsay .tdportraits{min-height:136px!important}
+ #today .tdsay .tdportraits #tdImg{height:128px!important;max-height:128px!important}
+ #today .tdintro{font-size:10px!important}
+ #today #tdGreet{font-size:11px!important}
+ #today .tdbubble{font-size:13px!important}
+}
 </style><div class="say tdsay"><div class="tdportraits"><span id="tdMood" aria-live="polite">いつもの調子</span><img id="tdImg" class="tdimg" src="IMG_6698.png?v=2166" alt="にじボンの立ち絵" height="190" style="display:block;height:190px;width:auto;max-width:48%;object-fit:contain"><img id="tdSupervisorImg" class="tdsupervisor" alt="" style="display:none"></div><div class="say-body">
 <p><span class="tag on" id="tdName">にじボン</span></p>
 <p class="tdintro" id="tdIntro"></p><div id="tdHyoeModeWrap" style="display:none;align-items:center;gap:8px;flex-wrap:wrap;margin:7px 0 10px"><span id="tdHyoeStage" class="tag on">幼児期</span><button type="button" class="go" id="tdHyoeMode" aria-pressed="false" style="margin:0;min-height:40px;padding:7px 13px;font-size:13px">🍼 ほやほやモードにする</button></div><p id="tdTrialNote" class="tdtrial-note" style="display:none"></p><p id="tdGreet" class="small" style="margin:0 0 6px">うむ！ よく来たな！</p>
