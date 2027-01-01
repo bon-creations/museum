@@ -2,8 +2,13 @@
   "date": "2027-01-01",
   "entries": [
     {
+      "version": "v3527",
+      "text": "Bump museum version to 3527",
+      "href": "koushin.html"
+    },
+    {
       "version": "v3526",
-      "text": "Bump museum version to 3526",
+      "text": "かんづめちゃんねる公開記念壁紙を、ロゴを外した柄のみのスマホ用・PC用デザインに差し替えたぞ。PNGで保存できるようにも整えた。",
       "href": "koushin.html"
     },
     {
@@ -34,11 +39,6 @@
     {
       "version": "v3519",
       "text": "Bump version to 3519",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v3518",
-      "text": "Bump version to 3518",
       "href": "koushin.html"
     }
   ]
