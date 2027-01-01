@@ -215,6 +215,7 @@ header #bmReel video{
 }
 @media(prefers-reduced-motion:reduce){#topTabs *{scroll-behavior:auto!important;transition:none!important}}
 </style>
+<style id="top-entry-quick-refine">.top-entry-quick{display:grid;grid-template-columns:1.15fr 1fr;gap:9px;width:min(100%,540px);margin:13px auto 10px}.top-entry-quick a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:58px;padding:9px 11px;border:2px solid var(--khaki,#55602A);border-radius:9px;background:var(--card,#FFF8EA);color:var(--ink,#2E241C);text-align:center;text-decoration:none;line-height:1.45;box-shadow:2px 2px 0 rgba(85,96,42,.18)}.top-entry-quick a b{font-size:16px}.top-entry-quick a span{font-size:12px;opacity:.9}.top-entry-quick .top-entry-main{border-color:var(--vermilion,#7A2434);background:var(--vermilion,#7A2434);color:#fff8ea}.top-entry-quick a:hover,.top-entry-quick a:focus-visible{outline:3px solid var(--ochre,#B07A3C);outline-offset:3px}.top-entry-quick a:active{transform:translateY(1px);box-shadow:1px 1px 0 rgba(85,96,42,.18)}#bmFirst{margin:12px auto 14px!important;max-width:760px}@media(max-width:380px){.top-entry-quick{grid-template-columns:1fr;gap:7px}.top-entry-quick a{min-height:52px}}@media(prefers-reduced-motion:reduce){.top-entry-quick a{transition:none}}</style>
 </head>
 <body>
 
@@ -534,6 +535,7 @@ header>*{position:relative}
     <div class="museum-nav-links">
       <a href="index.html" aria-current="page">トップ</a>
       <a href="tenji.html">全展示</a>
+      <a href="search.html">館内検索</a>
       <a href="hajimete.html">初めてのボンへ</a>
       <a href="hajimete.html#faq">FAQ</a>
       <a href="bon-central.html">更新</a>
@@ -547,6 +549,7 @@ header>*{position:relative}
       <a href="ehon.html">絵本</a>
       <a href="novels.html">小説</a>
       <a href="https://bon-creations.github.io/bon-bbs/">掲示板</a>
+      <a href="events.html">季節ごよみ</a>
     </div>
   </details>
   <details class="museum-nav-group">
@@ -557,6 +560,7 @@ header>*{position:relative}
       <a href="art.html">アート</a>
       <a href="gallery.html">ギャラリー</a>
       <a href="talk.html">おしゃべり</a>
+      <a href="wallpaper.html">壁紙・配布</a>
     </div>
   </details>
   <details class="museum-nav-group">
@@ -566,6 +570,7 @@ header>*{position:relative}
       <a href="bon-test.html">BON TEST</a>
       <a href="oshi.html">推しボン</a>
       <a href="mine.html#memory">マイ記録</a>
+      <a href="card.html">来館カード</a>
       <a href="#" id="bmNavSet" role="button">設定</a>
     </div>
   </details>
@@ -587,6 +592,7 @@ document.getElementById("seasonTop").hidden=false}}catch(e){}})();</script>
 <div class="band thin" aria-hidden="true"></div>
 
 <p class="lead" id="museumLead">我輩はここで副館長を務めておる、にじボンだ。ゲーム、音楽、イラスト、デザイン……ボンたちの創作が所せましと並んでおるぞ。遊んで、聴いて、眺めて、ゆっくり巡っていくがよい。</p>
+<div id="topQuickLinks" class="top-entry-quick" aria-label="博物館の入口"><a class="top-entry-main" href="tenji.html"><b>展示をめぐる</b><span>ゲーム・音楽・作品を見てみよう</span></a><a class="top-entry-sub" href="search.html"><b>館内をさがす</b><span>ことばからページを探す</span></a></div>
 <style>#bmBanners .bmbn{display:block;width:min(100%,760px)}#bmBanners img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 2px 0 rgba(46,36,28,.18)}</style>
 <p class="social-note" id="museumSocialNote" style="margin:0 auto 8px;text-align:center;font-size:14px;line-height:1.7">新しい作品や制作のようす、お知らせは公式SNSでも紹介しておるぞ。気になる場所をのぞいてみるがよい。</p>
 <div id="official-sns-top" aria-label="BON CREATIONS 公式SNS" style="display:flex;justify-content:center;align-items:flex-start;flex-wrap:wrap;gap:12px;margin:18px auto 16px">
@@ -599,6 +605,7 @@ document.getElementById("seasonTop").hidden=false}}catch(e){}})();</script>
 <div id="bmReel" style="text-align:center;margin:14px auto 6px;max-width:340px"><video controls playsinline preload="none" poster="bon_intro_reel_poster.jpg" src="bon_intro_reel.mp4" aria-label="ボンたちの しょうかい ムービー(約27秒)" style="display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 2px 0 rgba(46,36,28,.18);background:#F1E4CC"></video><p style="margin:6px 0 0;font-size:14px;line-height:1.6">ボンたちの しょうかい ムービー(約27秒)</p></div>
 
 </header>
+<div id="bmFirst" hidden style="margin:10px 12px;padding:14px;border:3px solid #55602A;border-radius:14px;background:#FFF8EA;text-align:center"><p style="margin:0 0 8px;font-size:16px;line-height:1.7;color:#2E241C"><b>はじめての 方へ</b><br>ボンって どんな 子たち？ 30秒で わかる 案内だよ。</p><a href="hajimete.html#h00" style="display:inline-block;padding:12px 22px;min-height:44px;border-radius:999px;background:#55602A;color:#fff;font-size:16px;font-weight:700;text-decoration:none">ボンの ことを 知る →</a></div><script>(function(){try{var f=document.getElementById("bmFirst");if(!localStorage.getItem("bm-seen-top")){f.hidden=false;document.addEventListener("DOMContentLoaded",function(){var q=document.getElementById("bmGuideBtn");if(q)q.hidden=true});localStorage.setItem("bm-seen-top","1")}}catch(e){}})()</script>
 <div id="b2000" data-until="2099-12-31" role="note" style="margin:10px 12px;padding:3px;border-radius:14px;background:linear-gradient(90deg,#c8344e,#d97a1e,#e3c21a,#3f8f3f,#2a74c0,#6a46b8)"><div style="position:relative;padding:10px 40px 10px 14px;border-radius:11px;background:#FFF8EA;text-align:center;line-height:1.7"><b style="font-size:18px;letter-spacing:.08em;background:linear-gradient(90deg,#c8344e,#d97a1e,#b89a12,#3f8f3f,#2a74c0,#6a46b8);-webkit-background-clip:text;background-clip:text;color:transparent">祝 更新 2000回！</b><br><span style="font-size:14px;color:#2E241C">いつも あそびに きてくれて ありがとう。これからも ボンたちを よろしくね。</span><button type="button" id="b2000x" aria-label="とじる" style="position:absolute;top:2px;right:2px;width:44px;height:44px;border:0;background:transparent;font-size:20px;color:#7A2434;cursor:pointer">×</button></div></div>
 <div id="bHensyu" role="note" style="margin:10px 12px;padding:3px;border-radius:14px;background:linear-gradient(90deg,#c8344e,#d97a1e,#e3c21a,#3f8f3f,#2a74c0,#6a46b8)"><div style="position:relative;padding:10px 40px 10px 14px;border-radius:11px;background:#FFF8EA;text-align:center;line-height:1.7"><b style="font-size:17px;letter-spacing:.06em;background:linear-gradient(90deg,#c8344e,#d97a1e,#b89a12,#3f8f3f,#2a74c0,#6a46b8);-webkit-background-clip:text;background-clip:text;color:transparent">Bonpedia 開設記念 小説</b><br><span style="font-size:14px;color:#2E241C">「我輩は副編集長である」を 公開したぞ。にじボンが ボン界の 記録庫を ひらく までの おはなしだ。</span><br><a href="novel_hensyu.html" style="display:inline-block;margin-top:4px;min-height:44px;line-height:44px;font-weight:700;color:#7A2434">よむ →</a><button type="button" id="bHensyux" aria-label="とじる" style="position:absolute;top:2px;right:2px;width:44px;height:44px;border:0;background:transparent;font-size:20px;color:#7A2434;cursor:pointer">×</button></div></div>
 <section aria-labelledby="sd2" id="today">
@@ -663,7 +670,7 @@ links();window.addEventListener("load",links);setTimeout(links,600);setTimeout(l
 
 
 </section>
-<div id="bmFirst" hidden style="margin:10px 12px;padding:14px;border:3px solid #55602A;border-radius:14px;background:#FFF8EA;text-align:center"><p style="margin:0 0 8px;font-size:16px;line-height:1.7;color:#2E241C"><b>はじめての 方へ</b><br>ボンって どんな 子たち？ 30秒で わかる 案内だよ。</p><a href="hajimete.html#h00" style="display:inline-block;padding:12px 22px;min-height:44px;border-radius:999px;background:#55602A;color:#fff;font-size:16px;font-weight:700;text-decoration:none">ボンの ことを 知る →</a></div><script>(function(){try{var f=document.getElementById("bmFirst");if(!localStorage.getItem("bm-seen-top")){f.hidden=false;document.addEventListener("DOMContentLoaded",function(){var q=document.getElementById("bmGuideBtn");if(q)q.hidden=true});localStorage.setItem("bm-seen-top","1")}}catch(e){}})()</script><script>(function(){var b=document.getElementById("bHensyu");if(!b)return;try{if(sessionStorage.getItem("bHensyux")==="1"){b.style.display="none";return}}catch(e){}document.getElementById("bHensyux").addEventListener("click",function(){b.style.display="none";try{sessionStorage.setItem("bHensyux","1")}catch(e){}})})();</script>
+<script>(function(){var b=document.getElementById("bHensyu");if(!b)return;try{if(sessionStorage.getItem("bHensyux")==="1"){b.style.display="none";return}}catch(e){}document.getElementById("bHensyux").addEventListener("click",function(){b.style.display="none";try{sessionStorage.setItem("bHensyux","1")}catch(e){}})})();</script>
 <script>(function(){var b=document.getElementById("b2000");if(!b)return;var u=new Date(b.getAttribute("data-until")+"T23:59:59");var h=new Date()>u;try{if(sessionStorage.getItem("b2000x")==="1")h=true}catch(e){}if(h){b.style.display="none";return}document.getElementById("b2000x").addEventListener("click",function(){b.style.display="none";try{sessionStorage.setItem("b2000x","1")}catch(e){}})})();</script>
 
 <style>
