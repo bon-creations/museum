@@ -1,14 +1,19 @@
 {
-  "generated_at": "2027-01-01T23:36:08.111165+09:00",
+  "generated_at": "2027-01-01T23:37:19.621716+09:00",
   "site_version": "3551",
   "novels": {
     "count": 74,
     "latest": {
-      "path": "novel_moshimo1.html",
-      "title": "もしものおはなし①　もしも 二頭身じゃなくなったら｜ボンちゃんの小さな博物館",
-      "updated_at": "2027-01-01T23:35:54+09:00"
+      "path": "novel_moshimo2.html",
+      "title": "もしものおはなし②　もしも 7体が ほやほや返りしたら｜ボンちゃんの小さな博物館",
+      "updated_at": "2027-01-01T23:36:45+09:00"
     },
     "recent": [
+      {
+        "path": "novel_moshimo2.html",
+        "title": "もしものおはなし②　もしも 7体が ほやほや返りしたら｜ボンちゃんの小さな博物館",
+        "updated_at": "2027-01-01T23:36:45+09:00"
+      },
       {
         "path": "novel_moshimo1.html",
         "title": "もしものおはなし①　もしも 二頭身じゃなくなったら｜ボンちゃんの小さな博物館",
@@ -28,11 +33,6 @@
         "path": "novels.html",
         "title": "ボンの しょうせつ",
         "updated_at": "2027-01-01T15:57:50+09:00"
-      },
-      {
-        "path": "novel_riri_otomari.html",
-        "title": "ひょえボンと りりちゃんの おとまり｜ボンちゃんの小さな博物館",
-        "updated_at": "2027-01-01T15:57:31+09:00"
       }
     ]
   },
