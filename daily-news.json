@@ -2,6 +2,11 @@
   "date": "2027-01-01",
   "entries": [
     {
+      "version": "v3526",
+      "text": "Bump museum version to 3526",
+      "href": "koushin.html"
+    },
+    {
       "version": "v3525",
       "text": "Bump museum version for episode 31",
       "href": "koushin.html"
@@ -34,11 +39,6 @@
     {
       "version": "v3518",
       "text": "Bump version to 3518",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v3517",
-      "text": "音楽のキャラソン再生画像を曲順に修正。小説書庫に検索解除・全角半角や空白を吸収する検索を追加し、該当する棚だけを開くよう改善。検索用の章数・読書時間を表示ラベルと同期。",
       "href": "koushin.html"
     }
   ]
