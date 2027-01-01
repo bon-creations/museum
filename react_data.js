@@ -35,7 +35,7 @@ window.BM_REACT=[
 {file:"st_oko3.webp",bon:"oko",emo:"angry"},
 {file:"st_oko4.webp",bon:"oko",emo:"cheer"},
 {file:"st_hyoe1.webp",bon:"hyoe",emo:"surprise"},
-{file:"st_hyoe2.webp",bon:"hyoe",emo:"happy"},
+{file:"hyoe_mofufu_stamp.png",bon:"hyoe",emo:"happy"},
 {file:"st_hyoe3.webp",bon:"hyoe",emo:"ok"},
 {file:"st_hyoe4.webp",bon:"hyoe",emo:"shy"},
 {file:"st_niko1.webp",bon:"niko",emo:"cheer"},
