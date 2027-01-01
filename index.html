@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="site-version" content="20270101-3532">
+<meta name="site-version" content="20270101-3533">
 <script id="bm-auto-update">(function(){if(window.__bmAutoUpdate)return;window.__bmAutoUpdate=true;var meta=document.querySelector('meta[name="site-version"]');var m=meta&&meta.content.match(/-(\d+)$/);var local=m?Number(m[1]):0;var checking=false;function check(){if(checking||!navigator.onLine)return;checking=true;fetch("version.txt?auto_check="+Date.now(),{cache:"no-store",credentials:"same-origin"}).then(function(r){if(!r.ok)throw new Error("version check failed");return r.text()}).then(function(v){var latest=parseInt(v.trim(),10);if(Number.isFinite(latest)&&latest>local){var u=new URL(location.href);u.searchParams.set("_bmupdate",String(latest));location.replace(u.toString())}}).catch(function(){}).finally(function(){checking=false})}check();window.addEventListener("pageshow",function(e){if(e.persisted)check()});document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});})();</script>
 <meta name="site-build" content="v1732">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -816,7 +816,7 @@ var wk=Math.floor((Math.floor(new Date(d.getFullYear(),d.getMonth(),d.getDate())
 var seed=wk*2654435761>>>0;function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
 var ord=[0,1,2,3,4,5,6];for(var q=6;q>0;q--){var w=Math.floor(rnd()*(q+1));var t=ord[q];ord[q]=ord[w];ord[w]=t}
 var dow=(d.getDay()+6)%7;
-var trialGuide=null,trialGuideSource="";try{var oa=JSON.parse(localStorage.getItem("bm-oshis")||"[]"),favorite=(Array.isArray(oa)&&/^(oko|niko|hyoe|mogu|nemu|tere|niji)$/.test(oa[0]||"")?oa[0]:"")||localStorage.getItem("bm-oshi")||localStorage.getItem("bp-favorite-bon")||"",once=localStorage.getItem("bm-trial-guide-once")||"";if(/^(oko|niko|hyoe|mogu|nemu|tere|niji)$/.test(favorite)){trialGuide=favorite;trialGuideSource="oshi"}else if(/^(oko|niko|hyoe|mogu|nemu|tere|niji)$/.test(once)){trialGuide=once;trialGuideSource="trial"}if(once)localStorage.removeItem("bm-trial-guide-once")}catch(e){}
+var trialGuide=null,trialGuideSource="";(function(){var valid=function(x){return typeof x==="string"&&/^(oko|niko|hyoe|mogu|nemu|tere|niji)$/.test(x)},favorite="",once="";try{var raw=localStorage.getItem("bm-oshis"),oa=[];if(raw){try{oa=JSON.parse(raw)}catch(parseError){oa=valid(raw)?[raw]:[]}}if(Array.isArray(oa)&&valid(oa[0]))favorite=oa[0]}catch(listError){}if(!valid(favorite)){try{var legacy=localStorage.getItem("bm-oshi");if(valid(legacy))favorite=legacy}catch(singleError){}}if(!valid(favorite)){try{var old=localStorage.getItem("bp-favorite-bon");if(valid(old))favorite=old}catch(oldError){}}try{once=localStorage.getItem("bm-trial-guide-once")||""}catch(onceError){}if(valid(favorite)){trialGuide=favorite;trialGuideSource="oshi"}else if(valid(once)){trialGuide=once;trialGuideSource="trial"}try{if(once)localStorage.removeItem("bm-trial-guide-once")}catch(removeError){}})();
 var TIME_GREET={
 oko:["まだ夜更かししてるの？ ……無理は禁物よ。","おはよう！ 朝から動くなんて、なかなかやるじゃない！","お昼ね。ちゃんと食べてる？ 空腹で勝負なんてできないわよ！","夕方ね。今日のこと、最後まで投げ出さずにいきなさいよ！"],
 niko:["こんな時間まで起きてたの？ 眠くなったら休もうね……♪","おはよう！ 今日も楽しいことをひとつ見つけようね♪","お昼だよ〜！ おいしいもの食べて、午後も楽しもう！","こんばんは♪ 今日も一日おつかれさま！"],
