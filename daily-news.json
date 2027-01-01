@@ -2,6 +2,11 @@
   "date": "2027-01-01",
   "entries": [
     {
+      "version": "v3540",
+      "text": "Bump museum version to 3540",
+      "href": "koushin.html"
+    },
+    {
       "version": "v3539",
       "text": "Bump museum version to 3539",
       "href": "koushin.html"
@@ -34,11 +39,6 @@
     {
       "version": "v3533",
       "text": "推しボン情報の読み込みを堅牢化。推しボン一覧が読めない場合も、旧保存キーから選択を復元できるようにしたぞ。",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v3532",
-      "text": "推しボンの選択表示を修正。保存された推しボン一覧の先頭を優先し、今日のボンの名前・立ち絵・紹介・台詞が同じキャラクターで揃うようにしたぞ。",
       "href": "koushin.html"
     }
   ]
