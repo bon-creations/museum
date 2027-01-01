@@ -288,6 +288,7 @@ h2{font-size:20px;margin-bottom:12px}
 }
 
 </style>
+<style id="zatsu-search-refine">.zatsu-search{margin:0 0 20px;padding:13px 15px;background:rgba(255,248,234,.86);border:2px solid var(--khaki);border-left:7px solid var(--ochre);border-radius:8px;box-shadow:2px 2px 0 rgba(85,96,42,.14)}.zatsu-search label{display:block;margin:0 0 7px;font-weight:700;color:var(--khaki)}.zatsu-search-row{display:flex;gap:8px}.zatsu-search input{flex:1;min-width:0;min-height:48px;padding:8px 12px;border:2px solid var(--khaki);border-radius:7px;background:#fffdf6;color:var(--ink);font:inherit}.zatsu-search button{min-height:48px;padding:8px 14px;border:2px solid var(--vermilion);border-radius:7px;background:var(--vermilion);color:#fff8ea;font:inherit;font-size:15px;font-weight:700;cursor:pointer}.zatsu-search input:focus-visible,.zatsu-search button:focus-visible{outline:3px solid var(--vermilion);outline-offset:3px}.zatsu-search p{margin:7px 0 0;color:var(--mute);font-size:14px;line-height:1.6}.sheet.sk[hidden]{display:none!important}@media(max-width:430px){.zatsu-search{padding:11px}.zatsu-search-row{flex-wrap:wrap}.zatsu-search button{flex:0 0 auto}}</style>
 </head>
 <body>
 
@@ -328,6 +329,7 @@ h2{font-size:20px;margin-bottom:12px}
 <section aria-labelledby="zatsu">
 <h2 id="zatsu"><svg class="i" width="24" height="24" aria-hidden="true"><use href="#star"/></svg><span class="t" style="flex:0 1 auto;min-width:0">ふだんの 言葉の 雑学</span></h2>
 <div class="gl-lead zintro" style="margin-bottom:22px"><p>毎日使っている言葉にも、ちょっとした由来がある。ボンたちと、日常の言葉をのぞいてみよう。</p></div>
+<div class="zatsu-search" role="search" aria-label="雑学を検索"><label for="zatsuSearch">雑学を さがす</label><div class="zatsu-search-row"><input id="zatsuSearch" type="search" autocomplete="off" placeholder="例：おやつ、言葉、野菜、季節" aria-describedby="zatsuSearchStatus"><button type="button" id="zatsuSearchClear" hidden>クリア</button></div><p id="zatsuSearchStatus" role="status" aria-live="polite">29項目を掲載しておる。気になる言葉を探してみよ。</p></div>
 <div class="grid">
 <article class="sheet sk" id="f15" style="--c:#E0A21F">
 <div class="pic"><img src="pic_f15.jpg" alt="おやつ(八つ時)のイラスト" onload="this.parentNode.className='pic ok'" onerror="this.remove()"></div>
@@ -562,5 +564,6 @@ document.body.insertBefore(w,document.body.firstChild);var fx=function(){var bar
 <script src="sukimono.js"></script>
 <script src="a11y.js"></script>
 <script src="sukimono-hh.js"></script>
+<script id="zatsu-search-app">(function(){var input=document.getElementById("zatsuSearch"),clear=document.getElementById("zatsuSearchClear"),status=document.getElementById("zatsuSearchStatus"),cards=Array.prototype.slice.call(document.querySelectorAll("article.sheet.sk"));if(!input||!status)return;function norm(v){return String(v||"").toLocaleLowerCase().replace(/[\\s\\u3000]+/g,"")}function apply(){var q=norm(input.value),shown=0;cards.forEach(function(card){var hit=!q||norm(card.textContent).indexOf(q)>=0;card.hidden=!hit;if(hit)shown++});if(clear)clear.hidden=!q;status.textContent=q?(shown+"件の雑学が見つかったぞ。"):("全"+cards.length+"件を表示中。気になる言葉を探してみよ。")}input.addEventListener("input",apply);input.addEventListener("keydown",function(e){if(e.key==="Escape"&&input.value){input.value="";apply();input.focus()}});if(clear)clear.addEventListener("click",function(){input.value="";apply();input.focus()});apply()})();</script>
 </body>
 </html>
