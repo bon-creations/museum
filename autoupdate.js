@@ -149,33 +149,35 @@ window.BM_FORCE_UPDATE=function(onStatus){
  var stamp=Date.now(),page=new URL(location.href),latest=0;
  page.searchParams.set("__bm_manual_probe",String(stamp));
  say("公開版を確認中…");
- Promise.all([
-  workers(),
-  fetch("./version.txt?manual_update="+stamp,{cache:"no-store",credentials:"same-origin"}).then(function(r){if(!r.ok)throw Error("version check failed");return r.text()})
- ]).then(function(results){
-  latest=num(results[1]);if(!latest)throw Error("version is empty");
-  say("最新ページを確認中…");
-  return fetch(page.href,{cache:"no-store",credentials:"same-origin"}).then(function(r){
-   if(!r.ok)throw Error("page refresh failed");
-   return r.text();
-  }).then(function(html){
-   var m=html.match(/<meta\s+name=["']site-version["']\s+content=["']([^"']+)["']/i);
-   if(!m)m=html.match(/<meta\s+content=["']([^"']+)["']\s+name=["']site-version["']/i);
-   var published=m?num(m[1]):latest;/* ページに版数メタが無い(house.htmlなど)ときは、公開版の番号で代用 */
-   if(!published||published<latest)throw Error("published page is not ready");
-   return published;
-  });
- }).then(function(published){
-  say("最新版 v"+published+" を読み込んでおる…");
-  try{localStorage.setItem(VK,String(published));localStorage.removeItem(RK)}catch(e){}
-  var target=new URL(location.href);
-  target.searchParams.delete("__bm_manual_probe");
-  target.searchParams.delete("__bm_probe");
-  target.searchParams.delete("__bm_build_probe");
-  target.searchParams.set("__bm_refresh",String(published));
-  target.searchParams.set("__bm_time",String(Date.now()));
-  location.replace(target.href);
- }).catch(fail);
+ fetch("./version.txt?manual_update="+stamp,{cache:"no-store",credentials:"same-origin"})
+  .then(function(r){if(!r.ok)throw Error("version check failed");return r.text()})
+  .then(function(t){
+   latest=num(t);if(!latest)throw Error("version is empty");
+   say("最新ページを確認中…");
+   page.searchParams.set("__bm_manual_probe",String(stamp));
+   return fetch(page.href,{cache:"no-store",credentials:"same-origin"}).then(function(r){
+    if(!r.ok)throw Error("page refresh failed");
+    return r.text();
+   }).then(function(html){
+    var m=html.match(/<meta\s+name=["']site-version["']\s+content=["']([^"']+)["']/i);
+    if(!m)m=html.match(/<meta\s+content=["']([^"']+)["']\s+name=["']site-version["']/i);
+    var published=m?num(m[1]):latest;/* 版数メタのない下層ページは version.txt を使う */
+    if(!published||published<latest)throw Error("published page is not ready");
+    return published;
+   });
+  }).then(function(published){
+   say("最新版 v"+published+" を読み込んでおる…");
+   try{
+    localStorage.setItem(VK,String(published));
+    localStorage.removeItem(RK);
+    localStorage.removeItem("bm-au-try-"+published);
+   }catch(e){}
+   var target=new URL(location.href);
+   ["__bm_manual_probe","__bm_probe","__bm_build_probe","__bon_update","__bon_time","__bm_refresh","__bm_time"].forEach(function(k){target.searchParams.delete(k)});
+   target.searchParams.set("__bm_refresh",String(published));
+   target.searchParams.set("__bm_time",String(Date.now()));
+   location.replace(target.href);
+  }).catch(fail);
 };
 window.BM_CHECK_UPDATE=function(){check(true)};
 /* 手動更新はボタン自身のonclickからアプリ外枠を再読込する */
