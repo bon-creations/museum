@@ -2,6 +2,11 @@
   "date": "2027-01-01",
   "entries": [
     {
+      "version": "v3551",
+      "text": "Bump museum version to 3551",
+      "href": "koushin.html"
+    },
+    {
       "version": "v3550",
       "text": "Bump museum version to 3550",
       "href": "koushin.html"
@@ -34,11 +39,6 @@
     {
       "version": "v3544",
       "text": "ひょえボンの「もふふ」スタンプを、新しい透過画像へ差し替えたぞ。会話中の自動リアクションと手動スタンプ一覧の両方で、全体がきれいに見えるようにしたのである。うむ！",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v3542",
-      "text": "Bump museum version to 3542",
       "href": "koushin.html"
     }
   ]
