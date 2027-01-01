@@ -350,6 +350,15 @@ footer{background:#fff8ea;border:1px solid #b99a68;border-radius:4px;padding:12p
   min-width:0;
   overflow-wrap:anywhere;
 }
+
+/* FAQ: すべての回答に、現在選択されている推しボンの話者名を表示 */
+#hubp-faq .fq .ans p>.faq-speaker{
+  display:block;
+  margin:0 0 5px;
+  font-size:12px;
+  line-height:1.4;
+  font-weight:700;
+}
 </style>
 </head>
 <body>
@@ -437,7 +446,7 @@ footer{background:#fff8ea;border:1px solid #b99a68;border-radius:4px;padding:12p
 <footer><div><div><b>かんがえた ひと</b>　BON CREATIONS</div><div class="fine">© BON CREATIONS</div></div></footer>
 </div>
 <div class="hubpanel" id="hubp-faq" role="tabpanel" aria-labelledby="hubt-faq">
-<p class="lead">BON CREATIONSの ゲーム、音楽、キャラクター、創作活動などについて、よくある しつもんと こたえを まとめたぞ。しつもんを タップすると、こたえが ひらくのだ。</p>
+<p class="lead">BON CREATIONSの ゲーム、音楽、キャラクター、創作活動などについて、よくある しつもんと こたえを まとめたぞ。いま えらんでいる 推しボンが、回答を 担当するのだ。しつもんを タップすると、推しボンの こたえが ひらくぞ。</p>
 
 <div class="faqsearch" style="margin:12px 0 4px"><label for="faqq" style="display:block;font-size:15px;margin-bottom:6px">キーワードで さがす</label><input id="faqq" type="search" placeholder="例：ゲーム、音楽、AI、壁紙" autocomplete="off" style="width:100%;box-sizing:border-box;min-height:46px;padding:0 14px;font:inherit;font-size:16px;border:2px solid var(--khaki);border-radius:12px;background:var(--card);color:var(--ink)"><div class="faqkw" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"><button type="button" data-kw="ゲーム" style="min-height:44px;padding:0 14px;border:2px solid var(--khaki);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:15px">ゲーム</button><button type="button" data-kw="音楽" style="min-height:44px;padding:0 14px;border:2px solid var(--khaki);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:15px">音楽</button><button type="button" data-kw="AI" style="min-height:44px;padding:0 14px;border:2px solid var(--khaki);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:15px">AI</button><button type="button" data-kw="壁紙" style="min-height:44px;padding:0 14px;border:2px solid var(--khaki);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:15px">壁紙</button><button type="button" data-kw="二次創作" style="min-height:44px;padding:0 14px;border:2px solid var(--khaki);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:15px">二次創作</button><button type="button" data-kw="キャラクター" style="min-height:44px;padding:0 14px;border:2px solid var(--khaki);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:15px">キャラクター</button></div><p id="faqcount" role="status" aria-live="polite" hidden></p><button type="button" id="faqclear" hidden>けんさくを やめる</button><p id="faqnone" hidden style="margin:10px 0 0;font-size:16px">その ことばに あてはまる しつもんは、まだ ないぞ。べつの ことばで さがしてみてくれ。</p></div>
 <nav aria-label="カテゴリー"><ul class="faqnav"><li><button type="button" class="fcat on" data-cat="" aria-pressed="true">ぜんぶ</button></li><li><button type="button" class="fcat" data-cat="f8" aria-pressed="false">博物館の 使いかたについて</button></li><li><button type="button" class="fcat" data-cat="f1" aria-pressed="false">BON CREATIONSについて</button></li><li><button type="button" class="fcat" data-cat="f2" aria-pressed="false">ゲームについて</button></li><li><button type="button" class="fcat" data-cat="f3" aria-pressed="false">キャラクターについて</button></li><li><button type="button" class="fcat" data-cat="f4" aria-pressed="false">音楽について</button></li><li><button type="button" class="fcat" data-cat="f5" aria-pressed="false">AI・制作について</button></li><li><button type="button" class="fcat" data-cat="f6" aria-pressed="false">著作権・利用について</button></li><li><button type="button" class="fcat" data-cat="f7" aria-pressed="false">お問い合わせについて</button></li></ul></nav>
@@ -551,6 +560,13 @@ function apply(){
  guide.querySelector("img").src=b.face;guide.querySelector("img").alt=b.name;
  guide.querySelector("p").textContent=b.name+"「"+b.say+"」";
  guide.style.borderColor=b.color;guide.style.color=b.color;guide.style.fontFamily=b.font;
+ faq.querySelectorAll(".fq .ans > p").forEach(function(p){
+  var speaker=p.querySelector(":scope > .faq-speaker");
+  if(!speaker){speaker=document.createElement("span");speaker.className="faq-speaker";p.insertBefore(speaker,p.firstChild)}
+  speaker.textContent=b.name;
+  speaker.style.color=b.color;
+  speaker.style.fontFamily=b.font;
+ });
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",apply);else apply();
 window.addEventListener("storage",function(e){if(!e.key||["bm-oshis","bm-oshi","bp-favorite-bon"].indexOf(e.key)>=0)apply()});
