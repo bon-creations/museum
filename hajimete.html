@@ -304,6 +304,53 @@ footer{background:#fff8ea;border:1px solid #b99a68;border-radius:4px;padding:12p
 }
 </style>
 
+
+<style id="faq-answer-grid-repair">
+/* FAQ: 回答本文と「役に立った？」投票を別の行に分け、本文幅を確保する */
+#hubp-faq .fq .ans{
+  display:grid!important;
+  grid-template-columns:38px minmax(0,1fr)!important;
+  grid-template-rows:auto auto!important;
+  align-items:start!important;
+  column-gap:8px!important;
+  row-gap:8px!important;
+  width:100%!important;
+  min-width:0!important;
+  padding-right:0!important;
+  box-sizing:border-box!important;
+}
+#hubp-faq .fq .ans::before{
+  grid-column:1!important;
+  grid-row:1!important;
+  align-self:start!important;
+  margin-top:8px!important;
+}
+#hubp-faq .fq .ans>p{
+  grid-column:2!important;
+  grid-row:1!important;
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  flex:none!important;
+  box-sizing:border-box!important;
+  writing-mode:horizontal-tb!important;
+  overflow-wrap:anywhere!important;
+}
+#hubp-faq .fq .ans>.r3-h{
+  grid-column:2!important;
+  grid-row:2!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+  margin:0!important;
+}
+#hubp-faq .fq .ans>.r3-h>span{
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+</style>
 </head>
 <body>
 
