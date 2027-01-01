@@ -2,8 +2,13 @@
   "date": "2027-01-01",
   "entries": [
     {
+      "version": "v3528",
+      "text": "かんづめちゃんねる本体の背景に使っている缶柄を、そのまま公開記念壁紙へ反映。ロゴなしのスマホ用・PC用を揃えたぞ。",
+      "href": "koushin.html"
+    },
+    {
       "version": "v3527",
-      "text": "Bump museum version to 3527",
+      "text": "全館更新番号を3527へ更新",
       "href": "koushin.html"
     },
     {
@@ -34,11 +39,6 @@
     {
       "version": "v3520",
       "text": "Bump version to 3520",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v3519",
-      "text": "Bump version to 3519",
       "href": "koushin.html"
     }
   ]
