@@ -228,7 +228,8 @@ h2{font-size:20px;margin-bottom:12px}
 </style>
 <script src="theme.js"></script>
 <link rel="stylesheet" href="rooms.css">
-<style id="pro-frame">.sheet{border-color:#3A64A8!important;box-shadow:3px 3px 0 #3A64A844,inset 0 0 0 4px var(--card),inset 0 0 0 5.5px #3A64A8!important}</style><link rel="stylesheet" href="bonpedia_wiki.css"></head>
+<style id="pro-frame">.sheet{border-color:#3A64A8!important;box-shadow:3px 3px 0 #3A64A844,inset 0 0 0 4px var(--card),inset 0 0 0 5.5px #3A64A8!important}</style><link rel="stylesheet" href="bonpedia_wiki.css"><style id="ehon-accessible-controls">.ehv button:focus-visible,.ehc button:focus-visible,.ehchips button:focus-visible{outline:3px solid #2E241C;outline-offset:2px}</style>
+</head>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <defs>
@@ -256,9 +257,9 @@ h2{font-size:20px;margin-bottom:12px}
 </header>
 <div class="gl-lead"><p>ボンたちが くらす「ボンかい」を、こどもむけに しょうかいする 絵本だよ。ページを ゆっくり めくってね。</p><p style="margin:10px 0 0"><a class="go" href="https://bon-creations.github.io/bonpedia/">ボンペディアで くわしく</a></p></div>
 <style>.ehp{margin:0 0 18px}.ehp img{display:block;width:100%;height:auto;border-radius:14px;border:3px solid #3A64A8;box-shadow:3px 3px 0 #3A64A844;background:#fff}.ehp figcaption{text-align:center;font-size:13px;color:var(--mute);margin-top:4px}.ehs{border:3px dashed #3A64A8;border-radius:14px;background:var(--card);padding:28px 16px;text-align:center;line-height:2.2}.ehw{margin:0;font-size:17px}.ehn{margin:8px 0 0;font-size:13px;color:var(--mute)}.ehcard img{width:100%;height:auto;border-radius:12px}</style>
-<div class="ehv" role="group" aria-label="見かた"><button type="button" data-v="slide" class="on">スライドで見る</button><button type="button" data-v="list">一覧で見る</button></div>
+<div class="ehv" role="group" aria-label="見かた"><button type="button" data-v="slide" class="on" aria-pressed="true" aria-controls="ehsec">スライドで見る</button><button type="button" data-v="list" aria-pressed="false" aria-controls="ehsec">一覧で見る</button></div>
 <style>.ehv{display:flex;gap:8px;margin:14px 0}.ehv button{flex:1;font:inherit;font-size:15px;padding:10px 6px;border:2px solid #3A64A8;border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer}.ehv button.on{background:#3A64A8;color:#fff}.ehc{display:none;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 16px}.ehc button{font:inherit;font-size:16px;padding:10px 14px;border:2px solid #3A64A8;border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer}.ehc button:disabled{opacity:.35}.ehc span{font-size:14px;color:var(--mute)}.eh-slide .ehc{display:flex}.eh-slide .ehp{display:none}.eh-slide .ehp.cur{display:block}</style>
-<div class="ehc" id="ehc"><button type="button" id="ehprev">← まえ</button><span id="ehno"></span><button type="button" id="ehnext">つぎ →</button></div>
+<div class="ehc" id="ehc"><button type="button" id="ehprev" aria-controls="ehsec" aria-label="前のページ">← まえ</button><span id="ehno" role="status" aria-live="polite" aria-atomic="true"></span><button type="button" id="ehnext" aria-controls="ehsec" aria-label="次のページ">つぎ →</button></div>
 <section aria-label="絵本" id="ehsec">
 <figure class="ehp"><img src="ehon/0_p01.webp" alt="ここは ボンかい。ボンたちだけが くらす、ふしぎで やさしい せかい。" width="1200" loading="lazy"><figcaption>1</figcaption></figure>
 <figure class="ehp"><img src="ehon/0_p02.webp" alt="ボンは みんな、ふたとうしん。あたまが おおきくて、からだは ちいさいよ。" width="1200" loading="lazy"><figcaption>2</figcaption></figure>
@@ -300,15 +301,50 @@ try{var P=[];if(window.caches&&caches.keys)P.push(caches.keys().then(function(ks
 b.addEventListener("click",run);t.addEventListener("click",run);
 document.body.insertBefore(w,document.body.firstChild);var fx=function(){var bar=document.getElementById("bmcopylink");if(!bar)return;var need=bar.getBoundingClientRect().bottom+4-(w.getBoundingClientRect().top+(window.pageYOffset||0)-(parseFloat(w.style.marginTop)||0));w.style.marginTop=Math.max(0,need)+"px"};[100,500,1200,2500].forEach(function(t){setTimeout(fx,t)});window.addEventListener("resize",fx);})();</script>
 <script>(function(){document.addEventListener("contextmenu",function(e){var t=e.target;if(t&&t.closest&&t.closest("img,picture,video,canvas"))e.preventDefault()});document.addEventListener("dragstart",function(e){if(e.target&&e.target.tagName==="IMG")e.preventDefault()})})();</script>
-<script>(function(){var sec=document.getElementById("ehsec");if(!sec)return;var ps=[].slice.call(sec.querySelectorAll(".ehp")),i=0,mode="slide";
-function show(){ps.forEach(function(f,k){f.classList.toggle("cur",k===i)});document.getElementById("ehno").textContent=(i+1)+" / "+ps.length;document.getElementById("ehprev").disabled=i===0;document.getElementById("ehnext").disabled=i===ps.length-1}
-function setm(m,keep){mode=m;document.body.classList.toggle("eh-slide",m==="slide");[].forEach.call(document.querySelectorAll(".ehv button"),function(b){b.classList.toggle("on",b.dataset.v===m)});if(!keep){try{localStorage.setItem("ehonView",m)}catch(e){}}if(m==="slide")show()}
-function go(d){var n=i+d;if(n<0||n>=ps.length)return;i=n;show();var t=sec.getBoundingClientRect().top+window.scrollY-70;window.scrollTo(0,Math.max(0,t))}
-document.getElementById("ehprev").onclick=function(){go(-1)};document.getElementById("ehnext").onclick=function(){go(1)};
+<script>(function(){
+var sec=document.getElementById("ehsec");if(!sec)return;
+var ps=[].slice.call(sec.querySelectorAll(".ehp")),i=0,mode="slide";
+var no=document.getElementById("ehno"),prev=document.getElementById("ehprev"),next=document.getElementById("ehnext");
+if(!ps.length||!no||!prev||!next)return;
+function show(){
+ ps.forEach(function(f,k){f.classList.toggle("cur",k===i)});
+ no.textContent=(i+1)+" / "+ps.length;
+ prev.disabled=i===0;next.disabled=i===ps.length-1;
+}
+function setm(m,keep){
+ mode=m;document.body.classList.toggle("eh-slide",m==="slide");
+ [].forEach.call(document.querySelectorAll(".ehv button"),function(b){
+  var on=b.dataset.v===m;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");
+ });
+ if(!keep){try{localStorage.setItem("ehonView",m)}catch(e){}}
+ if(m==="slide")show();
+}
+function go(d){
+ var n=i+d;if(n<0||n>=ps.length)return;i=n;show();
+ var t=sec.getBoundingClientRect().top+window.scrollY-70;window.scrollTo(0,Math.max(0,t));
+}
+prev.onclick=function(){go(-1)};next.onclick=function(){go(1)};
 [].forEach.call(document.querySelectorAll(".ehv button"),function(b){b.onclick=function(){setm(b.dataset.v)}});
-document.addEventListener("keydown",function(e){if(mode!=="slide")return;if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1)});
-var x0=null;sec.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});sec.addEventListener("touchend",function(e){if(x0===null||mode!=="slide")return;var d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>50)go(d<0?1:-1)},{passive:true});
-var m="slide";try{m=localStorage.getItem("ehonView")==="list"?"list":"slide"}catch(e){}setm(m,true)})()</script>
+document.addEventListener("keydown",function(e){
+ if(mode!=="slide"||e.altKey||e.ctrlKey||e.metaKey)return;
+ var t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
+ if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1);
+});
+var x0=null,y0=null;
+sec.addEventListener("touchstart",function(e){
+ if(mode!=="slide"||!e.touches.length)return;
+ var t=e.target;
+ if(t&&t.closest&&(t.closest("a,button,iframe,video")||!t.closest(".ehp"))){x0=y0=null;return}
+ x0=e.touches[0].clientX;y0=e.touches[0].clientY;
+},{passive:true});
+sec.addEventListener("touchend",function(e){
+ if(x0===null||mode!=="slide"||!e.changedTouches.length){x0=y0=null;return}
+ var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=y0=null;
+ if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.2)go(dx<0?1:-1);
+},{passive:true});
+var m="slide";try{m=localStorage.getItem("ehonView")==="list"?"list":"slide"}catch(e){}
+setm(m,true);
+})();</script>
 <script src="bgm.js"></script><script>window.bmNijiExtra=[{k:"bondaily",n:"ボンの日常",t:"ボンの日常",g:"ボンたちの 日常の 音楽",f:"bon_daily.mp3"}]</script><script src="nijibgm.js"></script>
 <script src="a11y.js"></script>
 </body></html>
