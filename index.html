@@ -2,9 +2,9 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="site-version" content="20270101-3554">
+<meta name="site-version" content="20270101-3555">
 <!-- 更新確認は autoupdate.js に一本化 -->
-<meta name="site-build" content="v1741">
+<meta name="site-build" content="v1742">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -612,7 +612,7 @@ document.getElementById("seasonTop").hidden=false}}catch(e){}})();</script>
 <div id="bHensyu" role="note" style="margin:10px 12px;padding:3px;border-radius:14px;background:linear-gradient(90deg,#c8344e,#d97a1e,#e3c21a,#3f8f3f,#2a74c0,#6a46b8)"><div style="position:relative;padding:10px 40px 10px 14px;border-radius:11px;background:#FFF8EA;text-align:center;line-height:1.7"><b style="font-size:17px;letter-spacing:.06em;background:linear-gradient(90deg,#c8344e,#d97a1e,#b89a12,#3f8f3f,#2a74c0,#6a46b8);-webkit-background-clip:text;background-clip:text;color:transparent">Bonpedia 開設記念 小説</b><br><span style="font-size:14px;color:#2E241C">「我輩は副編集長である」を 公開したぞ。にじボンが ボン界の 記録庫を ひらく までの おはなしだ。</span><br><a href="novel_hensyu.html" style="display:inline-block;margin-top:4px;min-height:44px;line-height:44px;font-weight:700;color:#7A2434">よむ →</a><button type="button" id="bHensyux" aria-label="とじる" style="position:absolute;top:2px;right:2px;width:44px;height:44px;border:0;background:transparent;font-size:20px;color:#7A2434;cursor:pointer">×</button></div></div>
 <section aria-labelledby="sd2" id="today">
 <h2 id="sd2" data-new="2026-11-03"><svg class="i fl" width="24" height="24" aria-hidden="true"><use href="#flower"/></svg><span class="t">今日の ボン</span></h2>
-<div id="bmAppOshiBar" role="note" aria-label="アプリ版の推しボン設定"><div><strong>今日の案内役を設定</strong><p>推しボンが反映されないときは、ここからひょえボンを直接設定できるぞ。</p></div><div class="bm-app-choices"><a class="bm-app-set-hyoe" href="index.html?app=1&oshi=hyoe">ひょえボンに設定 →</a><a class="bm-app-change" href="oshi.html">別のボンを選ぶ</a></div></div>
+<div id="bmAppOshiBar" role="note" aria-label="アプリ版の推しボン設定"><div><strong>今日の案内役を設定</strong><p>推しボンが反映されないときは、ここからひょえボンを直接設定できるぞ。</p></div><div class="bm-app-choices"><a class="bm-app-set-hyoe" href="index.html?app=1&setoshi=1&oshi=hyoe">ひょえボンに設定 →</a><a class="bm-app-change" href="oshi.html">別のボンを選ぶ</a></div></div>
 <div class="sheet plain">
 <style id="td-polish">
 #today .tdsay{display:flex;flex-direction:row;gap:18px;align-items:center;padding:16px;border:2px solid var(--ochre-soft,#EAD9B2);border-radius:16px;background:linear-gradient(145deg,var(--card,#FFF8EA),rgba(234,217,178,.28));box-shadow:0 4px 14px rgba(46,36,28,.07)}
@@ -951,12 +951,12 @@ try{
  var search=String(location.search||"");
  var match=search.match(/[?&]oshi=(oko|niko|hyoe|mogu|nemu|tere|niji)(?:&|$)/);
  urlChoice=match?match[1]:"";
- explicitAppChoice=/[?&]app=1(?:&|$)/.test(search)&&valid(urlChoice);
- appChoiceV5=localStorage.getItem("bm-app-oshi-choice-v5")||"";
+ explicitAppChoice=/[?&]app=1(?:&|$)/.test(search)&&/[?&]setoshi=1(?:&|$)/.test(search)&&valid(urlChoice);
+ appChoiceV5=localStorage.getItem("bm-app-oshi-choice-v6")||"";
 }catch(prefReadError){}
 if(explicitAppChoice){
  favorite=urlChoice;
- try{localStorage.setItem("bm-app-oshi-choice-v5",urlChoice)}catch(explicitSaveError){}
+ try{localStorage.setItem("bm-app-oshi-choice-v6",urlChoice)}catch(explicitSaveError){}
 }else if(valid(appChoiceV5)){
  favorite=appChoiceV5;
 }else{
@@ -965,7 +965,7 @@ if(explicitAppChoice){
   localStorage.setItem("bm-oshis",JSON.stringify(["hyoe"]));
   localStorage.setItem("bm-oshi","hyoe");
   localStorage.setItem("bp-favorite-bon","hyoe");
-  localStorage.setItem("bm-app-oshi-choice-v5","hyoe");
+  localStorage.setItem("bm-app-oshi-choice-v6","hyoe");
  }catch(defaultSaveError){}
 }
 try{once=localStorage.getItem("bm-trial-guide-once")||""}catch(onceError){}
