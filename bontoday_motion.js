@@ -12,6 +12,7 @@ css.textContent=[
 "#today #tdImg.tdm-bon-oko{animation-name:tdm-idle-oko}",
 "#today #tdImg.tdm-bon-niko{animation-name:tdm-idle-niko}",
 "#today #tdImg.tdm-bon-hyoe{animation-name:tdm-idle-hyoe}",
+"#today #tdImg.tdm-bon-hyoe-baby{animation-name:tdm-idle-hyoe-baby}",
 "#today #tdImg.tdm-bon-mogu{animation-name:tdm-idle-mogu}",
 "#today #tdImg.tdm-bon-nemu{animation-name:tdm-idle-nemu}",
 "#today #tdImg.tdm-bon-tere{animation-name:tdm-idle-tere}",
@@ -24,6 +25,11 @@ css.textContent=[
 "#today #tdImg.tdm-shake{animation:tdm-shake .78s ease-in-out 1}",
 "#today #tdImg.tdm-shy{animation:tdm-shy 1.35s ease-in-out 1}",
 "#today #tdImg.tdm-bon-hyoe.tdm-hop{animation-name:tdm-hop-tiny}",
+"#today #tdImg.tdm-bon-hyoe-baby.tdm-hop{animation-name:tdm-hop-baby}",
+"#today #tdImg.tdm-bon-hyoe-baby.tdm-nod{animation-name:tdm-nod-baby}",
+"#today #tdImg.tdm-bon-hyoe-baby.tdm-tilt{animation-name:tdm-tilt-baby}",
+"#today #tdImg.tdm-bon-hyoe-baby.tdm-sway{animation-name:tdm-sway-baby}",
+"#today #tdImg.tdm-bon-hyoe-baby.tdm-droop{animation-name:tdm-droop-baby}",
 "#today #tdImg.tdm-bon-mogu.tdm-hop{animation-name:tdm-hop-soft}",
 "#today #tdImg.tdm-bon-niji.tdm-hop{animation-name:tdm-niji-affirm}",
 "#today #tdImg.tdm-bon-tere.tdm-hop{animation-name:tdm-tere-shy}",
@@ -34,6 +40,12 @@ css.textContent=[
 "@keyframes tdm-idle-oko{0%,100%{transform:translateY(0) rotate(-.3deg)}50%{transform:translateY(-1px) rotate(.9deg)}}",
 "@keyframes tdm-idle-niko{0%,100%{transform:translateY(0) scale(1)}25%{transform:translateY(-1px) scale(1.006,1)}50%{transform:translateY(-3px) scale(.998,1.008)}75%{transform:translateY(-1px) scale(1.004,.998)}}",
 "@keyframes tdm-idle-hyoe{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-1px) rotate(-.8deg)}70%{transform:translateY(0) rotate(.6deg)}}",
+"@keyframes tdm-idle-hyoe-baby{0%,100%{transform:translateY(0) rotate(0) scale(1)}32%{transform:translateY(-1px) rotate(-.6deg) scale(1.006,1)}68%{transform:translateY(0) rotate(.6deg) scale(1,1.006)}}",
+"@keyframes tdm-hop-baby{0%,100%{transform:translateY(0) scale(1)}28%{transform:translateY(0) scale(1.025,.985)}54%{transform:translateY(-5px) scale(.995,1.018)}78%{transform:translateY(0) scale(1.012,.992)}}",
+"@keyframes tdm-nod-baby{0%,100%{transform:rotate(0) translateY(0)}34%{transform:rotate(1.8deg) translateY(1px)}68%{transform:rotate(-.5deg) translateY(0)}}",
+"@keyframes tdm-tilt-baby{0%,100%{transform:rotate(0)}38%{transform:rotate(-3deg)}72%{transform:rotate(1.5deg)}}",
+"@keyframes tdm-sway-baby{0%,100%{transform:translateX(0) rotate(0)}32%{transform:translateX(-1.5px) rotate(-.6deg)}68%{transform:translateX(1.5px) rotate(.6deg)}}",
+"@keyframes tdm-droop-baby{0%,100%{transform:translateY(0) scale(1)}45%,78%{transform:translateY(2px) scale(.99,.985) rotate(-1deg)}}",
 "@keyframes tdm-idle-mogu{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-1px) rotate(-.55deg)}70%{transform:translateY(-1px) rotate(.55deg)}}",
 "@keyframes tdm-idle-nemu{0%,100%{transform:translateY(1px) scaleY(.998)}50%{transform:translateY(-2px) scaleY(1.004)}}",
 "@keyframes tdm-idle-tere{0%,100%{transform:translateY(0) rotate(.2deg)}40%{transform:translateY(-1px) rotate(-.7deg)}75%{transform:translateY(0) rotate(.4deg)}}",
@@ -74,6 +86,8 @@ function classify(text,key){
 }
 function syncCharacter(img,key){
  var cls="tdm-bon-"+key;
+ img.classList.remove("tdm-bon-hyoe-baby");
+ if(key==="hyoe"){try{if(localStorage.getItem("bm-hbaby")==="1")img.classList.add("tdm-bon-hyoe-baby")}catch(e){}}
  Object.keys(NAMES).forEach(function(name){
   var k=NAMES[name],c="tdm-bon-"+k;
   if(c!==cls)img.classList.remove(c);
@@ -108,6 +122,11 @@ function react(){
  timer=setTimeout(function(){img.classList.remove("tdm-"+reaction)},2300);
  bubbleTimer=setTimeout(function(){bubble.classList.remove("tdm-bubble-pop")},450);
 }
+function refreshStage(){
+ var img=document.getElementById("tdImg");if(!img)return;
+ var key=characterKey();syncCharacter(img,key);lastName=key;lastText="";react();
+}
+window.addEventListener("td:hyoe-mode-change",refreshStage);
 function init(){
  var say=document.getElementById("tdSay"),name=document.getElementById("tdName");
  if(!say)return;
@@ -118,5 +137,5 @@ function init(){
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);
 else init();
-window.BonTodayMotion={kind:classify};
+window.BonTodayMotion={kind:classify,refresh:refreshStage};
 })();
