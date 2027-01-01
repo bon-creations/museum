@@ -285,6 +285,7 @@ main:before{content:"";position:absolute;left:5px;top:18px;bottom:18px;width:5px
 @media(prefers-reduced-motion:reduce){.hubtabs button{transition:none}}
 
 </style>
+<style id="mine-tab-keyboard-refine">.hubtabs button[role="tab"]{scroll-margin:8px}.hubtabs button[role="tab"]:focus-visible{outline:3px solid #7A2434;outline-offset:3px}.hubpanel[role="tabpanel"]:focus{outline:none}</style>
 </head>
 <body>
 
@@ -498,13 +499,52 @@ R.forEach(function(r){h+='<dt style="font-weight:700">'+r[0]+'</dt><dd style="ma
 h+='</dl><p style="margin:12px 0 0"><a class="go" href="card.html">マイ来館カードを つくる</a></p>';
 b.innerHTML=h;
 }catch(e){}})();</script>
-<script>(function(){var T=[].slice.call(document.querySelectorAll(".hubtabs [data-hub]")),P=[].slice.call(document.querySelectorAll(".hubpanel"));
-function show(k,keep){var ok=false;T.forEach(function(b){var on=b.getAttribute("data-hub")===k;if(on)ok=true;b.setAttribute("aria-selected",on?"true":"false");b.classList.toggle("on",on)});if(!ok)return false;P.forEach(function(p){p.hidden=p.id!=="hubp-"+k});return true}
-function route(scroll){var h=decodeURIComponent((location.hash||"").slice(1));var first=T[0].getAttribute("data-hub");if(!h){show(first);return}
+<script>(function(){
+"use strict";
+var T=[].slice.call(document.querySelectorAll(".hubtabs [data-hub]"));
+var P=[].slice.call(document.querySelectorAll(".hubpanel"));
+if(!T.length)return;
+var first=T[0].getAttribute("data-hub");
+var nav=document.querySelector(".hubtabs");
+if(nav)nav.setAttribute("aria-orientation","horizontal");
+T.forEach(function(b,i){b.setAttribute("aria-controls","hubp-"+b.getAttribute("data-hub"));b.tabIndex=i===0?0:-1});
+P.forEach(function(p){p.tabIndex=0});
+function show(k){
+var selected=null;
+T.forEach(function(b){var on=b.getAttribute("data-hub")===k;if(on)selected=b;b.setAttribute("aria-selected",on?"true":"false");b.tabIndex=on?0:-1;b.classList.toggle("on",on)});
+if(!selected)return false;
+P.forEach(function(p){p.hidden=p.id!=="hubp-"+k});
+return true;
+}
+function remember(k){
+try{history.replaceState(null,"",k===first?location.pathname+location.search:"#"+k)}catch(e){}
+}
+function route(scroll){
+var h="";
+try{h=decodeURIComponent((location.hash||"").slice(1))}catch(e){}
+if(!h){show(first);return}
 if(show(h)){if(scroll)window.scrollTo(0,0);return}
-var el=document.getElementById(h);if(el){var p=el.closest(".hubpanel");if(p){show(p.id.slice(5));setTimeout(function(){el.scrollIntoView()},30);return}}show(first)}
-T.forEach(function(b){b.addEventListener("click",function(){var k=b.getAttribute("data-hub");try{history.replaceState(null,"",k===T[0].getAttribute("data-hub")?location.pathname+location.search:"#"+k)}catch(e){}show(k)})});
-window.addEventListener("hashchange",function(){route(true)});route(false)})();</script>
+var el=document.getElementById(h);
+if(el){var p=el.closest(".hubpanel");if(p){var k=p.id.slice(5);show(k);setTimeout(function(){el.scrollIntoView()},30);return}}
+show(first);
+}
+T.forEach(function(b){
+b.addEventListener("click",function(){var k=b.getAttribute("data-hub");show(k);remember(k)});
+b.addEventListener("keydown",function(e){
+var i=T.indexOf(b),next=-1;
+if(e.key==="ArrowRight"||e.key==="ArrowDown")next=(i+1)%T.length;
+else if(e.key==="ArrowLeft"||e.key==="ArrowUp")next=(i-1+T.length)%T.length;
+else if(e.key==="Home")next=0;
+else if(e.key==="End")next=T.length-1;
+if(next<0)return;
+e.preventDefault();
+var target=T[next],k=target.getAttribute("data-hub");
+target.focus();show(k);remember(k);
+});
+});
+window.addEventListener("hashchange",function(){route(true)});
+route(false);
+})();</script>
 <script>(function(){var RE=/^[\u3041-\u3096\u30a1-\u30f6ー]{1,5}$/,K=["bontalk_name","bm-letter-name","bm-myname"];var I=document.getElementById("nmIn"),P=document.getElementById("nmPv"),M=document.getElementById("nmMsg");if(!I)return;
 function get(){try{for(var i=0;i<K.length;i++){var v=localStorage.getItem(K[i]);if(v&&RE.test(v))return v}}catch(e){}return""}
 function show(){var v=get();I.value=v;P.textContent=(v||"○○")+"ボン"}
