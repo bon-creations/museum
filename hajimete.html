@@ -545,8 +545,106 @@ var BON={
  niko:{name:"にこボン",face:"icon_round_niko.png",color:"#9A6A0C",font:'"Yomogi",sans-serif',say:"こんにちは！ わたしが案内するね。気になる質問を押して、答えを見ていってね！"},
  mogu:{name:"もぐボン",face:"icon_round_mogu.png",color:"#3F7B4C",font:'"Yomogi",sans-serif',say:"うちが案内するよ。気になる質問があったら、押して読んでみてな。"},
  nemu:{name:"ねむボン",face:"icon_round_nemu.png",color:"#7A4DB0",font:'"Yomogi",sans-serif',say:"僕が案内するよ……。気になる質問を、ゆっくり開いてみてね……。"},
- tere:{name:"てれボン",face:"icon_round_tere.png",color:"#D4527F",font:'"Yomogi",sans-serif',say:"私がご案内しますね。気になる質問を選んで、ゆっくりご覧ください。"}
+ tere:{name:"てれボン",face:"icon_round_tere.png",color:"#D4527F",font:'"Yomogi",sans-serif',say:"わたくしがご案内いたしますね。気になる質問を選んで、ゆっくりご覧ください。"}
 };
+
+function voiceText(text,id){
+ var rules={
+  niji:[
+   [/だぞ(?=[。！!？?、\s]|$)/g,"であるぞ"],
+   [/だよ(?=[。！!？?、\s]|$)/g,"である"],
+   [/だね(?=[。！!？?、\s]|$)/g,"であるな"],
+   [/してくれ(?=[。！!？?、\s]|$)/g,"してくれたまえ"],
+   [/見てくれ(?=[。！!？?、\s]|$)/g,"見てくれたまえ"],
+   [/見てね(?=[。！!？?、\s]|$)/g,"見てくれたまえ"],
+   [/してね(?=[。！!？?、\s]|$)/g,"してくれたまえ"]
+  ],
+  oko:[
+   [/だぞ(?=[。！!？?、\s]|$)/g,"なのよ"],
+   [/だよ(?=[。！!？?、\s]|$)/g,"だわ"],
+   [/だね(?=[。！!？?、\s]|$)/g,"ね"],
+   [/のだ(?=[。！!？?、\s]|$)/g,"のよ"],
+   [/である(?=[。！!？?、\s]|$)/g,"なの"],
+   [/見てくれ(?=[。！!？?、\s]|$)/g,"見なさいよ"],
+   [/してくれ(?=[。！!？?、\s]|$)/g,"してちょうだい"],
+   [/見てね(?=[。！!？?、\s]|$)/g,"見なさいよ"],
+   [/してね(?=[。！!？?、\s]|$)/g,"しなさいよ"],
+   [/くれ(?=[。！!？?、\s]|$)/g,"ちょうだい"]
+  ],
+  hyoe:[
+   [/だぞ(?=[。！!？?、\s]|$)/g,"だよ"],
+   [/のだ(?=[。！!？?、\s]|$)/g,"んだよ"],
+   [/である(?=[。！!？?、\s]|$)/g,"だよ"],
+   [/見てくれ(?=[。！!？?、\s]|$)/g,"見てね"],
+   [/してくれ(?=[。！!？?、\s]|$)/g,"してね"],
+   [/くれ(?=[。！!？?、\s]|$)/g,"ね"]
+  ],
+  niko:[
+   [/だぞ(?=[。！!？?、\s]|$)/g,"だよ"],
+   [/のだ(?=[。！!？?、\s]|$)/g,"んだよ"],
+   [/である(?=[。！!？?、\s]|$)/g,"だよ"],
+   [/見てくれ(?=[。！!？?、\s]|$)/g,"見てね"],
+   [/してくれ(?=[。！!？?、\s]|$)/g,"してね"],
+   [/くれ(?=[。！!？?、\s]|$)/g,"ね"]
+  ],
+  mogu:[
+   [/だぞ(?=[。！!？?、\s]|$)/g,"だよ〜"],
+   [/だよ(?=[。！!？?、\s]|$)/g,"だよ〜"],
+   [/だね(?=[。！!？?、\s]|$)/g,"だね〜"],
+   [/のだ(?=[。！!？?、\s]|$)/g,"んだよ〜"],
+   [/である(?=[。！!？?、\s]|$)/g,"だよ〜"],
+   [/見てくれ(?=[。！!？?、\s]|$)/g,"見てみてね〜"],
+   [/してくれ(?=[。！!？?、\s]|$)/g,"してみてね〜"],
+   [/見てね(?=[。！!？?、\s]|$)/g,"見てみてね〜"],
+   [/くれ(?=[。！!？?、\s]|$)/g,"ね〜"]
+  ],
+  nemu:[
+   [/だぞ(?=[。！!？?、\s]|$)/g,"だよ……"],
+   [/だよ(?=[。！!？?、\s]|$)/g,"だよ……"],
+   [/だね(?=[。！!？?、\s]|$)/g,"だね……"],
+   [/のだ(?=[。！!？?、\s]|$)/g,"んだよ……"],
+   [/である(?=[。！!？?、\s]|$)/g,"だよ……"],
+   [/見てくれ(?=[。！!？?、\s]|$)/g,"見てね……"],
+   [/してくれ(?=[。！!？?、\s]|$)/g,"してみてね……"],
+   [/見てね(?=[。！!？?、\s]|$)/g,"見てね……"],
+   [/くれ(?=[。！!？?、\s]|$)/g,"ね……"]
+  ],
+  tere:[
+   [/だぞ(?=[。！!？?、\s]|$)/g,"ですよ"],
+   [/だよ(?=[。！!？?、\s]|$)/g,"ですよ"],
+   [/だね(?=[。！!？?、\s]|$)/g,"ですね"],
+   [/のだ(?=[。！!？?、\s]|$)/g,"のです"],
+   [/である(?=[。！!？?、\s]|$)/g,"でございます"],
+   [/見てくれ(?=[。！!？?、\s]|$)/g,"ご覧くださいね"],
+   [/してくれ(?=[。！!？?、\s]|$)/g,"してくださいね"],
+   [/見てね(?=[。！!？?、\s]|$)/g,"ご覧くださいね"],
+   [/してね(?=[。！!？?、\s]|$)/g,"してくださいね"],
+   [/くれ(?=[。！!？?、\s]|$)/g,"ください"]
+  ]
+ };
+ var list=rules[id]||[];
+ list.forEach(function(rule){text=text.replace(rule[0],rule[1])});
+ if(id==="niko")text=text.replace(/だよ(?=[。！])/g,"だよ♪");
+ return text;
+}
+function renderAnswer(p,id,b){
+ if(!p.dataset.bmFaqOriginal)p.dataset.bmFaqOriginal=p.innerHTML;
+ var holder=document.createElement("div");
+ holder.innerHTML=p.dataset.bmFaqOriginal;
+ var walker=document.createTreeWalker(holder,NodeFilter.SHOW_TEXT);
+ while(walker.nextNode()){
+  var node=walker.currentNode,el=node.parentElement;
+  if(el&&(el.closest("a")||el.closest(".faq-speaker")))continue;
+  node.nodeValue=voiceText(node.nodeValue,id);
+ }
+ p.innerHTML=holder.innerHTML;
+ var speaker=p.querySelector(":scope > .faq-speaker");
+ if(!speaker){speaker=document.createElement("span");speaker.className="faq-speaker";p.insertBefore(speaker,p.firstChild)}
+ speaker.textContent=b.name;
+ speaker.style.color=b.color;
+ speaker.style.fontFamily=b.font;
+}
+
 function selected(){try{var a=JSON.parse(localStorage.getItem("bm-oshis")||"[]");var id=a&&a[0]||localStorage.getItem("bm-oshi")||localStorage.getItem("bp-favorite-bon")||"niji";return BON[id]?id:"niji"}catch(e){return "niji"}}
 function apply(){
  var id=selected(),b=BON[id],faq=document.getElementById("hubp-faq");if(!faq)return;
@@ -560,13 +658,7 @@ function apply(){
  guide.querySelector("img").src=b.face;guide.querySelector("img").alt=b.name;
  guide.querySelector("p").textContent=b.name+"「"+b.say+"」";
  guide.style.borderColor=b.color;guide.style.color=b.color;guide.style.fontFamily=b.font;
- faq.querySelectorAll(".fq .ans > p").forEach(function(p){
-  var speaker=p.querySelector(":scope > .faq-speaker");
-  if(!speaker){speaker=document.createElement("span");speaker.className="faq-speaker";p.insertBefore(speaker,p.firstChild)}
-  speaker.textContent=b.name;
-  speaker.style.color=b.color;
-  speaker.style.fontFamily=b.font;
- });
+ faq.querySelectorAll(".fq .ans > p").forEach(function(p){renderAnswer(p,id,b)});
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",apply);else apply();
 window.addEventListener("storage",function(e){if(!e.key||["bm-oshis","bm-oshi","bp-favorite-bon"].indexOf(e.key)>=0)apply()});
