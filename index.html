@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="site-version" content="20270101-3541">
+<meta name="site-version" content="20270101-3542">
 <!-- 更新確認は autoupdate.js に一本化 -->
 <meta name="site-build" content="v1733">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -712,6 +712,40 @@ document.getElementById("seasonTop").hidden=false}}catch(e){}})();</script>
  #today .tdintro{font-size:10px!important}
  #today #tdGreet{font-size:11px!important}
  #today .tdbubble{font-size:13px!important}
+}
+
+/* v3542: モバイルの立ち絵枠が台詞列の高さまで伸びる問題を解消 */
+@media(max-width:679px){
+ #today .tdsay{
+  grid-template-columns:minmax(112px,36%) minmax(0,1fr)!important;
+  align-items:start!important;
+ }
+ #today .tdsay .tdportraits{
+  align-self:start!important;
+  width:100%!important;
+  height:166px!important;
+  min-height:166px!important;
+  max-height:166px!important;
+  flex:none!important;
+  overflow:hidden!important;
+ }
+ #today .tdsay .tdportraits #tdImg{
+  display:block!important;
+  height:154px!important;
+  max-height:154px!important;
+  max-width:100%!important;
+  width:auto!important;
+  object-fit:contain!important;
+ }
+ #today .tdsay .tdportraits .tdsupervisor{
+  max-height:72px!important;
+  max-width:32%!important;
+ }
+}
+@media(max-width:360px){
+ #today .tdsay{grid-template-columns:minmax(102px,35%) minmax(0,1fr)!important}
+ #today .tdsay .tdportraits{height:150px!important;min-height:150px!important;max-height:150px!important}
+ #today .tdsay .tdportraits #tdImg{height:138px!important;max-height:138px!important}
 }
 </style><div class="say tdsay"><div class="tdportraits"><span id="tdMood" aria-live="polite">いつもの調子</span><img id="tdImg" class="tdimg" src="IMG_6698.png?v=2166" alt="にじボンの立ち絵" height="190" style="display:block;height:190px;width:auto;max-width:48%;object-fit:contain"><img id="tdSupervisorImg" class="tdsupervisor" alt="" style="display:none"></div><div class="say-body">
 <p><span class="tag on" id="tdName">にじボン</span></p>
