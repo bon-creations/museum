@@ -620,6 +620,7 @@ function voiceText(text,id){
    [/見てね(?=[。！!？?、\\s]|$)/g,"見てくださいね"],
    [/してね(?=[。！!？?、\\s]|$)/g,"してくださいね"],
    [/くれ(?=[。！!？?、\\s]|$)/g,"くださいね"]
+  ]
  };
  var list=rules[id]||[];
  list.forEach(function(rule){text=text.replace(rule[0],rule[1])});
