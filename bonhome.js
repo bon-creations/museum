@@ -15,6 +15,7 @@ function z(n){return n<10?"0"+n:""+n}
 function J(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
 function isBaby(){try{return BonBaby.saved()}catch(e){return false}}
 function standingSrc(id){var files={oko:"IMG_6686.png",niko:"IMG_6687.png",mogu:"IMG_6688.png",tere:"IMG_6695.png",nemu:"IMG_6696.png",niji:"IMG_6698.png"};if(id==="hyoe")return (isBaby()?"hyoe_baby_01_basic.png":"hyoe_normal_01_basic.png")+"?v=2019";return (files[id]||("oh_sit_"+id+".webp"))+"?v=2019"}
+function motionSrc(id){var files={oko:"bon_oko_motion.svg",niko:"bon_niko_motion.svg",mogu:"bon_mogu_motion.svg",tere:"bon_tere_motion.svg",nemu:"bon_nemu_motion.svg",niji:"bon_niji_motion.svg"};var f=id==="hyoe"?(isBaby()?"bon_hyoe_baby_motion.svg":"bon_hyoe_motion.svg"):(files[id]||"");return f?f+"?v=3531":standingSrc(id)}
 function awayOf(id){try{return BonReno.away(id)}catch(e){return false}}
 function mina(id){try{return BonMina.now(id,BS.tod4())}catch(e){return null}}
 function hour(){return new Date().getHours()}
@@ -51,6 +52,22 @@ var CSS=[
 "@keyframes hmhop{0%,100%{transform:translateY(0)}40%{transform:translateY(-9px)}}",
 "@keyframes hmslow{0%,100%{transform:rotate(0)}50%{transform:rotate(2deg)}}",
 ".hmb.hop img{animation:hmhop 1.4s ease-in-out infinite}.hmb.slow img{animation:hmslow 5.5s ease-in-out infinite}",
+".hmb[data-id=oko]:not(.bh-hop):not(.bh-tilt):not(.bh-rub):not(.bh-roll):not(.bh-grip):not(.hop):not(.slow) img{animation-name:hmb-oko}",
+".hmb[data-id=niko]:not(.bh-hop):not(.bh-tilt):not(.bh-rub):not(.bh-roll):not(.bh-grip):not(.hop):not(.slow) img{animation-name:hmb-niko}",
+".hmb[data-id=mogu]:not(.bh-hop):not(.bh-tilt):not(.bh-rub):not(.bh-roll):not(.bh-grip):not(.hop):not(.slow) img{animation-name:hmb-mogu}",
+".hmb[data-id=tere]:not(.bh-hop):not(.bh-tilt):not(.bh-rub):not(.bh-roll):not(.bh-grip):not(.hop):not(.slow) img{animation-name:hmb-tere}",
+".hmb[data-id=nemu]:not(.bh-hop):not(.bh-tilt):not(.bh-rub):not(.bh-roll):not(.bh-grip):not(.hop):not(.slow) img{animation-name:hmb-nemu}",
+".hmb[data-id=niji]:not(.bh-hop):not(.bh-tilt):not(.bh-rub):not(.bh-roll):not(.bh-grip):not(.hop):not(.slow) img{animation-name:hmb-niji}",
+".hmb[data-id=hyoe]:not(.baby):not(.bh-hop):not(.bh-tilt):not(.bh-rub):not(.bh-roll):not(.bh-grip):not(.hop):not(.slow) img{animation-name:hmb-hyoe}",
+".hmb[data-id=hyoe].baby:not(.bh-hop):not(.bh-tilt):not(.bh-rub):not(.bh-roll):not(.bh-grip):not(.hop):not(.slow) img{animation-name:hmb-hyoe-baby}",
+"@keyframes hmb-oko{0%,100%{transform:translateY(0) rotate(0)}24%{transform:translateY(-2px) rotate(-.8deg)}52%{transform:translateY(-4px) rotate(.5deg)}78%{transform:translateY(-1px) rotate(.2deg)}}",
+"@keyframes hmb-niko{0%,100%{transform:translateY(0) rotate(0) scale(1)}25%{transform:translateY(-2px) rotate(1deg) scale(1.01)}50%{transform:translateY(-4px) scale(1.015)}75%{transform:translateY(-1px) rotate(-1deg)}}",
+"@keyframes hmb-mogu{0%,100%{transform:translateY(0) rotate(0)}32%{transform:translateY(-1px) rotate(-.6deg)}68%{transform:translateY(-2px) rotate(.6deg)}}",
+"@keyframes hmb-tere{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-1px) rotate(-1.1deg)}58%{transform:translateY(0) rotate(.5deg)}80%{transform:translateY(-1px) rotate(-.4deg)}}",
+"@keyframes hmb-nemu{0%,100%{transform:translateY(0) rotate(0)}40%{transform:translateY(1px) rotate(-.8deg)}72%{transform:translateY(0) rotate(.5deg)}}",
+"@keyframes hmb-niji{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-1.5px) rotate(.2deg)}70%{transform:translateY(-.5px) rotate(-.2deg)}}",
+"@keyframes hmb-hyoe{0%,100%{transform:translateY(0) rotate(0)}32%{transform:translateY(-1px) rotate(-.9deg)}66%{transform:translateY(0) rotate(.7deg)}}",
+"@keyframes hmb-hyoe-baby{0%,100%{transform:translateY(0) rotate(0)}34%{transform:translateY(-.7px) rotate(-.4deg)}68%{transform:translateY(0) rotate(.4deg)}}",
 "@media (prefers-reduced-motion:reduce){.hmb img{animation:none!important}.hmb{transition:none}}",
 ".hmlog{margin:8px 0 0;padding:8px 12px;border:2px solid var(--ink,#2E241C);border-radius:12px;background:var(--card,#FFF8EA);font-size:14px;line-height:1.7;min-height:5.4em}",
 ".hmlog div{opacity:.62;white-space:pre-line}.hmlog div:last-child{opacity:1}",
@@ -255,7 +272,7 @@ function stageTick(){
   if(r.id==="hyoe"&&isBaby())ic="🍼";
   if(a)ic="🚶";
   bd.textContent=ic;bd.style.display=ic?"":"none";
-  b.classList.toggle("away",!!a);
+  b.classList.toggle("away",!!a);b.classList.toggle("baby",r.id==="hyoe"&&isBaby());
   b.classList.toggle("bh-hungry",!a&&hungryOf(r.id));
   b.classList.toggle("sleepy",night&&(r.id==="nemu"||hour()>=23||hour()<5));
   var ar=[];if(m)ar.push(m.text);b.setAttribute("aria-label",r.nm+"の おへやへ"+(a?"（おでかけ中）":m?"（"+m.text+"）":""));
@@ -323,7 +340,7 @@ function evHtml(l,withDate){if(!l.length)return'<p class="hmhint">まだ なに�
  return'<ul class="hmev">'+l.map(function(e){var r=byId(e.id),t=new Date(e.t);return'<li style="border-left:4px solid '+(r?r.c:"#999")+';padding-left:8px"><time>'+(withDate?fmtT(e.t):z(t.getHours())+":"+z(t.getMinutes()))+'</time><b>'+esc(e.nm)+'</b>'+esc(fix(e.x))+'</li>'}).join("")+'</ul>'}
 function renderToday(){
  var w=$("hmV-today");if(!w)return;var id=todayBon(),r=byId(id),m=mina(id),mo=moodOf(id),tg=null;try{tg=BS.todayGesture(id)}catch(e){}
- var h='<h2>きょうの ボン</h2><div class="hmc" style="--c:'+r.c+'"><div class="row"><img class="th" src="'+standingSrc(id)+'" alt="" width="96" height="116" style="width:96px;height:116px;object-fit:contain;object-position:center;background:transparent;border-radius:8px" loading="lazy"><div><b>'+r.nm+'</b><div class="sm">'+(mo?"いまの きぶん：「"+esc(mo)+"」":"")+'</div><div class="sm">'+(awayOf(id)?"🚶 ほかの ボンの おへやに おでかけ中":m?m.ico+" "+esc(m.text):"")+'</div></div></div>';
+ var h='<h2>きょうの ボン</h2><div class="hmc" style="--c:'+r.c+'"><div class="row"><img class="th" src="'+motionSrc(id)+'" alt="" width="96" height="116" style="width:96px;height:116px;object-fit:contain;object-position:center;background:transparent;border-radius:8px" loading="lazy"><div><b>'+r.nm+'</b><div class="sm">'+(mo?"いまの きぶん：「"+esc(mo)+"」":"")+'</div><div class="sm">'+(awayOf(id)?"🚶 ほかの ボンの おへやに おでかけ中":m?m.ico+" "+esc(m.text):"")+'</div></div></div>';
  if(tg)h+='<p style="margin:8px 0 0;font-size:14px;line-height:1.7">きょうの しぐさ'+(tg.rare?"（めずらしい！）":"")+'：'+esc(r.nm)+'が '+esc(tg.act)+'。「'+esc(fix(tg.text))+'」</p>';
  h+='<div class="acts"><button type="button" data-go="'+id+'">おへやに いく</button><button type="button" class="g" data-gof="'+id+'">ふれあう</button></div></div>';
  h+='<h3>きょうの できごと</h3>'+evHtml(allDiary(25,dayStart()),false);
@@ -544,7 +561,7 @@ window.BonHome={
   var m=location.hash.match(/^#v-(oshi|today|care)$/);var sel=$("ohSel");if(sel&&!sel.hidden||m)showView(m?m[1]:"care",true);
   document.addEventListener("visibilitychange",function(){if(!document.hidden&&V==="home")stageTick()});
   window.addEventListener("hashchange",function(){var mm=location.hash.match(/^#v-(oshi|today|care)$/);if(mm&&$("ohRoom")&&$("ohRoom").hidden)showView(mm[1],true)})},
- onShow:function(id,mode){stopStage();var n=$("hmNav");if(n)n.hidden=true;VIEWS.forEach(function(v){var s=$("hmV-"+v[0]);if(s)s.hidden=true});var im=$("ohImg");var files={oko:"IMG_6686.png?v=2019",niko:"IMG_6687.png?v=2019",mogu:"IMG_6688.png?v=2019",nemu:"IMG_6696.png?v=2019",tere:"IMG_6695.png?v=2019",niji:"IMG_6698.png?v=2019"};if(im){im.hidden=false;im.style.display="";if(id==="hyoe")im.src=isBaby()?"hyoe_baby_01_basic.png?v=2019":"hyoe_normal_01_basic.png?v=2019";else if(files[id])im.src=files[id];im.alt=(byId(id)||{}).nm||""}tabs(id,mode)},
+ onShow:function(id,mode){stopStage();var n=$("hmNav");if(n)n.hidden=true;VIEWS.forEach(function(v){var s=$("hmV-"+v[0]);if(s)s.hidden=true});var im=$("ohImg");if(im){im.hidden=false;im.style.display="";im.src=motionSrc(id);im.alt=(byId(id)||{}).nm||""}tabs(id,mode)},
  afterHome:function(){var n=$("hmNav");if(n)n.hidden=false;afterHome()}
 };
 })();
