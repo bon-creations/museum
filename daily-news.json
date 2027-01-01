@@ -2,6 +2,11 @@
   "date": "2027-01-01",
   "entries": [
     {
+      "version": "v3531",
+      "text": "サイト更新番号を更新",
+      "href": "koushin.html"
+    },
+    {
       "version": "v3530",
       "text": "サイト更新番号を更新",
       "href": "koushin.html"
@@ -34,11 +39,6 @@
     {
       "version": "v3524",
       "text": "全館更新番号を3524へ更新",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v3523",
-      "text": "BON HOMEの操作タブに左右キー・Home・Endの移動を追加。タブと内容欄の読み上げ対応を補強し、アプリ版数を全館版に同期。",
       "href": "koushin.html"
     }
   ]
