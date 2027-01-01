@@ -2,9 +2,9 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="site-version" content="20270101-3553">
+<meta name="site-version" content="20270101-3554">
 <!-- 更新確認は autoupdate.js に一本化 -->
-<meta name="site-build" content="v1740">
+<meta name="site-build" content="v1741">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -944,10 +944,55 @@ var wk=Math.floor((Math.floor(new Date(d.getFullYear(),d.getMonth(),d.getDate())
 var seed=wk*2654435761>>>0;function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
 var ord=[0,1,2,3,4,5,6];for(var q=6;q>0;q--){var w=Math.floor(rnd()*(q+1));var t=ord[q];ord[q]=ord[w];ord[w]=t}
 var dow=(d.getDay()+6)%7;
-var trialGuide=null,trialGuideSource="";(function(){var valid=function(x){return typeof x==="string"&&/^(oko|niko|hyoe|mogu|nemu|tere|niji)$/.test(x)},favorite="",once="",urlChoice="";try{urlChoice=new URL(location.href).searchParams.get("oshi")||""}catch(urlError){}if(valid(urlChoice)){favorite=urlChoice;try{var saved=JSON.parse(localStorage.getItem("bm-oshis")||"[]");if(!Array.isArray(saved))saved=[];saved=saved.filter(function(x,i){return valid(x)&&saved.indexOf(x)===i&&x!==urlChoice});saved.unshift(urlChoice);localStorage.setItem("bm-oshis",JSON.stringify(saved));localStorage.setItem("bm-oshi",urlChoice);localStorage.setItem("bp-favorite-bon",urlChoice)}catch(saveUrlChoiceError){}}
-var homeApp=false,appChoiceV4="";try{var appBar=document.getElementById("bmAppOshiBar"),appBarVisible=!!(appBar&&window.getComputedStyle&&window.getComputedStyle(appBar).display!=="none");homeApp=document.documentElement.classList.contains("bm-home-app")||navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||/[?&](?:app|btn)=1(?:&|$)/.test(location.search)||appBarVisible;appChoiceV4=localStorage.getItem("bm-app-oshi-choice-v4")||""}catch(appPrefError){}
-if(homeApp){if(valid(urlChoice)){favorite=urlChoice;try{localStorage.setItem("bm-app-oshi-choice-v4",urlChoice)}catch(appUrlSaveError){}}else if(valid(appChoiceV4)){favorite=appChoiceV4}else{favorite="hyoe";try{localStorage.setItem("bm-oshis",JSON.stringify(["hyoe"]));localStorage.setItem("bm-oshi","hyoe");localStorage.setItem("bp-favorite-bon","hyoe");localStorage.setItem("bm-app-oshi-choice-v4","hyoe")}catch(appSaveError){}}}
-if(!valid(favorite)){try{var raw=localStorage.getItem("bm-oshis"),oa=[];if(raw){try{oa=JSON.parse(raw)}catch(parseError){oa=valid(raw)?[raw]:[]}}if(Array.isArray(oa)&&valid(oa[0]))favorite=oa[0]}catch(listError){}}if(!valid(favorite)){try{var legacy=localStorage.getItem("bm-oshi");if(valid(legacy))favorite=legacy}catch(singleError){}}if(!valid(favorite)){try{var old=localStorage.getItem("bp-favorite-bon");if(valid(old))favorite=old}catch(oldError){}}try{once=localStorage.getItem("bm-trial-guide-once")||""}catch(onceError){}if(valid(urlChoice)){trialGuide=urlChoice;trialGuideSource="oshi"}else if(valid(favorite)){trialGuide=favorite;trialGuideSource="oshi"}else if(valid(once)){trialGuide=once;trialGuideSource="trial"}try{if(once)localStorage.removeItem("bm-trial-guide-once")}catch(removeError){}})();
+var trialGuide=null,trialGuideSource="";(function(){
+var valid=function(x){return typeof x==="string"&&/^(oko|niko|hyoe|mogu|nemu|tere|niji)$/.test(x)};
+var favorite="",once="",urlChoice="",explicitAppChoice=false,homeApp=false,appChoiceV5="";
+try{
+ var currentUrl=new URL(location.href);
+ urlChoice=currentUrl.searchParams.get("oshi")||"";
+ explicitAppChoice=currentUrl.searchParams.get("app")==="1"&&valid(urlChoice);
+ var appBar=document.getElementById("bmAppOshiBar");
+ var appBarVisible=!!(appBar&&window.getComputedStyle&&window.getComputedStyle(appBar).display!=="none");
+ homeApp=document.documentElement.classList.contains("bm-home-app")||navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||currentUrl.searchParams.get("app")==="1"||appBarVisible;
+ appChoiceV5=localStorage.getItem("bm-app-oshi-choice-v5")||"";
+}catch(appPrefError){}
+if(homeApp){
+ if(explicitAppChoice){
+  favorite=urlChoice;
+  try{localStorage.setItem("bm-app-oshi-choice-v5",urlChoice)}catch(appUrlSaveError){}
+ }else if(valid(appChoiceV5)){
+  favorite=appChoiceV5;
+ }else{
+  favorite="hyoe";
+  try{
+   localStorage.setItem("bm-oshis",JSON.stringify(["hyoe"]));
+   localStorage.setItem("bm-oshi","hyoe");
+   localStorage.setItem("bp-favorite-bon","hyoe");
+   localStorage.setItem("bm-app-oshi-choice-v5","hyoe");
+  }catch(appSaveError){}
+ }
+}else if(valid(urlChoice)){
+ favorite=urlChoice;
+ try{
+  var saved=JSON.parse(localStorage.getItem("bm-oshis")||"[]");
+  if(!Array.isArray(saved))saved=[];
+  saved=saved.filter(function(x,i){return valid(x)&&saved.indexOf(x)===i&&x!==urlChoice});
+  saved.unshift(urlChoice);
+  localStorage.setItem("bm-oshis",JSON.stringify(saved));
+  localStorage.setItem("bm-oshi",urlChoice);
+  localStorage.setItem("bp-favorite-bon",urlChoice);
+ }catch(saveUrlChoiceError){}
+}
+if(!valid(favorite)){
+ try{var raw=localStorage.getItem("bm-oshis"),oa=[];if(raw){try{oa=JSON.parse(raw)}catch(parseError){oa=valid(raw)?[raw]:[]}}if(Array.isArray(oa)&&valid(oa[0]))favorite=oa[0]}catch(listError){}
+}
+if(!valid(favorite)){try{var legacy=localStorage.getItem("bm-oshi");if(valid(legacy))favorite=legacy}catch(singleError){}}
+if(!valid(favorite)){try{var old=localStorage.getItem("bp-favorite-bon");if(valid(old))favorite=old}catch(oldError){}}
+try{once=localStorage.getItem("bm-trial-guide-once")||""}catch(onceError){}
+if(valid(favorite)){trialGuide=favorite;trialGuideSource="oshi"}
+else if(valid(once)){trialGuide=once;trialGuideSource="trial"}
+try{if(once)localStorage.removeItem("bm-trial-guide-once")}catch(removeError){}
+})();
 var TIME_GREET={
 oko:["まだ夜更かししてるの？ ……無理は禁物よ。","おはよう！ 朝から動くなんて、なかなかやるじゃない！","お昼ね。ちゃんと食べてる？ 空腹で勝負なんてできないわよ！","夕方ね。今日のこと、最後まで投げ出さずにいきなさいよ！"],
 niko:["こんな時間まで起きてたの？ 眠くなったら休もうね……♪","おはよう！ 今日も楽しいことをひとつ見つけようね♪","お昼だよ〜！ おいしいもの食べて、午後も楽しもう！","こんばんは♪ 今日も一日おつかれさま！"],
