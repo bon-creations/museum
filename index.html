@@ -946,48 +946,28 @@ var ord=[0,1,2,3,4,5,6];for(var q=6;q>0;q--){var w=Math.floor(rnd()*(q+1));var t
 var dow=(d.getDay()+6)%7;
 var trialGuide=null,trialGuideSource="";(function(){
 var valid=function(x){return typeof x==="string"&&/^(oko|niko|hyoe|mogu|nemu|tere|niji)$/.test(x)};
-var favorite="",once="",urlChoice="",explicitAppChoice=false,homeApp=false,appChoiceV5="";
+var favorite="",once="",urlChoice="",explicitAppChoice=false,appChoiceV5="";
 try{
- var currentUrl=new URL(location.href);
- urlChoice=currentUrl.searchParams.get("oshi")||"";
- explicitAppChoice=currentUrl.searchParams.get("app")==="1"&&valid(urlChoice);
- var appBar=document.getElementById("bmAppOshiBar");
- var appBarVisible=!!(appBar&&window.getComputedStyle&&window.getComputedStyle(appBar).display!=="none");
- homeApp=document.documentElement.classList.contains("bm-home-app")||navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||currentUrl.searchParams.get("app")==="1"||appBarVisible;
+ var search=String(location.search||"");
+ var match=search.match(/[?&]oshi=(oko|niko|hyoe|mogu|nemu|tere|niji)(?:&|$)/);
+ urlChoice=match?match[1]:"";
+ explicitAppChoice=/[?&]app=1(?:&|$)/.test(search)&&valid(urlChoice);
  appChoiceV5=localStorage.getItem("bm-app-oshi-choice-v5")||"";
-}catch(appPrefError){}
-if(homeApp){
- if(explicitAppChoice){
-  favorite=urlChoice;
-  try{localStorage.setItem("bm-app-oshi-choice-v5",urlChoice)}catch(appUrlSaveError){}
- }else if(valid(appChoiceV5)){
-  favorite=appChoiceV5;
- }else{
-  favorite="hyoe";
-  try{
-   localStorage.setItem("bm-oshis",JSON.stringify(["hyoe"]));
-   localStorage.setItem("bm-oshi","hyoe");
-   localStorage.setItem("bp-favorite-bon","hyoe");
-   localStorage.setItem("bm-app-oshi-choice-v5","hyoe");
-  }catch(appSaveError){}
- }
-}else if(valid(urlChoice)){
+}catch(prefReadError){}
+if(explicitAppChoice){
  favorite=urlChoice;
+ try{localStorage.setItem("bm-app-oshi-choice-v5",urlChoice)}catch(explicitSaveError){}
+}else if(valid(appChoiceV5)){
+ favorite=appChoiceV5;
+}else{
+ favorite="hyoe";
  try{
-  var saved=JSON.parse(localStorage.getItem("bm-oshis")||"[]");
-  if(!Array.isArray(saved))saved=[];
-  saved=saved.filter(function(x,i){return valid(x)&&saved.indexOf(x)===i&&x!==urlChoice});
-  saved.unshift(urlChoice);
-  localStorage.setItem("bm-oshis",JSON.stringify(saved));
-  localStorage.setItem("bm-oshi",urlChoice);
-  localStorage.setItem("bp-favorite-bon",urlChoice);
- }catch(saveUrlChoiceError){}
+  localStorage.setItem("bm-oshis",JSON.stringify(["hyoe"]));
+  localStorage.setItem("bm-oshi","hyoe");
+  localStorage.setItem("bp-favorite-bon","hyoe");
+  localStorage.setItem("bm-app-oshi-choice-v5","hyoe");
+ }catch(defaultSaveError){}
 }
-if(!valid(favorite)){
- try{var raw=localStorage.getItem("bm-oshis"),oa=[];if(raw){try{oa=JSON.parse(raw)}catch(parseError){oa=valid(raw)?[raw]:[]}}if(Array.isArray(oa)&&valid(oa[0]))favorite=oa[0]}catch(listError){}
-}
-if(!valid(favorite)){try{var legacy=localStorage.getItem("bm-oshi");if(valid(legacy))favorite=legacy}catch(singleError){}}
-if(!valid(favorite)){try{var old=localStorage.getItem("bp-favorite-bon");if(valid(old))favorite=old}catch(oldError){}}
 try{once=localStorage.getItem("bm-trial-guide-once")||""}catch(onceError){}
 if(valid(favorite)){trialGuide=favorite;trialGuideSource="oshi"}
 else if(valid(once)){trialGuide=once;trialGuideSource="trial"}
