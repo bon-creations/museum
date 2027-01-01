@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="site-version" content="20270101-3529">
+<meta name="site-version" content="20270101-3530">
 <script id="bm-auto-update">(function(){if(window.__bmAutoUpdate)return;window.__bmAutoUpdate=true;var meta=document.querySelector('meta[name="site-version"]');var m=meta&&meta.content.match(/-(\d+)$/);var local=m?Number(m[1]):0;var checking=false;function check(){if(checking||!navigator.onLine)return;checking=true;fetch("version.txt?auto_check="+Date.now(),{cache:"no-store",credentials:"same-origin"}).then(function(r){if(!r.ok)throw new Error("version check failed");return r.text()}).then(function(v){var latest=parseInt(v.trim(),10);if(Number.isFinite(latest)&&latest>local){var u=new URL(location.href);u.searchParams.set("_bmupdate",String(latest));location.replace(u.toString())}}).catch(function(){}).finally(function(){checking=false})}check();window.addEventListener("pageshow",function(e){if(e.persisted)check()});document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});})();</script>
 <meta name="site-build" content="v1732">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -854,51 +854,51 @@ pool=pool.concat(TD_FRESH[r[0]]||[]);
 pool=pool.filter(function(line,index,all){return all.indexOf(line)===index});
 var HYOE_NORMAL_BASE_POOL=pool.slice();
 var HYOE_BABY_POOL=[
-"ボン……おひさま、ぽかぽか……。ここで ひなたぼっこ するの……。",
-"ボン！（あっ、きらきら！）あれは なあに……？",
-"ボン？ これ、さわっても いいのかな……。",
-"ボン〜♡ ぷに、ぎゅっ……。ふわふわで あんしんする……。",
-"ボン……ねむく なってきた……。もうすこし ここに いたいな……。",
-"ボン！ おとが したよ……どこから かな……？",
-"ボンボン♪ うたを きくの、すき……。もういっかい おねがい……。",
-"ボン……おなかが すいたかも……。なにか たべたいな……。",
-"ボン？ あの いろ、きれい……。もうちょっと みていたい……。",
-"ボン！（ぷにが こっちを みてる！）えへへ……。",
-"ボン……だっこ してもらうと、ほっとするね……。",
-"ボン！ しゃぼんだま、まって……ふわふわ とんでいく……。",
-"ボン……きょうは いっぱい あそんだね……。ちょっと やすもう……。",
-"ボン？ これは なんの おと……？ もういちど きかせて……。",
-"ボン〜……あたまを なでなで してもらうと、うれしい……。",
-"ボン……みんなの こえが きこえるね……。そばに いるよ……。",
-"ボン！ おもちゃ、みつけた……。これで あそびたいな……。",
-"ボン……ゆっくり ゆらゆら……。なんだか ねむく なっちゃう……。",
-"ボン？ きょうは どんな たのしいことが あるのかな……。",
-"ボン〜♡ いっしょに いてくれて、ありがとう……。"
+"ボン……。",
+"ボン！",
+"ボン？",
+"ボン、ボン！",
+"ボン……ボン。",
+"ボン！ ボン！",
+"ボン？ ボン……。",
+"ボンっ！",
+"ボン〜……。",
+"ボン、ボン……。",
+"ボン……！",
+"ボン？",
+"ボンボン！",
+"ボン……ボン！",
+"ボン、ボン？",
+"ボン！……。",
+"ボン……？",
+"ボン〜！",
+"ボン？ ボン！",
+"ボン、ボン、ボン！"
 ];
 var HYOE_BABY_GREET=[
-"ボン……もう よるだね。そろそろ ねんね しようかな……。",
-"ボン！ おはよう……きょうも いっぱい あそぼうね……。",
-"ボン……おひるだね。おなか、すいてきちゃった……。",
-"ボン……きょうも おつかれさま。もうすこし いっしょに いようね……。"
+"ボン……。",
+"ボン！",
+"ボン？",
+"ボン……ボン。"
 ];
 var HYOE_BABY_TIME_LINES=[
-["ボン……しずかな よるだね。ぷにと いっしょに ねんね しようかな……。","ボン……もう ねむねむ。そばに いてくれる……？"],
-["ボン！ おはよう……あさの ひかり、まぶしいね……。","ボン？ きょうは なにを して あそぼうかな……。"],
-["ボン……おひるごはん、たべたいな……。いい においが するね……。","ボン！ おなかが いっぱいに なったら、ぷにと あそぶの……。"],
-["ボン……そらが きれいな いろに なってきたね……。","ボン……きょうも たのしかった。ぎゅっ……。"]
+["ボン……。","ボン……ボン。"],
+["ボン！","ボン！ ボン！"],
+["ボン？","ボン、ボン！"],
+["ボン……","ボン！"]
 ];
 var HYOE_BABY_WEATHER={
-sun:["ボン……おひさま、ぽかぽか。ひなたが あったかいね……。"],
-cloud:["ボン？ くもが ふわふわ……あの かたち、なあに……？"],
-rain:["ボン……あめの おと、ぽつぽつ。おへやで きいていようね……。"],
-snow:["ボン！ ゆきが ふわふわ おちてくる……きれいだね……。"],
-wind:["ボン……かぜの おとが するね。ぷにと いっしょに ここに いよう……。"]
+sun:["ボン！"],
+cloud:["ボン？"],
+rain:["ボン……"],
+snow:["ボン！ ボン！"],
+wind:["ボン……ボン。"]
 };
 var HYOE_BABY_SEASON=[
-"ボン……はるの おはな、ゆらゆら してるね……。",
-"ボン……なつは あついね。すずしい おへやで やすもう……。",
-"ボン？ あきの はっぱ、あかや きいろに なってる……。",
-"ボン……ふゆは さむいね。あったかく していようね……。"
+"ボン！",
+"ボン……",
+"ボン？",
+"ボン……ボン。"
 ];
 if(hyoeBabyMode)pool=HYOE_BABY_POOL.slice();
 
