@@ -1,18 +1,23 @@
 {
-  "generated_at": "2027-01-02T12:53:31.548879+09:00",
-  "site_version": "3593",
+  "generated_at": "2027-01-02T13:13:01.414550+09:00",
+  "site_version": "3594",
   "novels": {
     "count": 74,
     "latest": {
-      "path": "novels.html",
-      "title": "ボンの しょうせつ",
-      "updated_at": "2027-01-02T12:34:31+09:00"
+      "path": "novel_sakusha6.html",
+      "title": "ボンって なあに ⑥ ひょえボンと ボンの いる わけ｜ボンちゃんの小さな博物館",
+      "updated_at": "2027-01-02T13:11:48+09:00"
     },
     "recent": [
       {
+        "path": "novel_sakusha6.html",
+        "title": "ボンって なあに ⑥ ひょえボンと ボンの いる わけ｜ボンちゃんの小さな博物館",
+        "updated_at": "2027-01-02T13:11:48+09:00"
+      },
+      {
         "path": "novels.html",
         "title": "ボンの しょうせつ",
-        "updated_at": "2027-01-02T12:34:31+09:00"
+        "updated_at": "2027-01-02T13:11:06+09:00"
       },
       {
         "path": "novel_sakusha5.html",
@@ -28,17 +33,12 @@
         "path": "novel_sakusha3.html",
         "title": "ボンって なあに ③ ひょえボンと ボンの ほっぺ｜ボンちゃんの小さな博物館",
         "updated_at": "2027-01-02T12:26:27+09:00"
-      },
-      {
-        "path": "novel_nechigai.html",
-        "title": "ねむボンと ひだまりの はり｜ボンちゃんの小さな博物館",
-        "updated_at": "2027-01-02T12:22:37+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2959,
-    "latest_version": 3593,
+    "version_entries": 2960,
+    "latest_version": 3594,
     "latest_record_date": "2027-01-02"
   }
 }
