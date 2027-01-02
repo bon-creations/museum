@@ -155,6 +155,8 @@
     var trial = document.getElementById("tdTrialNote");
     var supervisor = document.getElementById("tdSupervisorImg");
     var hyoeWrap = document.getElementById("tdHyoeModeWrap");
+    var hyoeStage = document.getElementById("tdHyoeStage");
+    var hyoeButton = document.getElementById("tdHyoeMode");
     var talk = document.getElementById("tdTalk");
     var room = document.getElementById("tdRoom");
     var baby = false;
@@ -182,6 +184,11 @@
     if (trial) trial.style.display = "none";
     if (supervisor) supervisor.style.display = "none";
     if (hyoeWrap) hyoeWrap.style.display = id === "hyoe" ? "flex" : "none";
+    if (hyoeStage) setText(hyoeStage, baby ? "ほやほや期" : "幼児期");
+    if (hyoeButton) {
+      setText(hyoeButton, baby ? "幼児期に戻す" : "🍼 ほやほやモードにする");
+      hyoeButton.setAttribute("aria-pressed", baby ? "true" : "false");
+    }
 
     if (talk) {
       talk.href = "talk.html?with=" + cfg.talk;
