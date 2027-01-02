@@ -1,14 +1,24 @@
 {
-  "generated_at": "2027-01-02T12:33:47.501430+09:00",
-  "site_version": "3591",
+  "generated_at": "2027-01-02T12:35:37.648261+09:00",
+  "site_version": "3592",
   "novels": {
     "count": 74,
     "latest": {
-      "path": "novel_sakusha4.html",
-      "title": "ボンって なあに ④ ひょえボンと ボンの にとうしんと ころころ｜ボンちゃんの小さな博物館",
-      "updated_at": "2027-01-02T12:28:32+09:00"
+      "path": "novels.html",
+      "title": "ボンの しょうせつ",
+      "updated_at": "2027-01-02T12:34:31+09:00"
     },
     "recent": [
+      {
+        "path": "novels.html",
+        "title": "ボンの しょうせつ",
+        "updated_at": "2027-01-02T12:34:31+09:00"
+      },
+      {
+        "path": "novel_sakusha5.html",
+        "title": "ボンって なあに ⑤ ひょえボンと ボンの なまえ｜ボンちゃんの小さな博物館",
+        "updated_at": "2027-01-02T12:34:28+09:00"
+      },
       {
         "path": "novel_sakusha4.html",
         "title": "ボンって なあに ④ ひょえボンと ボンの にとうしんと ころころ｜ボンちゃんの小さな博物館",
@@ -23,16 +33,6 @@
         "path": "novel_nechigai.html",
         "title": "ねむボンと ひだまりの はり｜ボンちゃんの小さな博物館",
         "updated_at": "2027-01-02T12:22:37+09:00"
-      },
-      {
-        "path": "novel_sakusha2.html",
-        "title": "ボンって なあに ② ひょえボンと ボンの こえ｜ボンちゃんの小さな博物館",
-        "updated_at": "2027-01-02T12:21:50+09:00"
-      },
-      {
-        "path": "novel_sakusha1.html",
-        "title": "ボンって なあに ① 7体のボンの うまれた ひ｜ボンちゃんの小さな博物館",
-        "updated_at": "2027-01-02T12:20:40+09:00"
       }
     ]
   },
