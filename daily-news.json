@@ -2,6 +2,11 @@
   "date": "2027-01-02",
   "entries": [
     {
+      "version": "v3571",
+      "text": "今日のボン表示順の修正に伴う更新番号",
+      "href": "koushin.html"
+    },
+    {
       "version": "v3570",
       "text": "サイト更新番号を更新",
       "href": "koushin.html"
@@ -34,11 +39,6 @@
     {
       "version": "v3564",
       "text": "博物館更新: version 3564",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v3563",
-      "text": "博物館更新: version 3563",
       "href": "koushin.html"
     }
   ]
