@@ -1,0 +1,7 @@
+/* Compact care-action list. Eight actions first, remaining actions on demand. */
+#ohRoom .ohg:not(.oh-expanded) > .ohbtn[data-a]:nth-of-type(n+9){display:none!important}
+#ohRoom .ohg .ohmore{display:flex!important;grid-column:1/-1!important;align-items:center;justify-content:center;min-height:42px;margin-top:3px;background:#fff8ea!important;border-style:dashed!important;color:var(--khaki)!important;font-size:14px!important}
+#ohRoom .ohg.oh-expanded .ohmore{background:var(--ochre-soft)!important}
+#ohRoom .ohg{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+#ohRoom .ohg > .ohbtn[data-a]{grid-column:auto!important;min-width:0!important;overflow-wrap:anywhere}
+@media(max-width:420px){#ohRoom .ohg > .ohbtn[data-a]{font-size:13px!important;min-height:42px!important;padding:5px 4px!important}}
