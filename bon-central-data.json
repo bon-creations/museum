@@ -1,14 +1,29 @@
 {
-  "generated_at": "2027-01-02T09:24:28.442322+09:00",
+  "generated_at": "2027-01-02T09:26:57.016465+09:00",
   "site_version": "3560",
   "novels": {
     "count": 74,
     "latest": {
-      "path": "novel_niji.html",
-      "title": "番外編　我輩は副館長である｜ボンちゃんの小さな博物館",
-      "updated_at": "2027-01-02T09:22:54+09:00"
+      "path": "novel_hensyu.html",
+      "title": "我輩は副編集長である｜ボンちゃんの小さな博物館",
+      "updated_at": "2027-01-02T09:26:29+09:00"
     },
     "recent": [
+      {
+        "path": "novel_hensyu.html",
+        "title": "我輩は副編集長である｜ボンちゃんの小さな博物館",
+        "updated_at": "2027-01-02T09:26:29+09:00"
+      },
+      {
+        "path": "novels.html",
+        "title": "ボンの しょうせつ",
+        "updated_at": "2027-01-02T09:26:08+09:00"
+      },
+      {
+        "path": "novel_fukukanri.html",
+        "title": "我輩は副管理ボンである｜ボンちゃんの小さな博物館",
+        "updated_at": "2027-01-02T09:26:05+09:00"
+      },
       {
         "path": "novel_niji.html",
         "title": "番外編　我輩は副館長である｜ボンちゃんの小さな博物館",
@@ -18,21 +33,6 @@
         "path": "novel_moshimo8.html",
         "title": "もしものおはなし⑧　もしも みんなが 植物に なったら｜ボンちゃんの小さな博物館",
         "updated_at": "2027-01-02T00:17:44+09:00"
-      },
-      {
-        "path": "novel_moshimo7.html",
-        "title": "もしものおはなし⑦　もしも 7体が ころころに なったら｜ボンちゃんの小さな博物館",
-        "updated_at": "2027-01-02T00:12:26+09:00"
-      },
-      {
-        "path": "novel_moshimo6.html",
-        "title": "もしものおはなし⑥　もしも 7体が もちもちに なったら｜ボンちゃんの小さな博物館",
-        "updated_at": "2027-01-02T00:09:10+09:00"
-      },
-      {
-        "path": "novel_moshimo5.html",
-        "title": "もしものおはなし⑤　もしも 7体が おとなに なったら｜ボンちゃんの小さな博物館",
-        "updated_at": "2027-01-02T00:07:24+09:00"
       }
     ]
   },
