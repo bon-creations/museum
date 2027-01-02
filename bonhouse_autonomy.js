@@ -186,14 +186,35 @@
   function personalRoomAction(activity) {
     activity = String(activity || "");
     if (/眠|すや/.test(activity)) return "sleep";
+    if (/楽譜|ノートに|料理本|レシピ|しおり|手紙|じしょ|世界地図|せかいちず|かけじく|ちきゅうぎ/.test(activity)) return "read";
     if (/読書|本を/.test(activity)) return "read";
+    if (/つみき|マイク|ライト|メダル|バット|ボール|プランター|はっぱ|ランニングシューズ/.test(activity)) return "play";
     if (/あそび|遊んで/.test(activity)) return "play";
-    if (/片付|おかたづけ|手伝/.test(activity)) return "tidy";
-    if (/ひとやすみ|くつろぎ|外をながめ|景色/.test(activity)) return "rest";
+    if (/文房具|ぶんぼうぐ|ちょうめん|年代記|シューズの ひも|片付|おかたづけ|手伝/.test(activity)) return "tidy";
+    if (/モビール|カーテン|おつきさま|ふとん|ちいさな いす|トロフィー|かき|ひとやすみ|くつろぎ|外をながめ|景色/.test(activity)) return "rest";
     return "default";
   }
   function personalActivityMark(activity) {
     activity = String(activity || "");
+    if (/トロフィー|メダル/.test(activity)) return ["🏅","記念品をながめている"];
+    if (/ランニングシューズ/.test(activity)) return ["👟","シューズを整えている"];
+    if (/バット|ボール/.test(activity)) return ["⚾","スポーツの道具を使っている"];
+    if (/ライト|楽譜|マイク|うたの ことば/.test(activity)) return ["🎵","音楽を楽しんでいる"];
+    if (/つみき|おもちゃ/.test(activity)) return ["🧸","おもちゃで遊んでいる"];
+    if (/ちいさな いす/.test(activity)) return ["🪑","ちょこんと座っている"];
+    if (/ポスター/.test(activity)) return ["🎹","音楽のポスターを見ている"];
+    if (/料理本|レシピ/.test(activity)) return ["📖","レシピを読んでいる"];
+    if (/プランター|やさいの はっぱ/.test(activity)) return ["🌱","植物の世話をしている"];
+    if (/モビール|ほしの カーテン|おつきさま/.test(activity)) return ["🌙","ゆったり過ごしている"];
+    if (/ふとん/.test(activity)) return ["🛏️","ふとんで休んでいる"];
+    if (/しおり|ほんだな|じしょ/.test(activity)) return ["📖","本を読んでいる"];
+    if (/てがみ/.test(activity)) return ["✉️","手紙を眺めている"];
+    if (/ぶんぼうぐ/.test(activity)) return ["✏️","文房具を整えている"];
+    if (/かけじく/.test(activity)) return ["📜","掛け軸の言葉を眺めている"];
+    if (/せかいちず/.test(activity)) return ["🗺️","世界地図を見ている"];
+    if (/ねんだいき|ちょうめん/.test(activity)) return ["📝","年代記を記録している"];
+    if (/かき/.test(activity)) return ["🍊","柿を手に取っている"];
+    if (/ちきゅうぎ/.test(activity)) return ["🌍","地球儀を回している"];
     if (/眠|すや/.test(activity)) return ["🌙","ねんね中"];
     if (/ごはん|食卓/.test(activity)) return ["🍚","ごはん中"];
     if (/読書|本を/.test(activity)) return ["📖","読書中"];
@@ -857,6 +878,7 @@
         b.classList.remove("away");
         ["pose-sit","pose-sleep","pose-eat","pose-read","pose-play","pose-wash","pose-work","pose-talk","pose-rest","pose-idle"].forEach(function (cls) { b.classList.remove(cls); });
         var activity = r.activity || "";
+        var roomAction = personalRoom ? personalRoomAction(activity) : "";
         var pose = walking ? "pose-idle" :
           /眠|すや/.test(activity) ? "pose-sleep" :
           /ごはん|食卓/.test(activity) ? "pose-eat" :
@@ -865,7 +887,11 @@
           /身じたく|はみがき|おふろ/.test(activity) ? "pose-wash" :
           /料理|食器|洗濯|片付|おかたづけ|手伝/.test(activity) ? "pose-work" :
           /おしゃべり|話し/.test(activity) ? "pose-talk" :
-          /ひとやすみ|くつろぎ|外をながめ|景色/.test(activity) ? "pose-sit" : "pose-idle";
+          /ひとやすみ|くつろぎ|外をながめ|景色/.test(activity) ? "pose-sit" :
+          roomAction === "read" ? "pose-read" :
+          roomAction === "play" ? "pose-play" :
+          roomAction === "tidy" ? "pose-work" :
+          roomAction === "rest" ? "pose-sit" : "pose-idle";
         b.classList.add(pose);
         var activityBadge = b.querySelector(".bh-activity");
         if (!activityBadge) {
