@@ -1,14 +1,19 @@
 {
-  "generated_at": "2027-01-02T12:20:54.904146+09:00",
+  "generated_at": "2027-01-02T12:22:05.699907+09:00",
   "site_version": "3588",
   "novels": {
     "count": 74,
     "latest": {
-      "path": "novel_sakusha1.html",
-      "title": "ボンって なあに ① 7体のボンの うまれた ひ｜ボンちゃんの小さな博物館",
-      "updated_at": "2027-01-02T12:20:40+09:00"
+      "path": "novel_sakusha2.html",
+      "title": "ボンって なあに ② ひょえボンと ボンの こえ｜ボンちゃんの小さな博物館",
+      "updated_at": "2027-01-02T12:21:50+09:00"
     },
     "recent": [
+      {
+        "path": "novel_sakusha2.html",
+        "title": "ボンって なあに ② ひょえボンと ボンの こえ｜ボンちゃんの小さな博物館",
+        "updated_at": "2027-01-02T12:21:50+09:00"
+      },
       {
         "path": "novel_sakusha1.html",
         "title": "ボンって なあに ① 7体のボンの うまれた ひ｜ボンちゃんの小さな博物館",
@@ -28,11 +33,6 @@
         "path": "novel_song9.html",
         "title": "我らの大地｜ボンちゃんの小さな博物館",
         "updated_at": "2027-01-02T11:49:52+09:00"
-      },
-      {
-        "path": "novel_song8.html",
-        "title": "ふらりと 入ってください｜ボンちゃんの小さな博物館",
-        "updated_at": "2027-01-02T11:30:06+09:00"
       }
     ]
   },
