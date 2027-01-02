@@ -1120,6 +1120,35 @@
     ensureBabyCompany(now);
     save(true); render(); return true;
   }
+  function furnitureUse(id, name, activity) {
+    if (!state || !state.residents[id] || IDS.indexOf(id) < 0) return false;
+    var now = Date.now();
+    advance(now);
+    var r = state.residents[id];
+    if (!r) return false;
+    var baby = id === "hyoe" && isBabyHyoe();
+    var targetRoom = baby ? (validRoom(r.room) ? r.room : "living") : id;
+    if (!baby) {
+      r.room = targetRoom;
+      var position = furnitureSpot(targetRoom, "rest", id);
+      r.x = position[0]; r.y = position[1];
+      r.walkingUntil = now + 90000;
+    }
+    r.activity = String(activity || (name + "を たのしんでいる")).slice(0, 50);
+    r.activityUntil = now + (baby ? 4 : 7) * 60000;
+    r.nextMoveAt = r.activityUntil + 5 * 60000;
+    r.nextActionAt = r.activityUntil + 8 * 60000;
+    r.lastActionAt = now;
+    r.lastUpdatedAt = now;
+    r.mood = clamp(r.mood + (baby ? 4 : 3));
+    r.loneliness = clamp(r.loneliness - (baby ? 1 : 2));
+    r.energy = clamp(r.energy - 1);
+    addEvent(id, r.activity, targetRoom, now);
+    ensureBabyCompany(now);
+    save(true);
+    render();
+    return true;
+  }
   function socialize(ids, text, room) {
     if (!state || !Array.isArray(ids)) return false;
     var now=Date.now(), valid=ids.filter(function(id){return state.residents[id];});
@@ -1172,6 +1201,7 @@
     care: care,
     giveBabyMilk: giveBabyMilk,
     socialize: socialize,
+    furnitureUse: furnitureUse,
     getState: function () { return state; },
     save: function () { save(true); },
     render: render,
