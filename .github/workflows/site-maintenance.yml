@@ -1,0 +1,143 @@
+
+name: Museum site maintenance and publish preparation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**/*.html'
+      - '**/*.htm'
+      - 'version.txt'
+      - 'top-official.js'
+      - 'tools/auto_koushin.py'
+      - 'tools/sync_daily_news.py'
+      - 'tools/build_bon_central.py'
+      - 'tools/build_page_registry.py'
+      - 'tools/build_bonhouse_day.py'
+      - 'tools/optimize_images.py'
+      - '**/*.png'
+      - '**/*.jpg'
+      - '**/*.jpeg'
+      - '**/*.webp'
+      - '.github/workflows/site-maintenance.yml'
+  schedule:
+    - cron: '5 15 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# 連続した更新は古い実行を止め、最新のmainだけを一括処理する。
+concurrency:
+  group: museum-site-maintenance
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: 更新対象を判定
+        id: scope
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          set_flag() { echo "$1=$2" >> "$GITHUB_OUTPUT"; }
+
+          if [[ "$GITHUB_EVENT_NAME" == "schedule" || "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            set_flag auto_koushin true
+            set_flag optimize_images false
+            set_flag daily_news true
+            set_flag bon_central true
+            set_flag page_registry true
+            set_flag bonhouse true
+            exit 0
+          fi
+
+          changed="$(git diff-tree --no-commit-id --name-only -r "$GITHUB_SHA")"
+          set_flag auto_koushin false
+          set_flag optimize_images false
+          set_flag daily_news false
+          set_flag bon_central false
+          set_flag page_registry false
+          set_flag bonhouse false
+
+          if grep -Eq '\.(html|htm)$|^tools/build_page_registry\.py$' <<< "$changed"; then
+            set_flag page_registry true
+          fi
+
+          if grep -Eq '^version\.txt$|^tools/auto_koushin\.py$' <<< "$changed"; then
+            set_flag auto_koushin true
+            set_flag daily_news true
+            set_flag bon_central true
+            set_flag page_registry true
+          fi
+
+          if grep -Eq '^koushin\.html$|^bonpedia\.html$|^top-official\.js$|^tools/sync_daily_news\.py$|^tools/auto_koushin\.py$' <<< "$changed"; then
+            set_flag daily_news true
+          fi
+
+          if grep -Eq '^(novel[^/]*\.html|novels\.html|koushin\.html|version\.txt|tools/build_bon_central\.py)$' <<< "$changed"; then
+            set_flag bon_central true
+          fi
+
+          if grep -Eq '^tools/build_bonhouse_day\.py$' <<< "$changed"; then
+            set_flag bonhouse true
+          fi
+
+          if grep -Ei '\.(png|jpe?g|webp)$|^tools/optimize_images\.py$' <<< "$changed"; then
+            set_flag optimize_images true
+            set_flag daily_news true
+            set_flag bon_central true
+            set_flag page_registry true
+          fi
+
+      - name: 更新履歴の不足分を補完
+        if: steps.scope.outputs.auto_koushin == 'true'
+        run: python3 tools/auto_koushin.py
+
+      - name: 画像を最適化
+        if: steps.scope.outputs.optimize_images == 'true'
+        env:
+          SITE_KIND: museum
+          TZ: Asia/Tokyo
+        run: |
+          python -m pip install --upgrade Pillow
+          python3 tools/optimize_images.py
+
+      - name: トップページの今日のニュースを生成
+        if: steps.scope.outputs.daily_news == 'true'
+        run: python3 tools/sync_daily_news.py
+
+      - name: BON CENTRALの集計を更新
+        if: steps.scope.outputs.bon_central == 'true'
+        run: python3 tools/build_bon_central.py
+
+      - name: ボンハウスの今日の出来事を生成
+        if: steps.scope.outputs.bonhouse == 'true'
+        run: python3 tools/build_bonhouse_day.py
+
+      - name: HTMLページ一覧と全文検索データを更新
+        if: steps.scope.outputs.page_registry == 'true'
+        run: python3 tools/build_page_registry.py
+
+      - name: 生成物をひとつのコミットにまとめて保存
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "生成データに変更はありません。"
+            exit 0
+          fi
+          git commit -m "chore: refresh museum generated data"
+          git push origin HEAD:main

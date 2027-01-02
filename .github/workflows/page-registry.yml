@@ -1,22 +1,13 @@
-name: Automatic page registry
+name: Automatic page registry (manual fallback)
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - '**.html'
-      - 'tools/build_page_registry.py'
-      - 'search.html'
-      - '.github/workflows/page-registry.yml'
-  schedule:
-    - cron: '20 14 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: page-registry
+  group: page-registry-manual
   cancel-in-progress: false
 
 jobs:
@@ -35,20 +26,11 @@ jobs:
           set -e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for attempt in 1 2 3; do
-            git fetch origin main
-            git reset --hard origin/main
-            python3 tools/build_page_registry.py
-            if [ -z "$(git status --porcelain -- page-registry.json search_fulltext.js)" ]; then
-              echo "Page registry is already up to date."
-              exit 0
-            fi
-            git add page-registry.json search_fulltext.js
-            git commit -m "chore: refresh automatic page registry"
-            if git push origin HEAD:main; then
-              exit 0
-            fi
-            echo "Push raced with another update. Retrying from latest main (attempt $attempt)."
-          done
-          echo "Could not publish page registry after 3 attempts."
-          exit 1
+          python3 tools/build_page_registry.py
+          if [ -z "$(git status --porcelain -- page-registry.json search_fulltext.js)" ]; then
+            echo "Page registry is already up to date."
+            exit 0
+          fi
+          git add page-registry.json search_fulltext.js
+          git commit -m "chore: refresh automatic page registry"
+          git push origin HEAD:main

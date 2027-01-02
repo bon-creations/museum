@@ -1,25 +1,13 @@
-name: Museum daily news
+name: Museum daily news (manual fallback)
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'bonpedia.html'
-      - 'version.txt'
-      - 'koushin.html'
-      - 'top-official.js'
-      - 'tools/sync_daily_news.py'
-      - 'tools/auto_koushin.py'
-      - '.github/workflows/bonpedia-auto-maintenance.yml'
-  schedule:
-    - cron: '55 14 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: bonpedia-auto-maintenance
+  group: bonpedia-auto-maintenance-manual
   cancel-in-progress: false
 
 jobs:
@@ -43,8 +31,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add daily-news.json koushin.html
             git commit -m "chore: refresh daily news"
-            git pull --rebase origin main
-            git push
+            git push origin HEAD:main
           fi
       - name: リンクとアンカーを検査
         run: python3 tools/check_links.py

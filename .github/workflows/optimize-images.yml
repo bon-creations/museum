@@ -1,20 +1,11 @@
-name: optimize-images
+name: optimize-images (manual fallback)
 on:
-  push:
-    paths:
-      - "tools/optimize_images.py"
-      - ".github/workflows/optimize-images.yml"
-      - "*.png"
-      - "*.jpg"
-      - "*.jpeg"
-      - "*.webp"
-      - "**/*.png"
-      - "**/*.jpg"
-      - "**/*.jpeg"
-      - "**/*.webp"
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: optimize-images-manual
+  cancel-in-progress: false
 jobs:
   optimize:
     runs-on: ubuntu-latest
@@ -39,5 +30,5 @@ jobs:
             echo "No optimized files to commit."
           else
             git commit -m "Optimize website images"
-            git push
+            git push origin HEAD:main
           fi

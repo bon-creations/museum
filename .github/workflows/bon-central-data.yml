@@ -1,21 +1,10 @@
-name: BON CENTRAL data refresh
+name: BON CENTRAL data refresh (manual fallback)
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'novel*.html'
-      - 'novels.html'
-      - 'koushin.html'
-      - 'version.txt'
-      - 'tools/build_bon_central.py'
-      - '.github/workflows/bon-central-data.yml'
-  schedule:
-    - cron: '50 14 * * *'
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
-  group: bon-central-data
+  group: bon-central-data-manual
   cancel-in-progress: false
 jobs:
   refresh:
@@ -31,22 +20,13 @@ jobs:
         shell: bash
         run: |
           set -e
+          python3 tools/build_bon_central.py
+          if [ -z "$(git status --porcelain -- bon-central-data.json)" ]; then
+            echo "BON CENTRAL data is already up to date."
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for attempt in 1 2 3; do
-            git fetch origin main
-            git reset --hard origin/main
-            python3 tools/build_bon_central.py
-            if [ -z "$(git status --porcelain -- bon-central-data.json)" ]; then
-              echo "BON CENTRAL data is already up to date."
-              exit 0
-            fi
-            git add bon-central-data.json
-            git commit -m "chore: refresh BON CENTRAL data"
-            if git push origin HEAD:main; then
-              exit 0
-            fi
-            echo "Push raced with another update. Rebuilding from latest main (attempt $attempt)."
-          done
-          echo "Could not publish BON CENTRAL data after 3 attempts."
-          exit 1
+          git add bon-central-data.json
+          git commit -m "chore: refresh BON CENTRAL data"
+          git push origin HEAD:main
