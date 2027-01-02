@@ -11,7 +11,14 @@ function L(x1,y1,x2,y2,s,w){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2
 function sh(x,y,rx){return E(x,y,rx,1.1,'#000',.16)}
 var CSS=[
 ".hmst .bhr2{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}",
- "#ohStage.room-image-active{background-repeat:no-repeat!important;background-position:center!important;background-size:100% 100%!important}","#ohStage.room-image-active .ohwin,#ohStage.room-image-active .ohfloor,#ohStage.room-image-active .ohprop,#ohStage.room-image-active>.bhd,#ohStage.room-image-active .bhp,#ohStage.room-image-active .bhpf{display:none!important}",
+ "#ohStage.room-image-active{background-repeat:no-repeat!important;background-position:center!important;background-size:100% 100%!important}",
+"#ohStage.room-image-active{background-repeat:no-repeat!important;background-position:center!important;background-size:100% 100%!important;box-shadow:0 5px 18px rgba(46,36,28,.20),inset 0 0 0 1px rgba(255,248,234,.7)!important}",
+"#ohStage.room-image-active::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.35s ease,background 1.35s ease}",
+"#ohStage.room-image-active.t-morning::before{opacity:.78;background:radial-gradient(ellipse at 42% 34%,rgba(255,226,177,.26),transparent 48%),linear-gradient(120deg,rgba(255,242,207,.10),transparent 58%)}",
+"#ohStage.room-image-active.t-day::before{opacity:.48;background:radial-gradient(ellipse at 42% 32%,rgba(255,250,220,.20),transparent 48%),linear-gradient(180deg,rgba(255,255,255,.05),transparent 56%)}",
+"#ohStage.room-image-active.t-evening::before{opacity:1;background:linear-gradient(180deg,rgba(238,139,91,.12),rgba(112,58,67,.18)),radial-gradient(ellipse at 42% 34%,rgba(255,188,116,.28),transparent 49%)}",
+"#ohStage.room-image-active.t-night::before{opacity:1;background:linear-gradient(180deg,rgba(17,27,69,.34),rgba(18,27,67,.22) 48%,rgba(13,20,54,.40)),radial-gradient(ellipse at 50% 9%,rgba(255,211,137,.34),transparent 22%),radial-gradient(ellipse at 8% 65%,rgba(255,199,125,.24),transparent 20%),radial-gradient(ellipse at 62% 42%,rgba(255,206,132,.19),transparent 25%)}",
+"@media(prefers-reduced-motion:reduce){#ohStage.room-image-active::before{transition:none!important}}","#ohStage.room-image-active .ohwin,#ohStage.room-image-active .ohfloor,#ohStage.room-image-active .ohprop,#ohStage.room-image-active>.bhd,#ohStage.room-image-active .bhp,#ohStage.room-image-active .bhpf{display:none!important}",
 ".hmst.house-bath,.hmst.house-genkan,.hmst.house-niwa,.hmst.house-shosai{background:#d8c9a8!important}",
 ".hmst.house-bath::before,.hmst.house-genkan::before,.hmst.house-niwa::before,.hmst.house-niwa::after,.hmst.house-shosai::before{display:none!important}",
 ".hmst.house-bath .bh-furniture,.hmst.house-genkan .bh-furniture,.hmst.house-niwa .bh-furniture,.hmst.house-shosai .bh-furniture{font-size:0!important;border-radius:10px!important}",
