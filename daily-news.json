@@ -2,6 +2,16 @@
   "date": "2027-01-02",
   "entries": [
     {
+      "version": "v3575",
+      "text": "更新番号を3575に更新",
+      "href": "koushin.html"
+    },
+    {
+      "version": "v3574",
+      "text": "更新番号を3574に更新",
+      "href": "koushin.html"
+    },
+    {
       "version": "v3573",
       "text": "今日のボンの成長段階表示を更新",
       "href": "koushin.html"
@@ -29,16 +39,6 @@
     {
       "version": "v3568",
       "text": "Bump museum version to 3568",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v3567",
-      "text": "Bump museum version to 3567",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v3566",
-      "text": "博物館更新: version 3566",
       "href": "koushin.html"
     }
   ]
