@@ -1,14 +1,19 @@
 {
-  "generated_at": "2027-01-02T10:10:40.451617+09:00",
-  "site_version": "3575",
+  "generated_at": "2027-01-02T10:26:21.864549+09:00",
+  "site_version": "3577",
   "novels": {
     "count": 74,
     "latest": {
-      "path": "novel_song4.html",
-      "title": "おかわり いいよ〜｜ボンちゃんの小さな博物館",
-      "updated_at": "2027-01-02T10:08:58+09:00"
+      "path": "novel_song5.html",
+      "title": "ゆめの なかで あおう｜ボンちゃんの小さな博物館",
+      "updated_at": "2027-01-02T10:25:59+09:00"
     },
     "recent": [
+      {
+        "path": "novel_song5.html",
+        "title": "ゆめの なかで あおう｜ボンちゃんの小さな博物館",
+        "updated_at": "2027-01-02T10:25:59+09:00"
+      },
       {
         "path": "novel_song4.html",
         "title": "おかわり いいよ〜｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel_song3.html",
         "title": "ボンは ひょえボン｜ボンちゃんの小さな博物館",
         "updated_at": "2027-01-02T10:00:53+09:00"
-      },
-      {
-        "path": "novels.html",
-        "title": "ボンの しょうせつ",
-        "updated_at": "2027-01-02T09:59:35+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2941,
-    "latest_version": 3575,
+    "version_entries": 2942,
+    "latest_version": 3576,
     "latest_record_date": "2027-01-02"
   }
 }
