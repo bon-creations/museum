@@ -2,7 +2,7 @@
 <html lang="ja" data-room="home">
 <head>
 <meta charset="utf-8">
-<meta name="site-version" content="20270102-3614">
+<meta name="site-version" content="20270102-3617">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <base href="../">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -457,7 +457,7 @@ body:has(#ohRoom:not([hidden])) .ohg .ohbtn{min-height:44px;font-size:15px}
 
 </style>
 <script src="theme.js"></script>
-<link rel="stylesheet" href="rooms.css"><link rel="stylesheet" href="bonroom2.css?v=1775"><link rel="stylesheet" href="oheya-tomo.css"><link rel="stylesheet" href="bonhouse_ui.css?v=2093">
+<link rel="stylesheet" href="rooms.css"><link rel="stylesheet" href="bonroom2.css?v=1775"><link rel="stylesheet" href="oheya-tomo.css"><link rel="stylesheet" href="bonhouse_ui.css?v=3617-cards">
 <style>
 /* v2094: 個室へ入ったら、端末幅にかかわらず部屋とボンを先頭に表示 */
 body:has(#ohRoom:not([hidden])) #ohRoom{
@@ -839,9 +839,66 @@ var selMode="r";
 function selSet(m){selMode="r";m="r";document.querySelectorAll(".ohseg button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-m")===m?"true":"false")})}
 document.querySelectorAll(".ohseg button").forEach(function(b){b.addEventListener("click",function(){selSet(b.getAttribute("data-m"))})});selSet(selMode);var qm=(location.search.match(/[?&]m=([fr])/)||[])[1];if(qm)selSet(qm);
 var cw=$("ohCards");
-R.forEach(function(r){var b=document.createElement("button");b.type="button";b.className="ohc";b.setAttribute("role","listitem");b.style.setProperty("--c",r.c);
-b.innerHTML='<img src="oh_card_'+r.id+'.webp" alt="" width="320" height="320" loading="lazy"><b>'+r.nm+'</b><span>'+r.card+'</span>'+(function(){var m=BonMina.now(r.id,BonShare.tod4());return m?'<span class="mn">'+m.ico+' '+m.text+'</span>':''})()+(o.room===r.id?'<i>さっき いたよ</i>':'');
-b.addEventListener("click",function(){go(r.id,selMode)});cw.appendChild(b)});
+var CARD_NOTES={
+ oko:"強がりだけど、仲間思い。",
+ niko:"笑顔と歌で、みんなを明るく。",
+ hyoe:"甘えんぼうで、好奇心いっぱい。",
+ mogu:"食べることも、作ることも大好き。",
+ nemu:"のんびりマイペース。静かな時間が好き。",
+ tere:"小さな発見を、そっと大切に。",
+ niji:"物知りで誇り高い、みんなの観察役。"
+};
+var CARD_ROOMS={living:"居間",kitchen:"台所",dining:"食卓",bath:"おふろ",genkan:"玄関",laundry:"洗面所",pantry:"食品庫",niwa:"縁側",shosai:"書斎",oko:"おこ部屋",niko:"にこ部屋",hyoe:"ひょえ部屋",mogu:"もぐ部屋",nemu:"ねむ部屋",tere:"てれ部屋",niji:"にじ部屋"};
+var cardRefs={};
+function isBabyCard(){try{return !!(window.BonBaby&&BonBaby.saved&&BonBaby.saved())}catch(e){return false}}
+function favoriteCardId(){
+ try{var a=JSON.parse(ls("bm-oshis")||"[]");if(Array.isArray(a)&&a.length&&byId(a[0]))return a[0]}catch(e){}
+ var old=ls("bm-oshi");return byId(old)?old:"";
+}
+function currentCardStatus(id){
+ try{if(window.BonReno&&BonReno.away&&BonReno.away(id))return "おでかけ中"}catch(e){}
+ try{
+  var world=window.BonHouseAutonomy&&BonHouseAutonomy.getState&&BonHouseAutonomy.getState();
+  var resident=world&&world.residents&&world.residents[id];
+  if(resident){
+   var room=CARD_ROOMS[resident.room]||"おうち";
+   var activity=String(resident.activity||"のんびりしている").replace(/[。．.!！]+$/,"");
+   return room+" ／ "+activity;
+  }
+ }catch(e){}
+ try{var m=BonMina.now(id,BonShare.tod4());if(m)return (m.ico?m.ico+" ":"")+m.text}catch(e){}
+ return "おうちで のんびり";
+}
+function refreshChoiceCards(){
+ var favorite=favoriteCardId(),baby=isBabyCard();
+ R.forEach(function(r){
+  var ref=cardRefs[r.id];if(!ref)return;
+  var isFav=r.id===favorite,isBaby=r.id==="hyoe"&&baby;
+  ref.card.classList.toggle("is-favorite",isFav);
+  ref.favorite.hidden=!isFav;
+  ref.baby.hidden=!isBaby;
+  ref.last.hidden=o.room!==r.id;
+  ref.status.textContent=(isBaby?"🍼 ":"")+currentCardStatus(r.id);
+  ref.card.setAttribute("aria-label",r.nm+"。"+CARD_NOTES[r.id]+" 現在："+ref.status.textContent+"。選ぶと個別のおへやに移動");
+ });
+}
+R.forEach(function(r){
+ var b=document.createElement("button");b.type="button";b.className="ohc";b.setAttribute("role","listitem");b.dataset.bon=r.id;b.style.setProperty("--c",r.c);
+ var visual=document.createElement("span");visual.className="ohc-visual";
+ var img=document.createElement("img");img.src="oh_card_"+r.id+".webp";img.alt="";img.width=320;img.height=320;img.loading="lazy";img.decoding="async";visual.appendChild(img);
+ var favorite=document.createElement("span");favorite.className="ohc-fav";favorite.textContent="★ 推しボン";favorite.hidden=true;visual.appendChild(favorite);
+ var baby=document.createElement("span");baby.className="ohc-baby";baby.textContent="ほやほや";baby.hidden=true;visual.appendChild(baby);
+ var last=document.createElement("span");last.className="ohc-last";last.textContent="前回のおへや";last.hidden=true;visual.appendChild(last);
+ var name=document.createElement("b");name.className="ohc-title";name.textContent=r.nm;
+ var note=document.createElement("span");note.className="ohc-note";note.textContent=CARD_NOTES[r.id]||"";
+ var status=document.createElement("span");status.className="ohc-status";status.textContent="おうちで のんびり";
+ b.appendChild(visual);b.appendChild(name);b.appendChild(note);b.appendChild(status);
+ b.addEventListener("click",function(){go(r.id,selMode)});
+ cw.appendChild(b);cardRefs[r.id]={card:b,favorite:favorite,baby:baby,last:last,status:status};
+});
+refreshChoiceCards();
+window.setInterval(function(){var sel=$("ohSel");if(!document.hidden&&sel&&!sel.hidden)refreshChoiceCards()},15000);
+window.addEventListener("storage",function(e){if(e.key==="bm-oshis"||e.key==="bm-oshi")refreshChoiceCards()});
 /* sound */
 var ac=null;
 function se(t){if(o.se===0||NOFX)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume();
