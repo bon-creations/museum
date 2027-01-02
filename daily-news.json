@@ -2,6 +2,11 @@
   "date": "2027-01-02",
   "entries": [
     {
+      "version": "v3582",
+      "text": "更新番号を3582に更新",
+      "href": "koushin.html"
+    },
+    {
       "version": "v3581",
       "text": "Update museum version to 3581",
       "href": "koushin.html"
@@ -34,11 +39,6 @@
     {
       "version": "v3575",
       "text": "更新番号を3575に更新",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v3574",
-      "text": "更新番号を3574に更新",
       "href": "koushin.html"
     }
   ]
