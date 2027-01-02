@@ -1,14 +1,19 @@
 {
-  "generated_at": "2027-01-02T09:35:05.714301+09:00",
-  "site_version": "3561",
+  "generated_at": "2027-01-02T09:41:38.853700+09:00",
+  "site_version": "3562",
   "novels": {
     "count": 74,
     "latest": {
-      "path": "novel_hijoushoku.html",
-      "title": "もぐボンと みんなの 非常食｜ボンちゃんの小さな博物館",
-      "updated_at": "2027-01-02T09:32:04+09:00"
+      "path": "novel_iitai.html",
+      "title": "ボンの いいたい こと｜ボンちゃんの小さな博物館",
+      "updated_at": "2027-01-02T09:40:29+09:00"
     },
     "recent": [
+      {
+        "path": "novel_iitai.html",
+        "title": "ボンの いいたい こと｜ボンちゃんの小さな博物館",
+        "updated_at": "2027-01-02T09:40:29+09:00"
+      },
       {
         "path": "novel_hijoushoku.html",
         "title": "もぐボンと みんなの 非常食｜ボンちゃんの小さな博物館",
@@ -28,17 +33,12 @@
         "path": "novel_fukukanri.html",
         "title": "我輩は副管理ボンである｜ボンちゃんの小さな博物館",
         "updated_at": "2027-01-02T09:26:05+09:00"
-      },
-      {
-        "path": "novel_niji.html",
-        "title": "番外編　我輩は副館長である｜ボンちゃんの小さな博物館",
-        "updated_at": "2027-01-02T09:22:54+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2927,
-    "latest_version": 3561,
-    "latest_record_date": "2026-12-30"
+    "version_entries": 2928,
+    "latest_version": 3562,
+    "latest_record_date": "2027-01-02"
   }
 }
