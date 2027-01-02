@@ -1,18 +1,28 @@
 {
-  "generated_at": "2027-01-02T09:43:26.612353+09:00",
-  "site_version": "3563",
+  "generated_at": "2027-01-02T09:49:14.579882+09:00",
+  "site_version": "3564",
   "novels": {
     "count": 74,
     "latest": {
-      "path": "novel_iitai.html",
-      "title": "ボンの いいたい こと｜ボンちゃんの小さな博物館",
-      "updated_at": "2027-01-02T09:41:43+09:00"
+      "path": "novel_puni.html",
+      "title": "ぷにの いちにち｜ボンちゃんの小さな博物館",
+      "updated_at": "2027-01-02T09:48:39+09:00"
     },
     "recent": [
       {
+        "path": "novel_puni.html",
+        "title": "ぷにの いちにち｜ボンちゃんの小さな博物館",
+        "updated_at": "2027-01-02T09:48:39+09:00"
+      },
+      {
+        "path": "novels.html",
+        "title": "ボンの しょうせつ",
+        "updated_at": "2027-01-02T09:48:37+09:00"
+      },
+      {
         "path": "novel_iitai.html",
-        "title": "ボンの いいたい こと｜ボンちゃんの小さな博物館",
-        "updated_at": "2027-01-02T09:41:43+09:00"
+        "title": "ひょえボン の いいたいこと｜ボンちゃんの小さな博物館",
+        "updated_at": "2027-01-02T09:48:33+09:00"
       },
       {
         "path": "novel_hijoushoku.html",
@@ -23,16 +33,6 @@
         "path": "novel_hensyu.html",
         "title": "我輩は副編集長である｜ボンちゃんの小さな博物館",
         "updated_at": "2027-01-02T09:26:29+09:00"
-      },
-      {
-        "path": "novels.html",
-        "title": "ボンの しょうせつ",
-        "updated_at": "2027-01-02T09:26:08+09:00"
-      },
-      {
-        "path": "novel_fukukanri.html",
-        "title": "我輩は副管理ボンである｜ボンちゃんの小さな博物館",
-        "updated_at": "2027-01-02T09:26:05+09:00"
       }
     ]
   },
