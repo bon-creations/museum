@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "page_count": 152,
+  "page_count": 153,
   "pages": [
     {
       "path": "aisatsu.html",
@@ -505,6 +505,11 @@
     {
       "path": "novel_niji.html",
       "url": "https://bon-creations.github.io/museum/novel_niji.html",
+      "category": "museum"
+    },
+    {
+      "path": "novel_niji4.html",
+      "url": "https://bon-creations.github.io/museum/novel_niji4.html",
       "category": "museum"
     },
     {

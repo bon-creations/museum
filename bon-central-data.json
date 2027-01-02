@@ -1,44 +1,44 @@
 {
-  "generated_at": "2027-01-02T13:27:14.181553+09:00",
-  "site_version": "3596",
+  "generated_at": "2027-01-02T14:17:27.002806+09:00",
+  "site_version": "3597",
   "novels": {
-    "count": 74,
+    "count": 75,
     "latest": {
-      "path": "novel.html",
-      "title": "ひょえボンと はじめての おうち｜ボンちゃんの小さな博物館",
-      "updated_at": "2027-01-02T13:26:07+09:00"
+      "path": "novel_fukukanri.html",
+      "title": "我輩は副管理ボンである｜ボンちゃんの小さな博物館",
+      "updated_at": "2027-01-02T14:16:11+09:00"
     },
     "recent": [
+      {
+        "path": "novel_fukukanri.html",
+        "title": "我輩は副管理ボンである｜ボンちゃんの小さな博物館",
+        "updated_at": "2027-01-02T14:16:11+09:00"
+      },
+      {
+        "path": "novels.html",
+        "title": "ボンの しょうせつ",
+        "updated_at": "2027-01-02T14:16:08+09:00"
+      },
+      {
+        "path": "novel_niji4.html",
+        "title": "我輩は、さくしゃボンに会う｜ボンちゃんの小さな博物館",
+        "updated_at": "2027-01-02T14:15:33+09:00"
+      },
       {
         "path": "novel.html",
         "title": "ひょえボンと はじめての おうち｜ボンちゃんの小さな博物館",
         "updated_at": "2027-01-02T13:26:07+09:00"
       },
       {
-        "path": "novels.html",
-        "title": "ボンの しょうせつ",
-        "updated_at": "2027-01-02T13:19:53+09:00"
-      },
-      {
         "path": "novel_sakusha7.html",
         "title": "ボンって なあに ⑦ ひょえボンの ボンって よぶ わけ｜ボンちゃんの小さな博物館",
         "updated_at": "2027-01-02T13:19:41+09:00"
-      },
-      {
-        "path": "novel_sakusha6.html",
-        "title": "ボンって なあに ⑥ ひょえボンと ボンの いる わけ｜ボンちゃんの小さな博物館",
-        "updated_at": "2027-01-02T13:11:48+09:00"
-      },
-      {
-        "path": "novel_sakusha5.html",
-        "title": "ボンって なあに ⑤ ひょえボンと ボンの なまえ｜ボンちゃんの小さな博物館",
-        "updated_at": "2027-01-02T12:34:28+09:00"
       }
     ]
   },
   "archive": {
-    "version_entries": 2962,
-    "latest_version": 3596,
+    "version_entries": 2963,
+    "latest_version": 3597,
     "latest_record_date": "2027-01-02"
   }
 }
