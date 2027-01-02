@@ -8,18 +8,18 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#55602A">
 <meta name="apple-mobile-web-app-title" content="ボンちゃんの博物館">
-<meta name="description" content="BON CREATIONSの芸術作品、ボンたちのアート、HYOE SERIES、LILI SERIES などを展示しています。">
+<meta name="description" content="BON CREATIONSの芸術作品19点を展示。ボンの世界と感情、素材と民族美術、BON QUESTのゲームアートを紹介します。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ボンちゃんの小さな博物館">
 <meta property="og:title" content="ボンのアート｜ボンちゃんの小さな博物館">
-<meta property="og:description" content="BON CREATIONSの芸術作品、ボンたちのアート、HYOE SERIES、LILI SERIES などを展示しています。">
+<meta property="og:description" content="BON CREATIONSの芸術作品19点。ボンの世界と感情、素材と民族美術、BON QUESTのゲームアートを展示。">
 <meta property="og:url" content="https://bon-creations.github.io/museum/art.html">
 <meta property="og:image" content="https://bon-creations.github.io/museum/ogp_wallpaper.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ボンのアート｜ボンちゃんの小さな博物館">
-<meta name="twitter:description" content="BON CREATIONSの芸術作品、ボンたちのアート、HYOE SERIES、LILI SERIES などを展示しています。">
+<meta name="twitter:description" content="BON CREATIONSの芸術作品19点。ボンの世界と感情、素材と民族美術、BON QUESTのゲームアートを展示。">
 <meta name="twitter:image" content="https://bon-creations.github.io/museum/ogp_wallpaper.png">
 <meta property="og:site_name" content="ボンちゃんの小さな博物館">
 <title>ボンのアート</title>
@@ -249,6 +249,52 @@ main details img:focus-visible{outline:3px solid var(--vermilion);outline-offset
 .art-viewer .av-button:focus-visible,.art-viewer .av-save:focus-visible{outline:3px solid #B07A3C;outline-offset:3px}
 @media(max-width:560px){main details div[style*="width:calc(50% - 6px)"]{width:100%!important;max-width:min(100%,420px)!important;margin-inline:auto!important}main details div[style*="width:calc(50% - 6px)"] img{width:100%;height:auto}.art-viewer .av-stage img{max-height:calc(100dvh - 145px)}}
 @media(prefers-reduced-motion:reduce){main details img{transition:none!important}}
+
+/* BON CREATIONS ART COLLECTION: curated three-room exhibition */
+#boncreations-art{scroll-margin-top:18px}
+#boncreations-art .art-overview{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;margin:4px 0 16px;padding:17px 18px;background:linear-gradient(135deg,#fff9ec 0%,#f0e2c4 100%);border:2px solid var(--khaki);border-radius:12px;box-shadow:3px 3px 0 rgba(85,96,42,.18),inset 0 0 0 3px rgba(255,255,255,.48)}
+#boncreations-art .art-overview-copy p{margin:0;font-size:15px;line-height:1.85}
+#boncreations-art .art-overview-copy .art-overview-kicker{margin:0 0 5px;color:var(--vermilion);font-size:12px;font-weight:700;letter-spacing:.14em}
+#boncreations-art .art-overview-count{min-width:92px;padding-left:16px;border-left:1px solid rgba(85,96,42,.32);text-align:center;color:var(--khaki)}
+#boncreations-art .art-overview-count strong{display:block;font-family:var(--hand);font-size:42px;line-height:1.05}
+#boncreations-art .art-overview-count span{display:block;font-size:10px;font-weight:700;letter-spacing:.12em}
+#boncreations-art .art-overview-count small{display:block;margin-top:3px;font-size:12px;color:var(--mute)}
+#boncreations-art .art-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 26px}
+#boncreations-art .art-nav a{display:flex;min-width:0;flex-direction:column;gap:2px;padding:11px 12px;background:var(--card);border:1.5px solid var(--khaki);border-radius:9px;color:var(--ink);text-decoration:none;box-shadow:2px 2px 0 rgba(85,96,42,.15);transition:transform .16s,box-shadow .16s}
+#boncreations-art .art-nav a span{font-size:10px;letter-spacing:.1em;color:var(--vermilion);font-weight:700}
+#boncreations-art .art-nav a strong{font-size:14px;line-height:1.45}
+#boncreations-art .art-nav a small{font-size:12px;color:var(--mute)}
+#boncreations-art .art-nav a:hover{transform:translateY(-2px);box-shadow:3px 4px 0 rgba(85,96,42,.2)}
+#boncreations-art .art-nav a:focus-visible{outline:3px solid var(--vermilion);outline-offset:3px}
+#boncreations-art .art-group{margin-top:28px;padding-top:24px;border-top:2px dashed rgba(85,96,42,.36);scroll-margin-top:18px}
+#boncreations-art .art-group-header{margin:0 0 19px;padding:0 0 0 14px;border-left:6px solid var(--ochre)}
+#boncreations-art .art-group-kicker{margin:0 0 2px;color:var(--vermilion);font-size:11px;font-weight:700;letter-spacing:.13em;line-height:1.5}
+#boncreations-art .art-group-header h3{margin:0;color:var(--khaki);font-family:var(--hand);font-size:25px;line-height:1.35}
+#boncreations-art .art-group-header>p:last-child{margin:4px 0 0;color:var(--mute);font-size:14px;line-height:1.7}
+#boncreations-art .art-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));align-items:stretch;gap:26px 19px}
+#boncreations-art .art-card{height:100%;gap:9px;padding:15px 13px 14px;border-radius:10px;box-shadow:2px 3px 0 rgba(85,96,42,.18),inset 0 0 0 4px var(--card),inset 0 0 0 5.5px var(--ochre);transition:transform .16s,box-shadow .16s}
+#boncreations-art .art-card::before{width:64px;height:15px;top:-9px;opacity:.9}
+#boncreations-art .art-card .shot{display:block;float:none;width:100%;max-width:none;height:auto;aspect-ratio:auto;object-fit:contain;object-position:center;margin:0;padding:4px;border:1px solid rgba(85,96,42,.3);border-radius:7px;background:#f7f0e2;cursor:zoom-in}
+#boncreations-art .art-card .shot:focus-visible{outline:3px solid var(--vermilion);outline-offset:3px}
+#boncreations-art .art-card h3{margin:2px 0 0;padding:0;color:var(--ink);font-size:21px;line-height:1.45}
+#boncreations-art .art-card p{margin:0;color:var(--mute);font-size:14px;line-height:1.85}
+#boncreations-art .art-card .tags{margin-top:auto;padding-top:7px}
+#boncreations-art .art-card .tag{font-size:12px;line-height:24px}
+@media(hover:hover){#boncreations-art .art-card:hover{transform:translateY(-3px);box-shadow:4px 6px 0 rgba(85,96,42,.2),inset 0 0 0 4px var(--card),inset 0 0 0 5.5px var(--ochre)}}
+@media(max-width:560px){
+#boncreations-art .art-overview{grid-template-columns:minmax(0,1fr) 76px;gap:10px;padding:13px}
+#boncreations-art .art-overview-count{min-width:0;padding-left:9px}
+#boncreations-art .art-overview-count strong{font-size:34px}
+#boncreations-art .art-overview-count span{font-size:9px}
+#boncreations-art .art-nav{grid-template-columns:1fr;gap:8px}
+#boncreations-art .art-nav a{display:grid;grid-template-columns:90px minmax(0,1fr) auto;align-items:center;padding:9px 11px}
+#boncreations-art .art-group{margin-top:22px;padding-top:18px}
+#boncreations-art .art-group-header h3{font-size:22px}
+#boncreations-art .art-grid{gap:22px 14px}
+#boncreations-art .art-card{padding:13px 12px}
+}
+@media(prefers-reduced-motion:reduce){#boncreations-art .art-nav a,#boncreations-art .art-card{transition:none}}
+
 </style>
 </head>
 <body>
@@ -272,139 +318,174 @@ main details img:focus-visible{outline:3px solid var(--vermilion);outline-offset
 <div class="band" aria-hidden="true"></div>
 <header>
 <a class="back" href="index.html">← 博物館に戻る</a>
-<p class="kicker">ART</p>
+<p class="kicker">BON CREATIONS · ART COLLECTION</p>
 <h1>ボンのアート</h1>
 <div class="band thin" aria-hidden="true"></div>
 </header><div class="njg" style="display:flex;gap:10px;align-items:center;margin:10px auto 14px;max-width:760px;padding:8px 12px;border:2px solid #55602A;border-radius:12px;background:#FFF8EA;color:#2E241C;font-size:14px;line-height:1.7"><img src="niji.png" alt="にじボン" width="48" height="48" style="flex:none;width:48px;height:48px;border-radius:50%;border:2px solid #55602A;background:#fff"><p style="margin:0"><b>にじボン</b>「ボンの アートの 部屋だ。副館長の 我輩が 紹介しよう！」</p></div>
-<p style="margin:8px auto 4px;max-width:760px;font-size:13px;line-height:1.7;color:#2E241C">※ アートは ふざけて いい ところ。おふざけイラストが 多いよ。ここの 絵は、ボンたちの 設定(小説・ボンペディア)とは 関係ないことも あるよ。</p>
+<p style="margin:8px auto 4px;max-width:760px;font-size:13px;line-height:1.7;color:#2E241C">※ このページには、公式設定に沿った作品と、絵柄や技法の実験として描いた作品があります。それぞれの紹介文で、主題や表現方法を案内しています。</p>
 <p style="margin:12px 0"><a class="go" href="wallpaper.html">壁紙・アイコンは こちら</a></p>
 
 <div class="band" aria-hidden="true"></div>
 <section aria-labelledby="wba" id="boncreations-art">
 <h2 id="wba"><svg class="i fl" width="24" height="24" aria-hidden="true"><use href="#flower"/></svg><span class="t">BON CREATIONS ART COLLECTION</span></h2>
-<div class="gl-lead zintro"><p>BON CREATIONSの 世界観から生まれた、芸術作品の コレクションだ。キャラクターの紹介絵とは ひと味ちがう、ボン界の 感情・記憶・誕生を 描いた 19作品を 展示するぞ。</p></div>
-<div class="grid">
-<article class="sheet plain">
-<img class="shot" src="01_Seven_Colors_of_Silence.jpg" alt="にじボンの静けさと虹色の光を描いた芸術作品「七色の沈黙」" loading="lazy" width="1448" height="1086" style="object-fit:contain;object-position:center;background:#fff">
+<div class="art-overview">
+<div class="art-overview-copy">
+<p class="art-overview-kicker">A COLLECTION IN THREE ROOMS</p>
+<p>BON CREATIONSの世界を、絵画・装飾芸術・工芸・民族美術・ゲームアートで表現した19作品。テーマごとに三つの展示室へ分け、作品の主題と技法が伝わるよう紹介文を整えた。画像を押すと大きく見られるぞ。</p>
+</div>
+<div class="art-overview-count" aria-label="19作品、3つの展示室">
+<strong>19</strong>
+<span>ARTWORKS</span>
+<small>3つの展示室</small>
+</div>
+</div>
+<nav class="art-nav" aria-label="作品ジャンル">
+<a href="#art-world"><span>01 / WORLD</span><strong>ボンの世界と感情</strong><small>8作品</small></a>
+<a href="#art-craft"><span>02 / CRAFT</span><strong>素材と民族美術</strong><small>9作品</small></a>
+<a href="#art-game"><span>03 / GAME</span><strong>ゲームアート</strong><small>2作品</small></a>
+</nav>
+<section class="art-group" id="art-world" aria-labelledby="art-world-title">
+<header class="art-group-header">
+<p class="art-group-kicker">01 / THE BON WORLD</p>
+<h3 id="art-world-title">ボンの世界と感情</h3>
+<p>生まれた場所、成長、心の動き、日々の暮らし。ボンという存在の輪郭をたどる展示。</p>
+</header>
+<div class="grid art-grid">
+<article class="sheet plain art-card">
+<img class="shot" src="01_Seven_Colors_of_Silence.jpg" alt="白銀のにじボンと虹色の光、静けさと余白を描いた「七色の沈黙」" loading="lazy" width="1448" height="1086" style="object-fit:contain;object-position:center;background:#fff">
 <h3>01. 七色の沈黙</h3>
-<p>にじボンの 静けさと、虹色の光。言葉にならない想いを、余白と色の重なりで 表現した作品。</p>
+<p>言葉を閉じた静けさの中にも、虹色の光は残っている。白銀のにじボンと淡い色の重なり、広い余白を通して、声にならない想いの気配を描いた作品。</p>
 <div class="tags"><span class="tag">NIJI BON</span><span class="tag">幻想絵画</span></div>
 </article>
-<article class="sheet plain">
-<img class="shot" src="02_Portrait_of_Emotions.jpg" alt="ボンたちの感情を色彩と肖像で表現した芸術作品「感情の肖像」" loading="lazy" width="1448" height="1086" style="object-fit:contain;object-position:center;background:#fff">
+<article class="sheet plain art-card">
+<img class="shot" src="02_Portrait_of_Emotions.jpg" alt="七人のボンそれぞれの感情を色彩と肖像で表した「感情の肖像」" loading="lazy" width="1448" height="1086" style="object-fit:contain;object-position:center;background:#fff">
 <h3>02. 感情の肖像</h3>
-<p>ボンたちの 感情と個性を、色彩や表情に重ねて描いた肖像作品。ひとりひとりの内側にあるものを 見つめる一枚。</p>
+<p>七人の感情を、色と肖像に置き換えた作品。表情や色の違いを並べるだけでなく、それぞれの内側にあるものを一枚の画面に映し出す。</p>
 <div class="tags"><span class="tag">PORTRAIT</span><span class="tag">象徴表現</span></div>
 </article>
-<article class="sheet plain">
-<img class="shot" src="03_Seven_Emotions_Birthplace.jpg" alt="最初に生まれたにじボン、公園に降りた五つの光、森の苔の上で生まれるひょえボン。ボンの誕生を描く作品「七つの感情が灯る場所」" loading="lazy" width="1448" height="1086" style="object-fit:contain;object-position:center;background:#fff">
+<article class="sheet plain art-card">
+<img class="shot" src="03_Seven_Emotions_Birthplace.jpg" alt="にじボンの誕生、公園に降りる五つの光、森の苔の上で生まれるひょえボンを描いた創世画" loading="lazy" width="1448" height="1086" style="object-fit:contain;object-position:center;background:#fff">
 <h3>03. 七つの感情が灯る場所</h3>
-<p>小説『ボンってなあに①』に描かれた、ボンの誕生の物語。最初に にじボンが生まれ、公園に 五つの色の光がおり、最後に 青い光が 森の苔の上で ひょえボンになる。七人が生まれるまでの情景を描いた作品。</p>
+<p>小説『ボンってなあに①』に描かれた誕生の順序をたどる創世画。最初ににじボンが生まれ、公園へ五つの色の光が降り、最後に森の苔の上で青い光からひょえボンが生まれる。</p>
 <div class="tags"><span class="tag">BON ORIGIN</span><span class="tag">創世の物語</span></div>
 </article>
-<article class="sheet plain">
-<img class="shot" src="04_BON_Growth_Chart.jpg" alt="ボンの成長段階と七人それぞれの成長の個性を描いた芸術作品「ボンの成長譜」" loading="lazy" width="1448" height="1086" style="object-fit:contain;object-position:center;background:#fff">
+<article class="sheet plain art-card">
+<img class="shot" src="04_BON_Growth_Chart.jpg" alt="ほやほや期、のびのび期、きらきらボン期へと進むボンの成長を描いた「ボンの成長譜」" loading="lazy" width="1448" height="1086" style="object-fit:contain;object-position:center;background:#fff">
 <h3>04. ボンの成長譜</h3>
-<p>ほやほや期から、のびのび期、きらきらボン期へ。姿の変化だけでなく、できることや心の育ち、七人それぞれの歩みを古い博物図譜のように描いた作品。</p>
+<p>ほやほや期、のびのび期、きらきらボン期。それぞれの段階に見られる姿やしぐさ、できることの変化を、七人それぞれの個性とともに博物図譜のようにまとめた作品。</p>
 <div class="tags"><span class="tag">BON LIFE</span><span class="tag">博物図譜</span></div>
 </article>
-<article class="sheet plain">
-<img class="shot" src="05_Bonhon_Fantasy_Panorama.jpg" alt="海辺の首都梵京と、いろどり線でつながるいろどり町、山や川や虹の丘を描いた風景画「梵本幻想図」" loading="lazy" width="1448" height="1086" style="object-fit:contain;object-position:center;background:#fff">
+<article class="sheet plain art-card">
+<img class="shot" src="05_Bonhon_Fantasy_Panorama.jpg" alt="海辺の首都梵京からいろどり線でつながるいろどり町まで、梵本の景色を描いた風景画" loading="lazy" width="1448" height="1086" style="object-fit:contain;object-position:center;background:#fff">
 <h3>05. 梵本幻想図</h3>
-<p>海辺に広がる首都・梵京から、いろどり線の先にある穏やかな町・いろどり町へ。Bonpediaの地理設定をもとに、赤レンガの駅舎、ボンタワー、町の小川や共同農園、虹がよく見える丘を一枚に描いた風景作品。</p>
+<p>海辺の首都・梵京から、いろどり線で結ばれた町へ。海、山、川、駅舎、共同農園、虹の見える丘を一望し、Bonpediaの地理設定と暮らしを一枚の風景にまとめた。</p>
 <div class="tags"><span class="tag">BONHON</span><span class="tag">風景画</span></div>
 </article>
-<article class="sheet plain">
-<img class="shot" src="08_Bon_Eternal_Life.jpg" alt="四季を巡る大樹のもとで七人のボンがそれぞれの時間を過ごす、永遠の命と思い出を描いた作品「永遠のボン」" loading="lazy" width="1448" height="1086" style="object-fit:contain;object-position:center;background:#fff">
-<h3>08. 永遠のボン</h3>
-<p>老いることも、命が尽きることも、消えてしまうこともないボン。二頭身の姿は変わらずとも、心や経験は重なっていく。終わりのない時間の中で、今ともに過ごす一日を大切にする姿を四季の大樹に託した作品。</p>
-<div class="tags"><span class="tag">ETERNAL BON</span><span class="tag">象徴絵画</span></div>
-</article>
-
-<article class="sheet plain">
-<img class="shot" src="Everyone_Hoyahoya_Bons.jpg" alt="ほやほや期の七人のボンが、それぞれの色と個性で nursery room に集まる作品「みんなのほやほや」" loading="lazy" width="1192" height="1320" style="object-fit:contain;object-position:center;background:#fff">
+<article class="sheet plain art-card">
+<img class="shot" src="Everyone_Hoyahoya_Bons.jpg" alt="七人それぞれの表情やしぐさを描いた、ほやほや期のボンたちの群像画" loading="lazy" width="1192" height="1320" style="object-fit:contain;object-position:center;background:#fff">
 <h3>06. みんなのほやほや</h3>
-<p>七人がまだ小さなほやほやボンだったころ。赤・青・黄・緑・紫・桃・白、それぞれの色と気質を、表情やしぐさ、そばにある小さなおもちゃとともに描いた作品。</p>
+<p>七人がまだ小さなほやほやボンだったころを描いた群像画。ふっくらした頬や小さなしぐさ、表情の違いから、同じ時期にも一人ひとりの個性があることを表している。</p>
 <div class="tags"><span class="tag">HOYAHOYA</span><span class="tag">七人の肖像</span></div>
 </article>
-<article class="sheet plain">
-<img class="shot" src="Bon_Underwater_Fantasy.jpg" alt="七人のボンが色鮮やかな珊瑚礁の海を泳ぐ作品「海のボンたち」" loading="lazy" width="1672" height="941" style="object-fit:contain;object-position:center;background:#fff">
+<article class="sheet plain art-card">
+<img class="shot" src="Bon_Underwater_Fantasy.jpg" alt="七人のボンが珊瑚礁と魚たちのいる海中世界を楽しむ「海のボンたち」" loading="lazy" width="1672" height="941" style="object-fit:contain;object-position:center;background:#fff">
 <h3>07. 海のボンたち</h3>
-<p>珊瑚礁と光の差し込む海を舞台に、七人が魚や海の生き物と出会う。青い海の奥行きと、七人それぞれの色が響き合う、鮮やかな海中幻想画。</p>
+<p>珊瑚礁の海に差し込む光と、七人それぞれの色が溶け合う海中幻想画。水の奥行きや魚たちの気配を背景に、いつものボンたちを別世界へ連れ出す。</p>
 <div class="tags"><span class="tag">UNDERWATER</span><span class="tag">海中幻想画</span></div>
 </article>
-<article class="sheet plain">
-<img class="shot" src="Seven_Color_Window_Stained_Glass.jpg" alt="七人のボンを色とりどりのガラス片で表現したステンドグラス作品「七色の窓」" loading="lazy" width="1672" height="941" style="object-fit:contain;object-position:center;background:#fff">
+<article class="sheet plain art-card">
+<img class="shot" src="08_Bon_Eternal_Life.jpg" alt="四季を巡る大樹のもとで七人のボンが過ごす、永遠の命と思い出を描いた作品" loading="lazy" width="1448" height="1086" style="object-fit:contain;object-position:center;background:#fff">
+<h3>08. 永遠のボン</h3>
+<p>老いることも、命が尽きることもないボンにとって、時間は終わりではなく思い出が積み重なるもの。四季を巡る大樹の下で、変わり続ける心と変わらない存在を描く。</p>
+<div class="tags"><span class="tag">ETERNAL BON</span><span class="tag">象徴絵画</span></div>
+</article>
+</div>
+</section>
+<section class="art-group" id="art-craft" aria-labelledby="art-craft-title">
+<header class="art-group-header">
+<p class="art-group-kicker">02 / CRAFT & FOLK ART</p>
+<h3 id="art-craft-title">素材と民族美術</h3>
+<p>ガラス、金地、紙、陶器、織物、影絵。素材の質感と、世界各地の伝統表現に着想を得た作品。</p>
+</header>
+<div class="grid art-grid">
+<article class="sheet plain art-card">
+<img class="shot" src="Seven_Color_Window_Stained_Glass.jpg" alt="七人のボンの色を宝石色のガラスで表現したステンドグラス作品「七色の窓」" loading="lazy" width="1672" height="941" style="object-fit:contain;object-position:center;background:#fff">
 <h3>09. 七色の窓</h3>
-<p>七人それぞれの色と個性を、宝石色のガラスと光で表現した装飾芸術。中央のにじボンを囲む七色が、ひとつの窓の中で調和する。</p>
+<p>七人それぞれの色を、宝石色のガラス片と光に託した装飾芸術。中央のにじボンを囲む色彩が、ひとつの窓の中で響き合う。</p>
 <div class="tags"><span class="tag">STAINED GLASS</span><span class="tag">装飾芸術</span></div>
 </article>
-
-<article class="sheet plain">
-<img class="shot" src="Nanairo_Kachozu_Rimpa_Screen.jpg" alt="金箔の屏風に七人のボンと四季の花鳥、流水や山並みを描いた琳派風の日本画「七彩花鳥図」" loading="lazy" width="1671" height="941" style="object-fit:contain;object-position:center;background:#fff">
+<article class="sheet plain art-card">
+<img class="shot" src="Nanairo_Kachozu_Rimpa_Screen.jpg" alt="金地の屏風に七人のボン、四季の花鳥、流水を配した琳派風の日本画「七彩花鳥図」" loading="lazy" width="1671" height="941" style="object-fit:contain;object-position:center;background:#fff">
 <h3>10. 七彩花鳥図</h3>
-<p>七人それぞれの色と個性を、四季の草花や鳥、流れる水とともに金地の屏風へ描いた作品。人物だけが浮かず、花鳥や流水とひとつの画面をつくるよう、琳派の装飾性と岩絵具のやわらかな筆致でまとめた。</p>
+<p>金地の屏風に、七人と四季の草花、鳥、流水を配した琳派風の作品。大胆な配置と繰り返す自然の文様によって、人物と景色をひとつの画面にまとめている。</p>
 <div class="tags"><span class="tag">RIMPA</span><span class="tag">日本画・屏風絵</span></div>
 </article>
-
-<article class="sheet plain">
-<img class="shot" src="Seven_Hues_of_Cheeks.jpg" alt="七人のボンそれぞれのほっぺの色や柔らかさ、気持ちの表れを描いた作品「ほっぺに宿る七色」" loading="lazy" width="1664" height="960" style="object-fit:contain;object-position:center;background:#fff">
+<article class="sheet plain art-card">
+<img class="shot" src="Seven_Hues_of_Cheeks.jpg" alt="七人それぞれの頬の色や柔らかさ、気持ちの表れを描いた「ほっぺに宿る七色」" loading="lazy" width="1664" height="960" style="object-fit:contain;object-position:center;background:#fff">
 <h3>11. ほっぺに宿る七色</h3>
-<p>ボンにとって大切なほっぺ。ふくらみや柔らかさ、温度、気持ちによって変わる色を、七人それぞれの個性とともに描いた作品。色だけで気持ちを決めつけず、その子らしい表情やしぐさも大切にしている。</p>
+<p>ほっぺはボンにとって大切な体の一部。ふくらみ、柔らかさ、温度、色のわずかな移ろいを通して、七人それぞれの個性を描いた。色だけで気持ちを決めつけず、表情やしぐさも大切にしている。</p>
 <div class="tags"><span class="tag">BON CHEEKS</span><span class="tag">七人の肖像</span></div>
 </article>
-<article class="sheet plain">
-<img class="shot" src="Niko_and_Hyoe_Cheek_Massage.jpg" alt="にこボンがボブヘアのひょえボンのほっぺを優しく揉んでいる、パステルクレヨン風の作品「にこボンのほっぺ揉み」" loading="lazy" width="1664" height="960" style="object-fit:contain;object-position:center;background:#fff">
+<article class="sheet plain art-card">
+<img class="shot" src="Niko_and_Hyoe_Cheek_Massage.jpg" alt="ボブヘアのにこボンが、青いボブヘアのひょえボンの頬を優しく揉むパステルクレヨン画" loading="lazy" width="1664" height="960" style="object-fit:contain;object-position:center;background:#fff">
 <h3>12. にこボンのほっぺ揉み</h3>
-<p>親しいボン同士で行われる、ほっぺ揉みの文化を描いた一枚。にこボンが、ひょえボンの様子を見ながら、やさしくほっぺをむにむに。二人のボブヘアと、それぞれの公式カラーも大切にした作品。</p>
+<p>親しいボン同士のふれあいとして親しまれる「ほっぺ揉み」。にこボンがひょえボンの頬をやさしく包み、むにむにと揉んであげる、あたたかなひとときをパステルとクレヨンの線で描いた。</p>
 <div class="tags"><span class="tag">CHEEK MASSAGE</span><span class="tag">ふれあい文化</span></div>
 </article>
-<article class="sheet plain">
-<img class="shot" src="BON_Coupling_Collection.jpg" alt="おこボンとてれボン、にこボンとひょえボン、もぐボンとねむボン、さくしゃボンとにじボンの4組を描いたカップリング作品集" loading="lazy" width="1536" height="1024" style="object-fit:contain;object-position:center;background:#fff">
+<article class="sheet plain art-card">
+<img class="shot" src="BON_Coupling_Collection.jpg" alt="おこボンとてれボン、にこボンとひょえボン、もぐボンとねむボン、さくしゃボンとにじボンの四組を描いた作品" loading="lazy" width="1536" height="1024" style="object-fit:contain;object-position:center;background:#fff">
 <h3>13. BON COUPLING COLLECTION</h3>
-<p>おこボン×てれボン、にこボン×ひょえボン、もぐボン×ねむボン、さくしゃボン×にじボン。4組それぞれの距離感や個性、二人で過ごす温かな時間を、四つの場面に分けて描いた作品。</p>
+<p>おこボン×てれボン、にこボン×ひょえボン、もぐボン×ねむボン、さくしゃボン×にじボン。四組それぞれの距離感や表情の違いを、花に囲まれた四つの小場面に描き分けた集合作品。</p>
 <div class="tags"><span class="tag">BON COUPLING</span><span class="tag">4 PAIRS</span></div>
 </article>
-
-<article class="sheet plain">
-<img class="shot" src="01_Seven_Shadows.jpg" alt="七人のボンをそれぞれの公式カラーの光で表した、装飾的な切り絵と影絵の作品「七つの影」" loading="lazy" width="1648" height="1024" style="object-fit:contain;object-position:center;background:#fff">
+<article class="sheet plain art-card">
+<img class="shot" src="01_Seven_Shadows.jpg" alt="七人のボンを切り絵の輪郭と色の光で表した影絵作品「七つの影」" loading="lazy" width="1648" height="1024" style="object-fit:contain;object-position:center;background:#fff">
 <h3>14. 七つの影</h3>
-<p>七人それぞれの姿やしぐさを、切り絵の輪郭と色の光で描いた影絵芸術。頭頂部の余分な毛束を取り除いたボブヘアの修正版を正式展示する。</p>
+<p>七人の姿やしぐさを、切り絵の輪郭と色の光で描いた影絵芸術。頭頂部の余分な毛束をなくした公式ボブヘアの修正版で、細かな表情に頼らず、輪郭とポーズから個性を伝える。</p>
 <div class="tags"><span class="tag">PAPER CUT</span><span class="tag">影絵芸術</span></div>
 </article>
-<article class="sheet plain">
+<article class="sheet plain art-card">
 <img class="shot" src="02_Seven_Color_Pottery_Museum.jpg" alt="七人のボンを艶やかな釉薬の陶器人形として並べた「七彩陶芸館」" loading="lazy" width="1648" height="1024" style="object-fit:contain;object-position:center;background:#fff">
 <h3>15. 七彩陶芸館</h3>
-<p>七人を釉薬の光沢と貫入模様をもつ陶器人形として表現。花器や陶器の花々とともに、工芸美術館の展示棚を思わせる情景に仕立てた。</p>
+<p>七人を、艶やかな釉薬をまとった陶器人形として表現。貫入のような細かな表面模様や、陶花・花器と並ぶ展示棚まで描き、陶芸美術館の一角を切り取った。</p>
 <div class="tags"><span class="tag">CERAMICS</span><span class="tag">陶芸</span></div>
 </article>
-<article class="sheet plain">
-<img class="shot" src="03_Rainbow_Woven_Tapestry.jpg" alt="七人のボンをアンデス風の伝統織物に織り込んだ「七色の織物」" loading="lazy" width="1648" height="1024" style="object-fit:contain;object-position:center;background:#fff">
+<article class="sheet plain art-card">
+<img class="shot" src="03_Rainbow_Woven_Tapestry.jpg" alt="七人のボンを花や山並み、鳥の幾何学文様とともに織り込んだタペストリー「七色の織物」" loading="lazy" width="1648" height="1024" style="object-fit:contain;object-position:center;background:#fff">
 <h3>16. 七色の織物</h3>
-<p>七人のボンを幾何学文様や花、山並み、鳥とともに織り込んだタペストリー。毛糸の厚みや手仕事の温かさ、両端の房飾りまで表現した民族美術作品。</p>
+<p>七人を、幾何学文様や花、山並み、鳥とともに織り込んだタペストリー。アンデスの織物に着想を得て、毛糸の厚み、色糸の交差、両端の房飾りまで表現した民族美術作品。</p>
 <div class="tags"><span class="tag">ANDEAN TEXTILE</span><span class="tag">民族織物</span></div>
 </article>
-<article class="sheet plain">
-<img class="shot" src="04_Wayan_Bon_Shadow_Puppets.jpg" alt="七人のボンをバティック風衣装の影絵人形にしたインドネシアのワヤン・クリ着想作品「ワヤン・ボン」" loading="lazy" width="1648" height="1024" style="object-fit:contain;object-position:center;background:#fff">
+<article class="sheet plain art-card">
+<img class="shot" src="04_Wayan_Bon_Shadow_Puppets.jpg" alt="インドネシアのワヤン・クリに着想を得て、七人のボンを影絵人形として描いた「ワヤン・ボン」" loading="lazy" width="1648" height="1024" style="object-fit:contain;object-position:center;background:#fff">
 <h3>17. ワヤン・ボン</h3>
-<p>インドネシアのワヤン・クリに着想を得た影絵人形の舞台。透かし彫りのような装飾、バティック風の衣装、黄金色の背面光で七人のボンを描いた。</p>
+<p>インドネシアのワヤン・クリに着想を得た影絵人形の舞台。透かし彫りのような輪郭、バティック風の衣装、琥珀色の背面光を通して、七人を人形芸術として表現した。</p>
 <div class="tags"><span class="tag">WAYANG KULIT</span><span class="tag">影絵人形</span></div>
 </article>
-<article class="sheet plain">
-<img class="shot" src="05_BON_QUEST_RPG_Cover.jpg" alt="七人のボンが冒険者となり、城や滝や飛行船のある世界を旅する手描きJRPG風パッケージアート「BON QUEST」" loading="lazy" width="1648" height="1024" style="object-fit:contain;object-position:center;background:#fff">
+</div>
+</section>
+<section class="art-group" id="art-game" aria-labelledby="art-game-title">
+<header class="art-group-header">
+<p class="art-group-kicker">03 / GAME ART</p>
+<h3 id="art-game-title">ゲームアート</h3>
+<p>手描きのRPGパッケージから16bitドット絵まで。BON QUESTの冒険世界を描く展示。</p>
+</header>
+<div class="grid art-grid">
+<article class="sheet plain art-card">
+<img class="shot" src="05_BON_QUEST_RPG_Cover.jpg" alt="七人のボンが冒険者となり、城や滝、飛行船のある世界を旅する手描きJRPG風「BON QUEST」パッケージ" loading="lazy" width="1648" height="1024" style="object-fit:contain;object-position:center;background:#fff">
 <h3>18. BON QUEST ～七色の絆と、いろどりの大地～</h3>
-<p>90年代の手描きJRPGパッケージを思わせる冒険のキービジュアル。七人がそれぞれの個性を生かした旅装で集い、城や滝、飛行船が広がる世界へ踏み出す。てれボンは本を読み、ねむボンはぬいぐるみを抱いて眠る修正版。</p>
+<p>90年代の手描きJRPGパッケージを思わせる冒険のキービジュアル。七人がそれぞれの個性を生かした旅装で集い、城、滝、飛行船のある世界へ踏み出す。てれボンは本を読み、ねむボンはぬいぐるみを抱いて眠る修正版。</p>
 <div class="tags"><span class="tag">JRPG</span><span class="tag">パッケージアート</span></div>
 </article>
-<article class="sheet plain">
-<img class="shot" src="06_BON_QUEST_16bit_Bonkyou.png" alt="BON QUESTの16bitドット絵RPG画面。七人のボンが梵京を目指す街道と城、村、滝、メニューや会話ウィンドウが描かれる" loading="lazy" width="1648" height="1024" style="object-fit:contain;object-position:center;background:#fff">
+<article class="sheet plain art-card">
+<img class="shot" src="06_BON_QUEST_16bit_Bonkyou.png" alt="BON QUESTの16bitドット絵RPG画面。七人のボンが梵京へ続く街道や城を背景に冒険する場面" loading="lazy" width="1648" height="1024" style="object-fit:contain;object-position:center;background:#fff">
 <h3>19. BON QUEST 16bit</h3>
-<p>懐かしい16bit時代のJRPGをイメージしたゲーム画面。ドット絵の七人、町や城、滝や橋、会話ウィンドウとステータス表示で、BON QUESTの冒険世界を表現した。</p>
+<p>BON QUESTの冒険を16bit風のドット絵で再現したゲーム画面。梵京へ続く町並みや城、滝、橋に加え、メニュー、会話ウィンドウ、ステータス欄まで描き込み、往年のRPGの一場面に仕立てた。</p>
 <div class="tags"><span class="tag">16BIT RPG</span><span class="tag">PIXEL ART</span></div>
 </article>
 </div>
 </section>
-<div class="band" aria-hidden="true"></div>
+</section>
 <section aria-labelledby="wpi" id="iroha">
 <h2 id="wpi"><svg class="i fl" width="24" height="24" aria-hidden="true"><use href="#flower"/></svg><span class="t">ひょえボンと いろはちゃん</span></h2>
 <div class="gl-lead zintro"><p>いろどりの 公式キャラクター・昭島彩羽(通称 いろはちゃん)と、ひょえボンが、お花ばたけで ぎゅっと 寄りそう イラストだ！</p></div><details><summary style="cursor:pointer;list-style:none;text-align:center;margin:8px auto 12px;padding:8px 14px;max-width:320px;border:2px solid #6B4A2B;border-radius:999px;background:#FFF8EA;color:#2E241C;font-size:14px;font-weight:bold">▼ 絵を ひらく（1枚）</summary>
@@ -545,7 +626,7 @@ if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[
 <script src="tenji_page.js?v=3" defer></script>
 <script id="art-image-viewer">
 (function(){
-  var images=[].slice.call(document.querySelectorAll('main details img'));
+  var images=[].slice.call(document.querySelectorAll('main details img, #boncreations-art .art-card .shot'));
   if(!images.length)return;
   var layer=document.createElement('div');
   layer.className='art-viewer';
