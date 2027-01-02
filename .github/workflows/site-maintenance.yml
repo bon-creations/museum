@@ -1,4 +1,3 @@
-
 name: Museum site maintenance and publish preparation
 
 on:
@@ -43,60 +42,33 @@ jobs:
         with:
           python-version: '3.x'
 
-      - name: 更新対象を判定
+      - name: 更新範囲と画像の処理対象を判定
         id: scope
         shell: bash
         run: |
           set -euo pipefail
 
-          set_flag() { echo "$1=$2" >> "$GITHUB_OUTPUT"; }
+          # 版数・更新履歴・作品一覧などは毎回リポジトリ全体から再生成する。
+          # 途中の実行がキャンセルされても、直前の更新を取りこぼさないためである。
+          echo "auto_koushin=true" >> "$GITHUB_OUTPUT"
+          echo "daily_news=true" >> "$GITHUB_OUTPUT"
+          echo "bon_central=true" >> "$GITHUB_OUTPUT"
+          echo "page_registry=true" >> "$GITHUB_OUTPUT"
+          echo "bonhouse=true" >> "$GITHUB_OUTPUT"
+          echo "optimize_images=false" >> "$GITHUB_OUTPUT"
 
-          if [[ "$GITHUB_EVENT_NAME" == "schedule" || "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
-            set_flag auto_koushin true
-            set_flag optimize_images false
-            set_flag daily_news true
-            set_flag bon_central true
-            set_flag page_registry true
-            set_flag bonhouse true
-            exit 0
-          fi
-
-          changed="$(git diff-tree --no-commit-id --name-only -r "$GITHUB_SHA")"
-          set_flag auto_koushin false
-          set_flag optimize_images false
-          set_flag daily_news false
-          set_flag bon_central false
-          set_flag page_registry false
-          set_flag bonhouse false
-
-          if grep -Eq '\.(html|htm)$|^tools/build_page_registry\.py$' <<< "$changed"; then
-            set_flag page_registry true
-          fi
-
-          if grep -Eq '^version\.txt$|^tools/auto_koushin\.py$' <<< "$changed"; then
-            set_flag auto_koushin true
-            set_flag daily_news true
-            set_flag bon_central true
-            set_flag page_registry true
-          fi
-
-          if grep -Eq '^koushin\.html$|^bonpedia\.html$|^top-official\.js$|^tools/sync_daily_news\.py$|^tools/auto_koushin\.py$' <<< "$changed"; then
-            set_flag daily_news true
-          fi
-
-          if grep -Eq '^(novel[^/]*\.html|novels\.html|koushin\.html|version\.txt|tools/build_bon_central\.py)$' <<< "$changed"; then
-            set_flag bon_central true
-          fi
-
-          if grep -Eq '^tools/build_bonhouse_day\.py$' <<< "$changed"; then
-            set_flag bonhouse true
-          fi
-
-          if grep -Ei '\.(png|jpe?g|webp)$|^tools/optimize_images\.py$' <<< "$changed"; then
-            set_flag optimize_images true
-            set_flag daily_news true
-            set_flag bon_central true
-            set_flag page_registry true
+          # 画像最適化は、前回の一括更新以降に画像が追加・変更された場合だけ実行する。
+          # 直近の実行がキャンセルされていても、変更履歴全体から拾い直す。
+          if [[ "$GITHUB_EVENT_NAME" != "schedule" && "$GITHUB_EVENT_NAME" != "workflow_dispatch" ]]; then
+            last_batch="$(git log -1 --format=%H --grep='^chore: refresh museum generated data$' "$GITHUB_SHA" || true)"
+            if [[ -n "$last_batch" ]]; then
+              changed="$(git diff --name-only "$last_batch" "$GITHUB_SHA")"
+            else
+              changed="$(git diff-tree --no-commit-id --name-only -r "$GITHUB_SHA")"
+            fi
+            if grep -Ei '\.(png|jpe?g|webp)$|^tools/optimize_images\.py$' <<< "$changed"; then
+              echo "optimize_images=true" >> "$GITHUB_OUTPUT"
+            fi
           fi
 
       - name: 更新履歴の不足分を補完
