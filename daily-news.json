@@ -2,6 +2,16 @@
   "date": "2027-01-02",
   "entries": [
     {
+      "version": "v3579",
+      "text": "Bump site version to 3579",
+      "href": "koushin.html"
+    },
+    {
+      "version": "v3578",
+      "text": "更新番号を3578に更新",
+      "href": "koushin.html"
+    },
+    {
       "version": "v3577",
       "text": "更新番号を3577に更新",
       "href": "koushin.html"
@@ -29,16 +39,6 @@
     {
       "version": "v3572",
       "text": "更新番号を3572に更新",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v3571",
-      "text": "今日のボン表示順の修正に伴う更新番号",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v3570",
-      "text": "サイト更新番号を更新",
       "href": "koushin.html"
     }
   ]
