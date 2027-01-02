@@ -1,4 +1,4 @@
-/* bonhome.js (v746): ボンのおへや ホーム(みんなの おへや)・きょう・おせわ・おもいで・ぷにごっこ
+/* bonhome.js (v747): ボンのおへや ホーム(みんなの おへや)・きょう・おせわ・おもいで・ぷにごっこ
    ・既存の きろく(bm-diary / bm-rel / bm-relh / bm-mem / bm-puni など)を そのまま よむ。あたらしい データは bm-puni の tc(さわった かず)だけ。
    ・ふれあいは 独立(#id:f)。おへや(#id)は お世話・観察。ぷには ひょえボンの「ぷにごっこ」(ぷには うごかない・しゃべらない。声は ひょえボンが つける) */
 (function(){
@@ -141,7 +141,7 @@ var CSS=[
 ].join("\n");
 
 /* ---------- みんなの おへや(ホーム) ---------- */
-var SP={oko:[14,52,.86],niko:[37,52,.86],hyoe:[61,52,.86],mogu:[85,52,.86],nemu:[19,90,1],tere:[50,92,1],niji:[81,90,1]};
+var SP={oko:[13,48,.82],niko:[37.5,48,.82],hyoe:[62.5,48,.82],mogu:[87,48,.82],nemu:[20,89,.82],tere:[50,89,.82],niji:[80,89,.82]};
 var WH={oko:"",niko:"hop",hyoe:"",mogu:"",nemu:"slow",tere:"",niji:""};
 var pos={},logL=[],lastTalk=0,lastDiary=0,stT=null,tkT=null,wdT=null,lgT=null;
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
@@ -288,7 +288,7 @@ function ambient(){
 }
 function wander(){
  if(NOFX)return;
- R.forEach(function(r){var id=r.id;if(awayOf(id)||Math.random()>.35)return;if(id==="nemu"&&(hour()>=22||hour()<7)&&Math.random()<.7)return;var h=SP[id];setPos(id,clamp(h[0]+(Math.random()*12-6),11,89),clamp(h[1]+(Math.random()*6-3),46,94))})
+ R.forEach(function(r){var id=r.id;if(awayOf(id)||Math.random()>.35)return;if(id==="nemu"&&(hour()>=22||hour()<7)&&Math.random()<.7)return;var h=SP[id];setPos(id,clamp(h[0]+(Math.random()*5-2.5),10,90),clamp(h[1]+(Math.random()*2-1),46,91))})
 }
 function talk(){
  var vis=V==="home"&&!document.hidden&&$("ohSel")&&!$("ohSel").hidden;if(!vis)return;
@@ -296,21 +296,21 @@ function talk(){
  if(ids.length<2)return;
  var g=pk(ids),h=pk(ids.filter(function(i){return i!==g})),p=null;try{p=BonExtra.pair(g,h)}catch(e){}
  if(!p)return;
- var G=byId(g),H=byId(h),ph=pos[h]||{x:SP[h][0],y:SP[h][1]},gx=clamp(ph.x+(ph.x>50?-12:12),11,89);
+ var G=byId(g),H=byId(h);
  lastTalk=Date.now();
- if(!NOFX)setPos(g,gx,clamp(ph.y+2,46,94));
+ 
  var bg=$("hmb-"+g),bh=$("hmb-"+h);
  setTimeout(function(){addLog(G.nm+"が "+H.nm+"の ところへ あそびに いった");if(bg)bg.querySelector(".bd").textContent="💬";if(bh)bh.querySelector(".bd").textContent="💬"},NOFX?0:2500);
  var ch=null;try{if(window.BonChat&&Math.random()<.85)ch=BonChat.make(g,h)}catch(e){}
  if(ch){ch.lines.forEach(function(l,i){setTimeout(function(){var B=byId(l.id);addLog(B.nm+"「"+l.x+"」");var bb=$("hmb-"+l.id);if(bb)bb.querySelector(".bd").textContent="💬"},NOFX?100+i*100:3000+i*2200)});
   setTimeout(function(){try{BonChat.save(ch);BonExtra.rel(g,h,G.nm+"と "+H.nm+"が おしゃべりした");if(Date.now()-lastDiary>8*60000){lastDiary=Date.now();BonDiary.add(g,H.nm+"と おしゃべりした（"+ch.lines[0].x+"）",H.nm);BonDiary.add(h,G.nm+"と おしゃべりした（"+ch.lines[1].x+"）",G.nm)}}catch(e){}},NOFX?400:3000+ch.lines.length*2200);
-  setTimeout(function(){setPos(g,SP[g][0],SP[g][1]);stageTick()},NOFX?600:3000+ch.lines.length*2200+2500);return}
+  setTimeout(function(){stageTick()},NOFX?600:3000+ch.lines.length*2200+2500);return}
  setTimeout(function(){addLog(G.nm+"「"+p.g+"」")},NOFX?100:3000);
  setTimeout(function(){addLog(H.nm+"「"+p.h+"」");
   try{BonExtra.rel(g,h,G.nm+"と "+H.nm+"が おしゃべりした")}catch(e){}
   if(Date.now()-lastDiary>8*60000){lastDiary=Date.now();try{BonDiary.add(g,H.nm+"の ところへ あそびに いって、おしゃべりした",H.nm);BonDiary.add(h,G.nm+"が あそびに きて、おしゃべりした",G.nm)}catch(e){}}
  },NOFX?200:5400);
- setTimeout(function(){setPos(g,SP[g][0],SP[g][1]);stageTick()},NOFX?400:10500);
+ setTimeout(function(){stageTick()},NOFX?400:10500);
 }
 function loop(){
  clearTimeout(tkT);tkT=setTimeout(function(){talk();loop()},14000+Math.random()*14000)
