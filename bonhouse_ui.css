@@ -396,3 +396,120 @@ header>.back{align-self:flex-start;order:0}
 header>.kicker,header>h1{display:none!important}
 header::after{content:"";order:1;display:block;width:min(100%,420px);aspect-ratio:1536/900;margin:8px auto 2px;background:url("IMG_6742.png?v=2093") center/contain no-repeat}
 header>.house-version{order:2;margin:0 auto 7px}
+
+/* v3617: 7人のプロフィールカードを統一。推し・ほやほや・前回訪問と現在の様子を表示 */
+#ohCards{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ align-items:stretch;
+ gap:12px;
+ margin:16px auto 0;
+ max-width:760px;
+}
+#ohCards .ohc{
+ position:relative;
+ display:flex;
+ flex-direction:column;
+ align-items:stretch;
+ min-width:0;
+ min-height:258px;
+ padding:0 10px 11px;
+ overflow:hidden;
+ border:2.5px solid var(--c);
+ border-radius:16px;
+ background:linear-gradient(180deg,color-mix(in srgb,var(--c) 7%,#fff 93%),var(--card) 54%);
+ color:var(--ink);
+ text-align:center;
+ box-shadow:0 3px 0 color-mix(in srgb,var(--c) 22%,transparent),0 6px 14px rgba(46,36,28,.07);
+ transition:transform .16s ease,box-shadow .16s ease;
+}
+#ohCards .ohc:active{transform:translateY(1px);box-shadow:0 1px 0 color-mix(in srgb,var(--c) 22%,transparent)}
+#ohCards .ohc.is-favorite{box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 24%,transparent),0 4px 0 color-mix(in srgb,var(--c) 25%,transparent),0 7px 15px rgba(46,36,28,.08)}
+#ohCards .ohc-visual{
+ position:relative;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ width:calc(100% + 20px);
+ aspect-ratio:1.08/1;
+ margin:0 -10px 7px;
+ overflow:hidden;
+ border-bottom:1px solid color-mix(in srgb,var(--c) 24%,transparent);
+ background:color-mix(in srgb,var(--c) 12%,#fff 88%);
+}
+#ohCards .ohc-visual img{
+ display:block;
+ width:100%;
+ height:100%;
+ aspect-ratio:auto;
+ padding:7px;
+ object-fit:contain;
+ object-position:center;
+ background:transparent;
+}
+#ohCards .ohc-title{
+ display:block;
+ margin:2px 0 0;
+ color:var(--ink);
+ font-family:var(--hand);
+ font-size:clamp(16px,4.3vw,19px);
+ font-weight:700;
+ line-height:1.35;
+}
+#ohCards .ohc-note{
+ display:-webkit-box;
+ min-height:2.9em;
+ margin:3px 0 7px;
+ overflow:hidden;
+ color:var(--mute);
+ font-size:12px;
+ line-height:1.45;
+ overflow-wrap:anywhere;
+ -webkit-box-orient:vertical;
+ -webkit-line-clamp:2;
+}
+#ohCards .ohc-status{
+ display:block;
+ min-height:2.7em;
+ margin-top:auto;
+ padding:5px 7px;
+ border:1px solid color-mix(in srgb,var(--c) 28%,transparent);
+ border-radius:10px;
+ background:color-mix(in srgb,var(--c) 8%,#fff 92%);
+ color:var(--ink);
+ font-size:11px;
+ line-height:1.4;
+ text-align:center;
+ overflow-wrap:anywhere;
+}
+#ohCards .ohc-fav,#ohCards .ohc-baby,#ohCards .ohc-last{
+ position:absolute;
+ z-index:2;
+ top:8px;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ min-height:24px;
+ padding:2px 8px;
+ border:1.5px solid var(--c);
+ border-radius:999px;
+ background:rgba(255,248,234,.96);
+ color:var(--ink);
+ font-size:10px;
+ font-weight:700;
+ line-height:1.2;
+ box-shadow:0 1px 3px rgba(46,36,28,.12);
+}
+#ohCards .ohc-fav{left:8px;background:color-mix(in srgb,var(--c) 12%,#fff 88%)}
+#ohCards .ohc-baby{right:8px;border-color:#D985A5;color:#9C4567;background:#FFF1F6}
+#ohCards .ohc-last{right:8px;top:38px;font-weight:500}
+#ohCards .ohc [hidden]{display:none!important}
+@media(min-width:640px){
+ #ohCards{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+ #ohCards .ohc{min-height:270px}
+ #ohCards .ohc:last-child:nth-child(3n+1){grid-column:2}
+}
+@media(max-width:639px){
+ #ohCards .ohc:last-child:nth-child(2n+1){grid-column:1/-1;width:calc((100% - 12px)/2);justify-self:center}
+}
+@media(prefers-reduced-motion:reduce){#ohCards .ohc{transition:none}}
