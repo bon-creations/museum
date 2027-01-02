@@ -43,8 +43,8 @@ var CSS=[
 ".hmst.t-evening .dim{background:rgba(240,140,60,.12)}.hmst.t-night .dim{background:rgba(18,24,70,.42)}",
 ".hmb{position:absolute;width:21%;transform:translate(-50%,-100%);transition:left 2.8s ease-in-out,top 2.8s ease-in-out;cursor:pointer;background:none;border:0;padding:0;font:inherit;color:var(--ink,#2E241C);-webkit-tap-highlight-color:transparent}",
 ".hmb img{display:block;width:100%;height:auto;transform-origin:50% 100%;animation:hmbob 3.6s ease-in-out infinite}",
-".hmb .nm{display:block;text-align:center;font-size:11px;font-weight:700;margin-top:-3px;text-shadow:0 0 3px #fff,0 0 3px #fff}",
-".hmb:has(.nm) .nm{padding:1px 3px;border-radius:6px}",
+".hmb .nm{display:table;max-width:125%;margin:-1px auto 0;padding:1px 5px;border:1px solid rgba(85,96,42,.48);border-radius:999px;background:rgba(255,248,234,.94);font-size:11px;font-weight:700;line-height:1.25;text-align:center;white-space:nowrap;text-shadow:none;box-shadow:0 1px 2px rgba(46,36,28,.12)}",
+".hmb:has(.nm) .nm{padding:1px 5px;border-radius:999px}",
 ".hmb .nm{white-space:nowrap}",
 ".hmb .bd{position:absolute;left:50%;top:-6px;transform:translateX(-50%);font-size:16px;line-height:1.25;background:#fff;border:2px solid #2E241C;border-radius:999px;padding:0 5px;white-space:nowrap}",
 ".hmb.away{opacity:.3}.hmb.sleepy img{filter:brightness(.82)}",
@@ -69,7 +69,7 @@ var CSS=[
 "@keyframes hmb-hyoe{0%,100%{transform:translateY(0) rotate(0)}32%{transform:translateY(-1px) rotate(-.9deg)}66%{transform:translateY(0) rotate(.7deg)}}",
 "@keyframes hmb-hyoe-baby{0%,100%{transform:translateY(0) rotate(0)}34%{transform:translateY(-.7px) rotate(-.4deg)}68%{transform:translateY(0) rotate(.4deg)}}",
 "@media (prefers-reduced-motion:reduce){.hmb img{animation:none!important}.hmb{transition:none}}",
-".hmlog{margin:8px 0 0;padding:8px 12px;border:2px solid var(--ink,#2E241C);border-radius:12px;background:var(--card,#FFF8EA);font-size:14px;line-height:1.7;min-height:5.4em}",
+".hmlog{margin:9px 0 0;padding:9px 13px;border:2px solid var(--khaki,#55602A);border-left-width:5px;border-radius:13px;background:rgba(255,248,234,.97);font-size:14px;line-height:1.55;min-height:3.8em;max-height:8em;overflow:auto;box-shadow:0 2px 0 rgba(46,36,28,.12)}",
 ".hmlog div{opacity:.62;white-space:pre-line}.hmlog div:last-child{opacity:1}",
 ".hmhint{font-size:12px;color:var(--mute,#6b5a49);margin:6px 2px 0}",
 ".hmc{border:2.5px solid var(--c,#2E241C);border-radius:14px;background:var(--card,#FFF8EA);padding:10px 12px;margin:0 0 10px}",
@@ -141,7 +141,7 @@ var CSS=[
 ].join("\n");
 
 /* ---------- みんなの おへや(ホーム) ---------- */
-var SP={oko:[13,48,.82],niko:[37.5,48,.82],hyoe:[62.5,48,.82],mogu:[87,48,.82],nemu:[20,89,.82],tere:[50,89,.82],niji:[80,89,.82]};
+var SP={oko:[13,63,.82],niko:[37.5,63,.82],hyoe:[62.5,63,.82],mogu:[87,63,.82],nemu:[20,91,.82],tere:[50,91,.82],niji:[80,91,.82]};
 var WH={oko:"",niko:"hop",hyoe:"",mogu:"",nemu:"slow",tere:"",niji:""};
 var pos={},logL=[],lastTalk=0,lastDiary=0,stT=null,tkT=null,wdT=null,lgT=null;
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
