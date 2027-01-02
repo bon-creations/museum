@@ -175,16 +175,28 @@
     return choices[index % choices.length];
   }
   function roomForAction(action, id) {
+    var ownRoom = IDS.indexOf(id) >= 0 ? id : "living";
     if (action === "meal") return "dining";
     if (action === "cook" || action === "tidy-kitchen" || action === "dishes") return "kitchen";
     if (action === "laundry") return "laundry";
     if (action === "tidyCommon") return "living";
     if (action === "bath" || action === "wash") return "bath";
-    if (action === "sleep") return id;
+    if (action === "sleep") return ownRoom;
+    if (action === "tidy") return ownRoom;
+    if (action === "rest") {
+      if (id === "hyoe" && isBabyHyoe()) return "living";
+      return Math.random() < 0.42 ? ownRoom : "living";
+    }
     if (action === "garden" || action === "window") return "niwa";
-    if (action === "read") return "shosai";
-    if (action === "talk" || action === "rest" || action === "tidyCommon") return "living";
-    if (action === "play") return pick(["living", "niwa"]);
+    if (action === "read") {
+      if (id === "tere") return Math.random() < 0.38 ? ownRoom : "niwa";
+      return Math.random() < 0.30 ? ownRoom : "shosai";
+    }
+    if (action === "talk") return "living";
+    if (action === "play") {
+      if (id === "hyoe" && !isBabyHyoe() && Math.random() < 0.58) return ownRoom;
+      return pick(["living", "niwa"]);
+    }
     if (action === "shopping") return "pantry";
     if (action === "entry" || action === "museum") return "genkan";
     return pick(["living", "living", "niwa", "shosai"]);
