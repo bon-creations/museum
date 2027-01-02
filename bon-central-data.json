@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T10:02:35.216537+09:00",
+  "generated_at": "2027-01-02T10:03:39.861864+09:00",
   "site_version": "3571",
   "novels": {
     "count": 74,
@@ -37,8 +37,8 @@
     ]
   },
   "archive": {
-    "version_entries": 2936,
-    "latest_version": 3570,
+    "version_entries": 2937,
+    "latest_version": 3571,
     "latest_record_date": "2027-01-02"
   }
 }
