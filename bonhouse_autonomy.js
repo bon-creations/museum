@@ -166,13 +166,45 @@
         default: [[24,76],[34,76],[44,76],[54,76],[64,76],[74,76],[84,76]]
       }
     };
-    var roomSpots = spots[room] || {
+    var personalSpots = {
+      oko:   { sleep:[[34,82]], rest:[[76,92]], read:[[66,82]], play:[[76,90]], tidy:[[66,87]], default:[[58,91]] },
+      niko:  { sleep:[[31,82]], rest:[[72,92]], read:[[62,82]], play:[[78,90]], tidy:[[62,87]], default:[[60,91]] },
+      hyoe:  { sleep:[[31,84]], rest:[[72,92]], read:[[81,86]], play:[[19,89]], tidy:[[77,88]], default:[[52,92]] },
+      mogu:  { sleep:[[32,83]], rest:[[78,92]], read:[[82,84]], play:[[17,88]], tidy:[[65,88]], default:[[62,92]] },
+      nemu:  { sleep:[[35,84]], rest:[[81,92]], read:[[66,84]], play:[[76,91]], tidy:[[72,88]], default:[[70,92]] },
+      tere:  { sleep:[[32,83]], rest:[[77,92]], read:[[66,84]], play:[[82,89]], tidy:[[64,88]], default:[[62,92]] },
+      niji:  { sleep:[[30,86]], rest:[[79,93]], read:[[72,87]], play:[[62,91]], tidy:[[73,91]], default:[[62,93]] }
+    };
+    var roomSpots = spots[room] || personalSpots[room] || {
       sleep: [[30,68],[38,68],[46,68],[34,78],[42,78],[50,78],[38,84]],
       rest: [[62,82],[70,82],[78,82],[66,88],[74,88],[82,88],[70,92]],
       default: [[24,78],[36,78],[48,78],[60,78],[72,78],[84,78],[50,90]]
     };
     var choices = roomSpots[key] || roomSpots.default || [[24,78],[36,78],[48,78],[60,78],[72,78],[84,78],[50,90]];
     return choices[index % choices.length];
+  }
+  function personalRoomAction(activity) {
+    activity = String(activity || "");
+    if (/眠|すや/.test(activity)) return "sleep";
+    if (/読書|本を/.test(activity)) return "read";
+    if (/あそび|遊んで/.test(activity)) return "play";
+    if (/片付|おかたづけ|手伝/.test(activity)) return "tidy";
+    if (/ひとやすみ|くつろぎ|外をながめ|景色/.test(activity)) return "rest";
+    return "default";
+  }
+  function personalActivityMark(activity) {
+    activity = String(activity || "");
+    if (/眠|すや/.test(activity)) return ["🌙","ねんね中"];
+    if (/ごはん|食卓/.test(activity)) return ["🍚","ごはん中"];
+    if (/読書|本を/.test(activity)) return ["📖","読書中"];
+    if (/あそび|遊んで/.test(activity)) return ["🧸","遊び中"];
+    if (/身じたく|はみがき|おふろ/.test(activity)) return ["🫧","身じたく中"];
+    if (/料理|食器/.test(activity)) return ["🍳","台所のお手伝い"];
+    if (/洗濯|片付|おかたづけ|手伝/.test(activity)) return ["🧹","お片付け中"];
+    if (/外をながめ|景色|庭/.test(activity)) return ["🌿","外をながめている"];
+    if (/おしゃべり|話し/.test(activity)) return ["💬","おしゃべり中"];
+    if (/ひとやすみ|くつろぎ/.test(activity)) return ["☕","ひと休み中"];
+    return ["",""];
   }
   function roomForAction(action, id) {
     var ownRoom = IDS.indexOf(id) >= 0 ? id : "living";
@@ -767,9 +799,11 @@
       niji: "にじボンの個室.jpg"
     };
     var roomBackground = room === "hyoe" && isBabyHyoe() ? "ほやほやひょえボンのお部屋.jpg" : roomBackgrounds[room];
+    var personalRoom = IDS.indexOf(room) >= 0;
+    stage.style.aspectRatio = personalRoom ? "16 / 9" : "10 / 9";
     if (roomBackground) {
       stage.style.backgroundImage = 'url("' + encodeURI(roomBackground) + '?v=2049")';
-      stage.style.backgroundSize = "cover";
+      stage.style.backgroundSize = personalRoom ? "100% 100%" : "cover";
       stage.style.backgroundPosition = "center";
       stage.style.backgroundRepeat = "no-repeat";
       stage.style.backgroundColor = "#F1E4CC";
@@ -803,9 +837,15 @@
         var displayX = Number.isFinite(r.x) ? r.x : p[0];
         var displayY = Number.isFinite(r.y) ? r.y : p[1];
         if (illustrated) {
-          // 人数に応じた定位置を使い、生活シミュレーションの移動は小さな揺れとして残す。
-          displayX = (residents.length <= 1 ? 50 : p[0]) + Math.max(-2.5, Math.min(2.5, (displayX - base.x) * 0.18));
-          displayY = (residents.length <= 1 ? 84 : p[1]) + Math.max(-1.2, Math.min(1.2, (displayY - base.y) * 0.18));
+          if (personalRoom) {
+            var personalSpot = furnitureSpot(room, personalRoomAction(r.activity), id);
+            displayX = personalSpot[0];
+            displayY = personalSpot[1];
+          } else {
+            // 共用部屋は人数別の定位置を保ち、生活シミュレーションの移動を小さく反映する。
+            displayX = (residents.length <= 1 ? 50 : p[0]) + Math.max(-2.5, Math.min(2.5, (displayX - base.x) * 0.18));
+            displayY = (residents.length <= 1 ? 84 : p[1]) + Math.max(-1.2, Math.min(1.2, (displayY - base.y) * 0.18));
+          }
         }
         var stageSize = residents.length <= 1 ? "30%" : residents.length === 2 ? "25%" : residents.length === 3 ? "22%" : residents.length === 4 ? "20%" : residents.length === 5 ? "19%" : residents.length === 6 ? "18%" : "17%";
         b.style.width = illustrated ? (room === "hyoe" && isBabyHyoe() ? "16%" : stageSize) : (room === "hyoe" && isBabyHyoe() ? "10%" : "18%");
@@ -827,6 +867,17 @@
           /おしゃべり|話し/.test(activity) ? "pose-talk" :
           /ひとやすみ|くつろぎ|外をながめ|景色/.test(activity) ? "pose-sit" : "pose-idle";
         b.classList.add(pose);
+        var activityBadge = b.querySelector(".bh-activity");
+        if (!activityBadge) {
+          activityBadge = document.createElement("span");
+          activityBadge.className = "bh-activity";
+          activityBadge.setAttribute("aria-hidden", "true");
+          b.appendChild(activityBadge);
+        }
+        var activityMark = personalActivityMark(activity);
+        activityBadge.textContent = activityMark[0];
+        activityBadge.title = activityMark[1];
+        activityBadge.style.display = personalRoom && activityMark[0] ? "inline-flex" : "none";
       }
     });
     var note = document.getElementById("bhRoomNote");
@@ -926,6 +977,7 @@
     style.textContent =
       "#bhAutonomyPanel{margin:14px 0;padding:14px;background:var(--card,#FFF8EA);border:2px solid var(--khaki,#55602A);border-radius:14px;color:var(--ink,#2E241C)}" +
       "#hmSt .walking img{animation:bhaWalkBob .42s ease-in-out infinite alternate}@keyframes bhaWalkBob{from{transform:translateY(0)}to{transform:translateY(-3px)}}" +
+      "#hmSt .hmb .bh-activity{position:absolute;left:50%;top:-29px;transform:translateX(-50%);z-index:6;min-width:24px;height:24px;align-items:center;justify-content:center;padding:0 5px;border:1.5px solid var(--khaki,#55602A);border-radius:999px;background:rgba(255,248,234,.96);box-shadow:0 1px 3px rgba(46,36,28,.18);font-size:15px;line-height:1;pointer-events:none}" +
       "#hmSt .pose-sit img{transform-origin:50% 88%;animation:bhaSit 2.8s ease-in-out infinite}" +
       "#hmSt .pose-sleep img{transform-origin:50% 88%;animation:bhaSleep 2.4s ease-in-out infinite}" +
       "#hmSt .pose-eat img{transform-origin:50% 88%;animation:bhaEat .72s ease-in-out infinite}" +
