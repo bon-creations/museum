@@ -2,6 +2,11 @@
   "date": "2027-01-02",
   "entries": [
     {
+      "version": "v3592",
+      "text": "Bump site version for story ⑤ edits",
+      "href": "koushin.html"
+    },
+    {
       "version": "v3591",
       "text": "Update museum version to 3591",
       "href": "koushin.html"
@@ -34,11 +39,6 @@
     {
       "version": "v3585",
       "text": "更新番号を3585に更新",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v3584",
-      "text": "Update museum version to 3584",
       "href": "koushin.html"
     }
   ]
