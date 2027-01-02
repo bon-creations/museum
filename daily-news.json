@@ -2,6 +2,11 @@
   "date": "2027-01-02",
   "entries": [
     {
+      "version": "v3598",
+      "text": "Bump museum site version",
+      "href": "koushin.html"
+    },
+    {
       "version": "v3597",
       "text": "にじボンシリーズ第4作を公開",
       "href": "koushin.html"
@@ -34,11 +39,6 @@
     {
       "version": "v3591",
       "text": "Update museum version to 3591",
-      "href": "koushin.html"
-    },
-    {
-      "version": "v3590",
-      "text": "Bump site version for story ④ edits",
       "href": "koushin.html"
     }
   ]
