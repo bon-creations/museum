@@ -786,14 +786,14 @@
       var visible = index >= 0 || room === id;
       b.style.display = visible ? "block" : "none";
       if (visible) {
-        var r = state.residents[id], p = positions[index % positions.length];
+        var r = state.residents[id], p = positions[index >= 0 ? index % positions.length : 0] || initialPosition(id);
         var base = initialPosition(id);
         var displayX = Number.isFinite(r.x) ? r.x : p[0];
         var displayY = Number.isFinite(r.y) ? r.y : p[1];
         if (illustrated) {
           // 人数に応じた定位置を使い、生活シミュレーションの移動は小さな揺れとして残す。
-          displayX = (residents.length === 1 ? 50 : p[0]) + Math.max(-2.5, Math.min(2.5, (displayX - base.x) * 0.18));
-          displayY = (residents.length === 1 ? 84 : p[1]) + Math.max(-1.2, Math.min(1.2, (displayY - base.y) * 0.18));
+          displayX = (residents.length <= 1 ? 50 : p[0]) + Math.max(-2.5, Math.min(2.5, (displayX - base.x) * 0.18));
+          displayY = (residents.length <= 1 ? 84 : p[1]) + Math.max(-1.2, Math.min(1.2, (displayY - base.y) * 0.18));
         }
         var stageSize = residents.length <= 1 ? "30%" : residents.length === 2 ? "25%" : residents.length === 3 ? "22%" : residents.length === 4 ? "20%" : residents.length === 5 ? "19%" : residents.length === 6 ? "18%" : "17%";
         b.style.width = illustrated ? (room === "hyoe" && isBabyHyoe() ? "16%" : stageSize) : (room === "hyoe" && isBabyHyoe() ? "10%" : "18%");
