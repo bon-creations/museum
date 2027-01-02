@@ -1158,8 +1158,8 @@ var BABY_TOUCH_LINES=[
 var lastBabyTouch=-1;
 function touchBabyPortrait(){
  if(actualGuideKey!=="hyoe"||!hyoeBabyMode)return;
- var choices=BABY_TOUCH_LINES.length,index=Math.floor(Math.random()*(choices-1));
- if(index>=lastBabyTouch)index++;
+ var choices=BABY_TOUCH_LINES.length,index=Math.floor(Math.random()*choices);
+ if(index===lastBabyTouch)index=(index+1+Math.floor(Math.random()*(choices-1)))%choices;
  lastBabyTouch=index;
  var sayEl=$("tdSay"),img=$("tdImg"),frame=img&&img.parentNode;
  if(sayEl)sayEl.textContent="「"+BABY_TOUCH_LINES[index]+"」";
