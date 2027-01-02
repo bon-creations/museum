@@ -1,18 +1,18 @@
 {
-  "generated_at": "2027-01-02T16:07:38.059498+09:00",
-  "site_version": "3601",
+  "generated_at": "2027-01-02T16:38:13.422968+09:00",
+  "site_version": "3604",
   "novels": {
     "count": 75,
     "latest": {
       "path": "novel_niji4.html",
       "title": "我輩は、さくしゃボンに会う｜ボンちゃんの小さな博物館",
-      "updated_at": "2027-01-02T16:06:34+09:00"
+      "updated_at": "2027-01-02T16:37:06+09:00"
     },
     "recent": [
       {
         "path": "novel_niji4.html",
         "title": "我輩は、さくしゃボンに会う｜ボンちゃんの小さな博物館",
-        "updated_at": "2027-01-02T16:06:34+09:00"
+        "updated_at": "2027-01-02T16:37:06+09:00"
       },
       {
         "path": "novels.html",
@@ -37,8 +37,8 @@
     ]
   },
   "archive": {
-    "version_entries": 2967,
-    "latest_version": 3601,
+    "version_entries": 2970,
+    "latest_version": 3604,
     "latest_record_date": "2027-01-02"
   }
 }
