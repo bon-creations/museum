@@ -1,14 +1,19 @@
 {
-  "generated_at": "2027-01-02T11:44:30.931052+09:00",
-  "site_version": "3584",
+  "generated_at": "2027-01-02T11:50:45.673944+09:00",
+  "site_version": "3585",
   "novels": {
     "count": 74,
     "latest": {
-      "path": "novel_song8.html",
-      "title": "ふらりと 入ってください｜ボンちゃんの小さな博物館",
-      "updated_at": "2027-01-02T11:30:06+09:00"
+      "path": "novel_song9.html",
+      "title": "我らの大地｜ボンちゃんの小さな博物館",
+      "updated_at": "2027-01-02T11:49:52+09:00"
     },
     "recent": [
+      {
+        "path": "novel_song9.html",
+        "title": "我らの大地｜ボンちゃんの小さな博物館",
+        "updated_at": "2027-01-02T11:49:52+09:00"
+      },
       {
         "path": "novel_song8.html",
         "title": "ふらりと 入ってください｜ボンちゃんの小さな博物館",
@@ -28,11 +33,6 @@
         "path": "novel_song5.html",
         "title": "ゆめの なかで あおう｜ボンちゃんの小さな博物館",
         "updated_at": "2027-01-02T10:25:59+09:00"
-      },
-      {
-        "path": "novel_song4.html",
-        "title": "おかわり いいよ〜｜ボンちゃんの小さな博物館",
-        "updated_at": "2027-01-02T10:08:58+09:00"
       }
     ]
   },
