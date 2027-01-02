@@ -185,7 +185,7 @@
   }
   function personalRoomAction(activity) {
     activity = String(activity || "");
-    if (/眠|すや/.test(activity)) return "sleep";
+    if (/眠|すや|ふとん|ねそべ/.test(activity)) return "sleep";
     if (/楽譜|ノートに|料理本|レシピ|しおり|手紙|じしょ|世界地図|せかいちず|かけじく|ちきゅうぎ/.test(activity)) return "read";
     if (/読書|本を/.test(activity)) return "read";
     if (/つみき|マイク|ライト|メダル|バット|ボール|プランター|はっぱ|ランニングシューズ/.test(activity)) return "play";
@@ -880,7 +880,7 @@
         var activity = r.activity || "";
         var roomAction = personalRoom ? personalRoomAction(activity) : "";
         var pose = walking ? "pose-idle" :
-          /眠|すや/.test(activity) ? "pose-sleep" :
+          /眠|すや|ふとん|ねそべ/.test(activity) ? "pose-sleep" :
           /ごはん|食卓/.test(activity) ? "pose-eat" :
           /読書|本を/.test(activity) ? "pose-read" :
           /あそび|遊んで/.test(activity) ? "pose-play" :
