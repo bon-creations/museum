@@ -135,6 +135,47 @@
   var cfg = BON[id] || BON.hyoe;
   var index = 0;
   var observer = null;
+  var BABY_LINES = [
+    "ボン……。","ボン！","ボン？","ボン、ボン！","ボン……ボン。",
+    "ボン！ ボン！","ボン？ ボン……。","ボンっ！","ボン〜……。",
+    "ボン、ボン……。","ボン……！","ボン？","ボンボン！","ボン……ボン！",
+    "ボン、ボン？","ボン！……。","ボン……？","ボン〜！","ボン？ ボン！",
+    "ボン、ボン、ボン！"
+  ];
+  var BABY_GREET = ["ボン……。","ボン！","ボン？","ボン……ボン。"];
+  var NORMAL_GREET = [
+    "よる ふかし……？ ボン、ここに いるよ……でも、ねむく なったら やすもうね……",
+    "おはよう……きょうも、ゆっくり いこうね……",
+    "おひるだね……ごはん、たべた？ ボンも いっしょに たべたいな……",
+    "もう 夕方だね……きょうも おつかれさま……ぎゅっ……"
+  ];
+
+  function currentBaby() {
+    try { return id === "hyoe" && localStorage.getItem("bm-hbaby") === "1"; }
+    catch (e) { return false; }
+  }
+  function timeSlot() {
+    var hour = new Date().getHours();
+    return hour < 5 ? 0 : hour < 11 ? 1 : hour < 16 ? 2 : 3;
+  }
+  function currentLines() {
+    return id === "hyoe" && currentBaby() ? BABY_LINES : cfg.lines;
+  }
+  function currentLine() {
+    var lines = currentLines();
+    return lines[index % lines.length];
+  }
+  function currentGreeting() {
+    if (id === "hyoe") return (currentBaby() ? BABY_GREET : NORMAL_GREET)[timeSlot()];
+    return cfg.greet;
+  }
+  function syncVoice() {
+    if (id !== "hyoe") return;
+    var greet = document.getElementById("tdGreet");
+    var say = document.getElementById("tdSay");
+    setText(greet, currentGreeting());
+    setText(say, "「" + currentLine() + "」");
+  }
 
   function setText(node, value) {
     if (node && node.textContent !== value) node.textContent = value;
@@ -159,13 +200,11 @@
     var hyoeButton = document.getElementById("tdHyoeMode");
     var talk = document.getElementById("tdTalk");
     var room = document.getElementById("tdRoom");
-    var baby = false;
-
-    try { baby = id === "hyoe" && localStorage.getItem("bm-hbaby") === "1"; } catch (e) {}
+    var baby = currentBaby();
 
     setText(name, cfg.name);
     if (img) {
-      var src = baby ? "bon_hyoe_baby_motion.svg?v=3561" : cfg.image + "?v=3561";
+      var src = baby ? "bon_hyoe_baby_motion.svg?v=3573" : cfg.image + "?v=3573";
       if (img.getAttribute("src") !== src) img.setAttribute("src", src);
       img.alt = cfg.name + (baby ? "（ほやほや期）" : "") + "の立ち絵";
       img.style.display = "block";
@@ -175,8 +214,8 @@
       ? "青のボン。ほやほや期のひょえボン。まだ小さく、ゆったりした時間ややさしいふれあいが好き。"
       : cfg.intro);
 
-    setText(greet, cfg.greet);
-    if (say) setText(say, "「" + cfg.lines[index % cfg.lines.length] + "」");
+    setText(greet, currentGreeting());
+    if (say) setText(say, "「" + currentLine() + "」");
     setText(mode, "推しボン");
     setText(cycle, "メイン推し");
     if (date) setText(date, "（" + (new Date().getMonth() + 1) + "/" + new Date().getDate() + "）");
@@ -184,9 +223,9 @@
     if (trial) trial.style.display = "none";
     if (supervisor) supervisor.style.display = "none";
     if (hyoeWrap) hyoeWrap.style.display = id === "hyoe" ? "flex" : "none";
-    if (hyoeStage) setText(hyoeStage, baby ? "ほやほや期" : "幼児期");
+    if (hyoeStage) setText(hyoeStage, baby ? "ほやほや期" : "のびのび期");
     if (hyoeButton) {
-      setText(hyoeButton, baby ? "幼児期に戻す" : "🍼 ほやほやモードにする");
+      setText(hyoeButton, baby ? "のびのび期に戻す" : "🍼 ほやほや期にする");
       hyoeButton.setAttribute("aria-pressed", baby ? "true" : "false");
     }
 
@@ -236,14 +275,44 @@
   setTimeout(start, 1200);
   setTimeout(start, 2800);
 
+  var stageButton = document.getElementById("tdHyoeMode");
+  if (stageButton && !stageButton.dataset.bmStageFixBound) {
+    stageButton.dataset.bmStageFixBound = "1";
+    /* 旧ページ側の内部ID判定に依存せず、このボタンで確実に切り替える */
+    stageButton.addEventListener("click", function (event) {
+      if (id !== "hyoe") return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      try {
+        if (currentBaby()) localStorage.removeItem("bm-hbaby");
+        else localStorage.setItem("bm-hbaby", "1");
+      } catch (e) {}
+      index = 0;
+      render();
+    }, true);
+  }
+
   var more = document.getElementById("tdMore");
   if (more && !more.dataset.bmTodayBonFixBound) {
     more.dataset.bmTodayBonFixBound = "1";
-    more.addEventListener("click", function () {
-      index = (index + 1) % cfg.lines.length;
+    more.addEventListener("click", function (event) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      var lines = currentLines();
+      index = (index + 1) % lines.length;
       var say = document.getElementById("tdSay");
-      if (say) say.textContent = "「" + cfg.lines[index] + "」";
-    });
+      if (say) say.textContent = "「" + currentLine() + "」";
+    }, true);
   }
-  window.BMTodayBon = { id: id, render: render };
+
+  /* 旧スクリプトが案内役違いの挨拶や通常文を上書きしても、ひょえボンの段階に合わせて戻す */
+  var greetWatch = document.getElementById("tdGreet");
+  var sayWatch = document.getElementById("tdSay");
+  if (id === "hyoe" && typeof MutationObserver !== "undefined") {
+    var voiceObserver = new MutationObserver(syncVoice);
+    if (greetWatch) voiceObserver.observe(greetWatch, { childList: true, characterData: true, subtree: true });
+    if (sayWatch) voiceObserver.observe(sayWatch, { childList: true, characterData: true, subtree: true });
+  }
+
+  window.BMTodayBon = { id: id, render: render, syncVoice: syncVoice };
 })();
