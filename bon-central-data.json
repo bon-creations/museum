@@ -1,23 +1,23 @@
 {
-  "generated_at": "2027-01-02T10:00:33.907051+09:00",
-  "site_version": "3569",
+  "generated_at": "2027-01-02T10:01:24.164947+09:00",
+  "site_version": "3570",
   "novels": {
     "count": 74,
     "latest": {
-      "path": "novels.html",
-      "title": "ボンの しょうせつ",
-      "updated_at": "2027-01-02T09:59:35+09:00"
+      "path": "novel_song3.html",
+      "title": "ボンは ひょえボン｜ボンちゃんの小さな博物館",
+      "updated_at": "2027-01-02T10:00:53+09:00"
     },
     "recent": [
+      {
+        "path": "novel_song3.html",
+        "title": "ボンは ひょえボン｜ボンちゃんの小さな博物館",
+        "updated_at": "2027-01-02T10:00:53+09:00"
+      },
       {
         "path": "novels.html",
         "title": "ボンの しょうせつ",
         "updated_at": "2027-01-02T09:59:35+09:00"
-      },
-      {
-        "path": "novel_song3.html",
-        "title": "ボンは ひょえボン｜ボンちゃんの小さな博物館",
-        "updated_at": "2027-01-02T09:59:29+09:00"
       },
       {
         "path": "novel_nakayoshi.html",
@@ -37,8 +37,8 @@
     ]
   },
   "archive": {
-    "version_entries": 2934,
-    "latest_version": 3568,
+    "version_entries": 2935,
+    "latest_version": 3569,
     "latest_record_date": "2027-01-02"
   }
 }
