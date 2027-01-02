@@ -49,7 +49,7 @@
   }
   function initialPosition(id) {
     var index = Math.max(0, IDS.indexOf(id));
-    return { x: [20, 50, 80, 24, 48, 74, 60][index], y: [66, 63, 66, 88, 88, 88, 77][index] };
+    return { x: [13, 37.5, 62.5, 87, 20, 50, 80][index], y: [63, 63, 63, 63, 91, 91, 91][index] };
   }
   function freshResident(id, now) {
     var position = initialPosition(id);
@@ -768,7 +768,16 @@
       stage.style.backgroundPosition = "";
       stage.style.backgroundRepeat = "";
     }
-    var positions = [[20, 64], [50, 62], [80, 64], [20, 88], [50, 88], [80, 88], [50, 76]];
+    function groupPositions(count) {
+      if (count >= 7) return [[12, 63], [37.5, 63], [62.5, 63], [88, 63], [20, 91], [50, 91], [80, 91]];
+      if (count === 6) return [[20, 64], [50, 64], [80, 64], [20, 91], [50, 91], [80, 91]];
+      if (count === 5) return [[20, 66], [50, 66], [80, 66], [33, 91], [67, 91]];
+      if (count === 4) return [[27, 68], [73, 68], [27, 91], [73, 91]];
+      if (count === 3) return [[20, 84], [50, 84], [80, 84]];
+      if (count === 2) return [[36, 84], [64, 84]];
+      return [[50, 84]];
+    }
+    var positions = groupPositions(residents.length);
     var illustrated = !!roomBackground;
     IDS.forEach(function (id) {
       var b = document.getElementById("hmb-" + id);
@@ -778,14 +787,16 @@
       b.style.display = visible ? "block" : "none";
       if (visible) {
         var r = state.residents[id], p = positions[index % positions.length];
+        var base = initialPosition(id);
         var displayX = Number.isFinite(r.x) ? r.x : p[0];
         var displayY = Number.isFinite(r.y) ? r.y : p[1];
         if (illustrated) {
-          // 家具の前景に重なりすぎないよう、イラスト部屋ではボンを少し小さくし、床面の高さに寄せる。
-          displayX = residents.length === 1 ? 44 : Math.max(4, Math.min(86, displayX));
-          displayY = Math.max(74, Math.min(80, displayY));
+          // 人数に応じた定位置を使い、生活シミュレーションの移動は小さな揺れとして残す。
+          displayX = (residents.length === 1 ? 50 : p[0]) + Math.max(-2.5, Math.min(2.5, (displayX - base.x) * 0.18));
+          displayY = (residents.length === 1 ? 84 : p[1]) + Math.max(-1.2, Math.min(1.2, (displayY - base.y) * 0.18));
         }
-        b.style.width = room === "hyoe" && isBabyHyoe() ? "10%" : illustrated ? "12%" : room === "hyoe" ? "14%" : "18%";
+        var stageSize = residents.length <= 1 ? "30%" : residents.length === 2 ? "25%" : residents.length === 3 ? "22%" : residents.length === 4 ? "20%" : residents.length === 5 ? "19%" : residents.length === 6 ? "18%" : "17%";
+        b.style.width = illustrated ? (room === "hyoe" && isBabyHyoe() ? "16%" : stageSize) : (room === "hyoe" && isBabyHyoe() ? "10%" : "18%");
         b.style.transition = "left 3.2s ease-in-out, top 3.2s ease-in-out";
         b.style.left = displayX + "%";
         b.style.top = displayY + "%";
